@@ -93,7 +93,7 @@
     "screen-designer": {
       "title": "The scenario designer",
       "chapter": "05-scenarios",
-      "url": "/phones/<phone>/scenarios/<scenario>/design",
+      "url": "/phones/scenarios/<phone>/<scenario>/design",
       "elements": {
         "designer-ribbon": "Save, Publish, Import, Export, Settings, Help",
         "panel-expect": "EXPECT step types — wait for a reply",
@@ -201,8 +201,8 @@
         "pd-rent-clock": "Rental countdown — only on a rented phone",
         "pd-tab-0": "Calls — the WhatsApp conversations",
         "pd-tab-1": "Bots (Agents) — who this phone can talk to",
-        "pd-tab-2": "Scenarios — what it runs",
-        "pd-tab-3": "SMS — rented phones only"
+        "pd-tab-2": "SMS — rented phones only",
+        "pd-tab-3": "Mail — every phone has an address"
       },
       "callouts": {
         "1": "pd-back",
@@ -238,7 +238,7 @@
     "screen-playback": {
       "title": "Playback",
       "chapter": "07-playback",
-      "url": "/phones/<phone>/scenarios/<scenario>/playback",
+      "url": "/phones/scenarios/<phone>/<scenario>/playback",
       "elements": {
         "pb-body": "The conversation as it would happen — nothing is sent",
         "pb-msg-0-step": "Which step produced this message",
@@ -269,20 +269,26 @@
     "screen-scenarios": {
       "title": "The scenarios tab",
       "chapter": "05-scenarios",
-      "url": "/phones/<phone>/scenarios",
+      "url": "/phones/scenarios",
       "elements": {
-        "sc-new": "New scenario — opens the designer empty",
+        "sc-tab-1": "Scenarios sits next to My phones — not inside a phone",
+        "sc-filter": "Every phone, or just one — the filter is in the address",
+        "sc-new": "New scenario — on “All phones” you pick the phone first",
+        "sc-0-phone": "Which phone it belongs to — shown only on “All phones”",
+        "sc-0-contact": "The bot (agent) this scenario talks to",
         "sc-0-status": "draft or active — only an active one runs",
         "sc-0-design": "Design — opens the canvas",
-        "sc-0-playback": "Playback — replay it without sending",
-        "sc-0-contact": "The bot (agent) this scenario talks to"
+        "sc-0-playback": "Playback — replay it without sending"
       },
       "callouts": {
-        "1": "sc-new",
-        "2": "sc-0-status",
-        "3": "sc-0-design",
-        "4": "sc-0-playback",
-        "5": "sc-0-contact"
+        "1": "sc-tab-1",
+        "2": "sc-filter",
+        "3": "sc-new",
+        "4": "sc-0-phone",
+        "5": "sc-0-contact",
+        "6": "sc-0-status",
+        "7": "sc-0-design",
+        "8": "sc-0-playback"
       }
     },
     "screen-schedules": {

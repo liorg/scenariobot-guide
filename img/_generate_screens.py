@@ -107,16 +107,16 @@ d.chip("pd-rent-clock", 230, 86, 92, "0:42:10", C["pri"], C["priL"], 11)
 d.raw(f'<circle id="pd-status-dot" cx="700" cy="95" r="5" style="fill:{C["ok"]}"/>')
 d.text("pd-status", 714, 100, "Active", 12, "t b", "start", f"fill:{C['ok']}")
 d.rect("pd-body", 24, 142, 772, 164)
-d.tabs("pd-tab", 40, 152, ["📞 Calls", "👥 Bots (Agents)", "🤖 Scenarios", "SMS"], 0)
+d.tabs("pd-tab", 40, 152, ["📞 Calls", "👥 Bots (Agents)", "📱 SMS", "📧 Mail"], 0)
 d.line(24, 194, 796, 194)
 d.text("pd-content", 410, 250, "the selected tab's content", 12, "t-mut", "middle")
 d.note("pd-back", "Back to the phone list", 814, 34, (803, 34, 106, 34))
 d.note("pd-header", "The phone itself — name, number, live status", 814, 95, (803, 95, 800, 95))
 d.note("pd-rent-clock", "Rental countdown — only on a rented phone", 276, 62)
-d.note("pd-tab-0", "Calls — the WhatsApp conversations", 70, 320)
-d.note("pd-tab-1", "Bots (Agents) — who this phone can talk to", 160, 320)
-d.note("pd-tab-2", "Scenarios — what it runs", 258, 320)
-d.note("pd-tab-3", "SMS — rented phones only", 352, 320)
+d.note("pd-tab-0", "Calls — the WhatsApp conversations", 77, 320)
+d.note("pd-tab-1", "Bots (Agents) — who this phone can talk to", 182, 320)
+d.note("pd-tab-2", "SMS — rented phones only", 287, 320)
+d.note("pd-tab-3", "Mail — every phone has an address", 367, 320)
 d.save()
 
 # ══════════════════════════════════════════════════ calls list ══
@@ -188,26 +188,32 @@ d.note("ct-0-edit", "Edit — name, email, language", 748, 118, (737, 118, 718, 
 d.save()
 
 # ══════════════════════════════════════════════════ scenarios ══
-d = Dia("screen-scenarios", 760, 286, "The scenarios tab", "05-scenarios", "/phones/<phone>/scenarios")
-d.btn("sc-new", 616, 20, 118, "+ New scenario", "primary")
-d.text("sc-title", 28, 38, "Scenarios", 14, "t b")
-for i, (nm, desc, st, col, bg) in enumerate([
-        ("welcome_flow", "greets a new lead", "active", C["ok"], C["okL"]),
-        ("survey", "three questions", "draft", "#868E96", "#F1F3F5")]):
-    ry = 60 + i * 104
+d = Dia("screen-scenarios", 790, 336, "The scenarios tab", "05-scenarios", "/phones/scenarios")
+d.tabs("sc-tab", 24, 16, ["My phones", "Scenarios", "Templates"], 1)
+d.text("sc-title", 28, 76, "2 scenarios", 14, "t b")
+d.btn("sc-filter", 430, 58, 190, "📱 All phones  \u25be", "ghost", 30)
+d.btn("sc-new", 630, 58, 106, "+ New", "primary", 30)
+for i, (nm, desc, st, col, bg, ph) in enumerate([
+        ("welcome_flow", "greets a new lead", "active", C["ok"], C["okL"], "Sales · 972501234567"),
+        ("survey", "three questions", "draft", "#868E96", "#F1F3F5", "Support · 972502222222")]):
+    ry = 108 + i * 104
     d.rect(f"sc-{i}", 24, ry, 712, 92, rx=12)
-    d.text(f"sc-{i}-name", 44, ry + 26, nm, 14, "t b")
-    d.text(f"sc-{i}-desc", 44, ry + 44, desc, 11, "t-mut")
-    d.chip(f"sc-{i}-contact", 44, ry + 56, 180, "🤖 bot · 972541234567", C["pri"], C["priL"], 10)
+    d.text(f"sc-{i}-name", 44, ry + 24, nm, 14, "t b")
+    d.text(f"sc-{i}-desc", 44, ry + 42, desc, 11, "t-mut")
+    d.chip(f"sc-{i}-phone", 44, ry + 54, 184, f"📱 {ph}", C["pri"], C["priL"], 9)
+    d.chip(f"sc-{i}-contact", 236, ry + 54, 180, "🤖 bot · 972541234567", C["pri"], C["priL"], 9)
     d.chip(f"sc-{i}-status", 430, ry + 32, 58, st, col, bg)
     d.btn(f"sc-{i}-design", 500, ry + 28, 88, "🧩 Design", "ghost", 26)
     d.btn(f"sc-{i}-playback", 596, ry + 28, 92, "▶ Playback", "ghost", 26)
     d.text(f"sc-{i}-delete", 712, ry + 46, "🗑", 13, "t-mut", "middle")
-d.note("sc-new", "New scenario — opens the designer empty", 748, 34, (737, 34, 738, 34))
-d.note("sc-0-status", "draft or active — only an active one runs", 459, 268)
-d.note("sc-0-design", "Design — opens the canvas", 544, 268)
-d.note("sc-0-playback", "Playback — replay it without sending", 642, 268)
-d.note("sc-0-contact", "The bot (agent) this scenario talks to", 134, 268)
+d.note("sc-tab-1", "Scenarios sits next to My phones — not inside a phone", 282, 31, (271, 31, 262, 31))
+d.note("sc-filter", "Every phone, or just one — the filter is in the address", 410, 73, (421, 73, 427, 73))
+d.note("sc-new", "New scenario — on \u201cAll phones\u201d you pick the phone first", 760, 73, (749, 73, 740, 73))
+d.note("sc-0-phone", "Which phone it belongs to — shown only on \u201cAll phones\u201d", 134, 318)
+d.note("sc-0-contact", "The bot (agent) this scenario talks to", 326, 318)
+d.note("sc-0-status", "draft or active — only an active one runs", 459, 318)
+d.note("sc-0-design", "Design — opens the canvas", 544, 318)
+d.note("sc-0-playback", "Playback — replay it without sending", 642, 318)
 d.save()
 
 # ══════════════════════════════════════════════════ templates ══
@@ -440,7 +446,7 @@ d.note("api-response", "The real response", 808, 250, (797, 250, 766, 250))
 d.save()
 
 # ══════════════════════════════════════════════════ playback ══
-d = Dia("screen-playback", 700, 320, "Playback", "07-playback", "/phones/<phone>/scenarios/<scenario>/playback")
+d = Dia("screen-playback", 700, 320, "Playback", "07-playback", "/phones/scenarios/<phone>/<scenario>/playback")
 d.rect("pb-frame", 24, 20, 440, 280, rx=10)
 d.raw('<path id="pb-header" d="M 24 30 a10 10 0 0 1 10 -10 h 420 a10 10 0 0 1 10 10 v 36 h -440 z" '
       f'fill="{C["wa"]}"/>')
@@ -619,7 +625,7 @@ MANUAL = {
    "status-badge": "The phone's status",
    "btn-disconnect": "Disconnect — asks first",
    "btn-manage": "Manage — opens the phone"}),
- "screen-designer": ("The scenario designer", "05-scenarios", "/phones/<phone>/scenarios/<scenario>/design", {
+ "screen-designer": ("The scenario designer", "05-scenarios", "/phones/scenarios/<phone>/<scenario>/design", {
    "designer-ribbon": "Save, Publish, Import, Export, Settings, Help",
    "panel-expect": "EXPECT step types — wait for a reply",
    "panel-canvas": "The conversation, top to bottom",
