@@ -90,6 +90,33 @@ Three things are counted, and one thing is unlocked:
 **Only active bots (agents) count.** One that is inactive, ignored or ⛔
 Unwanted is not using a slot — see the cooldown below for the catch.
 
+## The plans
+
+<!-- plans:begin — generated from the plans table; edits between the markers are overwritten -->
+| Plan | Per month | Phones | Bots (agents) | Schedules | API | Parallel executions | Monitoring |
+|---|---|---|---|---|---|---|---|
+| **Free** | $0 | 1 | 1 | 1 | — | — | — |
+| **Basic** | $49 | 2 | 3 | 10 | ✓ | — | ✓ |
+| **Advanced** | $149 | 5 | 10 | ∞ | ✓ | ✓ | ✓ |
+| **Enterprise** | Custom | ∞ | ∞ | ∞ | ✓ | ✓ | ✓ |
+
+### Renting a phone, by the hour
+
+| Length | Price |
+|---|---|
+| 1 hour | $5 |
+| 3 hours | $15 |
+| 8 hours | $40 |
+| 24 hours | $120 |
+
+*Last updated 2026-11-27.*
+<!-- plans:end -->
+
+> **This table is generated.** It is rewritten from the live plans table every
+> time a plan or a rental price is saved, so it cannot drift from what you are
+> actually charged. Anything typed between the markers is overwritten; prose
+> about the plans goes outside them.
+
 ## When you hit a limit
 
 The add button stops working and a banner says why. There are three of them and
