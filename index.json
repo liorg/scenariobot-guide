@@ -200,7 +200,7 @@
    "title": "Building a scenario in the designer",
    "file": "05-scenarios.md",
    "html": "05-scenarios.html",
-   "url": "/phones/<phone>/scenarios",
+   "url": "/phones/scenarios",
    "screens": [
     "screen-scenarios",
     "screen-designer"
@@ -220,6 +220,11 @@
     "fullscreen",
     "Monaco",
     "scenario settings",
+    "all phones",
+    "every phone",
+    "filter by phone",
+    "where are my scenarios",
+    "scenarios moved",
     "navigate",
     "navigator",
     "go to component",
@@ -237,6 +242,7 @@
    "sections": [
     "The three columns",
     "While you work",
+    "Finding one",
     "The designer",
     "Export and import",
     "Scenario settings",
@@ -255,7 +261,7 @@
    "title": "Scenario components — EXPECT, SEND and code steps",
    "file": "06-components.md",
    "html": "06-components.html",
-   "url": "/phones/<phone>/scenarios/<scenario>/design",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
    "screens": [],
    "two_fa": null,
    "keywords": [
@@ -304,7 +310,7 @@
    "title": "Testing a scenario with playback",
    "file": "07-playback.md",
    "html": "07-playback.html",
-   "url": "/phones/<phone>/scenarios/<scenario>/playback",
+   "url": "/phones/scenarios/<phone>/<scenario>/playback",
    "screens": [
     "screen-playback"
    ],
@@ -1219,8 +1225,8 @@
    "screen": "screen-scenarios",
    "target": "sc-new",
    "type": "highlight",
-   "url": "/phones/<phone>/scenarios",
-   "element": "New scenario — opens the designer empty"
+   "url": "/phones/scenarios",
+   "element": "New scenario — on “All phones” you pick the phone first"
   },
   "open-designer": {
    "description": "Open a scenario in the designer",
@@ -1228,7 +1234,7 @@
    "screen": "screen-scenarios",
    "target": "sc-0-design",
    "type": "highlight",
-   "url": "/phones/<phone>/scenarios",
+   "url": "/phones/scenarios",
    "element": "Design — opens the canvas"
   },
   "check-scenario-status": {
@@ -1237,7 +1243,7 @@
    "screen": "screen-scenarios",
    "target": "sc-0-status",
    "type": "highlight",
-   "url": "/phones/<phone>/scenarios",
+   "url": "/phones/scenarios",
    "element": "draft or active — only an active one runs"
   },
   "save-or-publish": {
@@ -1246,7 +1252,7 @@
    "screen": "screen-designer",
    "target": "designer-ribbon",
    "type": "highlight",
-   "url": "/phones/<phone>/scenarios/<scenario>/design",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
    "element": "Save, Publish, Import, Export, Settings, Help"
   },
   "why-publish-blocked": {
@@ -1255,7 +1261,7 @@
    "screen": "screen-designer",
    "target": "errors-panel",
    "type": "highlight",
-   "url": "/phones/<phone>/scenarios/<scenario>/design",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
    "element": "What would block publishing"
   },
   "find-expect-steps": {
@@ -1264,7 +1270,7 @@
    "screen": "screen-designer",
    "target": "panel-expect",
    "type": "highlight",
-   "url": "/phones/<phone>/scenarios/<scenario>/design",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
    "element": "EXPECT step types — wait for a reply"
   },
   "find-send-steps": {
@@ -1273,7 +1279,7 @@
    "screen": "screen-designer",
    "target": "panel-send",
    "type": "highlight",
-   "url": "/phones/<phone>/scenarios/<scenario>/design",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
    "element": "SEND step types — send something"
   },
   "read-scenario-canvas": {
@@ -1282,7 +1288,7 @@
    "screen": "screen-designer",
    "target": "panel-canvas",
    "type": "highlight",
-   "url": "/phones/<phone>/scenarios/<scenario>/design",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
    "element": "The conversation, top to bottom"
   },
   "run-playback": {
@@ -1291,7 +1297,7 @@
    "screen": "screen-playback",
    "target": "pb-play",
    "type": "highlight",
-   "url": "/phones/<phone>/scenarios/<scenario>/playback",
+   "url": "/phones/scenarios/<phone>/<scenario>/playback",
    "element": "Play, or walk it one step at a time"
   },
   "trace-step": {
@@ -1300,7 +1306,7 @@
    "screen": "screen-playback",
    "target": "pb-msg-0-step",
    "type": "highlight",
-   "url": "/phones/<phone>/scenarios/<scenario>/playback",
+   "url": "/phones/scenarios/<phone>/<scenario>/playback",
    "element": "Which step produced this message"
   },
   "new-template": {
@@ -1543,7 +1549,7 @@
    "screen": "screen-designer",
    "target": "errors-panel",
    "type": "highlight",
-   "url": "/phones/<phone>/scenarios/<scenario>/design",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
    "element": "What would block publishing"
   },
   "diagnose-schedule-never-fires": {

@@ -87,7 +87,10 @@ colour and live status.
 Each card has actions for disconnecting and reconnecting. **Clicking the card
 itself opens that phone** — see [Phone Detail](#what-is-inside-a-phone) below.
 
-There's also a **Templates** tab on this screen → [Chapter 08](08-templates.md).
+This screen has three tabs: **My phones**, **🤖 Scenarios**
+([Chapter 05](05-scenarios.md)) and **Templates**
+([Chapter 08](08-templates.md)). Scenarios and templates belong to the account
+rather than to one phone, which is why they live out here beside the list.
 
 ### Reading a card at a glance
 
@@ -296,19 +299,22 @@ watching your own phone.
 | **3** | Rental countdown — only on a rented phone |
 | **4** | Calls — the WhatsApp conversations |
 | **5** | Bots (Agents) — who this phone can talk to |
-| **6** | Scenarios — what it runs |
-| **7** | SMS — rented phones only |
+| **6** | SMS — rented phones only |
+| **7** | Mail — every phone has an address |
 
 
-Clicking a phone card opens **Phone Detail**, which has up to five tabs:
+Clicking a phone card opens **Phone Detail**, which has up to four tabs:
 
 | Tab | Contents | Chapter |
 |---|---|---|
 | **📞 Calls** | chat view and call history | [12](12-chat-view.md), [11](11-reading-a-call.md) |
 | **👥 Bots (Agents)** | bot (agent) list and the bot (agent) wizard | [04](04-contacts.md) |
-| **🤖 Scenarios** | scenario list and the designer | [05](05-scenarios.md) |
-| **📧 Mail** | the mail this phone received — **every phone has one** | [24](24-mail.md) |
 | **📱 SMS** | text messages on the SIM — **rented phones only** | [21](21-sms.md) |
+| **📧 Mail** | the mail this phone received — **every phone has one** | [24](24-mail.md) |
+
+**Scenarios are not in here.** They moved out to a tab beside the phone list,
+because a scenario is yours rather than one phone's —
+[Chapter 05](05-scenarios.md).
 
 The back arrow at the top-left returns to the phone list.
 

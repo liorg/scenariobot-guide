@@ -4,7 +4,7 @@ title: Building a scenario in the designer
 screen:
   - screen-scenarios
   - screen-designer
-url: /phones/<phone>/scenarios
+url: /phones/scenarios
 keywords:
   - scenario
   - designer
@@ -19,6 +19,11 @@ keywords:
   - fullscreen
   - Monaco
   - scenario settings
+  - all phones
+  - every phone
+  - filter by phone
+  - where are my scenarios
+  - scenarios moved
   - navigate
   - navigator
   - go to component
@@ -60,12 +65,19 @@ actions:
 ---
 # 05. Building a scenario
 
-**How to get there:** **Top bar → Phones → click a phone → 🤖 Scenarios tab**.
-Create a new one, or click an existing one to open the designer.
+**How to get there:** **Top bar → Phones → 🤖 Scenarios tab**. It sits next to
+**My phones** and **Templates**, not inside a phone.
 
-**URL:** `grossman.bot/phones/<phone>/scenarios`
+**URL:** [`grossman.bot/phones/scenarios`](https://grossman.bot/phones/scenarios)
 
-The parts in `<angle brackets>` are ids filled in as you click, so this one cannot be opened by typing it.
+> **This moved.** Scenarios used to be a tab *inside* a phone, so you had to
+> pick the phone before you could see its scenarios. Now the tab shows
+> **every scenario on every phone you own** in one list, and a phone is a
+> filter rather than a detour. An old `/phones/<phone>/scenarios` link still
+> works — it lands on the new screen with that phone already filtered.
+
+**One phone only:** pick it in the filter, or go straight to
+`grossman.bot/phones/scenarios/<phone>`.
 
 ## The three columns
 
@@ -106,11 +118,27 @@ choice is remembered between sessions.
 
 | # | What it is |
 |---|---|
-| **1** | New scenario — opens the designer empty |
-| **2** | draft or active — only an active one runs |
-| **3** | Design — opens the canvas |
-| **4** | Playback — replay it without sending |
+| **1** | The tab — beside **My phones** and **Templates** |
+| **2** | The phone filter — **All phones**, or one of them |
+| **3** | **+ New** — on *All phones* you pick the phone first |
+| **4** | Which phone a scenario belongs to — shown only on *All phones* |
 | **5** | The bot (agent) this scenario talks to |
+| **6** | draft or active — only an active one runs |
+| **7** | Design — opens the canvas |
+| **8** | Playback — replay it without sending |
+
+## Finding one
+
+The list is **newest first, 10 to a page**, with the count beside the title.
+
+- **All phones** is the default, and each row carries its phone as a chip.
+- **Filter to one phone** and the chip goes away — the phone is in the address.
+- Switching the filter always returns you to **page 1**.
+- The ↻ button reloads without touching your filter.
+
+Both the filter and the open scenario live in the URL, so a link to a scenario
+is a link anyone with access can open — and the browser's Back button closes
+the designer rather than leaving the app.
 
 ## The designer
 

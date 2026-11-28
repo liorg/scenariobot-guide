@@ -23,7 +23,7 @@ phone or bot (agent), the URL is a live link you can follow from here.
 | 02 | [Signing in](02-signing-in.md) | login, password reset, new accounts |
 | 03 | [Connecting a phone](03-phones.md) | the phone list, the add-phone wizard, reconnecting, **what you are responsible for** |
 | 04 | [Adding a bot (agent)](04-contacts.md) | the PING/PONG handshake and why it exists |
-| 05 | [Building a scenario](05-scenarios.md) | the scenarios tab, the designer, saving and publishing |
+| 05 | [Building a scenario](05-scenarios.md) | the scenarios tab beside the phone list, the designer, saving and publishing |
 | 06 | [Scenario components](06-components.md) | every step type, matching, failure handling, custom code, `{{ }}` |
 | 07 | [Playback](07-playback.md) | reading a scenario as a chat before it runs |
 | 08 | [Templates](08-templates.md) | WhatsApp approved templates |
@@ -74,9 +74,12 @@ The product is a single web app, but **each screen has its own URL**. That means
 /phones/<phone>/contacts/<c>/chat     the full conversation
 /phones/<phone>/contacts/<c>/calls    that contact's scenario calls
 /phones/<phone>/contacts/<c>/calls/<call>   one call — flow diagram and events
-/phones/<phone>/scenarios             🤖 Scenarios tab
-/phones/<phone>/scenarios/<s>/design  the designer
-/phones/<phone>/scenarios/<s>/playback  playback
+/phones/scenarios                     🤖 Scenarios tab — every phone
+/phones/scenarios/<phone>             filtered to one phone
+/phones/scenarios/all/<s>/design      the designer
+/phones/scenarios/<phone>/<s>/design  the designer, filter kept
+/phones/scenarios/<phone>/<s>/playback  playback
+/phones/<phone>/scenarios             old link → redirected to the above
 
 /phones/templates                     Templates tab
 /phones/templates/<phone>             one phone's templates

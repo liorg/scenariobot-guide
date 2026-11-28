@@ -443,11 +443,23 @@ browser.
 
 ## Scenarios
 
-All under `/api/phones/{phone_id}/scenarios/`.
+Two groups. **`/api/scenarios`** is about you and spans every phone you own —
+it is what the Scenarios tab reads ([Chapter 05](05-scenarios.md)):
 
 | Endpoint | Does |
 |---|---|
-| `GET /` | the phone's scenarios, newest first, paged |
+| `GET /api/scenarios/?page=&phone_id=` | every scenario on every phone of yours, newest first, paged. `phone_id` narrows it to one |
+| `GET /api/scenarios/{scenario_id}` | one scenario **by id alone**, without knowing its phone |
+
+Both answer **404** for a scenario that is not yours — never 403, so an id you
+don't own is indistinguishable from one that doesn't exist.
+
+Every write still goes through the phone, under
+**`/api/phones/{phone_id}/scenarios/`**:
+
+| Endpoint | Does |
+|---|---|
+| `GET /` | that one phone's scenarios, newest first, paged |
 | `POST /` | create — **draft by default** |
 | `GET /by-type/{event_type}` | **active** scenarios of type `trigger` or `scheduler` |
 | `GET /{scenario_id}` | one scenario, **config fields expanded** |
@@ -456,7 +468,12 @@ All under `/api/phones/{phone_id}/scenarios/`.
 | `POST /{scenario_id}/publish` | validate, compile, activate |
 
 Page size comes from `bot_config` key `scenarios.paging` — it isn't a query
-parameter.
+parameter, and it is **the same key for both groups**, so the two lists page
+identically.
+
+A row from `GET /api/scenarios/` carries one extra field the per-phone list
+doesn't: `phone` — `{ id, label, number, color }` — which is what lets a list
+spanning several phones say which one each scenario belongs to.
 
 ### Publish
 

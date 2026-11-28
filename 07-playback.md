@@ -2,7 +2,7 @@
 id: 07-playback
 title: Testing a scenario with playback
 screen: screen-playback
-url: /phones/<phone>/scenarios/<scenario>/playback
+url: /phones/scenarios/<phone>/<scenario>/playback
 keywords:
   - playback
   - test a scenario
@@ -31,7 +31,7 @@ actions:
 **How to get there:** open a scenario in the designer, then the **playback**
 action. Or from the **🤖 Scenarios** tab on a phone.
 
-**URL:** `grossman.bot/phones/<phone>/scenarios/<scenario>/playback`
+**URL:** `grossman.bot/phones/scenarios/<phone>/<scenario>/playback`
 
 The parts in `<angle brackets>` are ids filled in as you click, so this one cannot be opened by typing it.
 
