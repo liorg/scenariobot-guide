@@ -133,7 +133,8 @@
    "related": [
     "20-rented-phones",
     "04-contacts",
-    "16-troubleshooting"
+    "16-troubleshooting",
+    "15-tips"
    ],
    "sections": [
     "The phone list",
@@ -596,7 +597,8 @@
    "related": [
     "02-signing-in",
     "18-api-explorer",
-    "20-rented-phones"
+    "20-rented-phones",
+    "15-tips"
    ],
    "sections": [
     "👤 Personal details",
@@ -614,6 +616,60 @@
     "change-avatar",
     "save-settings"
    ]
+  },
+  "15-tips": {
+   "title": "Tips for a reliable setup",
+   "file": "15-tips.md",
+   "html": "15-tips.html",
+   "url": null,
+   "screens": [],
+   "two_fa": null,
+   "keywords": [
+    "tips",
+    "reliable",
+    "reliability",
+    "best practice",
+    "before you start",
+    "clean number",
+    "dedicated number",
+    "fresh number",
+    "new number",
+    "which number to use",
+    "reset WhatsApp",
+    "personal phone",
+    "same number twice",
+    "another automation tool",
+    "linked devices",
+    "unlinked",
+    "groups",
+    "keep the phone on",
+    "keep it online",
+    "keep it charged",
+    "battery optimisation",
+    "battery optimization",
+    "session dropped",
+    "disconnected overnight",
+    "keeps disconnecting",
+    "stays connected",
+    "logged out of WhatsApp",
+    "WhatsApp update",
+    "support",
+    "contact support",
+    "getting help",
+    "who do I contact",
+    "what to tell support"
+   ],
+   "related": [
+    "03-phones",
+    "16-troubleshooting",
+    "11-reading-a-call"
+   ],
+   "sections": [
+    "1. Use a clean phone number",
+    "2. Keep the phone powered on and online",
+    "3. Getting help"
+   ],
+   "actions": []
   },
   "16-troubleshooting": {
    "title": "Troubleshooting — symptoms and fixes",
@@ -639,7 +695,8 @@
    "related": [
     "10-watching-a-call",
     "11-reading-a-call",
-    "17-glossary"
+    "17-glossary",
+    "15-tips"
    ],
    "sections": [
     "A bot (agent) was added but nothing works",

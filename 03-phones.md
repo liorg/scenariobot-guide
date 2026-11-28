@@ -33,6 +33,7 @@ related:
   - 20-rented-phones
   - 04-contacts
   - 16-troubleshooting
+  - 15-tips
 actions:
   - id: manage-phone
     description: Open phone management

@@ -18,6 +18,7 @@ related:
   - 10-watching-a-call
   - 11-reading-a-call
   - 17-glossary
+  - 15-tips
 actions:
   - id: diagnose-phone-offline
     description: Show the phone's status on its card

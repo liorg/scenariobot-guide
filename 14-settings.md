@@ -20,6 +20,7 @@ related:
   - 02-signing-in
   - 18-api-explorer
   - 20-rented-phones
+  - 15-tips
 actions:
   - id: open-two-step-verification
     description: Open two-step verification

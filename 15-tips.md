@@ -1,3 +1,45 @@
+---
+id: 15-tips
+title: Tips for a reliable setup
+keywords:
+  - tips
+  - reliable
+  - reliability
+  - best practice
+  - before you start
+  - clean number
+  - dedicated number
+  - fresh number
+  - new number
+  - which number to use
+  - reset WhatsApp
+  - personal phone
+  - same number twice
+  - another automation tool
+  - linked devices
+  - unlinked
+  - groups
+  - keep the phone on
+  - keep it online
+  - keep it charged
+  - battery optimisation
+  - battery optimization
+  - session dropped
+  - disconnected overnight
+  - keeps disconnecting
+  - stays connected
+  - logged out of WhatsApp
+  - WhatsApp update
+  - support
+  - contact support
+  - getting help
+  - who do I contact
+  - what to tell support
+related:
+  - 03-phones
+  - 16-troubleshooting
+  - 11-reading-a-call
+---
 # 15. Tips for a reliable setup
 
 **How to get there:** nothing to open — this is advice to apply before and
