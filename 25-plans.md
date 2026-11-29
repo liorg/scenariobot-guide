@@ -96,7 +96,7 @@ Unwanted is not using a slot — see the cooldown below for the catch.
 | Plan | Per month | Phones | Bots (agents) | Schedules | API | Parallel executions | Monitoring |
 |---|---|---|---|---|---|---|---|
 | **Free** | $0 | 1 | 1 | 1 | — | — | — |
-| **Basic** | $21 | 2 | 3 | 10 | ✓ | — | ✓ |
+| **Basic** | $19 | 2 | 3 | 10 | ✓ | — | ✓ |
 | **Advanced** | $149 | 5 | 10 | ∞ | ✓ | ✓ | ✓ |
 | **Enterprise** | Custom | ∞ | ∞ | ∞ | ✓ | ✓ | ✓ |
 
