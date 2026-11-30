@@ -16,6 +16,14 @@ keywords:
   - battery
   - three warnings
   - striped frame
+  - SMS
+  - text message
+  - rental SMS
+  - message when it starts
+  - message when it ends
+  - no text message
+  - did not get an SMS
+  - which number texted me
 related:
   - 21-sms
   - 03-phones
@@ -179,6 +187,41 @@ is correct — by then it isn't yours.
 
 **You cannot delete a rented phone.** Deleting is for phones you added; a rented
 one is ended, not deleted — the handset stays in the pool for the next person.
+
+## And a text message, to you
+
+Two of those moments also reach you **by SMS**, on the mobile you verified in
+two-step verification ([Chapter 14](14-settings.md#-two-step-verification)) — so a rental starting
+or ending finds you even with the app closed.
+
+**It comes from the rented phone itself**, using that handset's own SIM. The
+sender is the number you rented, which is also the number named in the message:
+
+> Hi {name}! This phone (+972…) is now rented to you. Thank you for choosing
+> Grossman.Bot. Time left: 1h (until Nov 30 00:59).
+
+and at the end:
+
+> Your rental of +972… has ended - we are done here. Thank you for choosing
+> Grossman.Bot!
+
+**No verified mobile, no SMS.** The text goes only to a number confirmed by
+two-step verification — never to one merely typed into a profile. If you have
+not verified a mobile, both messages are skipped and the bell is your only
+notice. The same skip applies if your verified mobile *is* the number you
+rented, since the phone would be texting itself.
+
+Two differences from the bell worth knowing:
+
+- **The SMS is in English**, whatever language the interface is in. The bell
+  and the email follow your language; this does not.
+- **It needs the handset online.** The message is queued and sent by the
+  physical phone, so a handset that is off or disconnected delays it. If it
+  cannot go out within the hour it is dropped rather than sent late — a text
+  saying your rental started is worthless once it has ended.
+
+Only the start and the end are texted. The *ending soon* warning stays in the
+bell.
 
 ## Ending it
 

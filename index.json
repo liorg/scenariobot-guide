@@ -895,7 +895,15 @@
     "wipe",
     "battery",
     "three warnings",
-    "striped frame"
+    "striped frame",
+    "SMS",
+    "text message",
+    "rental SMS",
+    "message when it starts",
+    "message when it ends",
+    "no text message",
+    "did not get an SMS",
+    "which number texted me"
    ],
    "related": [
     "21-sms",
@@ -908,6 +916,7 @@
     "Renting one",
     "While it is yours",
     "You get told three times",
+    "And a text message, to you",
     "Ending it",
     "Worth knowing"
    ],
