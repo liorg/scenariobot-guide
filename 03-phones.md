@@ -29,6 +29,16 @@ keywords:
   - weekly
   - suspicious activity
   - report abuse
+  - delete phone
+  - delete a phone
+  - remove a phone
+  - undo a deletion
+  - cancel deletion
+  - deleting
+  - phone disappeared
+  - how long does deleting take
+  - what happens when I delete a phone
+  - when does the slot free up
 related:
   - 20-rented-phones
   - 04-contacts
@@ -249,6 +259,66 @@ something ends it. See [Chapter 15](15-tips.md) for what keeps it alive.
 > **Your plan sets how many phones you may add.** At the limit, **Add Phone**
 > is blocked and a banner says so. **Rented phones are not counted** — they
 > are billed by the hour instead ([Chapter 25](25-plans.md)).
+
+## Deleting a phone
+
+**🗑️ Delete phone** is in the **ℹ️ phone details** dialog, and only there —
+not on the card and not in the header. That is deliberate: it is the one button
+in the app that destroys a phone's history, so it is kept one click away from
+anything you press routinely. (On a rented phone it is not shown at all.)
+
+It does not delete anything immediately — it *schedules* the deletion, and that
+gap is the point.
+
+What you see straight away: the card turns translucent and carries **Deleting
+in 9:58**, and the phone's screen shows a banner with the countdown, **Export
+scenarios** and **Cancel deletion**.
+
+> Export the scenarios you want to keep before the waiting period ends. They
+> cannot be restored after deletion.
+
+That is the only chance. Once the countdown reaches zero the work starts and
+**Cancel deletion** stops working — asking again answers *Deletion already
+started and cannot be canceled*.
+
+### What actually goes
+
+Once it starts, in this order: the phone is logged out of WhatsApp, its
+container and worker are removed, and then every contact, call, message,
+scenario and schedule belonging to it is deleted. The phone disappears from the
+list when the last step finishes.
+
+**The mail address survives** ([Chapter 24](24-mail.md)). It is detached rather
+than deleted, so the address is not lost and not handed to anyone else.
+
+Notifications are kept too, but they lose their link to the phone — an old
+notification about a deleted phone no longer opens anything.
+
+### Three things people get caught by
+
+**The slot does not free up immediately.** A phone being deleted still counts
+against your plan's phone limit until it is actually gone — the ten-minute wait
+plus however long the steps take. **Add Phone** stays blocked until then
+([Chapter 25](25-plans.md)).
+
+**The same number cannot be re-added while the old one is deleting.** You get
+*This phone is being deleted*. Wait for it to finish, or cancel the deletion
+and keep the phone you have.
+
+**A rented phone cannot be deleted at all** — the button is not there, and you
+end the rental instead ([Chapter 20](20-rented-phones.md)). The handset goes
+back to the pool for someone else, so deleting it was never yours to do.
+
+While a phone is being deleted it is also frozen: connecting, pausing,
+resuming, disconnecting and renaming are all refused.
+
+### If it gets stuck
+
+The banner says **Deletion is stuck. Our team has been notified and will finish
+it.** That is accurate — a failed step retries on its own, and after enough
+attempts it is flagged for an operator to finish by hand. Nothing is half
+deleted in a way that leaves your data readable: each step either completes or
+rolls back.
 
 ## Your phone, your responsibility
 

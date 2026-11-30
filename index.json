@@ -128,7 +128,17 @@
     "refresh the session",
     "weekly",
     "suspicious activity",
-    "report abuse"
+    "report abuse",
+    "delete phone",
+    "delete a phone",
+    "remove a phone",
+    "undo a deletion",
+    "cancel deletion",
+    "deleting",
+    "phone disappeared",
+    "how long does deleting take",
+    "what happens when I delete a phone",
+    "when does the slot free up"
    ],
    "related": [
     "20-rented-phones",
@@ -141,6 +151,7 @@
     "Two kinds of phone",
     "Adding a phone",
     "Reconnecting",
+    "Deleting a phone",
     "Your phone, your responsibility",
     "What is inside a phone"
    ],
@@ -760,6 +771,8 @@
     "The orange \"two-step verification required\" banner won't go away",
     "The verification code never arrived",
     "\"Add Phone\" is greyed out",
+    "I deleted a phone but it still counts against my limit",
+    "I can't re-add a number I just deleted",
     "I verified my number, but it says unverified again",
     "I'm not getting notification emails",
     "Save is blocked and the ⚙️ tab has a dot"

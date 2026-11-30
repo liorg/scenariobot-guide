@@ -1,5 +1,5 @@
 ---
-id: 25-plans ד
+id: 25-plans
 title: Your plan, your limits and the bill
 screen: screen-plan
 url: /settings/plan
@@ -81,11 +81,20 @@ Three things are counted, and one thing is unlocked:
 | | What it counts |
 |---|---|
 | **Phones** | the phones you added. **Rented phones don't count** ([Chapter 20](20-rented-phones.md)) — they are billed by the hour instead |
-| **Bots (agents)** | every **active** bot (agent), across all your phones together |
+| **Bots (agents)** | **per phone** — every phone, personal or rented, gets the plan's number of bot (agent) slots |
 | **Schedules** | your schedules, not counting finished ones |
 | **API · Parallel executions** | on or off, by plan, rather than counted |
 
 `∞` means no limit on that plan.
+
+**The bot limit is per phone, not per account.** On a plan that allows 3, five
+phones give you fifteen slots — three on each. They are not pooled, so a phone
+with a free slot cannot lend it to a phone that is full. The number shown in
+💎 Plan is **the fullest phone**: "2 of 3" means some phone is using two, not
+that you have used two in total.
+
+**Rented phones get their slots too** ([Chapter 20](20-rented-phones.md)) — the
+plan's phone count excludes them, but the bot count does not.
 
 **Only active bots (agents) count.** One that is inactive, ignored or ⛔
 Unwanted is not using a slot — see the cooldown below for the catch.
@@ -96,8 +105,8 @@ Unwanted is not using a slot — see the cooldown below for the catch.
 | Plan | Per month | Phones | Bots (agents) | Schedules | API | Parallel executions | Monitoring |
 |---|---|---|---|---|---|---|---|
 | **Free** | $0 | 1 | 1 | 1 | — | — | — |
-| **Basic** | $19 | 2 | 3 | 10 | ✓ | — | ✓ |
-| **Advanced** | $49 | 5 | 10 | ∞ | ✓ | ✓ | ✓ |
+| **Basic** | $49 | 2 | 3 | 10 | ✓ | — | ✓ |
+| **Advanced** | $149 | 5 | 10 | ∞ | ✓ | ✓ | ✓ |
 | **Enterprise** | Custom | ∞ | ∞ | ∞ | ✓ | ✓ | ✓ |
 
 ### Renting a phone, by the hour
@@ -109,7 +118,7 @@ Unwanted is not using a slot — see the cooldown below for the catch.
 | 8 hours | $40 |
 | 24 hours | $120 |
 
-*Last updated 2026-11-29.*
+*Last updated 2026-11-27.*
 <!-- plans:end -->
 
 > **This table is generated.** It is rewritten from the live plans table every
@@ -124,6 +133,10 @@ they are not the same thing:
 
 **💎 Plan limit reached.** You are at the plan's number. Upgrade, or remove one
 of what you have.
+
+**A phone you are deleting still counts** until it is actually gone — the
+waiting period plus the removal itself ([Chapter 03](03-phones.md#deleting-a-phone)).
+Deleting one and adding another in the same minute does not work.
 
 **⏳ Wait before adding a new bot (agent).** This one surprises people:
 **a bot (agent) you removed keeps its slot for 24 hours.** Deleting one and

@@ -152,6 +152,11 @@ phone's number.
 
 So don't use the Mail tab as an archive. Anything you need, copy out.
 
+**Deleting a phone is the exception**: its mail is deleted with everything
+else, but **the address itself is kept** rather than released. If you add the
+same number again later it keeps the address it had
+([Chapter 03](03-phones.md#deleting-a-phone)).
+
 ## When something doesn't arrive
 
 **Nothing in the tab at all.** Check the address on **Phone details** against

@@ -633,15 +633,41 @@ that one is on our side — try again shortly, and report it if it persists.
 
 ## "Add Phone" is greyed out
 
-**Cause:** one of two gates. Either adding phones is still limited to beta
-accounts, or your mobile number is not verified. The button's own message says
-which.
+**Cause:** one of three gates. Adding phones is still limited to beta accounts;
+your mobile number is not verified; or you are at your plan's phone limit. The
+button's own message says which.
 
 **Fix:** verify your number in [Settings → 🔐](https://grossman.bot/settings/2fa),
-or bot (agent) **contact@grossman.bot** for beta access. Beta access is checked
+or write to **contact@grossman.bot** for beta access. Beta access is checked
 first, so verifying won't help if that's what's missing.
 
-→ [Chapter 03](03-phones.md)
+**If it is the plan limit and you have just deleted a phone**, the slot is not
+free yet — see the next entry.
+
+→ [Chapter 03](03-phones.md) · [Chapter 25](25-plans.md)
+
+## I deleted a phone but it still counts against my limit
+
+**Cause:** deleting is scheduled, not immediate. There is a waiting period —
+about ten minutes — in which you can still cancel, and the phone keeps its slot
+through it and through the removal that follows.
+
+**Fix:** wait. The card shows the countdown, and the slot frees when the phone
+disappears from the list. If you need the slot now and no longer want to delete
+that phone, **Cancel deletion** puts it back exactly as it was.
+
+→ [Chapter 03](03-phones.md#deleting-a-phone)
+
+## I can't re-add a number I just deleted
+
+**Cause:** the old phone is still being deleted. Until it is gone, the number is
+refused with *This phone is being deleted*.
+
+**Fix:** wait for the deletion to finish and add it again. If you deleted it by
+mistake, **Cancel deletion** during the countdown is faster and keeps
+everything — contacts, scenarios, chats — rather than starting over.
+
+→ [Chapter 03](03-phones.md#deleting-a-phone)
 
 ## I verified my number, but it says unverified again
 
