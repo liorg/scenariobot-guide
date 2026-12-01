@@ -1,0 +1,3397 @@
+{
+ "note": "One flat record per retrievable thing: a chapter, a section of a chapter, or an action. kind says which. An action's api block names the backend operation behind it; operations.json has them all.",
+ "count": 317,
+ "records": [
+  {
+   "id": "01-what-it-does",
+   "kind": "chapter",
+   "text": "What ScenarioBot does",
+   "chapter": "01-what-it-does",
+   "url": null,
+   "keywords": [
+    "overview",
+    "what is scenariobot",
+    "Grossman.bot",
+    "brand",
+    "concepts",
+    "phone contact scenario template",
+    "how it fits together",
+    "logo",
+    "triangle circle square",
+    "why the logo",
+    "logo meaning",
+    "perceptron",
+    "Frank Rosenblatt",
+    "neural network",
+    "brand colours",
+    "languages",
+    "automation",
+    "performance",
+    "load testing",
+    "monitoring",
+    "what is it for",
+    "plan",
+    "plan limits",
+    "pricing"
+   ],
+   "html": "01-what-it-does.html"
+  },
+  {
+   "id": "01-what-it-does#brand-structure",
+   "kind": "section",
+   "text": "Brand structure",
+   "chapter": "01-what-it-does",
+   "url": null,
+   "html": "01-what-it-does.html#brand-structure"
+  },
+  {
+   "id": "01-what-it-does#what-scenariobot-does",
+   "kind": "section",
+   "text": "What ScenarioBot does",
+   "chapter": "01-what-it-does",
+   "url": null,
+   "html": "01-what-it-does.html#what-scenariobot-does"
+  },
+  {
+   "id": "01-what-it-does#the-six-things-you-work-with",
+   "kind": "section",
+   "text": "The six things you work with",
+   "chapter": "01-what-it-does",
+   "url": null,
+   "html": "01-what-it-does.html#the-six-things-you-work-with"
+  },
+  {
+   "id": "01-what-it-does#how-they-fit-together",
+   "kind": "section",
+   "text": "How they fit together",
+   "chapter": "01-what-it-does",
+   "url": null,
+   "html": "01-what-it-does.html#how-they-fit-together"
+  },
+  {
+   "id": "02-signing-in",
+   "kind": "chapter",
+   "text": "Signing in and creating an account",
+   "chapter": "02-signing-in",
+   "url": "/",
+   "keywords": [
+    "sign in",
+    "log in",
+    "login",
+    "password",
+    "forgot password",
+    "reset password",
+    "create account",
+    "sign up",
+    "sign out",
+    "privacy policy"
+   ],
+   "html": "02-signing-in.html"
+  },
+  {
+   "id": "02-signing-in#first-screen",
+   "kind": "section",
+   "text": "First screen",
+   "chapter": "02-signing-in",
+   "url": "/",
+   "html": "02-signing-in.html#first-screen"
+  },
+  {
+   "id": "02-signing-in#signing-in",
+   "kind": "section",
+   "text": "Signing in",
+   "chapter": "02-signing-in",
+   "url": "/",
+   "html": "02-signing-in.html#signing-in"
+  },
+  {
+   "id": "02-signing-in#new-accounts",
+   "kind": "section",
+   "text": "New accounts",
+   "chapter": "02-signing-in",
+   "url": "/",
+   "html": "02-signing-in.html#new-accounts"
+  },
+  {
+   "id": "02-signing-in#forgotten-password",
+   "kind": "section",
+   "text": "Forgotten password",
+   "chapter": "02-signing-in",
+   "url": "/",
+   "html": "02-signing-in.html#forgotten-password"
+  },
+  {
+   "id": "02-signing-in#signing-out",
+   "kind": "section",
+   "text": "Signing out",
+   "chapter": "02-signing-in",
+   "url": "/",
+   "html": "02-signing-in.html#signing-out"
+  },
+  {
+   "id": "02-signing-in#after-signing-in",
+   "kind": "section",
+   "text": "After signing in",
+   "chapter": "02-signing-in",
+   "url": "/",
+   "html": "02-signing-in.html#after-signing-in"
+  },
+  {
+   "id": "02-signing-in#privacy-policy",
+   "kind": "section",
+   "text": "Privacy policy",
+   "chapter": "02-signing-in",
+   "url": "/",
+   "html": "02-signing-in.html#privacy-policy"
+  },
+  {
+   "id": "03-phones",
+   "kind": "chapter",
+   "text": "Connecting a WhatsApp phone",
+   "chapter": "03-phones",
+   "url": "/phones",
+   "keywords": [
+    "bots (agents)",
+    "add phone",
+    "connect phone",
+    "QR code",
+    "pair code",
+    "link device",
+    "disconnected",
+    "reconnect",
+    "phone card",
+    "battery",
+    "signal",
+    "Cloud API",
+    "Baileys",
+    "provision",
+    "responsibility",
+    "my responsibility",
+    "who is responsible",
+    "check the phone",
+    "refresh the session",
+    "weekly",
+    "suspicious activity",
+    "report abuse",
+    "delete phone",
+    "delete a phone",
+    "remove a phone",
+    "undo a deletion",
+    "cancel deletion",
+    "deleting",
+    "phone disappeared",
+    "how long does deleting take",
+    "what happens when I delete a phone",
+    "when does the slot free up"
+   ],
+   "html": "03-phones.html"
+  },
+  {
+   "id": "03-phones#the-phone-list",
+   "kind": "section",
+   "text": "The phone list",
+   "chapter": "03-phones",
+   "url": "/phones",
+   "html": "03-phones.html#the-phone-list"
+  },
+  {
+   "id": "03-phones#two-kinds-of-phone",
+   "kind": "section",
+   "text": "Two kinds of phone",
+   "chapter": "03-phones",
+   "url": "/phones",
+   "html": "03-phones.html#two-kinds-of-phone"
+  },
+  {
+   "id": "03-phones#adding-a-phone",
+   "kind": "section",
+   "text": "Adding a phone",
+   "chapter": "03-phones",
+   "url": "/phones",
+   "html": "03-phones.html#adding-a-phone"
+  },
+  {
+   "id": "03-phones#reconnecting",
+   "kind": "section",
+   "text": "Reconnecting",
+   "chapter": "03-phones",
+   "url": "/phones",
+   "html": "03-phones.html#reconnecting"
+  },
+  {
+   "id": "03-phones#deleting-a-phone",
+   "kind": "section",
+   "text": "Deleting a phone",
+   "chapter": "03-phones",
+   "url": "/phones",
+   "html": "03-phones.html#deleting-a-phone"
+  },
+  {
+   "id": "03-phones#your-phone-your-responsibility",
+   "kind": "section",
+   "text": "Your phone, your responsibility",
+   "chapter": "03-phones",
+   "url": "/phones",
+   "html": "03-phones.html#your-phone-your-responsibility"
+  },
+  {
+   "id": "03-phones#what-is-inside-a-phone",
+   "kind": "section",
+   "text": "What is inside a phone",
+   "chapter": "03-phones",
+   "url": "/phones",
+   "html": "03-phones.html#what-is-inside-a-phone"
+  },
+  {
+   "id": "04-contacts",
+   "kind": "chapter",
+   "text": "Adding a bot (agent) and the PING/PONG handshake",
+   "chapter": "04-contacts",
+   "url": "/phones/<phone>/contacts",
+   "keywords": [
+    "add bot",
+    "add agent",
+    "bot (agent)",
+    "bots agents",
+    "add contact",
+    "contact wizard",
+    "PING PONG",
+    "handshake",
+    "activate contact",
+    "deactivate",
+    "inactive",
+    "ignore contact",
+    "restore",
+    "bot number",
+    "status changed"
+   ],
+   "html": "04-contacts.html"
+  },
+  {
+   "id": "04-contacts#why-this-isn-t-just-a-form",
+   "kind": "section",
+   "text": "Why this isn't just a form",
+   "chapter": "04-contacts",
+   "url": "/phones/<phone>/contacts",
+   "html": "04-contacts.html#why-this-isn-t-just-a-form"
+  },
+  {
+   "id": "04-contacts#the-wizard-step-by-step",
+   "kind": "section",
+   "text": "The wizard, step by step",
+   "chapter": "04-contacts",
+   "url": "/phones/<phone>/contacts",
+   "html": "04-contacts.html#the-wizard-step-by-step"
+  },
+  {
+   "id": "04-contacts#the-bot-agent-table",
+   "kind": "section",
+   "text": "The bot (agent) table",
+   "chapter": "04-contacts",
+   "url": "/phones/<phone>/contacts",
+   "html": "04-contacts.html#the-bot-agent-table"
+  },
+  {
+   "id": "04-contacts#deactivating-ignoring-restoring",
+   "kind": "section",
+   "text": "Deactivating, ignoring, restoring",
+   "chapter": "04-contacts",
+   "url": "/phones/<phone>/contacts",
+   "html": "04-contacts.html#deactivating-ignoring-restoring"
+  },
+  {
+   "id": "04-contacts#common-problem",
+   "kind": "section",
+   "text": "Common problem",
+   "chapter": "04-contacts",
+   "url": "/phones/<phone>/contacts",
+   "html": "04-contacts.html#common-problem"
+  },
+  {
+   "id": "05-scenarios",
+   "kind": "chapter",
+   "text": "Building a scenario in the designer",
+   "chapter": "05-scenarios",
+   "url": "/phones/scenarios",
+   "keywords": [
+    "scenario",
+    "designer",
+    "canvas",
+    "build a flow",
+    "save",
+    "publish",
+    "draft",
+    "active",
+    "export",
+    "import",
+    "fullscreen",
+    "Monaco",
+    "scenario settings",
+    "all phones",
+    "every phone",
+    "filter by phone",
+    "where are my scenarios",
+    "scenarios moved",
+    "navigate",
+    "navigator",
+    "go to component",
+    "component palette",
+    "add component",
+    "long scenario",
+    "scroll canvas",
+    "pin panel"
+   ],
+   "html": "05-scenarios.html"
+  },
+  {
+   "id": "05-scenarios#the-three-columns",
+   "kind": "section",
+   "text": "The three columns",
+   "chapter": "05-scenarios",
+   "url": "/phones/scenarios",
+   "html": "05-scenarios.html#the-three-columns"
+  },
+  {
+   "id": "05-scenarios#while-you-work",
+   "kind": "section",
+   "text": "While you work",
+   "chapter": "05-scenarios",
+   "url": "/phones/scenarios",
+   "html": "05-scenarios.html#while-you-work"
+  },
+  {
+   "id": "05-scenarios#finding-one",
+   "kind": "section",
+   "text": "Finding one",
+   "chapter": "05-scenarios",
+   "url": "/phones/scenarios",
+   "html": "05-scenarios.html#finding-one"
+  },
+  {
+   "id": "05-scenarios#the-designer",
+   "kind": "section",
+   "text": "The designer",
+   "chapter": "05-scenarios",
+   "url": "/phones/scenarios",
+   "html": "05-scenarios.html#the-designer"
+  },
+  {
+   "id": "05-scenarios#export-and-import",
+   "kind": "section",
+   "text": "Export and import",
+   "chapter": "05-scenarios",
+   "url": "/phones/scenarios",
+   "html": "05-scenarios.html#export-and-import"
+  },
+  {
+   "id": "05-scenarios#scenario-settings",
+   "kind": "section",
+   "text": "Scenario settings",
+   "chapter": "05-scenarios",
+   "url": "/phones/scenarios",
+   "html": "05-scenarios.html#scenario-settings"
+  },
+  {
+   "id": "05-scenarios#saving-vs-publishing",
+   "kind": "section",
+   "text": "Saving vs publishing",
+   "chapter": "05-scenarios",
+   "url": "/phones/scenarios",
+   "html": "05-scenarios.html#saving-vs-publishing"
+  },
+  {
+   "id": "05-scenarios#testing-before-it-goes-out",
+   "kind": "section",
+   "text": "Testing before it goes out",
+   "chapter": "05-scenarios",
+   "url": "/phones/scenarios",
+   "html": "05-scenarios.html#testing-before-it-goes-out"
+  },
+  {
+   "id": "06-components",
+   "kind": "chapter",
+   "text": "Scenario components — EXPECT, SEND and code steps",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "keywords": [
+    "EXPECT",
+    "SEND",
+    "step",
+    "component",
+    "pattern",
+    "regex",
+    "condition",
+    "custom code",
+    "Deno",
+    "fetch",
+    "parameters",
+    "placeholders",
+    "retry",
+    "arrow",
+    "arrows",
+    "pause",
+    "wait between steps",
+    "skip",
+    "stop",
+    "timing",
+    "wrong reply"
+   ],
+   "html": "06-components.html"
+  },
+  {
+   "id": "06-components#expect-and-send-which-is-which",
+   "kind": "section",
+   "text": "EXPECT and SEND — which is which",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#expect-and-send-which-is-which"
+  },
+  {
+   "id": "06-components#expect-steps",
+   "kind": "section",
+   "text": "EXPECT steps",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#expect-steps"
+  },
+  {
+   "id": "06-components#send-steps",
+   "kind": "section",
+   "text": "SEND steps",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#send-steps"
+  },
+  {
+   "id": "06-components#the-arrows-between-steps",
+   "kind": "section",
+   "text": "The arrows between steps",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#the-arrows-between-steps"
+  },
+  {
+   "id": "06-components#when-the-reply-is-wrong",
+   "kind": "section",
+   "text": "When the reply is wrong",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#when-the-reply-is-wrong"
+  },
+  {
+   "id": "06-components#custom-code-steps",
+   "kind": "section",
+   "text": "Custom code steps",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#custom-code-steps"
+  },
+  {
+   "id": "06-components#parameters",
+   "kind": "section",
+   "text": "`{{ }}` parameters",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#parameters"
+  },
+  {
+   "id": "07-playback",
+   "kind": "chapter",
+   "text": "Testing a scenario with playback",
+   "chapter": "07-playback",
+   "url": "/phones/scenarios/<phone>/<scenario>/playback",
+   "keywords": [
+    "playback",
+    "test a scenario",
+    "dry run",
+    "simulate",
+    "preview",
+    "without sending",
+    "safe test"
+   ],
+   "html": "07-playback.html"
+  },
+  {
+   "id": "07-playback#what-it-is",
+   "kind": "section",
+   "text": "What it is",
+   "chapter": "07-playback",
+   "url": "/phones/scenarios/<phone>/<scenario>/playback",
+   "html": "07-playback.html#what-it-is"
+  },
+  {
+   "id": "07-playback#why-use-it",
+   "kind": "section",
+   "text": "Why use it",
+   "chapter": "07-playback",
+   "url": "/phones/scenarios/<phone>/<scenario>/playback",
+   "html": "07-playback.html#why-use-it"
+  },
+  {
+   "id": "07-playback#what-it-doesn-t-do",
+   "kind": "section",
+   "text": "What it doesn't do",
+   "chapter": "07-playback",
+   "url": "/phones/scenarios/<phone>/<scenario>/playback",
+   "html": "07-playback.html#what-it-doesn-t-do"
+  },
+  {
+   "id": "07-playback#getting-back-to-editing",
+   "kind": "section",
+   "text": "Getting back to editing",
+   "chapter": "07-playback",
+   "url": "/phones/scenarios/<phone>/<scenario>/playback",
+   "html": "07-playback.html#getting-back-to-editing"
+  },
+  {
+   "id": "08-templates",
+   "kind": "chapter",
+   "text": "Message templates and approval",
+   "chapter": "08-templates",
+   "url": "/phones/templates",
+   "keywords": [
+    "template",
+    "approved",
+    "pending",
+    "rejected",
+    "Cloud API template",
+    "send template",
+    "24 hour window",
+    "create template",
+    "edit template",
+    "seed templates"
+   ],
+   "html": "08-templates.html"
+  },
+  {
+   "id": "08-templates#what-a-template-is",
+   "kind": "section",
+   "text": "What a template is",
+   "chapter": "08-templates",
+   "url": "/phones/templates",
+   "html": "08-templates.html#what-a-template-is"
+  },
+  {
+   "id": "08-templates#why-they-exist",
+   "kind": "section",
+   "text": "Why they exist",
+   "chapter": "08-templates",
+   "url": "/phones/templates",
+   "html": "08-templates.html#why-they-exist"
+  },
+  {
+   "id": "08-templates#what-you-can-do-here",
+   "kind": "section",
+   "text": "What you can do here",
+   "chapter": "08-templates",
+   "url": "/phones/templates",
+   "html": "08-templates.html#what-you-can-do-here"
+  },
+  {
+   "id": "08-templates#the-templates-you-start-with",
+   "kind": "section",
+   "text": "The templates you start with",
+   "chapter": "08-templates",
+   "url": "/phones/templates",
+   "html": "08-templates.html#the-templates-you-start-with"
+  },
+  {
+   "id": "08-templates#approval-happens-by-itself",
+   "kind": "section",
+   "text": "Approval happens by itself",
+   "chapter": "08-templates",
+   "url": "/phones/templates",
+   "html": "08-templates.html#approval-happens-by-itself"
+  },
+  {
+   "id": "08-templates#sending-one-by-hand",
+   "kind": "section",
+   "text": "Sending one by hand",
+   "chapter": "08-templates",
+   "url": "/phones/templates",
+   "html": "08-templates.html#sending-one-by-hand"
+  },
+  {
+   "id": "08-templates#using-one-in-a-scenario",
+   "kind": "section",
+   "text": "Using one in a scenario",
+   "chapter": "08-templates",
+   "url": "/phones/templates",
+   "html": "08-templates.html#using-one-in-a-scenario"
+  },
+  {
+   "id": "09-schedules",
+   "kind": "chapter",
+   "text": "Scheduling scenarios",
+   "chapter": "09-schedules",
+   "url": "/scheduling",
+   "keywords": [
+    "schedule",
+    "cron",
+    "run now",
+    "scheduled execution",
+    "recurring",
+    "timezone",
+    "next run",
+    "schedule log",
+    "never fires"
+   ],
+   "html": "09-schedules.html"
+  },
+  {
+   "id": "09-schedules#what-a-schedule-is",
+   "kind": "section",
+   "text": "What a schedule is",
+   "chapter": "09-schedules",
+   "url": "/scheduling",
+   "html": "09-schedules.html#what-a-schedule-is"
+  },
+  {
+   "id": "09-schedules#creating-one",
+   "kind": "section",
+   "text": "Creating one",
+   "chapter": "09-schedules",
+   "url": "/scheduling",
+   "html": "09-schedules.html#creating-one"
+  },
+  {
+   "id": "09-schedules#running-one-now",
+   "kind": "section",
+   "text": "Running one now",
+   "chapter": "09-schedules",
+   "url": "/scheduling",
+   "html": "09-schedules.html#running-one-now"
+  },
+  {
+   "id": "09-schedules#the-log",
+   "kind": "section",
+   "text": "The log",
+   "chapter": "09-schedules",
+   "url": "/scheduling",
+   "html": "09-schedules.html#the-log"
+  },
+  {
+   "id": "09-schedules#what-can-stop-a-scheduled-call",
+   "kind": "section",
+   "text": "What can stop a scheduled call",
+   "chapter": "09-schedules",
+   "url": "/scheduling",
+   "html": "09-schedules.html#what-can-stop-a-scheduled-call"
+  },
+  {
+   "id": "10-watching-a-call",
+   "kind": "chapter",
+   "text": "Watching a call run live",
+   "chapter": "10-watching-a-call",
+   "url": "/phones/<phone>/contacts/<contact>/calls",
+   "keywords": [
+    "live call",
+    "running call",
+    "active call",
+    "current step",
+    "stop call",
+    "restart call",
+    "multiple active calls",
+    "live panel"
+   ],
+   "html": "10-watching-a-call.html"
+  },
+  {
+   "id": "10-watching-a-call#what-the-live-panel-shows",
+   "kind": "section",
+   "text": "What the live panel shows",
+   "chapter": "10-watching-a-call",
+   "url": "/phones/<phone>/contacts/<contact>/calls",
+   "html": "10-watching-a-call.html#what-the-live-panel-shows"
+  },
+  {
+   "id": "10-watching-a-call#the-two-buttons",
+   "kind": "section",
+   "text": "The two buttons",
+   "chapter": "10-watching-a-call",
+   "url": "/phones/<phone>/contacts/<contact>/calls",
+   "html": "10-watching-a-call.html#the-two-buttons"
+  },
+  {
+   "id": "10-watching-a-call#if-it-warns-about-multiple-active-calls",
+   "kind": "section",
+   "text": "If it warns about multiple active calls",
+   "chapter": "10-watching-a-call",
+   "url": "/phones/<phone>/contacts/<contact>/calls",
+   "html": "10-watching-a-call.html#if-it-warns-about-multiple-active-calls"
+  },
+  {
+   "id": "10-watching-a-call#if-there-s-no-panel",
+   "kind": "section",
+   "text": "If there's no panel",
+   "chapter": "10-watching-a-call",
+   "url": "/phones/<phone>/contacts/<contact>/calls",
+   "html": "10-watching-a-call.html#if-there-s-no-panel"
+  },
+  {
+   "id": "11-reading-a-call",
+   "kind": "chapter",
+   "text": "Reading a finished call",
+   "chapter": "11-reading-a-call",
+   "url": "/phones/<phone>/contacts/<contact>/calls/<call>",
+   "keywords": [
+    "call history",
+    "past calls",
+    "flow diagram",
+    "events tab",
+    "timeline",
+    "why it stopped",
+    "expired",
+    "completed",
+    "failed",
+    "debug a call"
+   ],
+   "html": "11-reading-a-call.html"
+  },
+  {
+   "id": "11-reading-a-call#the-list",
+   "kind": "section",
+   "text": "The list",
+   "chapter": "11-reading-a-call",
+   "url": "/phones/<phone>/contacts/<contact>/calls/<call>",
+   "html": "11-reading-a-call.html#the-list"
+  },
+  {
+   "id": "11-reading-a-call#the-flow-diagram",
+   "kind": "section",
+   "text": "The flow diagram",
+   "chapter": "11-reading-a-call",
+   "url": "/phones/<phone>/contacts/<contact>/calls/<call>",
+   "html": "11-reading-a-call.html#the-flow-diagram"
+  },
+  {
+   "id": "11-reading-a-call#the-events-tab",
+   "kind": "section",
+   "text": "The events tab",
+   "chapter": "11-reading-a-call",
+   "url": "/phones/<phone>/contacts/<contact>/calls/<call>",
+   "html": "11-reading-a-call.html#the-events-tab"
+  },
+  {
+   "id": "11-reading-a-call#using-the-two-together",
+   "kind": "section",
+   "text": "Using the two together",
+   "chapter": "11-reading-a-call",
+   "url": "/phones/<phone>/contacts/<contact>/calls/<call>",
+   "html": "11-reading-a-call.html#using-the-two-together"
+  },
+  {
+   "id": "12-chat-view",
+   "kind": "chapter",
+   "text": "The chat view — talking to a bot (agent) by hand",
+   "chapter": "12-chat-view",
+   "url": "/phones/<phone>/calls",
+   "keywords": [
+    "bot (agent)",
+    "agent chat",
+    "chat",
+    "conversation",
+    "manual message",
+    "send a message",
+    "24 hour window",
+    "unread",
+    "inbox",
+    "conversation list",
+    "free text"
+   ],
+   "html": "12-chat-view.html"
+  },
+  {
+   "id": "12-chat-view#what-it-is",
+   "kind": "section",
+   "text": "What it is",
+   "chapter": "12-chat-view",
+   "url": "/phones/<phone>/calls",
+   "html": "12-chat-view.html#what-it-is"
+  },
+  {
+   "id": "12-chat-view#the-chat-screen",
+   "kind": "section",
+   "text": "The chat screen",
+   "chapter": "12-chat-view",
+   "url": "/phones/<phone>/calls",
+   "html": "12-chat-view.html#the-chat-screen"
+  },
+  {
+   "id": "12-chat-view#the-conversation-list",
+   "kind": "section",
+   "text": "The conversation list",
+   "chapter": "12-chat-view",
+   "url": "/phones/<phone>/calls",
+   "html": "12-chat-view.html#the-conversation-list"
+  },
+  {
+   "id": "12-chat-view#the-24-hour-window",
+   "kind": "section",
+   "text": "The 24-hour window",
+   "chapter": "12-chat-view",
+   "url": "/phones/<phone>/calls",
+   "html": "12-chat-view.html#the-24-hour-window"
+  },
+  {
+   "id": "12-chat-view#sending-a-template",
+   "kind": "section",
+   "text": "Sending a template",
+   "chapter": "12-chat-view",
+   "url": "/phones/<phone>/calls",
+   "html": "12-chat-view.html#sending-a-template"
+  },
+  {
+   "id": "12-chat-view#reading-the-conversation",
+   "kind": "section",
+   "text": "Reading the conversation",
+   "chapter": "12-chat-view",
+   "url": "/phones/<phone>/calls",
+   "html": "12-chat-view.html#reading-the-conversation"
+  },
+  {
+   "id": "12-chat-view#how-it-differs-from-scenario-calls",
+   "kind": "section",
+   "text": "How it differs from scenario calls",
+   "chapter": "12-chat-view",
+   "url": "/phones/<phone>/calls",
+   "html": "12-chat-view.html#how-it-differs-from-scenario-calls"
+  },
+  {
+   "id": "12-chat-view#when-to-use-it",
+   "kind": "section",
+   "text": "When to use it",
+   "chapter": "12-chat-view",
+   "url": "/phones/<phone>/calls",
+   "html": "12-chat-view.html#when-to-use-it"
+  },
+  {
+   "id": "13-executions",
+   "kind": "chapter",
+   "text": "Parallel executions across many phones",
+   "chapter": "13-executions",
+   "url": "/executions",
+   "keywords": [
+    "bot (agent)",
+    "execution",
+    "parallel",
+    "many phones",
+    "bulk run",
+    "wizard",
+    "pending",
+    "run",
+    "copied scenarios",
+    "targets"
+   ],
+   "html": "13-executions.html"
+  },
+  {
+   "id": "13-executions#what-it-is",
+   "kind": "section",
+   "text": "What it is",
+   "chapter": "13-executions",
+   "url": "/executions",
+   "html": "13-executions.html#what-it-is"
+  },
+  {
+   "id": "13-executions#creating-one-the-wizard",
+   "kind": "section",
+   "text": "Creating one — the wizard",
+   "chapter": "13-executions",
+   "url": "/executions",
+   "html": "13-executions.html#creating-one-the-wizard"
+  },
+  {
+   "id": "13-executions#the-list",
+   "kind": "section",
+   "text": "The list",
+   "chapter": "13-executions",
+   "url": "/executions",
+   "html": "13-executions.html#the-list"
+  },
+  {
+   "id": "13-executions#running-one",
+   "kind": "section",
+   "text": "Running one",
+   "chapter": "13-executions",
+   "url": "/executions",
+   "html": "13-executions.html#running-one"
+  },
+  {
+   "id": "13-executions#worth-knowing",
+   "kind": "section",
+   "text": "Worth knowing",
+   "chapter": "13-executions",
+   "url": "/executions",
+   "html": "13-executions.html#worth-knowing"
+  },
+  {
+   "id": "14-settings",
+   "kind": "chapter",
+   "text": "Settings, two-step verification and notifications",
+   "chapter": "14-settings",
+   "url": "/settings",
+   "keywords": [
+    "settings",
+    "profile",
+    "personal details",
+    "two-step verification",
+    "2FA",
+    "OTP",
+    "verify number",
+    "dark mode",
+    "light mode",
+    "notifications",
+    "email alerts",
+    "advanced"
+   ],
+   "html": "14-settings.html"
+  },
+  {
+   "id": "14-settings#personal-details",
+   "kind": "section",
+   "text": "👤 Personal details",
+   "chapter": "14-settings",
+   "url": "/settings",
+   "html": "14-settings.html#personal-details"
+  },
+  {
+   "id": "14-settings#two-step-verification",
+   "kind": "section",
+   "text": "🔐 Two-step verification",
+   "chapter": "14-settings",
+   "url": "/settings",
+   "html": "14-settings.html#two-step-verification"
+  },
+  {
+   "id": "14-settings#advanced",
+   "kind": "section",
+   "text": "⚙️ Advanced",
+   "chapter": "14-settings",
+   "url": "/settings",
+   "html": "14-settings.html#advanced"
+  },
+  {
+   "id": "14-settings#light-and-dark-mode",
+   "kind": "section",
+   "text": "Light and dark mode",
+   "chapter": "14-settings",
+   "url": "/settings",
+   "html": "14-settings.html#light-and-dark-mode"
+  },
+  {
+   "id": "14-settings#elsewhere-in-the-top-bar",
+   "kind": "section",
+   "text": "Elsewhere in the top bar",
+   "chapter": "14-settings",
+   "url": "/settings",
+   "html": "14-settings.html#elsewhere-in-the-top-bar"
+  },
+  {
+   "id": "14-settings#notifications",
+   "kind": "section",
+   "text": "Notifications",
+   "chapter": "14-settings",
+   "url": "/settings",
+   "html": "14-settings.html#notifications"
+  },
+  {
+   "id": "14-settings#privacy-policy",
+   "kind": "section",
+   "text": "Privacy policy",
+   "chapter": "14-settings",
+   "url": "/settings",
+   "html": "14-settings.html#privacy-policy"
+  },
+  {
+   "id": "15-tips",
+   "kind": "chapter",
+   "text": "Tips for a reliable setup",
+   "chapter": "15-tips",
+   "url": null,
+   "keywords": [
+    "tips",
+    "reliable",
+    "reliability",
+    "best practice",
+    "before you start",
+    "clean number",
+    "dedicated number",
+    "fresh number",
+    "new number",
+    "which number to use",
+    "reset WhatsApp",
+    "personal phone",
+    "same number twice",
+    "another automation tool",
+    "linked devices",
+    "unlinked",
+    "groups",
+    "keep the phone on",
+    "keep it online",
+    "keep it charged",
+    "battery optimisation",
+    "battery optimization",
+    "session dropped",
+    "disconnected overnight",
+    "keeps disconnecting",
+    "stays connected",
+    "logged out of WhatsApp",
+    "WhatsApp update",
+    "support",
+    "contact support",
+    "getting help",
+    "who do I contact",
+    "what to tell support"
+   ],
+   "html": "15-tips.html"
+  },
+  {
+   "id": "15-tips#1-use-a-clean-phone-number",
+   "kind": "section",
+   "text": "1. Use a clean phone number",
+   "chapter": "15-tips",
+   "url": null,
+   "html": "15-tips.html#1-use-a-clean-phone-number"
+  },
+  {
+   "id": "15-tips#2-keep-the-phone-powered-on-and-online",
+   "kind": "section",
+   "text": "2. Keep the phone powered on and online",
+   "chapter": "15-tips",
+   "url": null,
+   "html": "15-tips.html#2-keep-the-phone-powered-on-and-online"
+  },
+  {
+   "id": "15-tips#3-getting-help",
+   "kind": "section",
+   "text": "3. Getting help",
+   "chapter": "15-tips",
+   "url": null,
+   "html": "15-tips.html#3-getting-help"
+  },
+  {
+   "id": "16-troubleshooting",
+   "kind": "chapter",
+   "text": "Troubleshooting — symptoms and fixes",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "keywords": [
+    "bot (agent)",
+    "agent not working",
+    "troubleshooting",
+    "not working",
+    "error",
+    "stuck",
+    "blocked",
+    "greyed out",
+    "no message",
+    "failed",
+    "fix",
+    "why"
+   ],
+   "html": "16-troubleshooting.html"
+  },
+  {
+   "id": "16-troubleshooting#a-bot-agent-was-added-but-nothing-works",
+   "kind": "section",
+   "text": "A bot (agent) was added but nothing works",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#a-bot-agent-was-added-but-nothing-works"
+  },
+  {
+   "id": "16-troubleshooting#a-call-won-t-start-for-a-bot-agent",
+   "kind": "section",
+   "text": "A call won't start for a bot (agent)",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#a-call-won-t-start-for-a-bot-agent"
+  },
+  {
+   "id": "16-troubleshooting#the-phone-shows-disconnected",
+   "kind": "section",
+   "text": "The phone shows disconnected",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#the-phone-shows-disconnected"
+  },
+  {
+   "id": "16-troubleshooting#a-call-expired-without-a-reply-but-the-person-says-they-answered",
+   "kind": "section",
+   "text": "A call expired without a reply, but the person says they answered",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#a-call-expired-without-a-reply-but-the-person-says-they-answered"
+  },
+  {
+   "id": "16-troubleshooting#the-pattern-assistant-won-t-generate",
+   "kind": "section",
+   "text": "The pattern assistant won't generate",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#the-pattern-assistant-won-t-generate"
+  },
+  {
+   "id": "16-troubleshooting#a-sent-message-has-a-blank-where-a-name-should-be",
+   "kind": "section",
+   "text": "A sent message has a blank where a name should be",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#a-sent-message-has-a-blank-where-a-name-should-be"
+  },
+  {
+   "id": "16-troubleshooting#a-custom-code-step-ran-fine-but-stored-nothing",
+   "kind": "section",
+   "text": "A custom code step ran fine but stored nothing",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#a-custom-code-step-ran-fine-but-stored-nothing"
+  },
+  {
+   "id": "16-troubleshooting#editing-a-scenario-changed-my-old-reports",
+   "kind": "section",
+   "text": "Editing a scenario changed my old reports",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#editing-a-scenario-changed-my-old-reports"
+  },
+  {
+   "id": "16-troubleshooting#a-scheduled-call-didn-t-happen",
+   "kind": "section",
+   "text": "A scheduled call didn't happen",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#a-scheduled-call-didn-t-happen"
+  },
+  {
+   "id": "16-troubleshooting#publish-is-blocked",
+   "kind": "section",
+   "text": "Publish is blocked",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#publish-is-blocked"
+  },
+  {
+   "id": "16-troubleshooting#the-save-button-is-greyed-out",
+   "kind": "section",
+   "text": "The save button is greyed out",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#the-save-button-is-greyed-out"
+  },
+  {
+   "id": "16-troubleshooting#my-message-was-rejected-or-never-arrived",
+   "kind": "section",
+   "text": "My message was rejected, or never arrived",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#my-message-was-rejected-or-never-arrived"
+  },
+  {
+   "id": "16-troubleshooting#the-chat-says-no-incoming-message-yet-but-they-have-written-to-me",
+   "kind": "section",
+   "text": "The chat says \"no incoming message yet\" but they have written to me",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#the-chat-says-no-incoming-message-yet-but-they-have-written-to-me"
+  },
+  {
+   "id": "16-troubleshooting#a-template-has-been-pending-for-a-long-time",
+   "kind": "section",
+   "text": "A template has been pending for a long time",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#a-template-has-been-pending-for-a-long-time"
+  },
+  {
+   "id": "16-troubleshooting#the-templates-tab-looks-empty-on-a-new-phone",
+   "kind": "section",
+   "text": "The Templates tab looks empty on a new phone",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#the-templates-tab-looks-empty-on-a-new-phone"
+  },
+  {
+   "id": "16-troubleshooting#a-duplicate-template-appeared",
+   "kind": "section",
+   "text": "A duplicate template appeared",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#a-duplicate-template-appeared"
+  },
+  {
+   "id": "16-troubleshooting#the-bot-agent-handshake-won-t-start-at-all",
+   "kind": "section",
+   "text": "The bot (agent) handshake won't start at all",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#the-bot-agent-handshake-won-t-start-at-all"
+  },
+  {
+   "id": "16-troubleshooting#a-template-isn-t-in-the-designer-s-list",
+   "kind": "section",
+   "text": "A template isn't in the designer's list",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#a-template-isn-t-in-the-designer-s-list"
+  },
+  {
+   "id": "16-troubleshooting#i-can-t-edit-or-delete-a-template",
+   "kind": "section",
+   "text": "I can't edit or delete a template",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#i-can-t-edit-or-delete-a-template"
+  },
+  {
+   "id": "16-troubleshooting#running-a-schedule-now-does-nothing",
+   "kind": "section",
+   "text": "Running a schedule now does nothing",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#running-a-schedule-now-does-nothing"
+  },
+  {
+   "id": "16-troubleshooting#can-a-scenario-be-tested-without-messaging-a-real-person",
+   "kind": "section",
+   "text": "Can a scenario be tested without messaging a real person?",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#can-a-scenario-be-tested-without-messaging-a-real-person"
+  },
+  {
+   "id": "16-troubleshooting#the-panel-warns-that-multiple-calls-are-active",
+   "kind": "section",
+   "text": "The panel warns that multiple calls are active",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#the-panel-warns-that-multiple-calls-are-active"
+  },
+  {
+   "id": "16-troubleshooting#a-bot-agent-disappeared-from-the-conversation-list",
+   "kind": "section",
+   "text": "A bot (agent) disappeared from the conversation list",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#a-bot-agent-disappeared-from-the-conversation-list"
+  },
+  {
+   "id": "16-troubleshooting#a-bot-agent-is-marked-unwanted-and-i-can-t-send-anything",
+   "kind": "section",
+   "text": "A bot (agent) is marked ⛔ Unwanted and I can't send anything",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#a-bot-agent-is-marked-unwanted-and-i-can-t-send-anything"
+  },
+  {
+   "id": "16-troubleshooting#plan-limit-reached-i-can-t-add-a-phone-bot-agent-or-schedule",
+   "kind": "section",
+   "text": "\"Plan limit reached\" — I can't add a phone, bot (agent) or schedule",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#plan-limit-reached-i-can-t-add-a-phone-bot-agent-or-schedule"
+  },
+  {
+   "id": "16-troubleshooting#i-deleted-a-bot-agent-but-still-cannot-add-a-new-one",
+   "kind": "section",
+   "text": "I deleted a bot (agent) but still cannot add a new one",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#i-deleted-a-bot-agent-but-still-cannot-add-a-new-one"
+  },
+  {
+   "id": "16-troubleshooting#the-api-or-executions-button-is-missing-from-the-top-bar",
+   "kind": "section",
+   "text": "The API or Executions button is missing from the top bar",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#the-api-or-executions-button-is-missing-from-the-top-bar"
+  },
+  {
+   "id": "16-troubleshooting#i-paid-but-the-balance-still-shows",
+   "kind": "section",
+   "text": "I paid but the balance still shows",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#i-paid-but-the-balance-still-shows"
+  },
+  {
+   "id": "16-troubleshooting#there-is-a-message-on-my-phone-that-i-did-not-send",
+   "kind": "section",
+   "text": "There is a message on my phone that I did not send",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#there-is-a-message-on-my-phone-that-i-did-not-send"
+  },
+  {
+   "id": "16-troubleshooting#no-mail-is-arriving-on-a-phone",
+   "kind": "section",
+   "text": "No mail is arriving on a phone",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#no-mail-is-arriving-on-a-phone"
+  },
+  {
+   "id": "16-troubleshooting#the-mail-is-in-the-mail-tab-but-the-scenario-never-got-it",
+   "kind": "section",
+   "text": "The mail is in the Mail tab but the scenario never got it",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#the-mail-is-in-the-mail-tab-but-the-scenario-never-got-it"
+  },
+  {
+   "id": "16-troubleshooting#the-mail-arrived-but-no-code-was-captured",
+   "kind": "section",
+   "text": "The mail arrived but no code was captured",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#the-mail-arrived-but-no-code-was-captured"
+  },
+  {
+   "id": "16-troubleshooting#the-mail-i-wanted-to-keep-has-gone",
+   "kind": "section",
+   "text": "The mail I wanted to keep has gone",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#the-mail-i-wanted-to-keep-has-gone"
+  },
+  {
+   "id": "16-troubleshooting#one-screen-is-in-english-while-the-rest-is-translated",
+   "kind": "section",
+   "text": "One screen is in English while the rest is translated",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#one-screen-is-in-english-while-the-rest-is-translated"
+  },
+  {
+   "id": "16-troubleshooting#my-country-isn-t-in-the-phone-number-field",
+   "kind": "section",
+   "text": "My country isn't in the phone number field",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#my-country-isn-t-in-the-phone-number-field"
+  },
+  {
+   "id": "16-troubleshooting#how-do-i-delete-a-bot-agent",
+   "kind": "section",
+   "text": "How do I delete a bot (agent)?",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#how-do-i-delete-a-bot-agent"
+  },
+  {
+   "id": "16-troubleshooting#importing-a-scenario-says-the-name-already-exists",
+   "kind": "section",
+   "text": "Importing a scenario says the name already exists",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#importing-a-scenario-says-the-name-already-exists"
+  },
+  {
+   "id": "16-troubleshooting#an-imported-scenario-won-t-publish-a-template-is-pending",
+   "kind": "section",
+   "text": "An imported scenario won't publish — a template is pending",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#an-imported-scenario-won-t-publish-a-template-is-pending"
+  },
+  {
+   "id": "16-troubleshooting#the-help-button-is-gone-from-the-top-bar",
+   "kind": "section",
+   "text": "The ❓ Help button is gone from the top bar",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#the-help-button-is-gone-from-the-top-bar"
+  },
+  {
+   "id": "16-troubleshooting#saving-a-scenario-fails-with-not-in-trusted-domains",
+   "kind": "section",
+   "text": "Saving a scenario fails with \"not in trusted domains\"",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#saving-a-scenario-fails-with-not-in-trusted-domains"
+  },
+  {
+   "id": "16-troubleshooting#dynamic-host-is-not-allowed",
+   "kind": "section",
+   "text": "\"dynamic host is not allowed\"",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#dynamic-host-is-not-allowed"
+  },
+  {
+   "id": "16-troubleshooting#a-trusted-domain-won-t-save",
+   "kind": "section",
+   "text": "A trusted domain won't save",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#a-trusted-domain-won-t-save"
+  },
+  {
+   "id": "16-troubleshooting#a-code-step-that-calls-a-url-hangs-or-stores-nothing",
+   "kind": "section",
+   "text": "A code step that calls a URL hangs or stores nothing",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#a-code-step-that-calls-a-url-hangs-or-stores-nothing"
+  },
+  {
+   "id": "16-troubleshooting#an-execution-is-stuck-on-pending",
+   "kind": "section",
+   "text": "An execution is stuck on \"pending\"",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#an-execution-is-stuck-on-pending"
+  },
+  {
+   "id": "16-troubleshooting#a-phone-can-t-be-ticked-as-an-execution-target",
+   "kind": "section",
+   "text": "A phone can't be ticked as an execution target",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#a-phone-can-t-be-ticked-as-an-execution-target"
+  },
+  {
+   "id": "16-troubleshooting#i-deleted-an-execution-and-the-copied-scenarios-are-still-there",
+   "kind": "section",
+   "text": "I deleted an execution and the copied scenarios are still there",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#i-deleted-an-execution-and-the-copied-scenarios-are-still-there"
+  },
+  {
+   "id": "16-troubleshooting#i-got-no-warning-before-my-rental-ended",
+   "kind": "section",
+   "text": "I got no warning before my rental ended",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#i-got-no-warning-before-my-rental-ended"
+  },
+  {
+   "id": "16-troubleshooting#what-is-the-striped-frame-around-a-phone-card",
+   "kind": "section",
+   "text": "What is the striped frame around a phone card?",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#what-is-the-striped-frame-around-a-phone-card"
+  },
+  {
+   "id": "16-troubleshooting#the-battery-icon-on-my-phone-is-red",
+   "kind": "section",
+   "text": "The battery icon on my phone is red",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#the-battery-icon-on-my-phone-is-red"
+  },
+  {
+   "id": "16-troubleshooting#the-rented-phones-tab-isn-t-there",
+   "kind": "section",
+   "text": "The Rented phones tab isn't there",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#the-rented-phones-tab-isn-t-there"
+  },
+  {
+   "id": "16-troubleshooting#rent-is-greyed-out-on-a-phone",
+   "kind": "section",
+   "text": "\"Rent\" is greyed out on a phone",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#rent-is-greyed-out-on-a-phone"
+  },
+  {
+   "id": "16-troubleshooting#my-rented-phone-disappeared",
+   "kind": "section",
+   "text": "My rented phone disappeared",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#my-rented-phone-disappeared"
+  },
+  {
+   "id": "16-troubleshooting#there-s-no-sms-tab-on-my-phone",
+   "kind": "section",
+   "text": "There's no SMS tab on my phone",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#there-s-no-sms-tab-on-my-phone"
+  },
+  {
+   "id": "16-troubleshooting#an-sms-never-arrived",
+   "kind": "section",
+   "text": "An SMS never arrived",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#an-sms-never-arrived"
+  },
+  {
+   "id": "16-troubleshooting#a-phone-is-stuck-greyed-out-after-disconnect",
+   "kind": "section",
+   "text": "A phone is stuck greyed out after Disconnect",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#a-phone-is-stuck-greyed-out-after-disconnect"
+  },
+  {
+   "id": "16-troubleshooting#the-api-button-has-disappeared-from-the-top-bar",
+   "kind": "section",
+   "text": "The API button has disappeared from the top bar",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#the-api-button-has-disappeared-from-the-top-bar"
+  },
+  {
+   "id": "16-troubleshooting#a-schedule-is-active-but-never-fires",
+   "kind": "section",
+   "text": "A schedule is active but never fires",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#a-schedule-is-active-but-never-fires"
+  },
+  {
+   "id": "16-troubleshooting#this-number-is-one-of-your-bot-phones",
+   "kind": "section",
+   "text": "\"This number is one of your bot phones\"",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#this-number-is-one-of-your-bot-phones"
+  },
+  {
+   "id": "16-troubleshooting#the-orange-two-step-verification-required-banner-won-t-go-away",
+   "kind": "section",
+   "text": "The orange \"two-step verification required\" banner won't go away",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#the-orange-two-step-verification-required-banner-won-t-go-away"
+  },
+  {
+   "id": "16-troubleshooting#the-verification-code-never-arrived",
+   "kind": "section",
+   "text": "The verification code never arrived",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#the-verification-code-never-arrived"
+  },
+  {
+   "id": "16-troubleshooting#add-phone-is-greyed-out",
+   "kind": "section",
+   "text": "\"Add Phone\" is greyed out",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#add-phone-is-greyed-out"
+  },
+  {
+   "id": "16-troubleshooting#i-deleted-a-phone-but-it-still-counts-against-my-limit",
+   "kind": "section",
+   "text": "I deleted a phone but it still counts against my limit",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#i-deleted-a-phone-but-it-still-counts-against-my-limit"
+  },
+  {
+   "id": "16-troubleshooting#i-can-t-re-add-a-number-i-just-deleted",
+   "kind": "section",
+   "text": "I can't re-add a number I just deleted",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#i-can-t-re-add-a-number-i-just-deleted"
+  },
+  {
+   "id": "16-troubleshooting#i-verified-my-number-but-it-says-unverified-again",
+   "kind": "section",
+   "text": "I verified my number, but it says unverified again",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#i-verified-my-number-but-it-says-unverified-again"
+  },
+  {
+   "id": "16-troubleshooting#i-m-not-getting-notification-emails",
+   "kind": "section",
+   "text": "I'm not getting notification emails",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#i-m-not-getting-notification-emails"
+  },
+  {
+   "id": "16-troubleshooting#save-is-blocked-and-the-tab-has-a-dot",
+   "kind": "section",
+   "text": "Save is blocked and the ⚙️ tab has a dot",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#save-is-blocked-and-the-tab-has-a-dot"
+  },
+  {
+   "id": "17-glossary",
+   "kind": "chapter",
+   "text": "Glossary of terms",
+   "chapter": "17-glossary",
+   "url": null,
+   "keywords": [
+    "bot (agent)",
+    "agent",
+    "glossary",
+    "terms",
+    "definitions",
+    "what does X mean",
+    "vocabulary"
+   ],
+   "html": "17-glossary.html"
+  },
+  {
+   "id": "18-api-explorer",
+   "kind": "chapter",
+   "text": "The API Explorer console",
+   "chapter": "18-api-explorer",
+   "url": "/api",
+   "keywords": [
+    "API",
+    "API explorer",
+    "console",
+    "try an endpoint",
+    "token",
+    "curl",
+    "copy as curl",
+    "request",
+    "response",
+    "API button missing"
+   ],
+   "html": "18-api-explorer.html"
+  },
+  {
+   "id": "18-api-explorer#what-it-is",
+   "kind": "section",
+   "text": "What it is",
+   "chapter": "18-api-explorer",
+   "url": "/api",
+   "html": "18-api-explorer.html#what-it-is"
+  },
+  {
+   "id": "18-api-explorer#the-screen",
+   "kind": "section",
+   "text": "The screen",
+   "chapter": "18-api-explorer",
+   "url": "/api",
+   "html": "18-api-explorer.html#the-screen"
+  },
+  {
+   "id": "18-api-explorer#sending-a-request",
+   "kind": "section",
+   "text": "Sending a request",
+   "chapter": "18-api-explorer",
+   "url": "/api",
+   "html": "18-api-explorer.html#sending-a-request"
+  },
+  {
+   "id": "18-api-explorer#reading-the-result",
+   "kind": "section",
+   "text": "Reading the result",
+   "chapter": "18-api-explorer",
+   "url": "/api",
+   "html": "18-api-explorer.html#reading-the-result"
+  },
+  {
+   "id": "18-api-explorer#copy-as-curl",
+   "kind": "section",
+   "text": "Copy as curl",
+   "chapter": "18-api-explorer",
+   "url": "/api",
+   "html": "18-api-explorer.html#copy-as-curl"
+  },
+  {
+   "id": "18-api-explorer#careful",
+   "kind": "section",
+   "text": "Careful",
+   "chapter": "18-api-explorer",
+   "url": "/api",
+   "html": "18-api-explorer.html#careful"
+  },
+  {
+   "id": "18-api-explorer#useful-first-calls",
+   "kind": "section",
+   "text": "Useful first calls",
+   "chapter": "18-api-explorer",
+   "url": "/api",
+   "html": "18-api-explorer.html#useful-first-calls"
+  },
+  {
+   "id": "19-api-reference",
+   "kind": "chapter",
+   "text": "API reference — every endpoint",
+   "chapter": "19-api-reference",
+   "url": null,
+   "keywords": [
+    "API reference",
+    "endpoints",
+    "openapi",
+    "REST",
+    "GET POST",
+    "auth",
+    "paging",
+    "resume",
+    "integration"
+   ],
+   "html": "19-api-reference.html"
+  },
+  {
+   "id": "19-api-reference#before-anything-else",
+   "kind": "section",
+   "text": "Before anything else",
+   "chapter": "19-api-reference",
+   "url": null,
+   "html": "19-api-reference.html#before-anything-else"
+  },
+  {
+   "id": "19-api-reference#auth",
+   "kind": "section",
+   "text": "Auth",
+   "chapter": "19-api-reference",
+   "url": null,
+   "html": "19-api-reference.html#auth"
+  },
+  {
+   "id": "19-api-reference#phones",
+   "kind": "section",
+   "text": "Phones",
+   "chapter": "19-api-reference",
+   "url": null,
+   "html": "19-api-reference.html#phones"
+  },
+  {
+   "id": "19-api-reference#bots-agents",
+   "kind": "section",
+   "text": "Bots (Agents)",
+   "chapter": "19-api-reference",
+   "url": null,
+   "html": "19-api-reference.html#bots-agents"
+  },
+  {
+   "id": "19-api-reference#messages",
+   "kind": "section",
+   "text": "Messages",
+   "chapter": "19-api-reference",
+   "url": null,
+   "html": "19-api-reference.html#messages"
+  },
+  {
+   "id": "19-api-reference#scenarios",
+   "kind": "section",
+   "text": "Scenarios",
+   "chapter": "19-api-reference",
+   "url": null,
+   "html": "19-api-reference.html#scenarios"
+  },
+  {
+   "id": "19-api-reference#schedules",
+   "kind": "section",
+   "text": "Schedules",
+   "chapter": "19-api-reference",
+   "url": null,
+   "html": "19-api-reference.html#schedules"
+  },
+  {
+   "id": "19-api-reference#templates",
+   "kind": "section",
+   "text": "Templates",
+   "chapter": "19-api-reference",
+   "url": null,
+   "html": "19-api-reference.html#templates"
+  },
+  {
+   "id": "19-api-reference#executions",
+   "kind": "section",
+   "text": "Executions",
+   "chapter": "19-api-reference",
+   "url": null,
+   "html": "19-api-reference.html#executions"
+  },
+  {
+   "id": "19-api-reference#notifications",
+   "kind": "section",
+   "text": "Notifications",
+   "chapter": "19-api-reference",
+   "url": null,
+   "html": "19-api-reference.html#notifications"
+  },
+  {
+   "id": "19-api-reference#regex-ai",
+   "kind": "section",
+   "text": "Regex AI",
+   "chapter": "19-api-reference",
+   "url": null,
+   "html": "19-api-reference.html#regex-ai"
+  },
+  {
+   "id": "19-api-reference#system",
+   "kind": "section",
+   "text": "System",
+   "chapter": "19-api-reference",
+   "url": null,
+   "html": "19-api-reference.html#system"
+  },
+  {
+   "id": "19-api-reference#quick-diagnostics",
+   "kind": "section",
+   "text": "Quick diagnostics",
+   "chapter": "19-api-reference",
+   "url": null,
+   "html": "19-api-reference.html#quick-diagnostics"
+  },
+  {
+   "id": "20-rented-phones",
+   "kind": "chapter",
+   "text": "Renting a physical phone",
+   "chapter": "20-rented-phones",
+   "url": "/rent",
+   "keywords": [
+    "rent",
+    "rented phone",
+    "rental",
+    "hire a phone",
+    "physical phone",
+    "end rental",
+    "expiry",
+    "wipe",
+    "battery",
+    "three warnings",
+    "striped frame",
+    "SMS",
+    "text message",
+    "rental SMS",
+    "message when it starts",
+    "message when it ends",
+    "no text message",
+    "did not get an SMS",
+    "which number texted me"
+   ],
+   "html": "20-rented-phones.html"
+  },
+  {
+   "id": "20-rented-phones#what-it-is",
+   "kind": "section",
+   "text": "What it is",
+   "chapter": "20-rented-phones",
+   "url": "/rent",
+   "html": "20-rented-phones.html#what-it-is"
+  },
+  {
+   "id": "20-rented-phones#the-list",
+   "kind": "section",
+   "text": "The list",
+   "chapter": "20-rented-phones",
+   "url": "/rent",
+   "html": "20-rented-phones.html#the-list"
+  },
+  {
+   "id": "20-rented-phones#renting-one",
+   "kind": "section",
+   "text": "Renting one",
+   "chapter": "20-rented-phones",
+   "url": "/rent",
+   "html": "20-rented-phones.html#renting-one"
+  },
+  {
+   "id": "20-rented-phones#while-it-is-yours",
+   "kind": "section",
+   "text": "While it is yours",
+   "chapter": "20-rented-phones",
+   "url": "/rent",
+   "html": "20-rented-phones.html#while-it-is-yours"
+  },
+  {
+   "id": "20-rented-phones#you-get-told-three-times",
+   "kind": "section",
+   "text": "You get told three times",
+   "chapter": "20-rented-phones",
+   "url": "/rent",
+   "html": "20-rented-phones.html#you-get-told-three-times"
+  },
+  {
+   "id": "20-rented-phones#and-a-text-message-to-you",
+   "kind": "section",
+   "text": "And a text message, to you",
+   "chapter": "20-rented-phones",
+   "url": "/rent",
+   "html": "20-rented-phones.html#and-a-text-message-to-you"
+  },
+  {
+   "id": "20-rented-phones#ending-it",
+   "kind": "section",
+   "text": "Ending it",
+   "chapter": "20-rented-phones",
+   "url": "/rent",
+   "html": "20-rented-phones.html#ending-it"
+  },
+  {
+   "id": "20-rented-phones#worth-knowing",
+   "kind": "section",
+   "text": "Worth knowing",
+   "chapter": "20-rented-phones",
+   "url": "/rent",
+   "html": "20-rented-phones.html#worth-knowing"
+  },
+  {
+   "id": "21-sms",
+   "kind": "chapter",
+   "text": "SMS on a rented phone",
+   "chapter": "21-sms",
+   "url": "/phones/<phone>/sms",
+   "keywords": [
+    "SMS",
+    "text message",
+    "verification code",
+    "OTP by SMS",
+    "SMS tab",
+    "inbox",
+    "forwarded SMS",
+    "no SMS tab"
+   ],
+   "html": "21-sms.html"
+  },
+  {
+   "id": "21-sms#what-it-is",
+   "kind": "section",
+   "text": "What it is",
+   "chapter": "21-sms",
+   "url": "/phones/<phone>/sms",
+   "html": "21-sms.html#what-it-is"
+  },
+  {
+   "id": "21-sms#the-list",
+   "kind": "section",
+   "text": "The list",
+   "chapter": "21-sms",
+   "url": "/phones/<phone>/sms",
+   "html": "21-sms.html#the-list"
+  },
+  {
+   "id": "21-sms#reading-a-conversation",
+   "kind": "section",
+   "text": "Reading a conversation",
+   "chapter": "21-sms",
+   "url": "/phones/<phone>/sms",
+   "html": "21-sms.html#reading-a-conversation"
+  },
+  {
+   "id": "21-sms#when-a-message-doesn-t-arrive",
+   "kind": "section",
+   "text": "When a message doesn't arrive",
+   "chapter": "21-sms",
+   "url": "/phones/<phone>/sms",
+   "html": "21-sms.html#when-a-message-doesn-t-arrive"
+  },
+  {
+   "id": "21-sms#worth-knowing",
+   "kind": "section",
+   "text": "Worth knowing",
+   "chapter": "21-sms",
+   "url": "/phones/<phone>/sms",
+   "html": "21-sms.html#worth-knowing"
+  },
+  {
+   "id": "22-languages",
+   "kind": "chapter",
+   "text": "Languages and countries",
+   "chapter": "22-languages",
+   "url": "/settings/locale",
+   "keywords": [
+    "language",
+    "change language",
+    "switch language",
+    "interface language",
+    "my languages",
+    "Hebrew",
+    "Arabic",
+    "Russian",
+    "German",
+    "Polish",
+    "RTL",
+    "country",
+    "countries",
+    "dial code",
+    "country code",
+    "phone prefix",
+    "mother tongue",
+    "translation missing",
+    "English instead of my language"
+   ],
+   "html": "22-languages.html"
+  },
+  {
+   "id": "22-languages#two-different-things",
+   "kind": "section",
+   "text": "Two different things",
+   "chapter": "22-languages",
+   "url": "/settings/locale",
+   "html": "22-languages.html#two-different-things"
+  },
+  {
+   "id": "22-languages#changing-the-language",
+   "kind": "section",
+   "text": "Changing the language",
+   "chapter": "22-languages",
+   "url": "/settings/locale",
+   "html": "22-languages.html#changing-the-language"
+  },
+  {
+   "id": "22-languages#your-languages",
+   "kind": "section",
+   "text": "Your languages",
+   "chapter": "22-languages",
+   "url": "/settings/locale",
+   "html": "22-languages.html#your-languages"
+  },
+  {
+   "id": "22-languages#countries",
+   "kind": "section",
+   "text": "Countries",
+   "chapter": "22-languages",
+   "url": "/settings/locale",
+   "html": "22-languages.html#countries"
+  },
+  {
+   "id": "22-languages#mother-tongue-what-the-recipient-gets",
+   "kind": "section",
+   "text": "Mother tongue — what the recipient gets",
+   "chapter": "22-languages",
+   "url": "/settings/locale",
+   "html": "22-languages.html#mother-tongue-what-the-recipient-gets"
+  },
+  {
+   "id": "22-languages#when-you-are-not-signed-in",
+   "kind": "section",
+   "text": "When you are not signed in",
+   "chapter": "22-languages",
+   "url": "/settings/locale",
+   "html": "22-languages.html#when-you-are-not-signed-in"
+  },
+  {
+   "id": "22-languages#common-questions",
+   "kind": "section",
+   "text": "Common questions",
+   "chapter": "22-languages",
+   "url": "/settings/locale",
+   "html": "22-languages.html#common-questions"
+  },
+  {
+   "id": "23-unwanted",
+   "kind": "chapter",
+   "text": "When someone asks to stop — unwanted",
+   "chapter": "23-unwanted",
+   "url": "/phones/<phone>/calls",
+   "keywords": [
+    "unwanted",
+    "STOP",
+    "opt out",
+    "optout",
+    "unsubscribe",
+    "blocked number",
+    "asked not to receive",
+    "cannot send",
+    "sending blocked",
+    "first message",
+    "PING message",
+    "opt-in message",
+    "reference number",
+    "UNW",
+    "unblock"
+   ],
+   "html": "23-unwanted.html"
+  },
+  {
+   "id": "23-unwanted#what-it-is",
+   "kind": "section",
+   "text": "What it is",
+   "chapter": "23-unwanted",
+   "url": "/phones/<phone>/calls",
+   "html": "23-unwanted.html#what-it-is"
+  },
+  {
+   "id": "23-unwanted#the-first-message",
+   "kind": "section",
+   "text": "The first message",
+   "chapter": "23-unwanted",
+   "url": "/phones/<phone>/calls",
+   "html": "23-unwanted.html#the-first-message"
+  },
+  {
+   "id": "23-unwanted#stop-has-a-window-the-link-does-not",
+   "kind": "section",
+   "text": "STOP has a window — the link does not",
+   "chapter": "23-unwanted",
+   "url": "/phones/<phone>/calls",
+   "html": "23-unwanted.html#stop-has-a-window-the-link-does-not"
+  },
+  {
+   "id": "23-unwanted#the-unsubscribe-page",
+   "kind": "section",
+   "text": "The unsubscribe page",
+   "chapter": "23-unwanted",
+   "url": "/phones/<phone>/calls",
+   "html": "23-unwanted.html#the-unsubscribe-page"
+  },
+  {
+   "id": "23-unwanted#what-you-see",
+   "kind": "section",
+   "text": "What you see",
+   "chapter": "23-unwanted",
+   "url": "/phones/<phone>/calls",
+   "html": "23-unwanted.html#what-you-see"
+  },
+  {
+   "id": "23-unwanted#it-applies-everywhere-and-it-sticks",
+   "kind": "section",
+   "text": "It applies everywhere, and it sticks",
+   "chapter": "23-unwanted",
+   "url": "/phones/<phone>/calls",
+   "html": "23-unwanted.html#it-applies-everywhere-and-it-sticks"
+  },
+  {
+   "id": "23-unwanted#why-it-is-this-strict",
+   "kind": "section",
+   "text": "Why it is this strict",
+   "chapter": "23-unwanted",
+   "url": "/phones/<phone>/calls",
+   "html": "23-unwanted.html#why-it-is-this-strict"
+  },
+  {
+   "id": "23-unwanted#getting-it-undone",
+   "kind": "section",
+   "text": "Getting it undone",
+   "chapter": "23-unwanted",
+   "url": "/phones/<phone>/calls",
+   "html": "23-unwanted.html#getting-it-undone"
+  },
+  {
+   "id": "23-unwanted#common-questions",
+   "kind": "section",
+   "text": "Common questions",
+   "chapter": "23-unwanted",
+   "url": "/phones/<phone>/calls",
+   "html": "23-unwanted.html#common-questions"
+  },
+  {
+   "id": "24-mail",
+   "kind": "chapter",
+   "text": "Mail — every phone has an email address",
+   "chapter": "24-mail",
+   "url": "/phones/<phone>/mail",
+   "keywords": [
+    "mail",
+    "email",
+    "inbox",
+    "email address",
+    "phone address",
+    "grossmanbot.download",
+    "receive mail",
+    "mail code",
+    "verification code by email",
+    "OTP by email",
+    "code from email",
+    "sender",
+    "subject",
+    "no mail arrived",
+    "not sent to scenario"
+   ],
+   "html": "24-mail.html"
+  },
+  {
+   "id": "24-mail#the-address",
+   "kind": "section",
+   "text": "The address",
+   "chapter": "24-mail",
+   "url": "/phones/<phone>/mail",
+   "html": "24-mail.html#the-address"
+  },
+  {
+   "id": "24-mail#what-it-is-for",
+   "kind": "section",
+   "text": "What it is for",
+   "chapter": "24-mail",
+   "url": "/phones/<phone>/mail",
+   "html": "24-mail.html#what-it-is-for"
+  },
+  {
+   "id": "24-mail#the-mail-tab",
+   "kind": "section",
+   "text": "The Mail tab",
+   "chapter": "24-mail",
+   "url": "/phones/<phone>/mail",
+   "html": "24-mail.html#the-mail-tab"
+  },
+  {
+   "id": "24-mail#using-it-in-a-scenario",
+   "kind": "section",
+   "text": "Using it in a scenario",
+   "chapter": "24-mail",
+   "url": "/phones/<phone>/mail",
+   "html": "24-mail.html#using-it-in-a-scenario"
+  },
+  {
+   "id": "24-mail#mail-is-per-phone-and-it-does-not-outlive-a-rental",
+   "kind": "section",
+   "text": "Mail is per phone, and it does not outlive a rental",
+   "chapter": "24-mail",
+   "url": "/phones/<phone>/mail",
+   "html": "24-mail.html#mail-is-per-phone-and-it-does-not-outlive-a-rental"
+  },
+  {
+   "id": "24-mail#when-something-doesn-t-arrive",
+   "kind": "section",
+   "text": "When something doesn't arrive",
+   "chapter": "24-mail",
+   "url": "/phones/<phone>/mail",
+   "html": "24-mail.html#when-something-doesn-t-arrive"
+  },
+  {
+   "id": "25-plans",
+   "kind": "chapter",
+   "text": "Your plan, your limits and the bill",
+   "chapter": "25-plans",
+   "url": "/settings/plan",
+   "keywords": [
+    "plan",
+    "plans",
+    "pricing",
+    "price",
+    "upgrade",
+    "downgrade",
+    "change plan",
+    "quota",
+    "limit",
+    "limit reached",
+    "cannot add",
+    "how many phones",
+    "how many bots",
+    "billing",
+    "bill",
+    "balance",
+    "pay",
+    "payment",
+    "card",
+    "CardCom",
+    "invoice",
+    "free plan",
+    "cooldown",
+    "wait before adding"
+   ],
+   "html": "25-plans.html"
+  },
+  {
+   "id": "25-plans#what-a-plan-limits",
+   "kind": "section",
+   "text": "What a plan limits",
+   "chapter": "25-plans",
+   "url": "/settings/plan",
+   "html": "25-plans.html#what-a-plan-limits"
+  },
+  {
+   "id": "25-plans#the-plans",
+   "kind": "section",
+   "text": "The plans",
+   "chapter": "25-plans",
+   "url": "/settings/plan",
+   "html": "25-plans.html#the-plans"
+  },
+  {
+   "id": "25-plans#when-you-hit-a-limit",
+   "kind": "section",
+   "text": "When you hit a limit",
+   "chapter": "25-plans",
+   "url": "/settings/plan",
+   "html": "25-plans.html#when-you-hit-a-limit"
+  },
+  {
+   "id": "25-plans#changing-plan",
+   "kind": "section",
+   "text": "Changing plan",
+   "chapter": "25-plans",
+   "url": "/settings/plan",
+   "html": "25-plans.html#changing-plan"
+  },
+  {
+   "id": "25-plans#the-bill",
+   "kind": "section",
+   "text": "The bill",
+   "chapter": "25-plans",
+   "url": "/settings/plan",
+   "html": "25-plans.html#the-bill"
+  },
+  {
+   "id": "25-plans#renting-a-phone",
+   "kind": "section",
+   "text": "Renting a phone",
+   "chapter": "25-plans",
+   "url": "/settings/plan",
+   "html": "25-plans.html#renting-a-phone"
+  },
+  {
+   "id": "25-plans#common-questions",
+   "kind": "section",
+   "text": "Common questions",
+   "chapter": "25-plans",
+   "url": "/settings/plan",
+   "html": "25-plans.html#common-questions"
+  },
+  {
+   "id": "sign-in",
+   "kind": "action",
+   "text": "Show where to sign in",
+   "chapter": "02-signing-in",
+   "screen": "screen-login",
+   "target": "lg-email",
+   "type": "navigate-highlight",
+   "url": "/",
+   "element": "Email and password, or a provider below"
+  },
+  {
+   "id": "sign-in-submit",
+   "kind": "action",
+   "text": "Show the Sign in button",
+   "chapter": "02-signing-in",
+   "screen": "screen-login",
+   "target": "lg-submit",
+   "type": "navigate-highlight",
+   "url": "/",
+   "element": "Sign in"
+  },
+  {
+   "id": "sign-in-with-google",
+   "kind": "action",
+   "text": "Show sign-in with Google or GitHub",
+   "chapter": "02-signing-in",
+   "screen": "screen-login",
+   "target": "lg-google",
+   "type": "navigate-highlight",
+   "url": "/",
+   "element": "Google and GitHub sign-in — same account either way"
+  },
+  {
+   "id": "manage-phone",
+   "kind": "action",
+   "text": "Open phone management",
+   "chapter": "03-phones",
+   "screen": "screen-phone-card",
+   "target": "btn-manage",
+   "type": "navigate-highlight",
+   "url": "/phones",
+   "element": "Manage — opens the phone",
+   "api": {
+    "operationId": "phone_list"
+   }
+  },
+  {
+   "id": "disconnect-phone",
+   "kind": "action",
+   "text": "Show where to disconnect a phone",
+   "chapter": "03-phones",
+   "screen": "screen-phone-card",
+   "target": "btn-disconnect",
+   "type": "navigate-highlight",
+   "url": "/phones",
+   "element": "Disconnect — asks first",
+   "api": {
+    "operationId": "phone_logout"
+   }
+  },
+  {
+   "id": "check-phone-status",
+   "kind": "action",
+   "text": "Show the phone connection status",
+   "chapter": "03-phones",
+   "screen": "screen-phone-card",
+   "target": "status-badge",
+   "type": "navigate-highlight",
+   "url": "/phones",
+   "element": "The phone's status",
+   "api": {
+    "operationId": "phone_list"
+   }
+  },
+  {
+   "id": "check-phone-signal",
+   "kind": "action",
+   "text": "Show the reception indicator on a phone card",
+   "chapter": "03-phones",
+   "screen": "screen-phone-card",
+   "target": "signal-bars",
+   "type": "navigate-highlight",
+   "url": "/phones",
+   "element": "Reception: green active, grey busy, outline disconnected",
+   "api": {
+    "operationId": "phone_list"
+   }
+  },
+  {
+   "id": "check-rental-battery",
+   "kind": "action",
+   "text": "Show how much rental time is left on a card",
+   "chapter": "03-phones",
+   "screen": "screen-phone-card",
+   "target": "rent-battery-fill",
+   "type": "navigate-highlight",
+   "url": "/phones",
+   "element": "Rental battery — drains as the rental runs",
+   "api": {
+    "operationId": "phone_list"
+   }
+  },
+  {
+   "id": "open-phone-tabs",
+   "kind": "action",
+   "text": "Show the tabs inside a phone",
+   "chapter": "03-phones",
+   "screen": "screen-phone-detail",
+   "target": "pd-tab-0",
+   "type": "highlight",
+   "url": "/phones/<phone>/calls",
+   "element": "Calls — the WhatsApp conversations"
+  },
+  {
+   "id": "add-contact",
+   "kind": "action",
+   "text": "Show where to add a bot (agent)",
+   "chapter": "04-contacts",
+   "screen": "screen-contacts",
+   "target": "ct-add",
+   "type": "highlight",
+   "url": "/phones/<phone>/contacts",
+   "element": "Add Bot (Agent) — starts the PING handshake",
+   "api": {
+    "operationId": "contact_create"
+   }
+  },
+  {
+   "id": "check-contact-status",
+   "kind": "action",
+   "text": "Show a bot (agent)'s state",
+   "chapter": "04-contacts",
+   "screen": "screen-contacts",
+   "target": "ct-0-status",
+   "type": "highlight",
+   "url": "/phones/<phone>/contacts",
+   "element": "The bot (agent) state — active, new, draft, inactive",
+   "api": {
+    "operationId": "contact_list"
+   }
+  },
+  {
+   "id": "edit-contact",
+   "kind": "action",
+   "text": "Show where to edit a bot (agent)",
+   "chapter": "04-contacts",
+   "screen": "screen-contacts",
+   "target": "ct-0-edit",
+   "type": "highlight",
+   "url": "/phones/<phone>/contacts",
+   "element": "Edit — name, email, language",
+   "api": {
+    "operationId": "contact_update"
+   }
+  },
+  {
+   "id": "find-contact",
+   "kind": "action",
+   "text": "Show the bot (agent) search",
+   "chapter": "04-contacts",
+   "screen": "screen-contacts",
+   "target": "ct-search",
+   "type": "highlight",
+   "url": "/phones/<phone>/contacts",
+   "element": "Search by name or number",
+   "api": {
+    "operationId": "contact_list"
+   }
+  },
+  {
+   "id": "new-scenario",
+   "kind": "action",
+   "text": "Show where to create a scenario",
+   "chapter": "05-scenarios",
+   "screen": "screen-scenarios",
+   "target": "sc-new",
+   "type": "highlight",
+   "url": "/phones/scenarios",
+   "element": "New scenario — on “All phones” you pick the phone first",
+   "api": {
+    "operationId": "scenario_create"
+   }
+  },
+  {
+   "id": "open-designer",
+   "kind": "action",
+   "text": "Open a scenario in the designer",
+   "chapter": "05-scenarios",
+   "screen": "screen-scenarios",
+   "target": "sc-0-design",
+   "type": "highlight",
+   "url": "/phones/scenarios",
+   "element": "Design — opens the canvas",
+   "api": {
+    "operationId": "scenario_retrieve_mine"
+   }
+  },
+  {
+   "id": "check-scenario-status",
+   "kind": "action",
+   "text": "Show whether a scenario is draft or active",
+   "chapter": "05-scenarios",
+   "screen": "screen-scenarios",
+   "target": "sc-0-status",
+   "type": "highlight",
+   "url": "/phones/scenarios",
+   "element": "draft or active — only an active one runs",
+   "api": {
+    "operationId": "scenario_list_mine"
+   }
+  },
+  {
+   "id": "save-or-publish",
+   "kind": "action",
+   "text": "Show Save, Publish, Import and Export",
+   "chapter": "05-scenarios",
+   "screen": "screen-designer",
+   "target": "designer-ribbon",
+   "type": "highlight",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "element": "Save, Publish, Import, Export, Settings, Help",
+   "api": {
+    "operationId": "scenario_publish"
+   }
+  },
+  {
+   "id": "why-publish-blocked",
+   "kind": "action",
+   "text": "Show what is blocking publishing",
+   "chapter": "05-scenarios",
+   "screen": "screen-designer",
+   "target": "errors-panel",
+   "type": "highlight",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "element": "What would block publishing",
+   "api": {
+    "operationId": "scenario_publish"
+   }
+  },
+  {
+   "id": "find-expect-steps",
+   "kind": "action",
+   "text": "Show the EXPECT step types",
+   "chapter": "06-components",
+   "screen": "screen-designer",
+   "target": "panel-expect",
+   "type": "highlight",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "element": "EXPECT step types — wait for a reply"
+  },
+  {
+   "id": "find-send-steps",
+   "kind": "action",
+   "text": "Show the SEND step types",
+   "chapter": "06-components",
+   "screen": "screen-designer",
+   "target": "panel-send",
+   "type": "highlight",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "element": "SEND step types — send something"
+  },
+  {
+   "id": "read-scenario-canvas",
+   "kind": "action",
+   "text": "Show the conversation canvas",
+   "chapter": "06-components",
+   "screen": "screen-designer",
+   "target": "panel-canvas",
+   "type": "highlight",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "element": "The conversation, top to bottom"
+  },
+  {
+   "id": "run-playback",
+   "kind": "action",
+   "text": "Show where to start playback",
+   "chapter": "07-playback",
+   "screen": "screen-playback",
+   "target": "pb-play",
+   "type": "highlight",
+   "url": "/phones/scenarios/<phone>/<scenario>/playback",
+   "element": "Play, or walk it one step at a time"
+  },
+  {
+   "id": "trace-step",
+   "kind": "action",
+   "text": "Show which step produced a message",
+   "chapter": "07-playback",
+   "screen": "screen-playback",
+   "target": "pb-msg-0-step",
+   "type": "highlight",
+   "url": "/phones/scenarios/<phone>/<scenario>/playback",
+   "element": "Which step produced this message"
+  },
+  {
+   "id": "new-template",
+   "kind": "action",
+   "text": "Show where to create a template",
+   "chapter": "08-templates",
+   "screen": "screen-templates",
+   "target": "tpl-new",
+   "type": "navigate-highlight",
+   "url": "/phones/templates/<phone>",
+   "element": "New template — saves as a draft, nothing is sent yet",
+   "api": {
+    "operationId": "template_create"
+   }
+  },
+  {
+   "id": "check-template-status",
+   "kind": "action",
+   "text": "Show a template's approval status",
+   "chapter": "08-templates",
+   "screen": "screen-templates",
+   "target": "tpl-0-status",
+   "type": "navigate-highlight",
+   "url": "/phones/templates/<phone>",
+   "element": "approved is the provider's answer, not yours",
+   "api": {
+    "operationId": "template_list"
+   }
+  },
+  {
+   "id": "publish-template",
+   "kind": "action",
+   "text": "Show whether a template is published",
+   "chapter": "08-templates",
+   "screen": "screen-templates",
+   "target": "tpl-0-published",
+   "type": "navigate-highlight",
+   "url": "/phones/templates/<phone>",
+   "element": "Published — only a published template can be used in a scenario",
+   "api": {
+    "operationId": "template_publish"
+   }
+  },
+  {
+   "id": "filter-templates",
+   "kind": "action",
+   "text": "Filter templates by status",
+   "chapter": "08-templates",
+   "screen": "screen-templates",
+   "target": "tpl-filter-2",
+   "type": "navigate-highlight",
+   "url": "/phones/templates/<phone>",
+   "element": "Filter by status — the counts come from the server",
+   "api": {
+    "operationId": "template_list"
+   }
+  },
+  {
+   "id": "new-schedule",
+   "kind": "action",
+   "text": "Show where to create a schedule",
+   "chapter": "09-schedules",
+   "screen": "screen-schedules",
+   "target": "sh-new",
+   "type": "navigate-highlight",
+   "url": "/scheduling",
+   "element": "New schedule — scenario, phone, when",
+   "api": {
+    "operationId": "schedule_create"
+   }
+  },
+  {
+   "id": "run-schedule-now",
+   "kind": "action",
+   "text": "Show where to run a schedule immediately",
+   "chapter": "09-schedules",
+   "screen": "screen-schedules",
+   "target": "sh-0-run",
+   "type": "navigate-highlight",
+   "url": "/scheduling",
+   "element": "Run it now, without waiting",
+   "api": {
+    "operationId": "schedule_run"
+   }
+  },
+  {
+   "id": "check-next-run",
+   "kind": "action",
+   "text": "Show when a schedule fires next",
+   "chapter": "09-schedules",
+   "screen": "screen-schedules",
+   "target": "sh-0-next",
+   "type": "navigate-highlight",
+   "url": "/scheduling",
+   "element": "When it fires next — the clearest sign it is really set up",
+   "api": {
+    "operationId": "schedule_list_paged"
+   }
+  },
+  {
+   "id": "filter-schedules",
+   "kind": "action",
+   "text": "Filter schedules to one phone",
+   "chapter": "09-schedules",
+   "screen": "screen-schedules",
+   "target": "sh-phone-filter",
+   "type": "navigate-highlight",
+   "url": "/scheduling",
+   "element": "Filter to one phone",
+   "api": {
+    "operationId": "schedule_list_paged"
+   }
+  },
+  {
+   "id": "check-call-outcome",
+   "kind": "action",
+   "text": "Show how a call ended",
+   "chapter": "11-reading-a-call",
+   "screen": "screen-call-history",
+   "target": "ch-outcome",
+   "type": "highlight",
+   "url": "/phones/<phone>/contacts/<contact>/calls/<call>",
+   "element": "How the call ended",
+   "api": {
+    "operationId": "contact_call_flow_retrieve"
+   }
+  },
+  {
+   "id": "find-unmatched-replies",
+   "kind": "action",
+   "text": "Show replies that matched no branch",
+   "chapter": "11-reading-a-call",
+   "screen": "screen-call-history",
+   "target": "ch-stat-2-value",
+   "type": "highlight",
+   "url": "/phones/<phone>/contacts/<contact>/calls/<call>",
+   "element": "Replies that matched no branch — the number to watch",
+   "api": {
+    "operationId": "contact_call_flow_retrieve"
+   }
+  },
+  {
+   "id": "find-last-step",
+   "kind": "action",
+   "text": "Show the last step a call reached",
+   "chapter": "11-reading-a-call",
+   "screen": "screen-call-history",
+   "target": "ch-stat-3-value",
+   "type": "highlight",
+   "url": "/phones/<phone>/contacts/<contact>/calls/<call>",
+   "element": "The last step reached — where it stopped",
+   "api": {
+    "operationId": "contact_call_flow_retrieve"
+   }
+  },
+  {
+   "id": "inspect-failed-reply",
+   "kind": "action",
+   "text": "Show the reply that did not match",
+   "chapter": "11-reading-a-call",
+   "screen": "screen-call-history",
+   "target": "ch-ev-2-flag",
+   "type": "highlight",
+   "url": "/phones/<phone>/contacts/<contact>/calls/<call>",
+   "element": "The reply that did not match, and what was expected",
+   "api": {
+    "operationId": "contact_call_flow_retrieve"
+   }
+  },
+  {
+   "id": "connect-unsynced-contact",
+   "kind": "action",
+   "text": "Show where to connect an unidentified chat",
+   "chapter": "12-chat-view",
+   "screen": "screen-calls-list",
+   "target": "cl-unsynced-0-connect",
+   "type": "highlight",
+   "url": "/phones/<phone>/calls",
+   "element": "Connect — links a bot (agent), or brings an inactive one back",
+   "api": {
+    "operationId": "contact_connect"
+   }
+  },
+  {
+   "id": "check-24h-window",
+   "kind": "action",
+   "text": "Show whether the 24-hour window is open",
+   "chapter": "12-chat-view",
+   "screen": "screen-chat-view",
+   "target": "chat-window-banner",
+   "type": "highlight",
+   "url": "/phones/<phone>/calls/<contact>",
+   "element": "Whether the 24-hour window is open",
+   "api": {
+    "operationId": "contact_conversation_retrieve"
+   }
+  },
+  {
+   "id": "send-template-message",
+   "kind": "action",
+   "text": "Show where to send a template",
+   "chapter": "12-chat-view",
+   "screen": "screen-chat-view",
+   "target": "chat-template-btn",
+   "type": "highlight",
+   "url": "/phones/<phone>/calls/<contact>",
+   "element": "Send a template — works when the window is closed"
+  },
+  {
+   "id": "send-free-text",
+   "kind": "action",
+   "text": "Show where to send free text",
+   "chapter": "12-chat-view",
+   "screen": "screen-chat-view",
+   "target": "chat-send-btn",
+   "type": "highlight",
+   "url": "/phones/<phone>/calls/<contact>",
+   "element": "Send free text — needs the window open",
+   "api": {
+    "operationId": "phone_send_text"
+   }
+  },
+  {
+   "id": "new-execution",
+   "kind": "action",
+   "text": "Show where to create an execution",
+   "chapter": "13-executions",
+   "screen": "screen-executions",
+   "target": "ex-new",
+   "type": "navigate-highlight",
+   "url": "/executions",
+   "element": "New Execution — the four-step wizard",
+   "api": {
+    "operationId": "execution_create"
+   }
+  },
+  {
+   "id": "check-execution-status",
+   "kind": "action",
+   "text": "Show an execution's status",
+   "chapter": "13-executions",
+   "screen": "screen-executions",
+   "target": "ex-0-status",
+   "type": "navigate-highlight",
+   "url": "/executions",
+   "element": "pending n = the Scheduler has not picked the jobs up yet",
+   "api": {
+    "operationId": "execution_list"
+   }
+  },
+  {
+   "id": "run-execution",
+   "kind": "action",
+   "text": "Show where to run an execution",
+   "chapter": "13-executions",
+   "screen": "screen-executions",
+   "target": "ex-0-run",
+   "type": "navigate-highlight",
+   "url": "/executions",
+   "element": "Run — disabled while anything is pending",
+   "api": {
+    "operationId": "execution_run"
+   }
+  },
+  {
+   "id": "open-two-step-verification",
+   "kind": "action",
+   "text": "Open two-step verification",
+   "chapter": "14-settings",
+   "screen": "screen-settings",
+   "target": "settings-tab-two-step",
+   "type": "navigate-highlight",
+   "url": "/settings",
+   "element": "Two-step verification",
+   "api": {
+    "operationId": "two_factor_status_retrieve"
+   }
+  },
+  {
+   "id": "open-trusted-domains",
+   "kind": "action",
+   "text": "Open trusted domains and email notifications",
+   "chapter": "14-settings",
+   "screen": "screen-settings",
+   "target": "settings-tab-advanced",
+   "type": "navigate-highlight",
+   "url": "/settings",
+   "element": "Trusted domains and email notifications",
+   "api": {
+    "operationId": "auth_settings_retrieve"
+   }
+  },
+  {
+   "id": "edit-personal-details",
+   "kind": "action",
+   "text": "Open personal details",
+   "chapter": "14-settings",
+   "screen": "screen-settings",
+   "target": "settings-tab-personal",
+   "type": "navigate-highlight",
+   "url": "/settings",
+   "element": "Personal details",
+   "api": {
+    "operationId": "auth_settings_retrieve"
+   }
+  },
+  {
+   "id": "change-avatar",
+   "kind": "action",
+   "text": "Show where to upload a picture",
+   "chapter": "14-settings",
+   "screen": "screen-settings",
+   "target": "settings-avatar",
+   "type": "navigate-highlight",
+   "url": "/settings",
+   "element": "Click to upload a picture",
+   "api": {
+    "operationId": "auth_avatar_upload"
+   }
+  },
+  {
+   "id": "save-settings",
+   "kind": "action",
+   "text": "Show the Save button",
+   "chapter": "14-settings",
+   "screen": "screen-settings",
+   "target": "settings-save",
+   "type": "navigate-highlight",
+   "url": "/settings",
+   "element": "One Save for all three tabs",
+   "api": {
+    "operationId": "auth_settings_update"
+   }
+  },
+  {
+   "id": "diagnose-phone-offline",
+   "kind": "action",
+   "text": "Show the phone's status on its card",
+   "chapter": "16-troubleshooting",
+   "screen": "screen-phone-card",
+   "target": "status-badge",
+   "type": "navigate-highlight",
+   "url": "/phones",
+   "element": "The phone's status",
+   "api": {
+    "operationId": "phone_list"
+   }
+  },
+  {
+   "id": "diagnose-contact-handshake",
+   "kind": "action",
+   "text": "Show the bot (agent)'s state",
+   "chapter": "16-troubleshooting",
+   "screen": "screen-contacts",
+   "target": "ct-0-status",
+   "type": "highlight",
+   "url": "/phones/<phone>/contacts",
+   "element": "The bot (agent) state — active, new, draft, inactive",
+   "api": {
+    "operationId": "contact_list"
+   }
+  },
+  {
+   "id": "diagnose-blocked-publish",
+   "kind": "action",
+   "text": "Show what is blocking publishing",
+   "chapter": "16-troubleshooting",
+   "screen": "screen-designer",
+   "target": "errors-panel",
+   "type": "highlight",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "element": "What would block publishing",
+   "api": {
+    "operationId": "scenario_publish"
+   }
+  },
+  {
+   "id": "diagnose-schedule-never-fires",
+   "kind": "action",
+   "text": "Show when a schedule fires next",
+   "chapter": "16-troubleshooting",
+   "screen": "screen-schedules",
+   "target": "sh-0-next",
+   "type": "navigate-highlight",
+   "url": "/scheduling",
+   "element": "When it fires next — the clearest sign it is really set up",
+   "api": {
+    "operationId": "schedule_list_paged"
+   }
+  },
+  {
+   "id": "diagnose-two-step-required",
+   "kind": "action",
+   "text": "Open two-step verification",
+   "chapter": "16-troubleshooting",
+   "screen": "screen-settings",
+   "target": "settings-tab-two-step",
+   "type": "navigate-highlight",
+   "url": "/settings",
+   "element": "Two-step verification",
+   "api": {
+    "operationId": "two_factor_status_retrieve"
+   }
+  },
+  {
+   "id": "send-api-request",
+   "kind": "action",
+   "text": "Show where to send a request",
+   "chapter": "18-api-explorer",
+   "screen": "screen-api",
+   "target": "api-send",
+   "type": "navigate-highlight",
+   "url": "/api",
+   "element": "Send — this is a real request against your own data"
+  },
+  {
+   "id": "find-api-token",
+   "kind": "action",
+   "text": "Show the session token",
+   "chapter": "18-api-explorer",
+   "screen": "screen-api",
+   "target": "api-token",
+   "type": "navigate-highlight",
+   "url": "/api",
+   "element": "Your session token — the console signs requests as you"
+  },
+  {
+   "id": "read-api-response",
+   "kind": "action",
+   "text": "Show the response panel",
+   "chapter": "18-api-explorer",
+   "screen": "screen-api",
+   "target": "api-response",
+   "type": "navigate-highlight",
+   "url": "/api",
+   "element": "The real response"
+  },
+  {
+   "id": "try-endpoint-live",
+   "kind": "action",
+   "text": "Open the API console to try an endpoint",
+   "chapter": "19-api-reference",
+   "screen": "screen-api",
+   "target": "api-send",
+   "type": "navigate-highlight",
+   "url": "/api",
+   "element": "Send — this is a real request against your own data"
+  },
+  {
+   "id": "rent-phone",
+   "kind": "action",
+   "text": "Show where to rent a phone",
+   "chapter": "20-rented-phones",
+   "screen": "screen-rent-list",
+   "target": "rent-row-1-btn",
+   "type": "navigate-highlight",
+   "url": "/rent",
+   "element": "Rent on an available row, End on yours",
+   "api": {
+    "operationId": "rent_start"
+   }
+  },
+  {
+   "id": "end-rental",
+   "kind": "action",
+   "text": "Show where to end your rental",
+   "chapter": "20-rented-phones",
+   "screen": "screen-rent-list",
+   "target": "rent-row-1-btn",
+   "type": "navigate-highlight",
+   "url": "/rent",
+   "element": "Rent on an available row, End on yours",
+   "api": {
+    "operationId": "rent_end"
+   }
+  },
+  {
+   "id": "check-rental-time-left",
+   "kind": "action",
+   "text": "Show how long is left on a rental",
+   "chapter": "20-rented-phones",
+   "screen": "screen-rent-list",
+   "target": "rent-row-1-left",
+   "type": "navigate-highlight",
+   "url": "/rent",
+   "element": "Your rental's countdown",
+   "api": {
+    "operationId": "rent_phone_list"
+   }
+  },
+  {
+   "id": "check-handset-online",
+   "kind": "action",
+   "text": "Show whether the handset is online",
+   "chapter": "20-rented-phones",
+   "screen": "screen-rent-list",
+   "target": "rent-row-1-dot",
+   "type": "navigate-highlight",
+   "url": "/rent",
+   "element": "Green = handset online, red = unplugged",
+   "api": {
+    "operationId": "rent_phone_list"
+   }
+  },
+  {
+   "id": "check-whatsapp-installed",
+   "kind": "action",
+   "text": "Show whether WhatsApp is on the handset",
+   "chapter": "20-rented-phones",
+   "screen": "screen-rent-list",
+   "target": "rent-row-1-whatsapp",
+   "type": "navigate-highlight",
+   "url": "/rent",
+   "element": "WhatsApp, Business, or not installed",
+   "api": {
+    "operationId": "rent_phone_list"
+   }
+  },
+  {
+   "id": "read-sms",
+   "kind": "action",
+   "text": "Show where to open an SMS conversation",
+   "chapter": "21-sms",
+   "screen": "screen-sms",
+   "target": "sms-0-sender",
+   "type": "highlight",
+   "url": "/phones/<phone>/sms",
+   "element": "One row per sender — tap to open the conversation",
+   "api": {
+    "operationId": "rent_sms_thread_retrieve"
+   }
+  },
+  {
+   "id": "search-sms",
+   "kind": "action",
+   "text": "Search the SMS list",
+   "chapter": "21-sms",
+   "screen": "screen-sms",
+   "target": "sms-search",
+   "type": "highlight",
+   "url": "/phones/<phone>/sms",
+   "element": "Search covers the sender and the text",
+   "api": {
+    "operationId": "rent_sms_thread_list"
+   }
+  },
+  {
+   "id": "find-unknown-sender-sms",
+   "kind": "action",
+   "text": "Show where messages with no sender land",
+   "chapter": "21-sms",
+   "screen": "screen-sms",
+   "target": "sms-2-sender",
+   "type": "highlight",
+   "url": "/phones/<phone>/sms",
+   "element": "Messages with no readable sender land here",
+   "api": {
+    "operationId": "rent_sms_thread_list"
+   }
+  },
+  {
+   "id": "change-language",
+   "kind": "action",
+   "text": "Show where to change the interface language",
+   "chapter": "22-languages",
+   "screen": "screen-lang-menu",
+   "target": "lang-btn",
+   "type": "highlight",
+   "url": "/",
+   "element": "The flag in the top bar — the language you are reading now",
+   "api": {
+    "operationId": "i18n_prefs_update"
+   }
+  },
+  {
+   "id": "manage-my-languages",
+   "kind": "action",
+   "text": "Open the language and country settings",
+   "chapter": "22-languages",
+   "screen": "screen-settings-locale",
+   "target": "loc-tabs-1",
+   "type": "navigate-highlight",
+   "url": "/settings/locale",
+   "element": "The 🌍 tab",
+   "api": {
+    "operationId": "i18n_meta_retrieve"
+   }
+  },
+  {
+   "id": "add-a-language",
+   "kind": "action",
+   "text": "Show where to add a language to the menu",
+   "chapter": "22-languages",
+   "screen": "screen-settings-locale",
+   "target": "loc-lang-2",
+   "type": "navigate-highlight",
+   "url": "/settings/locale",
+   "element": "Click a language to add it — or again to remove it",
+   "api": {
+    "operationId": "i18n_prefs_update"
+   }
+  },
+  {
+   "id": "pick-countries",
+   "kind": "action",
+   "text": "Show where to choose which countries appear in phone fields",
+   "chapter": "22-languages",
+   "screen": "screen-settings-locale",
+   "target": "loc-country-table",
+   "type": "navigate-highlight",
+   "url": "/settings/locale",
+   "element": "The countries offered in every phone field",
+   "api": {
+    "operationId": "i18n_prefs_update"
+   }
+  },
+  {
+   "id": "set-default-country",
+   "kind": "action",
+   "text": "Show where to set the default country for phone numbers",
+   "chapter": "22-languages",
+   "screen": "screen-settings-locale",
+   "target": "loc-default-1",
+   "type": "navigate-highlight",
+   "url": "/settings/locale",
+   "element": "The country pre-selected in an empty phone field",
+   "api": {
+    "operationId": "i18n_prefs_update"
+   }
+  },
+  {
+   "id": "spot-unwanted-bot",
+   "kind": "action",
+   "text": "Show how a bot (agent) that opted out is marked",
+   "chapter": "23-unwanted",
+   "screen": "screen-calls-list",
+   "target": "cl-unwanted-0-badge",
+   "type": "highlight",
+   "url": "/phones/<phone>/calls",
+   "element": "Unwanted — this number asked to stop. No Connect, no sending, ever",
+   "api": {
+    "operationId": "contact_list"
+   }
+  },
+  {
+   "id": "read-unwanted-banner",
+   "kind": "action",
+   "text": "Show the banner explaining why sending is blocked",
+   "chapter": "23-unwanted",
+   "screen": "screen-unwanted",
+   "target": "unw-body",
+   "type": "highlight",
+   "url": "/unwanted/<token>",
+   "element": "One block per language — English plus the number's mother tongue"
+  },
+  {
+   "id": "open-mail-tab",
+   "kind": "action",
+   "text": "Open the mail a phone has received",
+   "chapter": "24-mail",
+   "screen": "screen-mail",
+   "target": "mail-title",
+   "type": "highlight",
+   "url": "/phones/<phone>/mail",
+   "element": "How many senders have written to this phone",
+   "api": {
+    "operationId": "phone_mail_thread_list"
+   }
+  },
+  {
+   "id": "find-mail-address",
+   "kind": "action",
+   "text": "Show where to find the phone's email address",
+   "chapter": "24-mail",
+   "screen": "screen-phone-card",
+   "target": "btn-manage",
+   "type": "navigate-highlight",
+   "url": "/phones",
+   "element": "Manage — opens the phone",
+   "api": {
+    "operationId": "phone_mail_address_retrieve"
+   }
+  },
+  {
+   "id": "search-mail",
+   "kind": "action",
+   "text": "Search the mail by sender, subject or text",
+   "chapter": "24-mail",
+   "screen": "screen-mail",
+   "target": "mail-search",
+   "type": "highlight",
+   "url": "/phones/<phone>/mail",
+   "element": "Search covers the sender, the subject and the body",
+   "api": {
+    "operationId": "phone_mail_thread_list"
+   }
+  },
+  {
+   "id": "check-mail-forwarded",
+   "kind": "action",
+   "text": "Show whether a mail reached the scenario",
+   "chapter": "24-mail",
+   "screen": "screen-mail",
+   "target": "mail-0-status",
+   "type": "highlight",
+   "url": "/phones/<phone>/mail",
+   "element": "Whether a scenario actually received it",
+   "api": {
+    "operationId": "phone_mail_thread_retrieve"
+   }
+  },
+  {
+   "id": "see-my-plan",
+   "kind": "action",
+   "text": "Show the current plan and what is used",
+   "chapter": "25-plans",
+   "screen": "screen-plan",
+   "target": "plan-usage",
+   "type": "navigate-highlight",
+   "url": "/settings/plan",
+   "element": "What you use against what the plan allows",
+   "api": {
+    "operationId": "plan_me_retrieve"
+   }
+  },
+  {
+   "id": "change-plan",
+   "kind": "action",
+   "text": "Show where to change plan",
+   "chapter": "25-plans",
+   "screen": "screen-plan",
+   "target": "plan-change",
+   "type": "navigate-highlight",
+   "url": "/settings/plan",
+   "element": "Change plan — nothing is deleted when you go down",
+   "api": {
+    "operationId": "plan_change"
+   }
+  },
+  {
+   "id": "open-billing",
+   "kind": "action",
+   "text": "Show what is owed, on the billing tab",
+   "chapter": "25-plans",
+   "screen": "screen-plan",
+   "target": "plan-balance",
+   "type": "navigate-highlight",
+   "url": "/settings/plan",
+   "element": "What the 💳 Billing tab owes — charges minus payments",
+   "api": {
+    "operationId": "billing_summary_retrieve"
+   }
+  },
+  {
+   "id": "pay-balance",
+   "kind": "action",
+   "text": "Show where to pay the balance",
+   "chapter": "25-plans",
+   "screen": "screen-plan",
+   "target": "plan-pay",
+   "type": "navigate-highlight",
+   "url": "/settings/plan",
+   "element": "Pay the whole balance, when you choose to",
+   "api": {
+    "operationId": "billing_checkout_create"
+   }
+  }
+ ]
+}

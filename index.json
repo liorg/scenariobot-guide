@@ -4,6 +4,7 @@
  "language": "en",
  "language_note": "This guide is written in English only. The product interface is not — it is translated into every enabled language and each user picks their own, so a reader may be looking at a screen in Hebrew, Arabic, Russian, German or Polish while reading this. Answer in the reader's language; quote UI labels as they appear here and expect the reader to see the translated wording. Chapter 22-languages covers how the interface language is chosen, and why the platform's own messages to a number follow that number's dial code rather than the reader's language.",
  "note": "One entry per chapter. Element-level ids are in img/index.json.",
+ "api_note": "An action with an \"api\" block names the backend operation behind it, by operationId — look the id up in the OpenAPI schema at /openapi.json for its method, path, parameters and responses. Actions without one are screen-only: a thing to point at, with no call of its own. operations.json lists every operation id, and is what this build validates against.",
  "action_types": {
   "highlight": "The screen's URL contains ids that cannot be typed — the user has to already be on it. Point at the element.",
   "navigate-highlight": "Open the screen's url, then point at the element."
@@ -1215,7 +1216,10 @@
    "target": "btn-manage",
    "type": "navigate-highlight",
    "url": "/phones",
-   "element": "Manage — opens the phone"
+   "element": "Manage — opens the phone",
+   "api": {
+    "operationId": "phone_list"
+   }
   },
   "disconnect-phone": {
    "description": "Show where to disconnect a phone",
@@ -1224,7 +1228,10 @@
    "target": "btn-disconnect",
    "type": "navigate-highlight",
    "url": "/phones",
-   "element": "Disconnect — asks first"
+   "element": "Disconnect — asks first",
+   "api": {
+    "operationId": "phone_logout"
+   }
   },
   "check-phone-status": {
    "description": "Show the phone connection status",
@@ -1233,7 +1240,10 @@
    "target": "status-badge",
    "type": "navigate-highlight",
    "url": "/phones",
-   "element": "The phone's status"
+   "element": "The phone's status",
+   "api": {
+    "operationId": "phone_list"
+   }
   },
   "check-phone-signal": {
    "description": "Show the reception indicator on a phone card",
@@ -1242,7 +1252,10 @@
    "target": "signal-bars",
    "type": "navigate-highlight",
    "url": "/phones",
-   "element": "Reception: green active, grey busy, outline disconnected"
+   "element": "Reception: green active, grey busy, outline disconnected",
+   "api": {
+    "operationId": "phone_list"
+   }
   },
   "check-rental-battery": {
    "description": "Show how much rental time is left on a card",
@@ -1251,7 +1264,10 @@
    "target": "rent-battery-fill",
    "type": "navigate-highlight",
    "url": "/phones",
-   "element": "Rental battery — drains as the rental runs"
+   "element": "Rental battery — drains as the rental runs",
+   "api": {
+    "operationId": "phone_list"
+   }
   },
   "open-phone-tabs": {
    "description": "Show the tabs inside a phone",
@@ -1269,7 +1285,10 @@
    "target": "ct-add",
    "type": "highlight",
    "url": "/phones/<phone>/contacts",
-   "element": "Add Bot (Agent) — starts the PING handshake"
+   "element": "Add Bot (Agent) — starts the PING handshake",
+   "api": {
+    "operationId": "contact_create"
+   }
   },
   "check-contact-status": {
    "description": "Show a bot (agent)'s state",
@@ -1278,7 +1297,10 @@
    "target": "ct-0-status",
    "type": "highlight",
    "url": "/phones/<phone>/contacts",
-   "element": "The bot (agent) state — active, new, draft, inactive"
+   "element": "The bot (agent) state — active, new, draft, inactive",
+   "api": {
+    "operationId": "contact_list"
+   }
   },
   "edit-contact": {
    "description": "Show where to edit a bot (agent)",
@@ -1287,7 +1309,10 @@
    "target": "ct-0-edit",
    "type": "highlight",
    "url": "/phones/<phone>/contacts",
-   "element": "Edit — name, email, language"
+   "element": "Edit — name, email, language",
+   "api": {
+    "operationId": "contact_update"
+   }
   },
   "find-contact": {
    "description": "Show the bot (agent) search",
@@ -1296,7 +1321,10 @@
    "target": "ct-search",
    "type": "highlight",
    "url": "/phones/<phone>/contacts",
-   "element": "Search by name or number"
+   "element": "Search by name or number",
+   "api": {
+    "operationId": "contact_list"
+   }
   },
   "new-scenario": {
    "description": "Show where to create a scenario",
@@ -1305,7 +1333,10 @@
    "target": "sc-new",
    "type": "highlight",
    "url": "/phones/scenarios",
-   "element": "New scenario — on “All phones” you pick the phone first"
+   "element": "New scenario — on “All phones” you pick the phone first",
+   "api": {
+    "operationId": "scenario_create"
+   }
   },
   "open-designer": {
    "description": "Open a scenario in the designer",
@@ -1314,7 +1345,10 @@
    "target": "sc-0-design",
    "type": "highlight",
    "url": "/phones/scenarios",
-   "element": "Design — opens the canvas"
+   "element": "Design — opens the canvas",
+   "api": {
+    "operationId": "scenario_retrieve_mine"
+   }
   },
   "check-scenario-status": {
    "description": "Show whether a scenario is draft or active",
@@ -1323,7 +1357,10 @@
    "target": "sc-0-status",
    "type": "highlight",
    "url": "/phones/scenarios",
-   "element": "draft or active — only an active one runs"
+   "element": "draft or active — only an active one runs",
+   "api": {
+    "operationId": "scenario_list_mine"
+   }
   },
   "save-or-publish": {
    "description": "Show Save, Publish, Import and Export",
@@ -1332,7 +1369,10 @@
    "target": "designer-ribbon",
    "type": "highlight",
    "url": "/phones/scenarios/<phone>/<scenario>/design",
-   "element": "Save, Publish, Import, Export, Settings, Help"
+   "element": "Save, Publish, Import, Export, Settings, Help",
+   "api": {
+    "operationId": "scenario_publish"
+   }
   },
   "why-publish-blocked": {
    "description": "Show what is blocking publishing",
@@ -1341,7 +1381,10 @@
    "target": "errors-panel",
    "type": "highlight",
    "url": "/phones/scenarios/<phone>/<scenario>/design",
-   "element": "What would block publishing"
+   "element": "What would block publishing",
+   "api": {
+    "operationId": "scenario_publish"
+   }
   },
   "find-expect-steps": {
    "description": "Show the EXPECT step types",
@@ -1395,7 +1438,10 @@
    "target": "tpl-new",
    "type": "navigate-highlight",
    "url": "/phones/templates/<phone>",
-   "element": "New template — saves as a draft, nothing is sent yet"
+   "element": "New template — saves as a draft, nothing is sent yet",
+   "api": {
+    "operationId": "template_create"
+   }
   },
   "check-template-status": {
    "description": "Show a template's approval status",
@@ -1404,7 +1450,10 @@
    "target": "tpl-0-status",
    "type": "navigate-highlight",
    "url": "/phones/templates/<phone>",
-   "element": "approved is the provider's answer, not yours"
+   "element": "approved is the provider's answer, not yours",
+   "api": {
+    "operationId": "template_list"
+   }
   },
   "publish-template": {
    "description": "Show whether a template is published",
@@ -1413,7 +1462,10 @@
    "target": "tpl-0-published",
    "type": "navigate-highlight",
    "url": "/phones/templates/<phone>",
-   "element": "Published — only a published template can be used in a scenario"
+   "element": "Published — only a published template can be used in a scenario",
+   "api": {
+    "operationId": "template_publish"
+   }
   },
   "filter-templates": {
    "description": "Filter templates by status",
@@ -1422,7 +1474,10 @@
    "target": "tpl-filter-2",
    "type": "navigate-highlight",
    "url": "/phones/templates/<phone>",
-   "element": "Filter by status — the counts come from the server"
+   "element": "Filter by status — the counts come from the server",
+   "api": {
+    "operationId": "template_list"
+   }
   },
   "new-schedule": {
    "description": "Show where to create a schedule",
@@ -1431,7 +1486,10 @@
    "target": "sh-new",
    "type": "navigate-highlight",
    "url": "/scheduling",
-   "element": "New schedule — scenario, phone, when"
+   "element": "New schedule — scenario, phone, when",
+   "api": {
+    "operationId": "schedule_create"
+   }
   },
   "run-schedule-now": {
    "description": "Show where to run a schedule immediately",
@@ -1440,7 +1498,10 @@
    "target": "sh-0-run",
    "type": "navigate-highlight",
    "url": "/scheduling",
-   "element": "Run it now, without waiting"
+   "element": "Run it now, without waiting",
+   "api": {
+    "operationId": "schedule_run"
+   }
   },
   "check-next-run": {
    "description": "Show when a schedule fires next",
@@ -1449,7 +1510,10 @@
    "target": "sh-0-next",
    "type": "navigate-highlight",
    "url": "/scheduling",
-   "element": "When it fires next — the clearest sign it is really set up"
+   "element": "When it fires next — the clearest sign it is really set up",
+   "api": {
+    "operationId": "schedule_list_paged"
+   }
   },
   "filter-schedules": {
    "description": "Filter schedules to one phone",
@@ -1458,7 +1522,10 @@
    "target": "sh-phone-filter",
    "type": "navigate-highlight",
    "url": "/scheduling",
-   "element": "Filter to one phone"
+   "element": "Filter to one phone",
+   "api": {
+    "operationId": "schedule_list_paged"
+   }
   },
   "check-call-outcome": {
    "description": "Show how a call ended",
@@ -1467,7 +1534,10 @@
    "target": "ch-outcome",
    "type": "highlight",
    "url": "/phones/<phone>/contacts/<contact>/calls/<call>",
-   "element": "How the call ended"
+   "element": "How the call ended",
+   "api": {
+    "operationId": "contact_call_flow_retrieve"
+   }
   },
   "find-unmatched-replies": {
    "description": "Show replies that matched no branch",
@@ -1476,7 +1546,10 @@
    "target": "ch-stat-2-value",
    "type": "highlight",
    "url": "/phones/<phone>/contacts/<contact>/calls/<call>",
-   "element": "Replies that matched no branch — the number to watch"
+   "element": "Replies that matched no branch — the number to watch",
+   "api": {
+    "operationId": "contact_call_flow_retrieve"
+   }
   },
   "find-last-step": {
    "description": "Show the last step a call reached",
@@ -1485,7 +1558,10 @@
    "target": "ch-stat-3-value",
    "type": "highlight",
    "url": "/phones/<phone>/contacts/<contact>/calls/<call>",
-   "element": "The last step reached — where it stopped"
+   "element": "The last step reached — where it stopped",
+   "api": {
+    "operationId": "contact_call_flow_retrieve"
+   }
   },
   "inspect-failed-reply": {
    "description": "Show the reply that did not match",
@@ -1494,7 +1570,10 @@
    "target": "ch-ev-2-flag",
    "type": "highlight",
    "url": "/phones/<phone>/contacts/<contact>/calls/<call>",
-   "element": "The reply that did not match, and what was expected"
+   "element": "The reply that did not match, and what was expected",
+   "api": {
+    "operationId": "contact_call_flow_retrieve"
+   }
   },
   "connect-unsynced-contact": {
    "description": "Show where to connect an unidentified chat",
@@ -1503,7 +1582,10 @@
    "target": "cl-unsynced-0-connect",
    "type": "highlight",
    "url": "/phones/<phone>/calls",
-   "element": "Connect — links a bot (agent), or brings an inactive one back"
+   "element": "Connect — links a bot (agent), or brings an inactive one back",
+   "api": {
+    "operationId": "contact_connect"
+   }
   },
   "check-24h-window": {
    "description": "Show whether the 24-hour window is open",
@@ -1512,7 +1594,10 @@
    "target": "chat-window-banner",
    "type": "highlight",
    "url": "/phones/<phone>/calls/<contact>",
-   "element": "Whether the 24-hour window is open"
+   "element": "Whether the 24-hour window is open",
+   "api": {
+    "operationId": "contact_conversation_retrieve"
+   }
   },
   "send-template-message": {
    "description": "Show where to send a template",
@@ -1530,7 +1615,10 @@
    "target": "chat-send-btn",
    "type": "highlight",
    "url": "/phones/<phone>/calls/<contact>",
-   "element": "Send free text — needs the window open"
+   "element": "Send free text — needs the window open",
+   "api": {
+    "operationId": "phone_send_text"
+   }
   },
   "new-execution": {
    "description": "Show where to create an execution",
@@ -1539,7 +1627,10 @@
    "target": "ex-new",
    "type": "navigate-highlight",
    "url": "/executions",
-   "element": "New Execution — the four-step wizard"
+   "element": "New Execution — the four-step wizard",
+   "api": {
+    "operationId": "execution_create"
+   }
   },
   "check-execution-status": {
    "description": "Show an execution's status",
@@ -1548,7 +1639,10 @@
    "target": "ex-0-status",
    "type": "navigate-highlight",
    "url": "/executions",
-   "element": "pending n = the Scheduler has not picked the jobs up yet"
+   "element": "pending n = the Scheduler has not picked the jobs up yet",
+   "api": {
+    "operationId": "execution_list"
+   }
   },
   "run-execution": {
    "description": "Show where to run an execution",
@@ -1557,7 +1651,10 @@
    "target": "ex-0-run",
    "type": "navigate-highlight",
    "url": "/executions",
-   "element": "Run — disabled while anything is pending"
+   "element": "Run — disabled while anything is pending",
+   "api": {
+    "operationId": "execution_run"
+   }
   },
   "open-two-step-verification": {
    "description": "Open two-step verification",
@@ -1566,7 +1663,10 @@
    "target": "settings-tab-two-step",
    "type": "navigate-highlight",
    "url": "/settings",
-   "element": "Two-step verification"
+   "element": "Two-step verification",
+   "api": {
+    "operationId": "two_factor_status_retrieve"
+   }
   },
   "open-trusted-domains": {
    "description": "Open trusted domains and email notifications",
@@ -1575,7 +1675,10 @@
    "target": "settings-tab-advanced",
    "type": "navigate-highlight",
    "url": "/settings",
-   "element": "Trusted domains and email notifications"
+   "element": "Trusted domains and email notifications",
+   "api": {
+    "operationId": "auth_settings_retrieve"
+   }
   },
   "edit-personal-details": {
    "description": "Open personal details",
@@ -1584,7 +1687,10 @@
    "target": "settings-tab-personal",
    "type": "navigate-highlight",
    "url": "/settings",
-   "element": "Personal details"
+   "element": "Personal details",
+   "api": {
+    "operationId": "auth_settings_retrieve"
+   }
   },
   "change-avatar": {
    "description": "Show where to upload a picture",
@@ -1593,7 +1699,10 @@
    "target": "settings-avatar",
    "type": "navigate-highlight",
    "url": "/settings",
-   "element": "Click to upload a picture"
+   "element": "Click to upload a picture",
+   "api": {
+    "operationId": "auth_avatar_upload"
+   }
   },
   "save-settings": {
    "description": "Show the Save button",
@@ -1602,7 +1711,10 @@
    "target": "settings-save",
    "type": "navigate-highlight",
    "url": "/settings",
-   "element": "One Save for all three tabs"
+   "element": "One Save for all three tabs",
+   "api": {
+    "operationId": "auth_settings_update"
+   }
   },
   "diagnose-phone-offline": {
    "description": "Show the phone's status on its card",
@@ -1611,7 +1723,10 @@
    "target": "status-badge",
    "type": "navigate-highlight",
    "url": "/phones",
-   "element": "The phone's status"
+   "element": "The phone's status",
+   "api": {
+    "operationId": "phone_list"
+   }
   },
   "diagnose-contact-handshake": {
    "description": "Show the bot (agent)'s state",
@@ -1620,7 +1735,10 @@
    "target": "ct-0-status",
    "type": "highlight",
    "url": "/phones/<phone>/contacts",
-   "element": "The bot (agent) state — active, new, draft, inactive"
+   "element": "The bot (agent) state — active, new, draft, inactive",
+   "api": {
+    "operationId": "contact_list"
+   }
   },
   "diagnose-blocked-publish": {
    "description": "Show what is blocking publishing",
@@ -1629,7 +1747,10 @@
    "target": "errors-panel",
    "type": "highlight",
    "url": "/phones/scenarios/<phone>/<scenario>/design",
-   "element": "What would block publishing"
+   "element": "What would block publishing",
+   "api": {
+    "operationId": "scenario_publish"
+   }
   },
   "diagnose-schedule-never-fires": {
    "description": "Show when a schedule fires next",
@@ -1638,7 +1759,10 @@
    "target": "sh-0-next",
    "type": "navigate-highlight",
    "url": "/scheduling",
-   "element": "When it fires next — the clearest sign it is really set up"
+   "element": "When it fires next — the clearest sign it is really set up",
+   "api": {
+    "operationId": "schedule_list_paged"
+   }
   },
   "diagnose-two-step-required": {
    "description": "Open two-step verification",
@@ -1647,7 +1771,10 @@
    "target": "settings-tab-two-step",
    "type": "navigate-highlight",
    "url": "/settings",
-   "element": "Two-step verification"
+   "element": "Two-step verification",
+   "api": {
+    "operationId": "two_factor_status_retrieve"
+   }
   },
   "send-api-request": {
    "description": "Show where to send a request",
@@ -1692,7 +1819,10 @@
    "target": "rent-row-1-btn",
    "type": "navigate-highlight",
    "url": "/rent",
-   "element": "Rent on an available row, End on yours"
+   "element": "Rent on an available row, End on yours",
+   "api": {
+    "operationId": "rent_start"
+   }
   },
   "end-rental": {
    "description": "Show where to end your rental",
@@ -1701,7 +1831,10 @@
    "target": "rent-row-1-btn",
    "type": "navigate-highlight",
    "url": "/rent",
-   "element": "Rent on an available row, End on yours"
+   "element": "Rent on an available row, End on yours",
+   "api": {
+    "operationId": "rent_end"
+   }
   },
   "check-rental-time-left": {
    "description": "Show how long is left on a rental",
@@ -1710,7 +1843,10 @@
    "target": "rent-row-1-left",
    "type": "navigate-highlight",
    "url": "/rent",
-   "element": "Your rental's countdown"
+   "element": "Your rental's countdown",
+   "api": {
+    "operationId": "rent_phone_list"
+   }
   },
   "check-handset-online": {
    "description": "Show whether the handset is online",
@@ -1719,7 +1855,10 @@
    "target": "rent-row-1-dot",
    "type": "navigate-highlight",
    "url": "/rent",
-   "element": "Green = handset online, red = unplugged"
+   "element": "Green = handset online, red = unplugged",
+   "api": {
+    "operationId": "rent_phone_list"
+   }
   },
   "check-whatsapp-installed": {
    "description": "Show whether WhatsApp is on the handset",
@@ -1728,7 +1867,10 @@
    "target": "rent-row-1-whatsapp",
    "type": "navigate-highlight",
    "url": "/rent",
-   "element": "WhatsApp, Business, or not installed"
+   "element": "WhatsApp, Business, or not installed",
+   "api": {
+    "operationId": "rent_phone_list"
+   }
   },
   "read-sms": {
    "description": "Show where to open an SMS conversation",
@@ -1737,7 +1879,10 @@
    "target": "sms-0-sender",
    "type": "highlight",
    "url": "/phones/<phone>/sms",
-   "element": "One row per sender — tap to open the conversation"
+   "element": "One row per sender — tap to open the conversation",
+   "api": {
+    "operationId": "rent_sms_thread_retrieve"
+   }
   },
   "search-sms": {
    "description": "Search the SMS list",
@@ -1746,7 +1891,10 @@
    "target": "sms-search",
    "type": "highlight",
    "url": "/phones/<phone>/sms",
-   "element": "Search covers the sender and the text"
+   "element": "Search covers the sender and the text",
+   "api": {
+    "operationId": "rent_sms_thread_list"
+   }
   },
   "find-unknown-sender-sms": {
    "description": "Show where messages with no sender land",
@@ -1755,7 +1903,10 @@
    "target": "sms-2-sender",
    "type": "highlight",
    "url": "/phones/<phone>/sms",
-   "element": "Messages with no readable sender land here"
+   "element": "Messages with no readable sender land here",
+   "api": {
+    "operationId": "rent_sms_thread_list"
+   }
   },
   "change-language": {
    "description": "Show where to change the interface language",
@@ -1764,7 +1915,10 @@
    "target": "lang-btn",
    "type": "highlight",
    "url": "/",
-   "element": "The flag in the top bar — the language you are reading now"
+   "element": "The flag in the top bar — the language you are reading now",
+   "api": {
+    "operationId": "i18n_prefs_update"
+   }
   },
   "manage-my-languages": {
    "description": "Open the language and country settings",
@@ -1773,7 +1927,10 @@
    "target": "loc-tabs-1",
    "type": "navigate-highlight",
    "url": "/settings/locale",
-   "element": "The 🌍 tab"
+   "element": "The 🌍 tab",
+   "api": {
+    "operationId": "i18n_meta_retrieve"
+   }
   },
   "add-a-language": {
    "description": "Show where to add a language to the menu",
@@ -1782,7 +1939,10 @@
    "target": "loc-lang-2",
    "type": "navigate-highlight",
    "url": "/settings/locale",
-   "element": "Click a language to add it — or again to remove it"
+   "element": "Click a language to add it — or again to remove it",
+   "api": {
+    "operationId": "i18n_prefs_update"
+   }
   },
   "pick-countries": {
    "description": "Show where to choose which countries appear in phone fields",
@@ -1791,7 +1951,10 @@
    "target": "loc-country-table",
    "type": "navigate-highlight",
    "url": "/settings/locale",
-   "element": "The countries offered in every phone field"
+   "element": "The countries offered in every phone field",
+   "api": {
+    "operationId": "i18n_prefs_update"
+   }
   },
   "set-default-country": {
    "description": "Show where to set the default country for phone numbers",
@@ -1800,7 +1963,10 @@
    "target": "loc-default-1",
    "type": "navigate-highlight",
    "url": "/settings/locale",
-   "element": "The country pre-selected in an empty phone field"
+   "element": "The country pre-selected in an empty phone field",
+   "api": {
+    "operationId": "i18n_prefs_update"
+   }
   },
   "spot-unwanted-bot": {
    "description": "Show how a bot (agent) that opted out is marked",
@@ -1809,7 +1975,10 @@
    "target": "cl-unwanted-0-badge",
    "type": "highlight",
    "url": "/phones/<phone>/calls",
-   "element": "Unwanted — this number asked to stop. No Connect, no sending, ever"
+   "element": "Unwanted — this number asked to stop. No Connect, no sending, ever",
+   "api": {
+    "operationId": "contact_list"
+   }
   },
   "read-unwanted-banner": {
    "description": "Show the banner explaining why sending is blocked",
@@ -1827,7 +1996,10 @@
    "target": "mail-title",
    "type": "highlight",
    "url": "/phones/<phone>/mail",
-   "element": "How many senders have written to this phone"
+   "element": "How many senders have written to this phone",
+   "api": {
+    "operationId": "phone_mail_thread_list"
+   }
   },
   "find-mail-address": {
    "description": "Show where to find the phone's email address",
@@ -1836,7 +2008,10 @@
    "target": "btn-manage",
    "type": "navigate-highlight",
    "url": "/phones",
-   "element": "Manage — opens the phone"
+   "element": "Manage — opens the phone",
+   "api": {
+    "operationId": "phone_mail_address_retrieve"
+   }
   },
   "search-mail": {
    "description": "Search the mail by sender, subject or text",
@@ -1845,7 +2020,10 @@
    "target": "mail-search",
    "type": "highlight",
    "url": "/phones/<phone>/mail",
-   "element": "Search covers the sender, the subject and the body"
+   "element": "Search covers the sender, the subject and the body",
+   "api": {
+    "operationId": "phone_mail_thread_list"
+   }
   },
   "check-mail-forwarded": {
    "description": "Show whether a mail reached the scenario",
@@ -1854,7 +2032,10 @@
    "target": "mail-0-status",
    "type": "highlight",
    "url": "/phones/<phone>/mail",
-   "element": "Whether a scenario actually received it"
+   "element": "Whether a scenario actually received it",
+   "api": {
+    "operationId": "phone_mail_thread_retrieve"
+   }
   },
   "see-my-plan": {
    "description": "Show the current plan and what is used",
@@ -1863,7 +2044,10 @@
    "target": "plan-usage",
    "type": "navigate-highlight",
    "url": "/settings/plan",
-   "element": "What you use against what the plan allows"
+   "element": "What you use against what the plan allows",
+   "api": {
+    "operationId": "plan_me_retrieve"
+   }
   },
   "change-plan": {
    "description": "Show where to change plan",
@@ -1872,7 +2056,10 @@
    "target": "plan-change",
    "type": "navigate-highlight",
    "url": "/settings/plan",
-   "element": "Change plan — nothing is deleted when you go down"
+   "element": "Change plan — nothing is deleted when you go down",
+   "api": {
+    "operationId": "plan_change"
+   }
   },
   "open-billing": {
    "description": "Show what is owed, on the billing tab",
@@ -1881,7 +2068,10 @@
    "target": "plan-balance",
    "type": "navigate-highlight",
    "url": "/settings/plan",
-   "element": "What the 💳 Billing tab owes — charges minus payments"
+   "element": "What the 💳 Billing tab owes — charges minus payments",
+   "api": {
+    "operationId": "billing_summary_retrieve"
+   }
   },
   "pay-balance": {
    "description": "Show where to pay the balance",
@@ -1890,7 +2080,10 @@
    "target": "plan-pay",
    "type": "navigate-highlight",
    "url": "/settings/plan",
-   "element": "Pay the whole balance, when you choose to"
+   "element": "Pay the whole balance, when you choose to",
+   "api": {
+    "operationId": "billing_checkout_create"
+   }
   }
  }
 }
