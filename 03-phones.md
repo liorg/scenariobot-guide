@@ -50,26 +50,31 @@ actions:
     screen: screen-phone-card
     target: btn-manage
     type: navigate-highlight
+    api: phone_list
   - id: disconnect-phone
     description: Show where to disconnect a phone
     screen: screen-phone-card
     target: btn-disconnect
     type: navigate-highlight
+    api: phone_logout
   - id: check-phone-status
     description: Show the phone connection status
     screen: screen-phone-card
     target: status-badge
     type: navigate-highlight
+    api: phone_list
   - id: check-phone-signal
     description: Show the reception indicator on a phone card
     screen: screen-phone-card
     target: signal-bars
     type: navigate-highlight
+    api: phone_list
   - id: check-rental-battery
     description: Show how much rental time is left on a card
     screen: screen-phone-card
     target: rent-battery-fill
     type: navigate-highlight
+    api: phone_list
   - id: open-phone-tabs
     description: Show the tabs inside a phone
     screen: screen-phone-detail

@@ -42,26 +42,31 @@ actions:
     screen: screen-scenarios
     target: sc-new
     type: highlight
+    api: scenario_create
   - id: open-designer
     description: Open a scenario in the designer
     screen: screen-scenarios
     target: sc-0-design
     type: highlight
+    api: scenario_retrieve_mine
   - id: check-scenario-status
     description: Show whether a scenario is draft or active
     screen: screen-scenarios
     target: sc-0-status
     type: highlight
+    api: scenario_list_mine
   - id: save-or-publish
     description: Show Save, Publish, Import and Export
     screen: screen-designer
     target: designer-ribbon
     type: highlight
+    api: scenario_publish
   - id: why-publish-blocked
     description: Show what is blocking publishing
     screen: screen-designer
     target: errors-panel
     type: highlight
+    api: scenario_publish
 ---
 # 05. Building a scenario
 

@@ -35,26 +35,31 @@ actions:
     screen: screen-lang-menu
     target: lang-btn
     type: highlight
+    api: i18n_prefs_update
   - id: manage-my-languages
     description: Open the language and country settings
     screen: screen-settings-locale
     target: loc-tabs-1
     type: navigate-highlight
+    api: i18n_meta_retrieve
   - id: add-a-language
     description: Show where to add a language to the menu
     screen: screen-settings-locale
     target: loc-lang-2
     type: navigate-highlight
+    api: i18n_prefs_update
   - id: pick-countries
     description: Show where to choose which countries appear in phone fields
     screen: screen-settings-locale
     target: loc-country-table
     type: navigate-highlight
+    api: i18n_prefs_update
   - id: set-default-country
     description: Show where to set the default country for phone numbers
     screen: screen-settings-locale
     target: loc-default-1
     type: navigate-highlight
+    api: i18n_prefs_update
 ---
 # 22. Languages and countries
 

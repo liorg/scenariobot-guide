@@ -24,21 +24,25 @@ actions:
     screen: screen-templates
     target: tpl-new
     type: navigate-highlight
+    api: template_create
   - id: check-template-status
     description: Show a template's approval status
     screen: screen-templates
     target: tpl-0-status
     type: navigate-highlight
+    api: template_list
   - id: publish-template
     description: Show whether a template is published
     screen: screen-templates
     target: tpl-0-published
     type: navigate-highlight
+    api: template_publish
   - id: filter-templates
     description: Filter templates by status
     screen: screen-templates
     target: tpl-filter-2
     type: navigate-highlight
+    api: template_list
 ---
 # 08. Templates
 

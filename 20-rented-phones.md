@@ -34,26 +34,31 @@ actions:
     screen: screen-rent-list
     target: rent-row-1-btn
     type: navigate-highlight
+    api: rent_start
   - id: end-rental
     description: Show where to end your rental
     screen: screen-rent-list
     target: rent-row-1-btn
     type: navigate-highlight
+    api: rent_end
   - id: check-rental-time-left
     description: Show how long is left on a rental
     screen: screen-rent-list
     target: rent-row-1-left
     type: navigate-highlight
+    api: rent_phone_list
   - id: check-handset-online
     description: Show whether the handset is online
     screen: screen-rent-list
     target: rent-row-1-dot
     type: navigate-highlight
+    api: rent_phone_list
   - id: check-whatsapp-installed
     description: Show whether WhatsApp is on the handset
     screen: screen-rent-list
     target: rent-row-1-whatsapp
     type: navigate-highlight
+    api: rent_phone_list
 ---
 # 20. Renting a phone
 

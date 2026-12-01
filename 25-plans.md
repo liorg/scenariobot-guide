@@ -38,21 +38,25 @@ actions:
     screen: screen-plan
     target: plan-usage
     type: navigate-highlight
+    api: plan_me_retrieve
   - id: change-plan
     description: Show where to change plan
     screen: screen-plan
     target: plan-change
     type: navigate-highlight
+    api: plan_change
   - id: open-billing
     description: Show what is owed, on the billing tab
     screen: screen-plan
     target: plan-balance
     type: navigate-highlight
+    api: billing_summary_retrieve
   - id: pay-balance
     description: Show where to pay the balance
     screen: screen-plan
     target: plan-pay
     type: navigate-highlight
+    api: billing_checkout_create
 ---
 # 25. Your plan, your limits and the bill
 

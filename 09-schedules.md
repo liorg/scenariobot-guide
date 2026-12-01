@@ -24,21 +24,25 @@ actions:
     screen: screen-schedules
     target: sh-new
     type: navigate-highlight
+    api: schedule_create
   - id: run-schedule-now
     description: Show where to run a schedule immediately
     screen: screen-schedules
     target: sh-0-run
     type: navigate-highlight
+    api: schedule_run
   - id: check-next-run
     description: Show when a schedule fires next
     screen: screen-schedules
     target: sh-0-next
     type: navigate-highlight
+    api: schedule_list_paged
   - id: filter-schedules
     description: Filter schedules to one phone
     screen: screen-schedules
     target: sh-phone-filter
     type: navigate-highlight
+    api: schedule_list_paged
 ---
 # 09. Schedules
 

@@ -27,26 +27,31 @@ actions:
     screen: screen-settings
     target: settings-tab-two-step
     type: navigate-highlight
+    api: two_factor_status_retrieve
   - id: open-trusted-domains
     description: Open trusted domains and email notifications
     screen: screen-settings
     target: settings-tab-advanced
     type: navigate-highlight
+    api: auth_settings_retrieve
   - id: edit-personal-details
     description: Open personal details
     screen: screen-settings
     target: settings-tab-personal
     type: navigate-highlight
+    api: auth_settings_retrieve
   - id: change-avatar
     description: Show where to upload a picture
     screen: screen-settings
     target: settings-avatar
     type: navigate-highlight
+    api: auth_avatar_upload
   - id: save-settings
     description: Show the Save button
     screen: screen-settings
     target: settings-save
     type: navigate-highlight
+    api: auth_settings_update
 ---
 # 14. Settings and account
 

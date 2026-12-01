@@ -29,6 +29,7 @@ actions:
     screen: screen-calls-list
     target: cl-unwanted-0-badge
     type: highlight
+    api: contact_list
   - id: read-unwanted-banner
     description: Show the banner explaining why sending is blocked
     screen: screen-unwanted

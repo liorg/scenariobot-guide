@@ -29,21 +29,25 @@ actions:
     screen: screen-mail
     target: mail-title
     type: highlight
+    api: phone_mail_thread_list
   - id: find-mail-address
     description: Show where to find the phone's email address
     screen: screen-phone-card
     target: btn-manage
     type: navigate-highlight
+    api: phone_mail_address_retrieve
   - id: search-mail
     description: Search the mail by sender, subject or text
     screen: screen-mail
     target: mail-search
     type: highlight
+    api: phone_mail_thread_list
   - id: check-mail-forwarded
     description: Show whether a mail reached the scenario
     screen: screen-mail
     target: mail-0-status
     type: highlight
+    api: phone_mail_thread_retrieve
 ---
 # 24. Mail — every phone has an email address
 

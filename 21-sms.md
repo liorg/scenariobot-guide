@@ -21,16 +21,19 @@ actions:
     screen: screen-sms
     target: sms-0-sender
     type: highlight
+    api: rent_sms_thread_retrieve
   - id: search-sms
     description: Search the SMS list
     screen: screen-sms
     target: sms-search
     type: highlight
+    api: rent_sms_thread_list
   - id: find-unknown-sender-sms
     description: Show where messages with no sender land
     screen: screen-sms
     target: sms-2-sender
     type: highlight
+    api: rent_sms_thread_list
 ---
 # 21. SMS on a rented phone
 

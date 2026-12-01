@@ -26,11 +26,13 @@ actions:
     screen: screen-calls-list
     target: cl-unsynced-0-connect
     type: highlight
+    api: contact_connect
   - id: check-24h-window
     description: Show whether the 24-hour window is open
     screen: screen-chat-view
     target: chat-window-banner
     type: highlight
+    api: contact_conversation_retrieve
   - id: send-template-message
     description: Show where to send a template
     screen: screen-chat-view
@@ -41,6 +43,7 @@ actions:
     screen: screen-chat-view
     target: chat-send-btn
     type: highlight
+    api: phone_send_text
 ---
 # 12. The chat view
 

@@ -24,16 +24,19 @@ actions:
     screen: screen-executions
     target: ex-new
     type: navigate-highlight
+    api: execution_create
   - id: check-execution-status
     description: Show an execution's status
     screen: screen-executions
     target: ex-0-status
     type: navigate-highlight
+    api: execution_list
   - id: run-execution
     description: Show where to run an execution
     screen: screen-executions
     target: ex-0-run
     type: navigate-highlight
+    api: execution_run
 ---
 # 13. Parallel executions
 

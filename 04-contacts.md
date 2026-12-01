@@ -28,21 +28,25 @@ actions:
     screen: screen-contacts
     target: ct-add
     type: highlight
+    api: contact_create
   - id: check-contact-status
     description: Show a bot (agent)'s state
     screen: screen-contacts
     target: ct-0-status
     type: highlight
+    api: contact_list
   - id: edit-contact
     description: Show where to edit a bot (agent)
     screen: screen-contacts
     target: ct-0-edit
     type: highlight
+    api: contact_update
   - id: find-contact
     description: Show the bot (agent) search
     screen: screen-contacts
     target: ct-search
     type: highlight
+    api: contact_list
 ---
 # 04. Adding a bot (agent)
 

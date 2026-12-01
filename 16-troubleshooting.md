@@ -25,26 +25,31 @@ actions:
     screen: screen-phone-card
     target: status-badge
     type: navigate-highlight
+    api: phone_list
   - id: diagnose-contact-handshake
     description: Show the bot (agent)'s state
     screen: screen-contacts
     target: ct-0-status
     type: highlight
+    api: contact_list
   - id: diagnose-blocked-publish
     description: Show what is blocking publishing
     screen: screen-designer
     target: errors-panel
     type: highlight
+    api: scenario_publish
   - id: diagnose-schedule-never-fires
     description: Show when a schedule fires next
     screen: screen-schedules
     target: sh-0-next
     type: navigate-highlight
+    api: schedule_list_paged
   - id: diagnose-two-step-required
     description: Open two-step verification
     screen: screen-settings
     target: settings-tab-two-step
     type: navigate-highlight
+    api: two_factor_status_retrieve
 ---
 # 16. Troubleshooting
 

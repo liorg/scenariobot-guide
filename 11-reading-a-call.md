@@ -23,21 +23,25 @@ actions:
     screen: screen-call-history
     target: ch-outcome
     type: highlight
+    api: contact_call_flow_retrieve
   - id: find-unmatched-replies
     description: Show replies that matched no branch
     screen: screen-call-history
     target: ch-stat-2-value
     type: highlight
+    api: contact_call_flow_retrieve
   - id: find-last-step
     description: Show the last step a call reached
     screen: screen-call-history
     target: ch-stat-3-value
     type: highlight
+    api: contact_call_flow_retrieve
   - id: inspect-failed-reply
     description: Show the reply that did not match
     screen: screen-call-history
     target: ch-ev-2-flag
     type: highlight
+    api: contact_call_flow_retrieve
 ---
 # 11. Reading a finished call
 
