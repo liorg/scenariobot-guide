@@ -109,8 +109,8 @@ Unwanted is not using a slot — see the cooldown below for the catch.
 | Plan | Per month | Phones | Bots (agents) | Schedules | API | Parallel executions | Monitoring |
 |---|---|---|---|---|---|---|---|
 | **Free** | $0 | 1 | 1 | 1 | — | — | — |
-| **Basic** | $49 | 2 | 3 | 10 | ✓ | — | ✓ |
-| **Advanced** | $149 | 5 | 10 | ∞ | ✓ | ✓ | ✓ |
+| **Basic** | $19 | 2 | 3 | 10 | ✓ | — | ✓ |
+| **Advanced** | $49 | 5 | 10 | ∞ | ✓ | ✓ | ✓ |
 | **Enterprise** | Custom | ∞ | ∞ | ∞ | ✓ | ✓ | ✓ |
 
 ### Renting a phone, by the hour
@@ -122,7 +122,7 @@ Unwanted is not using a slot — see the cooldown below for the catch.
 | 8 hours | $40 |
 | 24 hours | $120 |
 
-*Last updated 2026-11-27.*
+*Last updated 2026-12-10.*
 <!-- plans:end -->
 
 > **This table is generated.** It is rewritten from the live plans table every
