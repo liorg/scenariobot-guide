@@ -9,116 +9,228 @@ keywords:
   - definitions
   - what does X mean
   - vocabulary
+  - what is a scenario
+  - what is a bot
+  - what is a call
+  - what is a phone
+  - what is a schedule
+  - what is a template
+  - what does it mean
+  - meaning
+  - מה זה תרחיש
+  - מה זה בוט
+  - מה זה שיחה
+  - מילון מונחים
+  - הגדרות
 related:
   - 01-what-it-does
   - 06-components
+  - 04-contacts
 ---
 # 17. Glossary
 
-**Aborted** — a call someone stopped by hand. Distinct from failed.
+One heading per term, so a definition can be linked to and quoted on its own.
+Eight of the core terms carry their Hebrew name beside the English, because the
+interface is translated and a reader may know a term only in Hebrew — the
+English page and the Hebrew screen have to meet somewhere.
 
-**Active** — a phone whose WhatsApp session is connected and working.
+## Aborted
 
-**Bot (agent)** — a verified WhatsApp identity a phone can talk to. Verified
-through the PING/PONG handshake. The API and the URLs still call this a
-`contact`.
+A call someone stopped by hand. Distinct from failed.
 
-**Bot (agent) language** — the language the platform writes to a number in,
-taken from the number's dial code, not from your interface language.
+## Active
 
-**Bot (agent) setting** — which bot (agent) a scenario talks to, set in scenario
-settings. Stored as `bot_contact`.
+A phone whose WhatsApp session is connected and working.
 
-**Balance** — what you have been charged minus what you have paid. Charges
-accrue as you go; you pay when you choose.
+## Balance
 
-**Call** — one run of one scenario against one bot (agent). A bot (agent) can only have
-one running at a time.
+What you have been charged minus what you have paid. Charges accrue as you go;
+you pay when you choose.
 
-**Canvas** — the middle column of the designer, holding the conversation top to
-bottom.
+## Bot (agent) · בוט · נציג דיגיטלי
 
-**Code card** — a step that runs your own TypeScript, as one default async
-function taking `payload: ScenarioPayload`. Exists in both EXPECT and SEND
-forms.
+A verified WhatsApp identity a phone can talk to. Verified through the
+PING/PONG handshake. The API and the URLs still call this a `contact`.
 
-**Designer** — the full-screen scenario editor.
+## Bot (agent) language
 
-**Disconnected** — a phone whose WhatsApp session has dropped. Nothing runs
-against it.
+The language the platform writes to a number in, taken from the number's dial
+code, not from your interface language.
 
-**Draft** — a saved but unpublished scenario. Editable, not runnable.
+## Bot (agent) setting
 
-**Events tab** — the raw timestamped timeline of a call.
+Which bot (agent) a scenario talks to, set in scenario settings. Stored as
+`bot_contact`.
 
-**EXPECT** — what the bot **sends and then waits on**. The left/right column of
-the designer.
+## Bot profile
 
-**Expired / Timeout** — a call that ran out of time waiting for a reply.
+What a bot (agent) is for: its capabilities, its domains and a free-text note.
+Set in the bot's **Edit** dialog ([Chapter 04](04-contacts.md)). It describes
+the bot being tested, not the test.
 
-**Grossman.bot** — the company and brand. Makes ScenarioBot; may carry other
-products in future.
+## Call · שיחה
 
-**Flow diagram** — the visual record of a finished call, showing which steps ran
-and which failed.
+One run of one scenario against one bot (agent). A bot (agent) can only have one
+running at a time.
 
-**Linked** — a bot (agent) that completed the handshake and is usable.
+## Canvas
 
-**Mail address** — the inbox every phone has, its number at
-`grossmanbot.download`. Mail sent there can be read in the Mail tab and
-captured by a Receive mail card.
+The middle column of the designer, holding the conversation top to bottom.
 
-**Cooldown** — the 24 hours a removed bot (agent) keeps its plan slot, so a
-small plan cannot be cycled through many numbers.
+## Capability
 
-**Match mode** — how strictly a reply must match: exact, contains, pattern, any.
+Something a bot (agent) is expected to do — answering support questions, taking
+orders, booking. Part of the bot profile; several can be set at once.
 
-**Mother tongue** — the one language a country maps to. Decides the second
-language of the platform's own messages to a number with that dial code.
+## Code card
 
-**Opt-in message** — the notice the platform sends with the first PING: who is
-testing, how to reply STOP, and an unsubscribe link.
+A step that runs your own TypeScript, as one default async function taking
+`payload: ScenarioPayload`. Exists in both EXPECT and SEND forms.
 
-**Override** — the wizard's answer when a partly-finished bot (agent) already exists
-for a number.
+## Cooldown
 
-**Parallel execution** — running one scenario against many phones at once.
+The 24 hours a removed bot (agent) keeps its plan slot, so a small plan cannot
+be cycled through many numbers.
 
-**Phone** — a connected WhatsApp number. Owns its own bots (agents) and scenarios.
+## Designer · מעצב התרחישים
 
-**PING / PONG** — the two halves of the bot (agent) handshake: a message out, and
-picking the reply that comes back.
+The full-screen scenario editor.
 
-**Placeholder** — a `{{ }}` value in a text field, filled at run time. Shown as
-a yellow chip.
+## Disconnected
 
-**Plan** — what your account may have: how many phones, bots (agents) and
-schedules, and whether the API and parallel executions are included.
+A phone whose WhatsApp session has dropped. Nothing runs against it.
 
-**Playback** — reading a scenario as a chat window rather than a diagram.
-Doesn't send anything.
+## Domain
 
-**Published** — a scenario cleared to run. Read-only until unpublished.
+The subject a bot (agent) works in — pharmacy, banking, retail. Part of the bot
+profile, and each domain carries a risk level.
 
-**ScenarioBot** — the product itself: designing, testing, automating and
-monitoring WhatsApp conversational scenarios. Built by Grossman.bot.
+## Draft
 
-**Scenario** — the conversation script.
+A saved but unpublished scenario. Editable, not runnable.
 
-**Schedule** — a rule that fires a scenario at chosen times.
+## Events tab
 
-**SEND** — what the reply side supplies. The other side column of the designer.
+The raw timestamped timeline of a call.
 
-**Snapshot** — the copy of a scenario stored with each call, so old reports never
-change when you edit.
+## EXPECT
 
-**Template** — a WhatsApp-approved message format with numbered slots. Required
-outside the 24-hour window.
+What the bot **sends and then waits on**. The left/right column of the
+designer.
 
-**Trigger** — a scenario that fires on an incoming event rather than a timer.
+## Expired / Timeout
 
-**Unwanted** — a number that asked to stop. Blocked for every customer on the
-platform, enforced in the database, revocable only by support.
+A call that ran out of time waiting for a reply.
+
+## Flow diagram
+
+The visual record of a finished call, showing which steps ran and which failed.
+
+## Grossman.bot
+
+The company and brand. Makes ScenarioBot; may carry other products in future.
+
+## Linked
+
+A bot (agent) that completed the handshake and is usable.
+
+## Mail address
+
+The inbox every phone has, its number at `grossmanbot.download`. Mail sent
+there can be read in the Mail tab and captured by a Receive mail card.
+
+## Match mode
+
+How strictly a reply must match: exact, contains, pattern, any.
+
+## Mother tongue
+
+The one language a country maps to. Decides the second language of the
+platform's own messages to a number with that dial code.
+
+## Opt-in message
+
+The notice the platform sends with the first PING: who is testing, how to reply
+STOP, and an unsubscribe link.
+
+## Override
+
+The wizard's answer when a partly-finished bot (agent) already exists for a
+number.
+
+## Parallel execution · הרצה מקבילה · בדיקת עומס
+
+Running one scenario against many phones at once. This is how load and
+performance are measured — בדיקת ביצועים ובדיקת עומס —
+([Chapter 13](13-executions.md#this-is-how-you-test-performance)).
+
+## Phone · טלפון
+
+A connected WhatsApp number. Owns its own bots (agents) and scenarios.
+
+## PING / PONG
+
+The two halves of the bot (agent) handshake: a message out, and picking the
+reply that comes back.
+
+## Placeholder
+
+A `{{ }}` value in a text field, filled at run time. Shown as a yellow chip.
+
+## Plan
+
+What your account may have: how many phones, bots (agents) and schedules, and
+whether the API and parallel executions are included.
+
+## Playback
+
+Reading a scenario as a chat window rather than a diagram. Doesn't send
+anything.
+
+## Published
+
+A scenario cleared to run. Read-only until unpublished.
+
+## Risk level
+
+How sensitive a domain is — normal, sensitive, regulated or critical. Shown as
+a coloured dot on the domain chip.
+
+## Scenario · תרחיש
+
+The conversation script.
+
+## ScenarioBot
+
+The product itself: designing, testing, automating and monitoring WhatsApp
+conversational scenarios. Built by Grossman.bot.
+
+## Schedule · תזמון
+
+A rule that fires a scenario at chosen times.
+
+## SEND
+
+What the reply side supplies. The other side column of the designer.
+
+## Snapshot
+
+The copy of a scenario stored with each call, so old reports never change when
+you edit.
+
+## Template · תבנית
+
+A WhatsApp-approved message format with numbered slots. Required outside the
+24-hour window.
+
+## Trigger
+
+A scenario that fires on an incoming event rather than a timer.
+
+## Unwanted
+
+A number that asked to stop. Blocked for every customer on the platform,
+enforced in the database, revocable only by support.
 
 ---
 

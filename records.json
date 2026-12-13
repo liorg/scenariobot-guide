@@ -1,6 +1,6 @@
 {
  "note": "One flat record per retrievable thing: a chapter, a section of a chapter, or an action. kind says which. An action's api block names the backend operation behind it; operations.json has them all.",
- "count": 317,
+ "count": 362,
  "records": [
   {
    "id": "01-what-it-does",
@@ -263,7 +263,21 @@
     "ignore contact",
     "restore",
     "bot number",
-    "status changed"
+    "status changed",
+    "bot profile",
+    "capabilities",
+    "domains",
+    "bot role",
+    "what the bot does",
+    "bot category",
+    "risk level",
+    "regulated",
+    "context for the bot",
+    "edit bot",
+    "פרופיל הבוט",
+    "תפקיד הבוט",
+    "תחום",
+    "יכולות"
    ],
    "html": "04-contacts.html"
   },
@@ -290,6 +304,14 @@
    "chapter": "04-contacts",
    "url": "/phones/<phone>/contacts",
    "html": "04-contacts.html#the-bot-agent-table"
+  },
+  {
+   "id": "04-contacts#what-the-bot-agent-is-for",
+   "kind": "section",
+   "text": "What the bot (agent) is for",
+   "chapter": "04-contacts",
+   "url": "/phones/<phone>/contacts",
+   "html": "04-contacts.html#what-the-bot-agent-is-for"
   },
   {
    "id": "04-contacts#deactivating-ignoring-restoring",
@@ -881,7 +903,18 @@
     "pending",
     "run",
     "copied scenarios",
-    "targets"
+    "targets",
+    "performance",
+    "performance test",
+    "load testing",
+    "load test",
+    "stress test",
+    "how many at once",
+    "test the bot under load",
+    "how fast does the bot answer",
+    "בדיקת ביצועים",
+    "בדיקת עומס",
+    "הרצה מקבילה"
    ],
    "html": "13-executions.html"
   },
@@ -892,6 +925,14 @@
    "chapter": "13-executions",
    "url": "/executions",
    "html": "13-executions.html#what-it-is"
+  },
+  {
+   "id": "13-executions#this-is-how-you-test-performance",
+   "kind": "section",
+   "text": "This is how you test performance",
+   "chapter": "13-executions",
+   "url": "/executions",
+   "html": "13-executions.html#this-is-how-you-test-performance"
   },
   {
    "id": "13-executions#creating-one-the-wizard",
@@ -1633,9 +1674,366 @@
     "terms",
     "definitions",
     "what does X mean",
-    "vocabulary"
+    "vocabulary",
+    "what is a scenario",
+    "what is a bot",
+    "what is a call",
+    "what is a phone",
+    "what is a schedule",
+    "what is a template",
+    "what does it mean",
+    "meaning",
+    "מה זה תרחיש",
+    "מה זה בוט",
+    "מה זה שיחה",
+    "מילון מונחים",
+    "הגדרות"
    ],
    "html": "17-glossary.html"
+  },
+  {
+   "id": "17-glossary#aborted",
+   "kind": "section",
+   "text": "Aborted",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#aborted"
+  },
+  {
+   "id": "17-glossary#active",
+   "kind": "section",
+   "text": "Active",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#active"
+  },
+  {
+   "id": "17-glossary#balance",
+   "kind": "section",
+   "text": "Balance",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#balance"
+  },
+  {
+   "id": "17-glossary#bot-agent",
+   "kind": "section",
+   "text": "Bot (agent) · בוט · נציג דיגיטלי",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#bot-agent"
+  },
+  {
+   "id": "17-glossary#bot-agent-language",
+   "kind": "section",
+   "text": "Bot (agent) language",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#bot-agent-language"
+  },
+  {
+   "id": "17-glossary#bot-agent-setting",
+   "kind": "section",
+   "text": "Bot (agent) setting",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#bot-agent-setting"
+  },
+  {
+   "id": "17-glossary#bot-profile",
+   "kind": "section",
+   "text": "Bot profile",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#bot-profile"
+  },
+  {
+   "id": "17-glossary#call",
+   "kind": "section",
+   "text": "Call · שיחה",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#call"
+  },
+  {
+   "id": "17-glossary#canvas",
+   "kind": "section",
+   "text": "Canvas",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#canvas"
+  },
+  {
+   "id": "17-glossary#capability",
+   "kind": "section",
+   "text": "Capability",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#capability"
+  },
+  {
+   "id": "17-glossary#code-card",
+   "kind": "section",
+   "text": "Code card",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#code-card"
+  },
+  {
+   "id": "17-glossary#cooldown",
+   "kind": "section",
+   "text": "Cooldown",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#cooldown"
+  },
+  {
+   "id": "17-glossary#designer",
+   "kind": "section",
+   "text": "Designer · מעצב התרחישים",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#designer"
+  },
+  {
+   "id": "17-glossary#disconnected",
+   "kind": "section",
+   "text": "Disconnected",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#disconnected"
+  },
+  {
+   "id": "17-glossary#domain",
+   "kind": "section",
+   "text": "Domain",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#domain"
+  },
+  {
+   "id": "17-glossary#draft",
+   "kind": "section",
+   "text": "Draft",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#draft"
+  },
+  {
+   "id": "17-glossary#events-tab",
+   "kind": "section",
+   "text": "Events tab",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#events-tab"
+  },
+  {
+   "id": "17-glossary#expect",
+   "kind": "section",
+   "text": "EXPECT",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#expect"
+  },
+  {
+   "id": "17-glossary#expired-timeout",
+   "kind": "section",
+   "text": "Expired / Timeout",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#expired-timeout"
+  },
+  {
+   "id": "17-glossary#flow-diagram",
+   "kind": "section",
+   "text": "Flow diagram",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#flow-diagram"
+  },
+  {
+   "id": "17-glossary#grossman-bot",
+   "kind": "section",
+   "text": "Grossman.bot",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#grossman-bot"
+  },
+  {
+   "id": "17-glossary#linked",
+   "kind": "section",
+   "text": "Linked",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#linked"
+  },
+  {
+   "id": "17-glossary#mail-address",
+   "kind": "section",
+   "text": "Mail address",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#mail-address"
+  },
+  {
+   "id": "17-glossary#match-mode",
+   "kind": "section",
+   "text": "Match mode",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#match-mode"
+  },
+  {
+   "id": "17-glossary#mother-tongue",
+   "kind": "section",
+   "text": "Mother tongue",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#mother-tongue"
+  },
+  {
+   "id": "17-glossary#opt-in-message",
+   "kind": "section",
+   "text": "Opt-in message",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#opt-in-message"
+  },
+  {
+   "id": "17-glossary#override",
+   "kind": "section",
+   "text": "Override",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#override"
+  },
+  {
+   "id": "17-glossary#parallel-execution",
+   "kind": "section",
+   "text": "Parallel execution · הרצה מקבילה · בדיקת עומס",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#parallel-execution"
+  },
+  {
+   "id": "17-glossary#phone",
+   "kind": "section",
+   "text": "Phone · טלפון",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#phone"
+  },
+  {
+   "id": "17-glossary#ping-pong",
+   "kind": "section",
+   "text": "PING / PONG",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#ping-pong"
+  },
+  {
+   "id": "17-glossary#placeholder",
+   "kind": "section",
+   "text": "Placeholder",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#placeholder"
+  },
+  {
+   "id": "17-glossary#plan",
+   "kind": "section",
+   "text": "Plan",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#plan"
+  },
+  {
+   "id": "17-glossary#playback",
+   "kind": "section",
+   "text": "Playback",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#playback"
+  },
+  {
+   "id": "17-glossary#published",
+   "kind": "section",
+   "text": "Published",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#published"
+  },
+  {
+   "id": "17-glossary#risk-level",
+   "kind": "section",
+   "text": "Risk level",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#risk-level"
+  },
+  {
+   "id": "17-glossary#scenario",
+   "kind": "section",
+   "text": "Scenario · תרחיש",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#scenario"
+  },
+  {
+   "id": "17-glossary#scenariobot",
+   "kind": "section",
+   "text": "ScenarioBot",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#scenariobot"
+  },
+  {
+   "id": "17-glossary#schedule",
+   "kind": "section",
+   "text": "Schedule · תזמון",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#schedule"
+  },
+  {
+   "id": "17-glossary#send",
+   "kind": "section",
+   "text": "SEND",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#send"
+  },
+  {
+   "id": "17-glossary#snapshot",
+   "kind": "section",
+   "text": "Snapshot",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#snapshot"
+  },
+  {
+   "id": "17-glossary#template",
+   "kind": "section",
+   "text": "Template · תבנית",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#template"
+  },
+  {
+   "id": "17-glossary#trigger",
+   "kind": "section",
+   "text": "Trigger",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#trigger"
+  },
+  {
+   "id": "17-glossary#unwanted",
+   "kind": "section",
+   "text": "Unwanted",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#unwanted"
   },
   {
    "id": "18-api-explorer",

@@ -14,6 +14,17 @@ keywords:
   - run
   - copied scenarios
   - targets
+  - performance
+  - performance test
+  - load testing
+  - load test
+  - stress test
+  - how many at once
+  - test the bot under load
+  - how fast does the bot answer
+  - בדיקת ביצועים
+  - בדיקת עומס
+  - הרצה מקבילה
 related:
   - 09-schedules
   - 08-templates
@@ -60,6 +71,12 @@ wizard, and `grossman.bot/executions/<execution>/run` for the run confirmation.
 > **Parallel executions are a plan feature.** On a plan without them the
 > section is not in the top bar at all ([Chapter 25](25-plans.md)).
 
+**The bot (agent) you test should have a profile.** Its capabilities, domains
+and context are set in the bot's **Edit** dialog
+([Chapter 04](04-contacts.md#what-the-bot-agent-is-for)) and describe what it is
+supposed to do — which is what makes an answer right or wrong rather than
+merely present.
+
 ## What it is
 
 One scenario, **copied onto several phones**, all talking to the **same
@@ -87,6 +104,28 @@ commit, which is the moment to notice a number that looks wrong.
 
 The schedules are **manual** — they never fire on a timer. The ▶ button on the
 execution is what runs them, all of them, in parallel.
+
+## This is how you test performance
+
+**Parallel executions are the platform's load test.** Every target phone opens
+its own conversation with the same bot (agent) at the same moment, so twenty
+targets mean twenty people talking to that bot at once. Running the scenario on
+one phone tells you whether the bot answers correctly; running it on twenty
+tells you whether it still answers correctly, and how quickly, when it is busy.
+
+Read the result in the calls the run produces ([Chapter 11](11-reading-a-call.md)):
+
+- **Each call's timing** — the gap between a question and the reply. Compare
+  the one-phone run against the twenty-phone run; a bot that holds up keeps the
+  same gaps.
+- **Which calls expired.** A timeout under load, where the same scenario passes
+  alone, is the clearest sign that the bot is at its limit.
+- **Which step gave way first.** Usually the one calling something slow behind
+  the bot, not the first step.
+
+Raise the target count run by run rather than jumping to the maximum — the
+number where timeouts begin is the result you are after, and you only see it if
+you pass through it.
 
 ## Creating one — the wizard
 

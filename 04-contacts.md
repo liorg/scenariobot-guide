@@ -19,6 +19,20 @@ keywords:
   - restore
   - bot number
   - status changed
+  - bot profile
+  - capabilities
+  - domains
+  - bot role
+  - what the bot does
+  - bot category
+  - risk level
+  - regulated
+  - context for the bot
+  - edit bot
+  - פרופיל הבוט
+  - תפקיד הבוט
+  - תחום
+  - יכולות
 related:
   - 10-watching-a-call
   - 16-troubleshooting
@@ -160,6 +174,62 @@ a bot (agent), and open its calls.
 > inactive, ignored, STOPped, or a rental that ended. Deleting one to make
 > room for another does not work until that time is up, and the banner names
 > the hour. It is what stops a one-bot plan being used to message everyone.
+
+## What the bot (agent) is for
+
+**Edit** on a bot (agent) opens more than its name and language. Below those is
+**🎯 Bot profile** — what this bot is supposed to do. It describes the bot you
+are testing, not the test.
+
+Three parts:
+
+**Capabilities** — what it is expected to handle: answering support questions,
+taking orders, booking. Pick as many as apply; they are chips, and a tap turns
+one on or off.
+
+**Domains** — the subject it works in: pharmacy, banking, retail. Each domain
+chip carries a small coloured dot for its **risk level**, and hovering names it:
+
+| Dot | Risk level | |
+|---|---|---|
+| 🟢 | Normal | ordinary subjects |
+| 🟠 | Sensitive | personal matters, where a wrong answer costs something |
+| 🔵 | Regulated | subjects under rules — finance, insurance |
+| 🔴 | Critical | health and safety, where a wrong answer can do harm |
+
+You do not set the risk level. It belongs to the domain, so picking *pharmacy*
+brings its level with it.
+
+**Additional context** — free text, up to 2,000 characters, in **any language**.
+This is where the things no list covers go:
+
+> Online pharmacy. The bot never gives medical advice and refers to a
+> pharmacist.
+
+Write it in Hebrew, English or anything else — it is passed on exactly as you
+typed it, not translated.
+
+### Why it matters
+
+A bot that answers *something* is not the same as a bot that answers
+**correctly for what it is**. "I can't help with that" is a good answer from a
+support bot asked for a medical opinion, and a bad one from a booking bot asked
+for an opening time. The profile is what makes that difference readable: the
+same reply is judged against the role you declared, not against a general idea
+of a good reply.
+
+It is also what a load test is judged against
+([Chapter 13](13-executions.md#this-is-how-you-test-performance)) — under load
+you care whether answers stay *right*, not just whether they arrive.
+
+### Saving
+
+The profile is saved **before** the rest of the form. If it fails, nothing is
+saved and the dialog stays open with the reason — so you never end up with a
+renamed bot whose profile silently did not change.
+
+Capability and domain names are translated like the rest of the interface, so a
+Hebrew screen shows Hebrew chips. The English names here are the fallback.
 
 ## Deactivating, ignoring, restoring
 
