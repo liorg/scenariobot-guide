@@ -30,8 +30,8 @@ related:
 # 17. Glossary
 
 One heading per term, so a definition can be linked to and quoted on its own.
-Eight of the core terms carry their Hebrew name beside the English, because the
-interface is translated and a reader may know a term only in Hebrew — the
+Twelve of the core terms carry their Hebrew name beside the English, because
+the interface is translated and a reader may know a term only in Hebrew — the
 English page and the Hebrew screen have to meet somewhere.
 
 ## Aborted
@@ -62,11 +62,12 @@ code, not from your interface language.
 Which bot (agent) a scenario talks to, set in scenario settings. Stored as
 `bot_contact`.
 
-## Bot profile
+## Bot profile · פרופיל הבוט
 
-What a bot (agent) is for: its capabilities, its domains and a free-text note.
-Set in the bot's **Edit** dialog ([Chapter 04](04-contacts.md)). It describes
-the bot being tested, not the test.
+What a bot (agent) is for: its **role**, its **field of activity** and a
+free-text note. Set in the bot's **Edit** dialog
+([Chapter 04](04-contacts.md#what-the-bot-agent-is-for)). It describes the bot
+being tested, not the test.
 
 ## Call · שיחה
 
@@ -77,10 +78,14 @@ running at a time.
 
 The middle column of the designer, holding the conversation top to bottom.
 
-## Capability
+## Capability · תפקיד · יכולת
 
-Something a bot (agent) is expected to do — answering support questions, taking
-orders, booking. Part of the bot profile; several can be set at once.
+**The bot's role** — what it is expected to do. One of fifteen: Customer
+Support, Technical Support, Sales, Lead Generation, Appointment Scheduling,
+Information Retrieval, Order Management, Payments & Billing, Troubleshooting,
+Onboarding, Personal Assistant, Task Execution, Human Escalation, Identity
+Verification, Recommendation. Part of the bot profile, and several can be set
+at once, because one bot often fills more than one role.
 
 ## Code card
 
@@ -100,10 +105,14 @@ The full-screen scenario editor.
 
 A phone whose WhatsApp session has dropped. Nothing runs against it.
 
-## Domain
+## Domain · תחום עיסוק
 
-The subject a bot (agent) works in — pharmacy, banking, retail. Part of the bot
-profile, and each domain carries a risk level.
+**The bot's field of activity** — one of fifteen: Banking, Insurance, Finance,
+Healthcare, E-Commerce, Retail, Telecommunications, Education, Government,
+Travel & Tourism, Real Estate, Logistics, Technology, Legal, or General when
+none of the others fits. Part of the bot profile, and each field carries a risk
+level. The role says what the bot does; the field says what it does it
+about.
 
 ## Draft
 
@@ -191,10 +200,15 @@ anything.
 
 A scenario cleared to run. Read-only until unpublished.
 
-## Risk level
+## Risk level · רמת סיכון
 
-How sensitive a domain is — normal, sensitive, regulated or critical. Shown as
-a coloured dot on the domain chip.
+How sensitive a field of activity is. It belongs to the field, not to the bot,
+and shows as a coloured dot on the domain chip:
+
+- **Critical** — Banking, Finance, Healthcare
+- **Regulated** — Insurance, Government, Legal
+- **Sensitive** — Telecommunications, Travel & Tourism, Real Estate
+- **Normal** — E-Commerce, Retail, Education, Logistics, Technology, General
 
 ## Scenario · תרחיש
 

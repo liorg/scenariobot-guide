@@ -23,7 +23,10 @@ keywords:
   - capabilities
   - domains
   - bot role
+  - bot field of activity
   - what the bot does
+  - what the bot is for
+  - what is the bot's role
   - bot category
   - risk level
   - regulated
@@ -181,24 +184,40 @@ a bot (agent), and open its calls.
 **🎯 Bot profile** — what this bot is supposed to do. It describes the bot you
 are testing, not the test.
 
-Three parts:
+Three parts, and the first two are the whole idea: **what the bot does**, and
+**what it does it about**.
 
-**Capabilities** — what it is expected to handle: answering support questions,
-taking orders, booking. Pick as many as apply; they are chips, and a tap turns
-one on or off.
+**Capabilities — the bot's role.** What it is expected to handle. Fifteen to
+choose from, and you pick as many as apply; they are chips, and a tap turns one
+on or off. More than one is normal — a bot that answers questions *and* takes
+orders has two roles, not a vaguer one.
 
-**Domains** — the subject it works in: pharmacy, banking, retail. Each domain
-chip carries a small coloured dot for its **risk level**, and hovering names it:
-
-| Dot | Risk level | |
+| | | |
 |---|---|---|
-| 🟢 | Normal | ordinary subjects |
-| 🟠 | Sensitive | personal matters, where a wrong answer costs something |
-| 🔵 | Regulated | subjects under rules — finance, insurance |
-| 🔴 | Critical | health and safety, where a wrong answer can do harm |
+| Customer Support | Information Retrieval | Personal Assistant |
+| Technical Support | Order Management | Task Execution |
+| Sales | Payments & Billing | Human Escalation |
+| Lead Generation | Troubleshooting | Identity Verification |
+| Appointment Scheduling | Onboarding | Recommendation |
 
-You do not set the risk level. It belongs to the domain, so picking *pharmacy*
-brings its level with it.
+**Domains — the bot's field of activity.** The subject it works in, also
+fifteen. Each domain chip carries a small coloured dot for its **risk level**,
+and hovering names it:
+
+| Dot | Risk level | Fields | What the level means |
+|---|---|---|---|
+| 🔴 | Critical | Banking · Finance · Healthcare | money and health: a wrong answer can do real harm |
+| 🔵 | Regulated | Insurance · Government · Legal | under outside rules, where the wording itself is governed |
+| 🟠 | Sensitive | Telecommunications · Travel & Tourism · Real Estate | personal matters, where a wrong answer costs something |
+| 🟢 | Normal | E-Commerce · Retail · Education · Logistics · Technology · General | ordinary subjects |
+
+**You do not set the risk level.** It belongs to the field, so picking
+*Healthcare* brings Critical with it, and there is no way to mark a healthcare
+bot as ordinary. **General** is the one to pick when none of the other fourteen
+fits.
+
+Both lists are maintained centrally and can grow, so a new name may appear
+without anything changing for you.
 
 **Additional context** — free text, up to 2,000 characters, in **any language**.
 This is where the things no list covers go:
@@ -215,8 +234,13 @@ A bot that answers *something* is not the same as a bot that answers
 **correctly for what it is**. "I can't help with that" is a good answer from a
 support bot asked for a medical opinion, and a bad one from a booking bot asked
 for an opening time. The profile is what makes that difference readable: the
-same reply is judged against the role you declared, not against a general idea
-of a good reply.
+same reply is judged against the role and the field you declared, not against a
+general idea of a good reply.
+
+The two axes do different work. The **role** decides whether the bot should
+have answered at all. The **field of activity** decides how carefully — the
+same wording that passes for a retail bot can fail for a pharmacy one, which is
+what the risk level on the domain is there to say.
 
 It is also what a load test is judged against
 ([Chapter 13](13-executions.md#this-is-how-you-test-performance)) — under load
@@ -229,7 +253,8 @@ saved and the dialog stays open with the reason — so you never end up with a
 renamed bot whose profile silently did not change.
 
 Capability and domain names are translated like the rest of the interface, so a
-Hebrew screen shows Hebrew chips. The English names here are the fallback.
+Hebrew screen shows Hebrew chips. The English names listed here are the
+fallback, and the ones the API returns.
 
 ## Deactivating, ignoring, restoring
 

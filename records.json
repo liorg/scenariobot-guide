@@ -268,7 +268,10 @@
     "capabilities",
     "domains",
     "bot role",
+    "bot field of activity",
     "what the bot does",
+    "what the bot is for",
+    "what is the bot's role",
     "bot category",
     "risk level",
     "regulated",
@@ -1756,7 +1759,7 @@
   {
    "id": "17-glossary#bot-profile",
    "kind": "section",
-   "text": "Bot profile",
+   "text": "Bot profile · פרופיל הבוט",
    "chapter": "17-glossary",
    "url": null,
    "html": "17-glossary.html#bot-profile"
@@ -1780,7 +1783,7 @@
   {
    "id": "17-glossary#capability",
    "kind": "section",
-   "text": "Capability",
+   "text": "Capability · תפקיד · יכולת",
    "chapter": "17-glossary",
    "url": null,
    "html": "17-glossary.html#capability"
@@ -1820,7 +1823,7 @@
   {
    "id": "17-glossary#domain",
    "kind": "section",
-   "text": "Domain",
+   "text": "Domain · תחום עיסוק",
    "chapter": "17-glossary",
    "url": null,
    "html": "17-glossary.html#domain"
@@ -1980,7 +1983,7 @@
   {
    "id": "17-glossary#risk-level",
    "kind": "section",
-   "text": "Risk level",
+   "text": "Risk level · רמת סיכון",
    "chapter": "17-glossary",
    "url": null,
    "html": "17-glossary.html#risk-level"
