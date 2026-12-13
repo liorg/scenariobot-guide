@@ -68,8 +68,9 @@ wizard, and `grossman.bot/executions/<execution>/run` for the run confirmation.
 | **4** | pending n = the Scheduler has not picked the jobs up yet |
 | **5** | Run — disabled while anything is pending |
 
-> **Parallel executions are a plan feature.** On a plan without them the
-> section is not in the top bar at all ([Chapter 25](25-plans.md)).
+> **Parallel executions are a plan feature** — see which plans include them in
+> [Chapter 25](25-plans.md). On a plan without them the section is not in the
+> top bar at all.
 
 **The bot (agent) you test should have a profile.** Its capabilities, domains
 and context are set in the bot's **Edit** dialog

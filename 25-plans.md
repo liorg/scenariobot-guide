@@ -28,6 +28,9 @@ keywords:
   - free plan
   - cooldown
   - wait before adding
+  - performance test price
+  - load test price
+  - כמה עולה בדיקת עומס
 related:
   - 14-settings
   - 20-rented-phones
@@ -124,6 +127,10 @@ Unwanted is not using a slot — see the cooldown below for the catch.
 
 *Last updated 2026-12-10.*
 <!-- plans:end -->
+
+**Load and performance testing** is done with parallel executions
+([Chapter 13](13-executions.md#this-is-how-you-test-performance)), so it is
+included only in the plans with ✓ under *Parallel executions* above.
 
 > **This table is generated.** It is rewritten from the live plans table every
 > time a plan or a rental price is saved, so it cannot drift from what you are
