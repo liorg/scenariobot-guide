@@ -1,6 +1,6 @@
 {
  "note": "One flat record per retrievable thing: a chapter, a section of a chapter, or an action. kind says which. An action's api block names the backend operation behind it; operations.json has them all.",
- "count": 362,
+ "count": 363,
  "records": [
   {
    "id": "01-what-it-does",
@@ -1129,7 +1129,13 @@
     "no message",
     "failed",
     "fix",
-    "why"
+    "why",
+    "performance test",
+    "load test",
+    "under load",
+    "slow replies",
+    "בדיקת עומס",
+    "בדיקת ביצועים"
    ],
    "html": "16-troubleshooting.html"
   },
@@ -1300,6 +1306,14 @@
    "chapter": "16-troubleshooting",
    "url": null,
    "html": "16-troubleshooting.html#can-a-scenario-be-tested-without-messaging-a-real-person"
+  },
+  {
+   "id": "16-troubleshooting#how-do-i-test-how-my-bot-performs-under-load",
+   "kind": "section",
+   "text": "How do I test how my bot performs under load?",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#how-do-i-test-how-my-bot-performs-under-load"
   },
   {
    "id": "16-troubleshooting#the-panel-warns-that-multiple-calls-are-active",

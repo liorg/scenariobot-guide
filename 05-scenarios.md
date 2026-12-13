@@ -289,6 +289,9 @@ again, unpublish first.
   [Chapter 07](07-playback.md)
 - **Check code** validates a custom-code step against a sandbox →
   [Chapter 06](06-components.md#custom-code-steps)
+- **Load / performance** — how the bot holds up with many conversations at
+  once is a different test: a parallel execution →
+  [Chapter 13](13-executions.md#this-is-how-you-test-performance)
 
 A real send still needs a real linked bot (agent).
 

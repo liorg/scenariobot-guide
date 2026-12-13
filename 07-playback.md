@@ -63,6 +63,10 @@ placeholders; custom code is not run.
 
 For a real test you need a real linked bot (agent) and an actual run.
 
+It is not a performance or load test — it says nothing about how the bot holds
+up when it is busy. For that, see
+[Chapter 13](13-executions.md#this-is-how-you-test-performance).
+
 ## Getting back to editing
 
 There's a button to jump straight into the designer for the scenario you're

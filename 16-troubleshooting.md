@@ -14,6 +14,12 @@ keywords:
   - failed
   - fix
   - why
+  - performance test
+  - load test
+  - under load
+  - slow replies
+  - בדיקת עומס
+  - בדיקת ביצועים
 related:
   - 10-watching-a-call
   - 11-reading-a-call
@@ -256,7 +262,19 @@ yet.
 Use **Playback** to read it as a conversation, and the **check** button for
 custom code steps. A real send still needs a real linked bot (agent).
 
+This checks that the scenario is *correct*. To see how the bot performs
+**under load**, use a parallel execution →
+[Chapter 13](13-executions.md#this-is-how-you-test-performance)
+
 → [Chapter 07](07-playback.md)
+
+## How do I test how my bot performs under load?
+
+Run the same scenario against many phones at once with a **parallel
+execution**. Twenty target phones mean twenty conversations with the bot at the
+same moment. Compare reply times and timeouts against a one-phone run.
+
+→ [Chapter 13](13-executions.md#this-is-how-you-test-performance)
 
 ## The panel warns that multiple calls are active
 

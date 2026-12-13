@@ -729,7 +729,13 @@
     "no message",
     "failed",
     "fix",
-    "why"
+    "why",
+    "performance test",
+    "load test",
+    "under load",
+    "slow replies",
+    "בדיקת עומס",
+    "בדיקת ביצועים"
    ],
    "related": [
     "10-watching-a-call",
@@ -759,6 +765,7 @@
     "I can't edit or delete a template",
     "Running a schedule now does nothing",
     "Can a scenario be tested without messaging a real person?",
+    "How do I test how my bot performs under load?",
     "The panel warns that multiple calls are active",
     "A bot (agent) disappeared from the conversation list",
     "A bot (agent) is marked ⛔ Unwanted and I can't send anything",
