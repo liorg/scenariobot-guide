@@ -8,8 +8,21 @@ keywords:
   - step
   - component
   - pattern
+  - pattern mode
   - regex
+  - regular expression
+  - generate a pattern
+  - write a regex
+  - match a reply
+  - starts with
+  - five digits
+  - six digits
   - condition
+  - ביטוי רגולרי
+  - תבנית התאמה
+  - מצב תבנית
+  - איך כותבים regex
+  - התאמת תשובה
   - custom code
   - Deno
   - fetch
@@ -75,7 +88,7 @@ row means the bot sends twice and only waits once.**
 | **Code card** | runs your own code against the reply | the code, sample input, failure action, timeout |
 | **📧 Receive mail** | waits for an email to the phone's address and captures a value from it | senders, subject, what to capture, timeout |
 
-### Receive mail
+## Receive mail
 
 **Every phone has an email address** — its number at `grossmanbot.download` —
 and this card waits for a mail to arrive there and pulls a value out of it.
@@ -103,7 +116,7 @@ send the code before the scenario gets that far.
 [Chapter 24](24-mail.md) covers the address, the Mail tab and what the
 statuses mean.
 
-### Match mode
+## Match mode
 
 On Text, Menu and Buttons:
 
@@ -118,13 +131,26 @@ On Text, Menu and Buttons:
 failed".** Trailing spaces, different capitalisation, or an extra word all fail
 it. `contains` is usually what was meant.
 
-### Pattern mode writes the pattern for you
+## Pattern mode writes the pattern for you
 
 Choosing **pattern** replaces the message box with an assistant. Describe the
 condition in your own words — Hebrew, English, Russian or Arabic — and press
 **✨ Generate**:
 
 > *an answer that starts with yes or confirm, in any capitalisation*
+
+**The pattern is a regular expression** — a regex. Describe it in whatever
+words come to you, in any of those languages. Three descriptions people
+actually type, and the shape of the regex each one produces:
+
+- *מתחיל ב"קוד", רווח ו־5 ספרות* — starts with `קוד`, a space and five digits
+  → `^קוד\s+\d{5}$`, so `קוד 12345` matches and `קוד 1234` does not.
+- *a six-digit number anywhere in the message* → `\d{6}`.
+- *yes or no and nothing else* → `^(yes|no)$`.
+
+The regex is generated rather than looked up, so the exact text varies between
+runs. **Read what came back and test it** before you rely on it — the sample
+box below is there for exactly that.
 
 You get back a working pattern, which you can edit by hand afterwards if you
 want. **Ctrl/Cmd + Enter** generates without reaching for the button.
@@ -150,7 +176,7 @@ Two things worth knowing:
   A ✅ means the pattern fits that kind of message, not that this exact text
   will match at run time.
 
-### Per-step timeout
+## Per-step timeout
 
 **Every EXPECT step can have its own wait**, set from the **⏳ button** beside
 the card. Left alone it inherits the scenario's interval; set, it replaces the

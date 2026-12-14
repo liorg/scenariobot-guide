@@ -17,6 +17,8 @@ keywords:
   - what is a template
   - what does it mean
   - meaning
+  - what is a pattern
+  - ביטוי רגולרי
   - מה זה תרחיש
   - מה זה בוט
   - מה זה שיחה
@@ -30,7 +32,7 @@ related:
 # 17. Glossary
 
 One heading per term, so a definition can be linked to and quoted on its own.
-Twelve of the core terms carry their Hebrew name beside the English, because
+Thirteen of the core terms carry their Hebrew name beside the English, because
 the interface is translated and a reader may know a term only in Hebrew — the
 English page and the Hebrew screen have to meet somewhere.
 
@@ -173,6 +175,14 @@ Running one scenario against many phones at once. This is how load and
 performance are measured — בדיקת ביצועים ובדיקת עומס —
 ([Chapter 13](13-executions.md#this-is-how-you-test-performance)).
 
+## Pattern · תבנית התאמה · ביטוי רגולרי
+
+The regular expression a reply has to match, used by the **pattern** match
+mode. You describe the condition in your own words — Hebrew, English, Russian
+or Arabic — and the platform generates the regex for you
+([Chapter 06](06-components.md#pattern-mode-writes-the-pattern-for-you)), with
+a sample box to test it against real messages before you rely on it.
+
 ## Phone · טלפון
 
 A connected WhatsApp number. Owns its own bots (agents) and scenarios.
@@ -212,7 +222,11 @@ and shows as a coloured dot on the domain chip:
 
 ## Scenario · תרחיש
 
-The conversation script.
+The conversation script: a WhatsApp conversation drawn as a flow — what the bot
+sends, what it expects back, and what to do when the answer isn't what you
+expected. You build it in the designer ([Chapter 05](05-scenarios.md)), then run
+it on demand or on a schedule ([Chapter 09](09-schedules.md)). The same scenario
+serves automation, load testing and monitoring.
 
 ## ScenarioBot
 

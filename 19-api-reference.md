@@ -772,7 +772,9 @@ The empty-`ids` behaviour on `mark-read` is the "mark all as read" button.
 
 ## Regex AI
 
-Used by the designer's pattern mode ([Chapter 06](06-components.md)).
+Used by the designer's pattern mode — **how to use it from the screen is
+[Chapter 06](06-components.md#pattern-mode-writes-the-pattern-for-you)**;
+this section is only the HTTP surface behind it.
 
 | Endpoint | Does |
 |---|---|

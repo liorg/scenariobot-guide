@@ -70,6 +70,12 @@ actions:
 ---
 # 05. Building a scenario
 
+**What a scenario is:** a scripted WhatsApp conversation, drawn as a flow — what
+the bot sends, what it expects back, and what happens when the answer isn't what
+you expected. This chapter is how you create one, build it in the designer, and
+save and publish it; [Chapter 09](09-schedules.md) is how you run it — on a
+schedule or with **Run now**.
+
 **How to get there:** **Top bar → Phones → 🤖 Scenarios tab**. It sits next to
 **My phones** and **Templates**, not inside a phone.
 

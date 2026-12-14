@@ -1,6 +1,6 @@
 {
  "note": "One flat record per retrievable thing: a chapter, a section of a chapter, or an action. kind says which. An action's api block names the backend operation behind it; operations.json has them all.",
- "count": 363,
+ "count": 368,
  "records": [
   {
    "id": "01-what-it-does",
@@ -444,8 +444,21 @@
     "step",
     "component",
     "pattern",
+    "pattern mode",
     "regex",
+    "regular expression",
+    "generate a pattern",
+    "write a regex",
+    "match a reply",
+    "starts with",
+    "five digits",
+    "six digits",
     "condition",
+    "ביטוי רגולרי",
+    "תבנית התאמה",
+    "מצב תבנית",
+    "איך כותבים regex",
+    "התאמת תשובה",
     "custom code",
     "Deno",
     "fetch",
@@ -478,6 +491,38 @@
    "chapter": "06-components",
    "url": "/phones/scenarios/<phone>/<scenario>/design",
    "html": "06-components.html#expect-steps"
+  },
+  {
+   "id": "06-components#receive-mail",
+   "kind": "section",
+   "text": "Receive mail",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#receive-mail"
+  },
+  {
+   "id": "06-components#match-mode",
+   "kind": "section",
+   "text": "Match mode",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#match-mode"
+  },
+  {
+   "id": "06-components#pattern-mode-writes-the-pattern-for-you",
+   "kind": "section",
+   "text": "Pattern mode writes the pattern for you",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#pattern-mode-writes-the-pattern-for-you"
+  },
+  {
+   "id": "06-components#per-step-timeout",
+   "kind": "section",
+   "text": "Per-step timeout",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#per-step-timeout"
   },
   {
    "id": "06-components#send-steps",
@@ -1700,6 +1745,8 @@
     "what is a template",
     "what does it mean",
     "meaning",
+    "what is a pattern",
+    "ביטוי רגולרי",
     "מה זה תרחיש",
     "מה זה בוט",
     "מה זה שיחה",
@@ -1931,6 +1978,14 @@
    "chapter": "17-glossary",
    "url": null,
    "html": "17-glossary.html#parallel-execution"
+  },
+  {
+   "id": "17-glossary#pattern",
+   "kind": "section",
+   "text": "Pattern · תבנית התאמה · ביטוי רגולרי",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#pattern"
   },
   {
    "id": "17-glossary#phone",
@@ -3381,7 +3436,7 @@
   {
    "id": "diagnose-phone-offline",
    "kind": "action",
-   "text": "Show the phone's status on its card",
+   "text": "The phone shows disconnected — show its status on the card",
    "chapter": "16-troubleshooting",
    "screen": "screen-phone-card",
    "target": "status-badge",
@@ -3395,7 +3450,7 @@
   {
    "id": "diagnose-contact-handshake",
    "kind": "action",
-   "text": "Show the bot (agent)'s state",
+   "text": "A bot (agent) was added but nothing works — show its handshake state",
    "chapter": "16-troubleshooting",
    "screen": "screen-contacts",
    "target": "ct-0-status",
@@ -3409,7 +3464,7 @@
   {
    "id": "diagnose-blocked-publish",
    "kind": "action",
-   "text": "Show what is blocking publishing",
+   "text": "Publish is blocked — show the errors panel",
    "chapter": "16-troubleshooting",
    "screen": "screen-designer",
    "target": "errors-panel",
@@ -3423,7 +3478,7 @@
   {
    "id": "diagnose-schedule-never-fires",
    "kind": "action",
-   "text": "Show when a schedule fires next",
+   "text": "A schedule is active but never fires — show when it fires next",
    "chapter": "16-troubleshooting",
    "screen": "screen-schedules",
    "target": "sh-0-next",
@@ -3437,7 +3492,7 @@
   {
    "id": "diagnose-two-step-required",
    "kind": "action",
-   "text": "Open two-step verification",
+   "text": "A schedule or run is refused — open two-step verification",
    "chapter": "16-troubleshooting",
    "screen": "screen-settings",
    "target": "settings-tab-two-step",
