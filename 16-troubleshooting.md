@@ -48,7 +48,6 @@ actions:
     screen: screen-designer
     target: errors-panel
     type: highlight
-    api: scenario_publish
   - id: diagnose-schedule-never-fires
     description: A schedule is active but never fires — show when it fires next
     screen: screen-schedules

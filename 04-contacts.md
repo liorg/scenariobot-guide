@@ -45,7 +45,7 @@ actions:
     screen: screen-contacts
     target: ct-add
     type: highlight
-    api: contact_create
+    api: contact_create_from_ping
   - id: check-contact-status
     description: Show a bot (agent)'s state
     screen: screen-contacts

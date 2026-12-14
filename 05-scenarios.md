@@ -82,7 +82,6 @@ actions:
     screen: screen-designer
     target: errors-panel
     type: highlight
-    api: scenario_publish
 ---
 # 05. Building a scenario
 
