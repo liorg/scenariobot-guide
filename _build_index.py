@@ -5,7 +5,9 @@ Run it after editing any chapter's frontmatter or headings:
     python3 guide/_build_index.py
 
 Screen element ids live in guide/img/index.json, written by
-guide/img/_generate_screens.py. These two files are the whole machine-readable
+guide/img/_generate_screens.py. Together with records.json (the retrieval
+corpus), operations.json (the backend's operation ids) and openapi.public.json
+(what api.grossman.bot actually exposes), these are the whole machine-readable
 surface of the guide.
 """
 import json, pathlib, re, sys
@@ -124,10 +126,13 @@ for cid, c in chapters.items():
     "note": "One entry per chapter. Element-level ids are in img/index.json.",
     "api_note": (
         "An action with an \"api\" block names the backend operation behind it, by "
-        "operationId — look the id up in the OpenAPI schema at /openapi.json for its "
-        "method, path, parameters and responses. Actions without one are screen-only: "
-        "a thing to point at, with no call of its own. operations.json lists every "
-        "operation id, and is what this build validates against."
+        "operationId — look the id up in openapi.public.json, a copy of the schema "
+        "served at api.grossman.bot/openapi.json, for its method, path, parameters "
+        "and responses. Actions without one are screen-only: a thing to point at, "
+        "with no call of its own. operations.json lists every operation id in the "
+        "backend, and is what this build validates against. \"mcp\": false marks an "
+        "action whose operation is in operations.json but not in the public schema — "
+        "the agent cannot perform it, only point at it."
     ),
     "action_types": {
         "highlight": "The screen's URL contains ids that cannot be typed — "

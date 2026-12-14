@@ -156,13 +156,31 @@ matches the browser's own back button.
 
 ## Machine-readable index
 
-Two JSON files carry the whole guide as data, for a chat assistant that has to
+Five JSON files carry the whole guide as data, for a chat assistant that has to
 answer "where do I do X" without reading every chapter:
 
 | File | One entry per | Holds |
 |---|---|---|
 | `index.json` | chapter | title, URL, screens, keywords, section headings, related chapters, 2FA gate |
+| `records.json` | retrievable thing | one flat record per chapter, `##` section and action — this is the retrieval corpus |
 | `img/index.json` | screen element | every `id` in every diagram, what it is, which chapter it belongs to |
+| `operations.json` | backend operation | every `operationId`, with its method, path and source file |
+| `openapi.public.json` | API operation | a copy of the schema served at `api.grossman.bot/openapi.json` |
+
+`index.json`, `records.json` and `img/index.json` describe the guide.
+`operations.json` and `openapi.public.json` describe the API behind it, and the
+difference between them is the point: `operations.json` lists every operation in
+the backend, `openapi.public.json` only the ones the public host exposes. An
+action wired to an operation that is in the first and not the second gets
+`"mcp": false` — the MCP agent cannot perform it, so it stays a thing to point
+at on screen. Refresh the copy with:
+
+```bash
+curl -s https://api.grossman.bot/openapi.json > openapi.public.json
+```
+
+Only `openapi.public.json` is fetched rather than generated; the build reads it
+and says nothing if it is missing, except that `mcp:` will not be set.
 
 `index.json` opens with `language: "en"` and a `language_note`. **The guide is
 English; the product is not.** A reader may be looking at the interface in

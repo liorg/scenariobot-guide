@@ -18,11 +18,16 @@ keywords:
   - loop
   - go back
   - goto
+  - return to menu
   - repeat a step
   - ask again
+  - send the menu again
   - לולאה
+  - לחזור לשלב קודם
+  - לחזור לתפריט
   - חזרה לשלב קודם
   - חזרה לתפריט
+  - לשלוח את התפריט שוב
   - first message
   - menu step
   - buttons step
@@ -293,12 +298,13 @@ skip), **stop**, **retry**. They mean the same things.
 
 ## A scenario only moves forward
 
-לולאה · חזרה לשלב קודם · חזרה לתפריט — לא קיים.
+לולאה · לחזור לשלב קודם · לחזור לתפריט · לשלוח את התפריט שוב — לא קיים.
 
-**A scenario only moves forward.** There is no loop, no "go back" and no goto —
-a step cannot send the conversation to an earlier step or back to a menu. The
-one way to ask again is **Retry**: the same step waits for another reply, up to
-the number of attempts you set. To start over, run the scenario again.
+**A scenario only moves forward.** There is no loop, no "go back", no "return
+to menu" and no goto — a step cannot send the conversation to an earlier step
+or back to a menu. The one way to ask again is **Retry**: the same step waits
+for another reply, up to the number of attempts you set. To start over, run the
+scenario again.
 
 ## Custom code steps
 
