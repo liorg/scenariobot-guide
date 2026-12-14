@@ -239,6 +239,22 @@
    "two_fa": null,
    "keywords": [
     "scenario",
+    "שלב",
+    "שלבים",
+    "רכיב",
+    "undo",
+    "ביטול",
+    "מחקתי בטעות",
+    "לבטל",
+    "להחזיר",
+    "deleted a step by mistake",
+    "rename a scenario",
+    "change the scenario name",
+    "לשנות שם לתרחיש",
+    "duplicate a scenario",
+    "copy a scenario",
+    "לשכפל תרחיש",
+    "להעתיק תרחיש",
     "designer",
     "canvas",
     "build a flow",
@@ -300,6 +316,26 @@
     "SEND",
     "step",
     "component",
+    "שלב",
+    "שלבים",
+    "רכיב",
+    "הודעה ראשונה",
+    "תפריט",
+    "כפתורים",
+    "תשובה",
+    "תנאי",
+    "loop",
+    "go back",
+    "goto",
+    "repeat a step",
+    "ask again",
+    "לולאה",
+    "חזרה לשלב קודם",
+    "חזרה לתפריט",
+    "first message",
+    "menu step",
+    "buttons step",
+    "what is a step called",
     "pattern",
     "pattern mode",
     "regex",
@@ -337,6 +373,7 @@
    ],
    "sections": [
     "EXPECT and SEND — which is which",
+    "The words people use",
     "EXPECT steps",
     "Receive mail",
     "Match mode",
@@ -345,6 +382,7 @@
     "SEND steps",
     "The arrows between steps",
     "When the reply is wrong",
+    "A scenario only moves forward",
     "Custom code steps",
     "`{{ }}` parameters"
    ],
@@ -755,7 +793,12 @@
     "under load",
     "slow replies",
     "בדיקת עומס",
-    "בדיקת ביצועים"
+    "בדיקת ביצועים",
+    "no button matched",
+    "nothing matched",
+    "תשובה שלא תואמת",
+    "לא תואם אף כפתור",
+    "אין התאמה"
    ],
    "related": [
     "10-watching-a-call",
@@ -768,6 +811,7 @@
     "A call won't start for a bot (agent)",
     "The phone shows disconnected",
     "A call expired without a reply, but the person says they answered",
+    "A reply matched no button and no menu option",
     "The pattern assistant won't generate",
     "A sent message has a blank where a name should be",
     "A custom code step ran fine but stored nothing",
@@ -1337,7 +1381,8 @@
    "element": "Manage — opens the phone",
    "api": {
     "operationId": "phone_list"
-   }
+   },
+   "mcp": true
   },
   "disconnect-phone": {
    "description": "Show where to disconnect a phone",
@@ -1349,7 +1394,8 @@
    "element": "Disconnect — asks first",
    "api": {
     "operationId": "phone_logout"
-   }
+   },
+   "mcp": true
   },
   "check-phone-status": {
    "description": "Show the phone connection status",
@@ -1361,7 +1407,8 @@
    "element": "The phone's status",
    "api": {
     "operationId": "phone_list"
-   }
+   },
+   "mcp": true
   },
   "check-phone-signal": {
    "description": "Show the reception indicator on a phone card",
@@ -1373,7 +1420,8 @@
    "element": "Reception: green active, grey busy, outline disconnected",
    "api": {
     "operationId": "phone_list"
-   }
+   },
+   "mcp": true
   },
   "check-rental-battery": {
    "description": "Show how much rental time is left on a card",
@@ -1385,7 +1433,8 @@
    "element": "Rental battery — drains as the rental runs",
    "api": {
     "operationId": "phone_list"
-   }
+   },
+   "mcp": true
   },
   "open-phone-tabs": {
    "description": "Show the tabs inside a phone",
@@ -1406,7 +1455,8 @@
    "element": "Add Bot (Agent) — starts the PING handshake",
    "api": {
     "operationId": "contact_create"
-   }
+   },
+   "mcp": true
   },
   "check-contact-status": {
    "description": "Show a bot (agent)'s state",
@@ -1418,7 +1468,8 @@
    "element": "The bot (agent) state — active, new, draft, inactive",
    "api": {
     "operationId": "contact_list"
-   }
+   },
+   "mcp": true
   },
   "edit-contact": {
    "description": "Show where to edit a bot (agent)",
@@ -1430,7 +1481,8 @@
    "element": "Edit — name, email, language",
    "api": {
     "operationId": "contact_update"
-   }
+   },
+   "mcp": true
   },
   "find-contact": {
    "description": "Show the bot (agent) search",
@@ -1442,7 +1494,8 @@
    "element": "Search by name or number",
    "api": {
     "operationId": "contact_list"
-   }
+   },
+   "mcp": true
   },
   "new-scenario": {
    "description": "Show where to create a scenario",
@@ -1454,7 +1507,8 @@
    "element": "New scenario — on “All phones” you pick the phone first",
    "api": {
     "operationId": "scenario_create"
-   }
+   },
+   "mcp": true
   },
   "open-designer": {
    "description": "Open a scenario in the designer",
@@ -1466,7 +1520,8 @@
    "element": "Design — opens the canvas",
    "api": {
     "operationId": "scenario_retrieve_mine"
-   }
+   },
+   "mcp": true
   },
   "check-scenario-status": {
    "description": "Show whether a scenario is draft or active",
@@ -1478,7 +1533,8 @@
    "element": "draft or active — only an active one runs",
    "api": {
     "operationId": "scenario_list_mine"
-   }
+   },
+   "mcp": true
   },
   "save-or-publish": {
    "description": "Show Save, Publish, Import and Export",
@@ -1490,7 +1546,8 @@
    "element": "Save, Publish, Import, Export, Settings, Help",
    "api": {
     "operationId": "scenario_publish"
-   }
+   },
+   "mcp": true
   },
   "why-publish-blocked": {
    "description": "Show what is blocking publishing",
@@ -1502,7 +1559,8 @@
    "element": "What would block publishing",
    "api": {
     "operationId": "scenario_publish"
-   }
+   },
+   "mcp": true
   },
   "find-expect-steps": {
    "description": "Show the EXPECT step types",
@@ -1559,7 +1617,8 @@
    "element": "New template — saves as a draft, nothing is sent yet",
    "api": {
     "operationId": "template_create"
-   }
+   },
+   "mcp": true
   },
   "check-template-status": {
    "description": "Show a template's approval status",
@@ -1571,7 +1630,8 @@
    "element": "approved is the provider's answer, not yours",
    "api": {
     "operationId": "template_list"
-   }
+   },
+   "mcp": true
   },
   "publish-template": {
    "description": "Show whether a template is published",
@@ -1583,7 +1643,8 @@
    "element": "Published — only a published template can be used in a scenario",
    "api": {
     "operationId": "template_publish"
-   }
+   },
+   "mcp": true
   },
   "filter-templates": {
    "description": "Filter templates by status",
@@ -1595,7 +1656,8 @@
    "element": "Filter by status — the counts come from the server",
    "api": {
     "operationId": "template_list"
-   }
+   },
+   "mcp": true
   },
   "new-schedule": {
    "description": "Show where to create a schedule",
@@ -1607,7 +1669,8 @@
    "element": "New schedule — scenario, phone, when",
    "api": {
     "operationId": "schedule_create"
-   }
+   },
+   "mcp": true
   },
   "run-schedule-now": {
    "description": "Show where to run a schedule immediately",
@@ -1619,7 +1682,8 @@
    "element": "Run it now, without waiting",
    "api": {
     "operationId": "schedule_run"
-   }
+   },
+   "mcp": true
   },
   "check-next-run": {
    "description": "Show when a schedule fires next",
@@ -1631,7 +1695,8 @@
    "element": "When it fires next — the clearest sign it is really set up",
    "api": {
     "operationId": "schedule_list_paged"
-   }
+   },
+   "mcp": true
   },
   "filter-schedules": {
    "description": "Filter schedules to one phone",
@@ -1643,7 +1708,8 @@
    "element": "Filter to one phone",
    "api": {
     "operationId": "schedule_list_paged"
-   }
+   },
+   "mcp": true
   },
   "check-call-outcome": {
    "description": "Show how a call ended",
@@ -1655,7 +1721,8 @@
    "element": "How the call ended",
    "api": {
     "operationId": "contact_call_flow_retrieve"
-   }
+   },
+   "mcp": false
   },
   "find-unmatched-replies": {
    "description": "Show replies that matched no branch",
@@ -1667,7 +1734,8 @@
    "element": "Replies that matched no branch — the number to watch",
    "api": {
     "operationId": "contact_call_flow_retrieve"
-   }
+   },
+   "mcp": false
   },
   "find-last-step": {
    "description": "Show the last step a call reached",
@@ -1679,7 +1747,8 @@
    "element": "The last step reached — where it stopped",
    "api": {
     "operationId": "contact_call_flow_retrieve"
-   }
+   },
+   "mcp": false
   },
   "inspect-failed-reply": {
    "description": "Show the reply that did not match",
@@ -1691,7 +1760,8 @@
    "element": "The reply that did not match, and what was expected",
    "api": {
     "operationId": "contact_call_flow_retrieve"
-   }
+   },
+   "mcp": false
   },
   "connect-unsynced-contact": {
    "description": "Show where to connect an unidentified chat",
@@ -1703,7 +1773,8 @@
    "element": "Connect — links a bot (agent), or brings an inactive one back",
    "api": {
     "operationId": "contact_connect"
-   }
+   },
+   "mcp": true
   },
   "check-24h-window": {
    "description": "Show whether the 24-hour window is open",
@@ -1715,7 +1786,8 @@
    "element": "Whether the 24-hour window is open",
    "api": {
     "operationId": "contact_conversation_retrieve"
-   }
+   },
+   "mcp": true
   },
   "send-template-message": {
    "description": "Show where to send a template",
@@ -1736,7 +1808,8 @@
    "element": "Send free text — needs the window open",
    "api": {
     "operationId": "phone_send_text"
-   }
+   },
+   "mcp": true
   },
   "new-execution": {
    "description": "Show where to create an execution",
@@ -1748,7 +1821,8 @@
    "element": "New Execution — the four-step wizard",
    "api": {
     "operationId": "execution_create"
-   }
+   },
+   "mcp": true
   },
   "check-execution-status": {
    "description": "Show an execution's status",
@@ -1760,7 +1834,8 @@
    "element": "pending n = the Scheduler has not picked the jobs up yet",
    "api": {
     "operationId": "execution_list"
-   }
+   },
+   "mcp": true
   },
   "run-execution": {
    "description": "Show where to run an execution",
@@ -1772,7 +1847,8 @@
    "element": "Run — disabled while anything is pending",
    "api": {
     "operationId": "execution_run"
-   }
+   },
+   "mcp": true
   },
   "open-two-step-verification": {
    "description": "Open two-step verification",
@@ -1784,7 +1860,8 @@
    "element": "Two-step verification",
    "api": {
     "operationId": "two_factor_status_retrieve"
-   }
+   },
+   "mcp": false
   },
   "open-trusted-domains": {
    "description": "Open trusted domains and email notifications",
@@ -1796,7 +1873,8 @@
    "element": "Trusted domains and email notifications",
    "api": {
     "operationId": "auth_settings_retrieve"
-   }
+   },
+   "mcp": false
   },
   "edit-personal-details": {
    "description": "Open personal details",
@@ -1808,7 +1886,8 @@
    "element": "Personal details",
    "api": {
     "operationId": "auth_settings_retrieve"
-   }
+   },
+   "mcp": false
   },
   "change-avatar": {
    "description": "Show where to upload a picture",
@@ -1820,7 +1899,8 @@
    "element": "Click to upload a picture",
    "api": {
     "operationId": "auth_avatar_upload"
-   }
+   },
+   "mcp": false
   },
   "save-settings": {
    "description": "Show the Save button",
@@ -1832,7 +1912,8 @@
    "element": "One Save for all three tabs",
    "api": {
     "operationId": "auth_settings_update"
-   }
+   },
+   "mcp": false
   },
   "diagnose-phone-offline": {
    "description": "The phone shows disconnected — show its status on the card",
@@ -1844,7 +1925,8 @@
    "element": "The phone's status",
    "api": {
     "operationId": "phone_list"
-   }
+   },
+   "mcp": true
   },
   "diagnose-contact-handshake": {
    "description": "A bot (agent) was added but nothing works — show its handshake state",
@@ -1856,7 +1938,8 @@
    "element": "The bot (agent) state — active, new, draft, inactive",
    "api": {
     "operationId": "contact_list"
-   }
+   },
+   "mcp": true
   },
   "diagnose-blocked-publish": {
    "description": "Publish is blocked — show the errors panel",
@@ -1868,7 +1951,8 @@
    "element": "What would block publishing",
    "api": {
     "operationId": "scenario_publish"
-   }
+   },
+   "mcp": true
   },
   "diagnose-schedule-never-fires": {
    "description": "A schedule is active but never fires — show when it fires next",
@@ -1880,7 +1964,8 @@
    "element": "When it fires next — the clearest sign it is really set up",
    "api": {
     "operationId": "schedule_list_paged"
-   }
+   },
+   "mcp": true
   },
   "diagnose-two-step-required": {
    "description": "A schedule or run is refused — open two-step verification",
@@ -1892,7 +1977,8 @@
    "element": "Two-step verification",
    "api": {
     "operationId": "two_factor_status_retrieve"
-   }
+   },
+   "mcp": false
   },
   "send-api-request": {
    "description": "Show where to send a request",
@@ -1940,7 +2026,8 @@
    "element": "Rent on an available row, End on yours",
    "api": {
     "operationId": "rent_start"
-   }
+   },
+   "mcp": false
   },
   "end-rental": {
    "description": "Show where to end your rental",
@@ -1952,7 +2039,8 @@
    "element": "Rent on an available row, End on yours",
    "api": {
     "operationId": "rent_end"
-   }
+   },
+   "mcp": false
   },
   "check-rental-time-left": {
    "description": "Show how long is left on a rental",
@@ -1964,7 +2052,8 @@
    "element": "Your rental's countdown",
    "api": {
     "operationId": "rent_phone_list"
-   }
+   },
+   "mcp": false
   },
   "check-handset-online": {
    "description": "Show whether the handset is online",
@@ -1976,7 +2065,8 @@
    "element": "Green = handset online, red = unplugged",
    "api": {
     "operationId": "rent_phone_list"
-   }
+   },
+   "mcp": false
   },
   "check-whatsapp-installed": {
    "description": "Show whether WhatsApp is on the handset",
@@ -1988,7 +2078,8 @@
    "element": "WhatsApp, Business, or not installed",
    "api": {
     "operationId": "rent_phone_list"
-   }
+   },
+   "mcp": false
   },
   "read-sms": {
    "description": "Show where to open an SMS conversation",
@@ -2000,7 +2091,8 @@
    "element": "One row per sender — tap to open the conversation",
    "api": {
     "operationId": "rent_sms_thread_retrieve"
-   }
+   },
+   "mcp": false
   },
   "search-sms": {
    "description": "Search the SMS list",
@@ -2012,7 +2104,8 @@
    "element": "Search covers the sender and the text",
    "api": {
     "operationId": "rent_sms_thread_list"
-   }
+   },
+   "mcp": false
   },
   "find-unknown-sender-sms": {
    "description": "Show where messages with no sender land",
@@ -2024,7 +2117,8 @@
    "element": "Messages with no readable sender land here",
    "api": {
     "operationId": "rent_sms_thread_list"
-   }
+   },
+   "mcp": false
   },
   "change-language": {
    "description": "Show where to change the interface language",
@@ -2036,7 +2130,8 @@
    "element": "The flag in the top bar — the language you are reading now",
    "api": {
     "operationId": "i18n_prefs_update"
-   }
+   },
+   "mcp": true
   },
   "manage-my-languages": {
    "description": "Open the language and country settings",
@@ -2048,7 +2143,8 @@
    "element": "The 🌍 tab",
    "api": {
     "operationId": "i18n_meta_retrieve"
-   }
+   },
+   "mcp": true
   },
   "add-a-language": {
    "description": "Show where to add a language to the menu",
@@ -2060,7 +2156,8 @@
    "element": "Click a language to add it — or again to remove it",
    "api": {
     "operationId": "i18n_prefs_update"
-   }
+   },
+   "mcp": true
   },
   "pick-countries": {
    "description": "Show where to choose which countries appear in phone fields",
@@ -2072,7 +2169,8 @@
    "element": "The countries offered in every phone field",
    "api": {
     "operationId": "i18n_prefs_update"
-   }
+   },
+   "mcp": true
   },
   "set-default-country": {
    "description": "Show where to set the default country for phone numbers",
@@ -2084,7 +2182,8 @@
    "element": "The country pre-selected in an empty phone field",
    "api": {
     "operationId": "i18n_prefs_update"
-   }
+   },
+   "mcp": true
   },
   "spot-unwanted-bot": {
    "description": "Show how a bot (agent) that opted out is marked",
@@ -2096,7 +2195,8 @@
    "element": "Unwanted — this number asked to stop. No Connect, no sending, ever",
    "api": {
     "operationId": "contact_list"
-   }
+   },
+   "mcp": true
   },
   "read-unwanted-banner": {
    "description": "Show the banner explaining why sending is blocked",
@@ -2117,7 +2217,8 @@
    "element": "How many senders have written to this phone",
    "api": {
     "operationId": "phone_mail_thread_list"
-   }
+   },
+   "mcp": true
   },
   "find-mail-address": {
    "description": "Show where to find the phone's email address",
@@ -2129,7 +2230,8 @@
    "element": "Manage — opens the phone",
    "api": {
     "operationId": "phone_mail_address_retrieve"
-   }
+   },
+   "mcp": true
   },
   "search-mail": {
    "description": "Search the mail by sender, subject or text",
@@ -2141,7 +2243,8 @@
    "element": "Search covers the sender, the subject and the body",
    "api": {
     "operationId": "phone_mail_thread_list"
-   }
+   },
+   "mcp": true
   },
   "check-mail-forwarded": {
    "description": "Show whether a mail reached the scenario",
@@ -2153,7 +2256,8 @@
    "element": "Whether a scenario actually received it",
    "api": {
     "operationId": "phone_mail_thread_retrieve"
-   }
+   },
+   "mcp": true
   },
   "see-my-plan": {
    "description": "Show the current plan and what is used",
@@ -2165,7 +2269,8 @@
    "element": "What you use against what the plan allows",
    "api": {
     "operationId": "plan_me_retrieve"
-   }
+   },
+   "mcp": false
   },
   "change-plan": {
    "description": "Show where to change plan",
@@ -2177,7 +2282,8 @@
    "element": "Change plan — nothing is deleted when you go down",
    "api": {
     "operationId": "plan_change"
-   }
+   },
+   "mcp": false
   },
   "open-billing": {
    "description": "Show what is owed, on the billing tab",
@@ -2189,7 +2295,8 @@
    "element": "What the 💳 Billing tab owes — charges minus payments",
    "api": {
     "operationId": "billing_summary_retrieve"
-   }
+   },
+   "mcp": false
   },
   "pay-balance": {
    "description": "Show where to pay the balance",
@@ -2201,7 +2308,8 @@
    "element": "Pay the whole balance, when you choose to",
    "api": {
     "operationId": "billing_checkout_create"
-   }
+   },
+   "mcp": false
   }
  }
 }

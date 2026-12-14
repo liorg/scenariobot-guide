@@ -7,6 +7,26 @@ keywords:
   - SEND
   - step
   - component
+  - שלב
+  - שלבים
+  - רכיב
+  - הודעה ראשונה
+  - תפריט
+  - כפתורים
+  - תשובה
+  - תנאי
+  - loop
+  - go back
+  - goto
+  - repeat a step
+  - ask again
+  - לולאה
+  - חזרה לשלב קודם
+  - חזרה לתפריט
+  - first message
+  - menu step
+  - buttons step
+  - what is a step called
   - pattern
   - pattern mode
   - regex
@@ -77,6 +97,20 @@ This is the thing people get backwards, so it's worth stating plainly:
 
 A conversation alternates EXPECT → SEND → EXPECT → SEND. **Two EXPECT steps in a
 row means the bot sends twice and only waits once.**
+
+## The words people use
+
+People describing a scenario rarely reach for the screen's words. These are the
+same things:
+
+| What people say | What it is here |
+|---|---|
+| a step, a component — שלב · שלבים · רכיב | one card on the canvas: an EXPECT step or a SEND step |
+| the first message — הודעה ראשונה | the **first EXPECT step**, because EXPECT is what the bot sends |
+| a menu — תפריט | the **Menu** EXPECT step, which sends a WhatsApp list and waits for a selection |
+| buttons — כפתורים | the **Buttons** EXPECT step, up to three of them |
+| the answer, the reply — תשובה | what the reply side supplies; a SEND step in the designer |
+| the condition — תנאי | the step's **match mode**, and the regex when that mode is pattern |
 
 ## EXPECT steps
 
@@ -256,6 +290,15 @@ set both.
 
 On the **SEND code card** the same idea uses different words: **continue** (=
 skip), **stop**, **retry**. They mean the same things.
+
+## A scenario only moves forward
+
+לולאה · חזרה לשלב קודם · חזרה לתפריט — לא קיים.
+
+**A scenario only moves forward.** There is no loop, no "go back" and no goto —
+a step cannot send the conversation to an earlier step or back to a menu. The
+one way to ask again is **Retry**: the same step waits for another reply, up to
+the number of attempts you set. To start over, run the scenario again.
 
 ## Custom code steps
 

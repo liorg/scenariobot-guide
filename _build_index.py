@@ -33,6 +33,17 @@ if OPS_FILE.exists():
     OPS = _ops if isinstance(_ops, dict) else {o["operationId"]: o for o in _ops}
 else:
     problems.append("operations.json is missing — api: on actions cannot be checked")
+# The public spec served at api.grossman.bot/openapi.json. An action whose
+# operation is not in it cannot be performed by the MCP agent — it stays a thing
+# to point at on screen. Refresh with:
+#   curl -s https://api.grossman.bot/openapi.json > openapi.public.json
+PUBLIC_FILE = GUIDE / "openapi.public.json"
+PUBLIC = None
+if PUBLIC_FILE.exists():
+    _spec = json.loads(PUBLIC_FILE.read_text("utf-8"))
+    PUBLIC = {o["operationId"] for v in _spec["paths"].values() for o in v.values()
+              if isinstance(o, dict) and "operationId" in o}
+screen_only = []
 for md in sorted(GUIDE.glob("[0-9]*.md")):
     text = md.read_text(encoding="utf-8")
     if not text.startswith("---\n"):
@@ -86,7 +97,10 @@ for md in sorted(GUIDE.glob("[0-9]*.md")):
             # operationId only: /openapi.json owns the method, the path and the
             # schema. Copying them here would be a second source to drift.
             **({"api": {"operationId": op}} if op and op in OPS else {}),
+            **({"mcp": op in PUBLIC} if op and PUBLIC is not None else {}),
         }
+        if op and PUBLIC is not None and op not in PUBLIC:
+            screen_only.append(f"{a['id']} -> {op}")
 
 for cid, c in chapters.items():
     for r in c["related"]:
@@ -153,6 +167,7 @@ for aid, a in actions.items():
         "type": a["type"], "url": a["url"],
         **({"element": a["element"]} if a.get("element") else {}),
         **({"api": a["api"]} if a.get("api") else {}),
+        **({"mcp": a["mcp"]} if "mcp" in a else {}),
     })
 
 (GUIDE / "records.json").write_text(json.dumps({
@@ -172,5 +187,11 @@ wired = sum(1 for a in actions.values() if "api" in a)
 print(f"index.json: {len(chapters)} chapters, {len(actions)} actions ({wired} wired to the API), "
       f"{sum(len(c['keywords']) for c in chapters.values())} keywords, "
       f"{sum(len(c['sections']) for c in chapters.values())} sections")
+if PUBLIC is None:
+    print("openapi.public.json is missing — mcp: is not set on actions")
+elif screen_only:
+    print(f"screen-only (not in the public API): {len(screen_only)} actions, "
+          f"{len({x.split(' -> ')[1] for x in screen_only})} operations")
+    for x in sorted(screen_only): print("  ", x)
 if problems:
     print("PROBLEMS:"); [print(" ", p) for p in problems]; sys.exit(1)

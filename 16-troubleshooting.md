@@ -20,6 +20,11 @@ keywords:
   - slow replies
   - בדיקת עומס
   - בדיקת ביצועים
+  - no button matched
+  - nothing matched
+  - תשובה שלא תואמת
+  - לא תואם אף כפתור
+  - אין התאמה
 related:
   - 10-watching-a-call
   - 11-reading-a-call
@@ -99,6 +104,26 @@ interface can fix.
 the step still failed, change the EXPECT step from **exact** to **contains**.
 
 → [Chapter 11](11-reading-a-call.md), [Chapter 06](06-components.md#match-mode)
+
+## A reply matched no button and no menu option
+
+תשובה שלא תואמת אף כפתור או אף אפשרות בתפריט — אין התאמה.
+
+**This is a match, not a crash** — and what happens next is the step's own
+setting, not a global rule.
+
+**Fix:** open the step and read two fields. **Match mode** decides what counts
+as a match at all ([Chapter 06](06-components.md#match-mode)); **the failure
+behaviour** decides what the call does when nothing matched — Retry, Skip,
+Skip next, or Stop, which is the default
+([Chapter 06](06-components.md#when-the-reply-is-wrong)). A call that ended
+sooner than you expected was almost always on Stop.
+
+How many replies matched nothing is counted on the call itself
+([Chapter 11](11-reading-a-call.md#the-flow-diagram)), with the reply and what
+was expected beside it.
+
+→ [Chapter 06](06-components.md#when-the-reply-is-wrong)
 
 ## The pattern assistant won't generate
 

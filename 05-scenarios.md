@@ -7,6 +7,22 @@ screen:
 url: /phones/scenarios
 keywords:
   - scenario
+  - שלב
+  - שלבים
+  - רכיב
+  - undo
+  - ביטול
+  - מחקתי בטעות
+  - לבטל
+  - להחזיר
+  - deleted a step by mistake
+  - rename a scenario
+  - change the scenario name
+  - לשנות שם לתרחיש
+  - duplicate a scenario
+  - copy a scenario
+  - לשכפל תרחיש
+  - להעתיק תרחיש
   - designer
   - canvas
   - build a flow
@@ -119,6 +135,10 @@ touch on a tablet.
 | Reorder | drag, or the up/down arrows |
 | Export / import | buttons on the ribbon — see below |
 
+**Deleted a step by mistake?** **Ctrl/Cmd + Z** takes it back — up to 50 steps
+of history (מחקתי בטעות · לבטל · להחזיר). Nothing is written until you save, so
+undo is the fix for anything on the canvas.
+
 An **errors panel** flags problems as you go and pops open by itself whenever
 new issues are found.
 
@@ -224,6 +244,11 @@ anything.
 unpublished — the new content hasn't been checked yet, so it is not allowed to
 keep running. Publish it again once you're happy with it.
 
+**This is also how you copy a scenario** (לשכפל תרחיש · להעתיק תרחיש). There is
+no duplicate button: export it, import the file, and choose **New**. It works
+onto the same phone as well as onto another one — importing a scenario back onto
+the phone it came from gives you a second copy under the suggested free name.
+
 ### Templates are matched by content, not by file
 
 This is what makes a file portable. For each template the scenario uses:
@@ -263,6 +288,8 @@ file on disk changes nothing about the import.
 The **⚙️ settings** button on the ribbon holds everything that applies to the
 whole scenario rather than one step:
 
+- **the name** — this is where you rename a scenario (לשנות שם לתרחיש); the
+  ribbon shows the name, the settings dialog is where it is changed
 - description
 - **bot (agent)** — which bot (agent) identity the bot presents as
 - interval between messages
