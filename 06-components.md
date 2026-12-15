@@ -7,31 +7,6 @@ keywords:
   - SEND
   - step
   - component
-  - שלב
-  - שלבים
-  - רכיב
-  - הודעה ראשונה
-  - תפריט
-  - כפתורים
-  - תשובה
-  - תנאי
-  - loop
-  - go back
-  - goto
-  - return to menu
-  - repeat a step
-  - ask again
-  - send the menu again
-  - לולאה
-  - לחזור לשלב קודם
-  - לחזור לתפריט
-  - חזרה לשלב קודם
-  - חזרה לתפריט
-  - לשלוח את התפריט שוב
-  - first message
-  - menu step
-  - buttons step
-  - what is a step called
   - pattern
   - pattern mode
   - regex
@@ -103,20 +78,6 @@ This is the thing people get backwards, so it's worth stating plainly:
 A conversation alternates EXPECT → SEND → EXPECT → SEND. **Two EXPECT steps in a
 row means the bot sends twice and only waits once.**
 
-## The words people use
-
-People describing a scenario rarely reach for the screen's words. These are the
-same things:
-
-| What people say | What it is here |
-|---|---|
-| a step, a component — שלב · שלבים · רכיב | one card on the canvas: an EXPECT step or a SEND step |
-| the first message — הודעה ראשונה | the **first EXPECT step**, because EXPECT is what the bot sends |
-| a menu — תפריט | the **Menu** EXPECT step, which sends a WhatsApp list and waits for a selection |
-| buttons — כפתורים | the **Buttons** EXPECT step, up to three of them |
-| the answer, the reply — תשובה | what the reply side supplies; a SEND step in the designer |
-| the condition — תנאי | the step's **match mode**, and the regex when that mode is pattern |
-
 ## EXPECT steps
 
 | Step | What it does | Its settings |
@@ -157,18 +118,24 @@ statuses mean.
 
 ## Match mode
 
-On Text, Menu and Buttons:
+On **Text** (Menu and Buttons show it too, but see below):
 
 | Mode | Matches when |
 |---|---|
-| **exact** | the reply is exactly this |
+| **exact** | the reply is exactly this — upper/lower case and spaces at the ends are ignored |
 | **contains** | the reply contains this somewhere |
 | **pattern** | the reply matches this pattern (regular expression) |
 | **any** | anything counts as a reply |
 
 **`exact` is the most common cause of "they answered but the step still
-failed".** Trailing spaces, different capitalisation, or an extra word all fail
+failed".** Case and spaces at the ends are forgiven, but an extra word or a
+different punctuation mark fails
 it. `contains` is usually what was meant.
+
+**On Menu and Buttons the step checks the kind of message, not its content.** A
+list counts for a Menu step and buttons for a Buttons step, whatever items they
+hold — so a different menu arriving still passes. To check what the reply
+actually says, use a **Text** step with a match mode, or a code card.
 
 ## Pattern mode writes the pattern for you
 
@@ -295,16 +262,6 @@ set both.
 
 On the **SEND code card** the same idea uses different words: **continue** (=
 skip), **stop**, **retry**. They mean the same things.
-
-## A scenario only moves forward
-
-לולאה · לחזור לשלב קודם · לחזור לתפריט · לשלוח את התפריט שוב — לא קיים.
-
-**A scenario only moves forward.** There is no loop, no "go back", no "return
-to menu" and no goto — a step cannot send the conversation to an earlier step
-or back to a menu. The one way to ask again is **Retry**: the same step waits
-for another reply, up to the number of attempts you set. To start over, run the
-scenario again.
 
 ## Custom code steps
 

@@ -20,6 +20,13 @@ keywords:
   - change the scenario name
   - לשנות שם לתרחיש
   - duplicate a scenario
+  - same name
+  - two scenarios with the same name
+  - duplicate name
+  - שני תרחישים באותו שם
+  - שם זהה
+  - delete a scenario
+  - למחוק תרחיש
   - copy a scenario
   - לשכפל תרחיש
   - להעתיק תרחיש
@@ -165,6 +172,14 @@ The list is **newest first, 10 to a page**, with the count beside the title.
 - **Filter to one phone** and the chip goes away — the phone is in the address.
 - Switching the filter always returns you to **page 1**.
 - The ↻ button reloads without touching your filter.
+- **Deleting a scenario** (למחוק תרחיש) is done from this list, on its row —
+  not from the designer.
+
+**Two scenarios can have the same name** (שני תרחישים באותו שם). Nothing stops
+it when you create or rename one — only an import checks names. The list then
+shows two identical rows, and the way to tell them apart is to **open each in
+🧩 Design** and look at its steps. Rename one in ⚙️ settings once you know which
+is which.
 
 Both the filter and the open scenario live in the URL, so a link to a scenario
 is a link anyone with access can open — and the browser's Back button closes
@@ -232,7 +247,7 @@ asks whether to continue without it.
 **Import** reads such a file and tells you what it will do **before** writing
 anything.
 
-**A name that already exists is a conflict, and you choose:**
+**A name that already exists on this phone is a conflict, and you choose** — the one place names are checked:
 
 | Choice | Result |
 |---|---|
