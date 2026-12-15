@@ -558,6 +558,58 @@ the spelling of the placeholder first.**
 Placeholders are for text fields only. Inside a code card you read `payload`
 directly instead.
 
+
+## Questions people ask while building
+
+Short answers to how people phrase things in the designer — *the bot*, *a step*,
+*the menu*. In this guide **bot (agent)** is the bot being tested; the steps you
+draw belong to the **scenario**.
+
+### Adding a step to the bot — להוסיף שלב לבוט
+
+Drag a card from the EXPECT or SEND column onto the canvas, or use
+**🧩 Components** on the ribbon. Components adds *after the selected step*, so to
+put a message between two steps (להכניס הודעה באמצע), select the upper one first.
+
+### Which step runs first, and how steps connect — מאיזה שלב מתחיל, איך מחברים שלבים
+
+Steps run **top to bottom**; the card at the top runs first. You don't wire
+steps together — the order on the canvas is the flow. The arrow between two
+steps only sets what happens in the gap (a pause, skip or stop).
+
+### Branching, going back, returning to the menu — הסתעפות, לחזור לתפריט
+
+**Not supported.** A scenario only moves forward: one answer cannot lead to one
+step and another answer to a different step, and no step can send the
+conversation back to an earlier one or to a menu. The one way to ask again is
+**Retry** on the same step. Build a separate scenario for each path.
+
+### Accepting several answers, or only a number — גם "כן" וגם "בטח", רק מספר
+
+A **Text** step with match mode **pattern**: describe it — *yes or sure*,
+*digits only* — and ✨ Generate writes the regex. **any** accepts everything,
+which is why a step set to any moves on whatever the reply was.
+
+### Keeping an answer for later — לשמור את התשובה, משתנה
+
+The next step can use the reply as `{{payload.lastMessage.Value}}` (the
+**answer** button). To keep a value for longer, an EXPECT code card returns it
+and it lands in `payload.variables`. Saving to the same name again overwrites
+the old value.
+
+### Images, files, reminders, opening hours, keywords — תמונה, PDF, תזכורת, שעות פעילות, מילת הפעלה
+
+None of these exists today: no step sends an image or a file; there is no
+reminder when no reply came; there is no condition on the time of day (a
+schedule decides when a scenario runs); and a **trigger** scenario has no
+keyword — any message from the bot (agent) starts it.
+
+### The opening message — הודעת פתיחה
+
+In a **scheduler** scenario it is the first step on the canvas — usually a
+template. A **trigger** scenario has none: the bot (agent) writes first and the
+scenario starts on an EXPECT step.
+
 ---
 
 **Next:** [Playback](07-playback.md)
