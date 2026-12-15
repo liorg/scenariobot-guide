@@ -37,6 +37,25 @@ keywords:
   - stop
   - timing
   - wrong reply
+  - menu
+  - buttons
+  - choices
+  - add a step
+  - step order
+  - branching
+  - save the answer
+  - variable
+  - תפריט
+  - כפתורים
+  - תשובות לבחירה
+  - להוסיף שלב
+  - סדר השלבים
+  - לחבר שלבים
+  - הסתעפות
+  - לחזור לתפריט
+  - לשמור תשובה
+  - משתנה
+  - הודעת פתיחה
 related:
   - 05-scenarios
   - 10-watching-a-call
