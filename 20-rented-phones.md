@@ -1,6 +1,7 @@
 ---
 id: 20-rented-phones
 title: Renting a physical phone
+label: Rented phone
 screen: screen-rent-list
 url: /rent
 two_fa: tab-hidden

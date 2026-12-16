@@ -1,6 +1,7 @@
 ---
 id: 21-sms
 title: SMS on a rented phone
+label: SMS
 screen: screen-sms
 url: /phones/<phone>/sms
 keywords:

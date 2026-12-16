@@ -1,6 +1,7 @@
 ---
 id: 25-plans
 title: Your plan, your limits and the bill
+label: Plan and billing
 screen: screen-plan
 url: /settings/plan
 keywords:

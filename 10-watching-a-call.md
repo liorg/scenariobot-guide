@@ -1,6 +1,7 @@
 ---
 id: 10-watching-a-call
 title: Watching a call run live
+label: Live call
 url: /phones/<phone>/contacts/<contact>/calls
 keywords:
   - live call

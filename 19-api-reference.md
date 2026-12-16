@@ -1,6 +1,7 @@
 ---
 id: 19-api-reference
 title: API reference — every endpoint
+label: API reference
 keywords:
   - API reference
   - endpoints

@@ -1,6 +1,7 @@
 ---
 id: 11-reading-a-call
 title: Reading a finished call
+label: Finished call
 screen: screen-call-history
 url: /phones/<phone>/contacts/<contact>/calls/<call>
 keywords:

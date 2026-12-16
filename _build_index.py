@@ -21,6 +21,7 @@ GUIDE = pathlib.Path(__file__).resolve().parent
 screens = json.loads((GUIDE / "img/index.json").read_text())["screens"]
 
 ACTION_TYPES = {"highlight", "navigate-highlight"}
+NO_CLARIFY = {"15-tips", "16-troubleshooting", "17-glossary"}   # cross-cutting: not something a user "means"
 
 chapters, actions, problems = {}, {}, []
 
@@ -62,8 +63,11 @@ for md in sorted(GUIDE.glob("[0-9]*.md")):
     if fm["id"] != md.stem:
         problems.append(f"{md.name}: id is {fm['id']}")
 
+    if not fm.get("label"):
+        problems.append(f"{md.name}: no label (the short name shown on a button, English — translated via i18n/guide_chapters.json)")
     chapters[fm["id"]] = {
         "title": fm["title"],
+        "label": fm.get("label"),
         "file": md.name,
         "html": md.stem + ".html",
         "url": fm.get("url"),
@@ -123,7 +127,10 @@ for cid, c in chapters.items():
         "the platform's own messages to a number follow that number's dial code "
         "rather than the reader's language."
     ),
-    "note": "One entry per chapter. Element-level ids are in img/index.json.",
+    "note": ("One entry per chapter. Element-level ids are in img/index.json. \"label\" is the short "
+             "name shown on a button (e.g. a clarifying question: Scenario · Bot (agent) · Schedule); "
+             "translations are in i18n/guide_chapters.json under the chapter id."),
+    "no_clarify": sorted(NO_CLARIFY),
     "api_note": (
         "An action with an \"api\" block names the backend operation behind it, by "
         "operationId — look the id up in openapi.public.json, a copy of the schema "
@@ -182,6 +189,25 @@ for aid, a in actions.items():
     "count": len(records),
     "records": records,
 }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+# ── i18n/ — what the product shows the user, as translation sources ────────
+# English only; the product's translation pipeline fills the other languages.
+# Key = chapter id / action id, so it never changes when the text does. Existing
+# translations are kept while their English source is unchanged, and dropped
+# (to be translated again) when it changes.
+def write_i18n(namespace, source):
+    path = GUIDE / "i18n" / f"{namespace}.json"
+    old = json.loads(path.read_text("utf-8")) if path.exists() else {}
+    out = {"$namespace": namespace}
+    for key, en in source.items():
+        prev = old.get(key) or {}
+        out[key] = {**prev, "en": en} if prev.get("en") == en else {"en": en}
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return len(source)
+n_ch = write_i18n("guide_chapters", {cid: c["label"] for cid, c in chapters.items() if c.get("label")})
+n_ac = write_i18n("guide_actions", {aid: a["description"] for aid, a in actions.items()})
+print(f"i18n: guide_chapters {n_ch} · guide_actions {n_ac}")
 
 by_kind = {}
 for r in records:

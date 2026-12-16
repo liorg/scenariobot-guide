@@ -1,6 +1,7 @@
 ---
 id: 01-what-it-does
 title: What ScenarioBot does
+label: Overview
 keywords:
   - overview
   - what is scenariobot

@@ -1,6 +1,7 @@
 ---
 id: 17-glossary
 title: Glossary of terms
+label: Glossary
 keywords:
   - bot (agent)
   - agent

@@ -1,6 +1,6 @@
 {
  "note": "One flat record per retrievable thing: a chapter, a section of a chapter, or an action. kind says which. An action's api block names the backend operation behind it; operations.json has them all.",
- "count": 371,
+ "count": 370,
  "records": [
   {
    "id": "01-what-it-does",
@@ -353,6 +353,13 @@
     "change the scenario name",
     "לשנות שם לתרחיש",
     "duplicate a scenario",
+    "same name",
+    "two scenarios with the same name",
+    "duplicate name",
+    "שני תרחישים באותו שם",
+    "שם זהה",
+    "delete a scenario",
+    "למחוק תרחיש",
     "copy a scenario",
     "לשכפל תרחיש",
     "להעתיק תרחיש",
@@ -459,31 +466,6 @@
     "SEND",
     "step",
     "component",
-    "שלב",
-    "שלבים",
-    "רכיב",
-    "הודעה ראשונה",
-    "תפריט",
-    "כפתורים",
-    "תשובה",
-    "תנאי",
-    "loop",
-    "go back",
-    "goto",
-    "return to menu",
-    "repeat a step",
-    "ask again",
-    "send the menu again",
-    "לולאה",
-    "לחזור לשלב קודם",
-    "לחזור לתפריט",
-    "חזרה לשלב קודם",
-    "חזרה לתפריט",
-    "לשלוח את התפריט שוב",
-    "first message",
-    "menu step",
-    "buttons step",
-    "what is a step called",
     "pattern",
     "pattern mode",
     "regex",
@@ -513,7 +495,26 @@
     "skip",
     "stop",
     "timing",
-    "wrong reply"
+    "wrong reply",
+    "menu",
+    "buttons",
+    "choices",
+    "add a step",
+    "step order",
+    "branching",
+    "save the answer",
+    "variable",
+    "תפריט",
+    "כפתורים",
+    "תשובות לבחירה",
+    "להוסיף שלב",
+    "סדר השלבים",
+    "לחבר שלבים",
+    "הסתעפות",
+    "לחזור לתפריט",
+    "לשמור תשובה",
+    "משתנה",
+    "הודעת פתיחה"
    ],
    "html": "06-components.html"
   },
@@ -524,14 +525,6 @@
    "chapter": "06-components",
    "url": "/phones/scenarios/<phone>/<scenario>/design",
    "html": "06-components.html#expect-and-send-which-is-which"
-  },
-  {
-   "id": "06-components#the-words-people-use",
-   "kind": "section",
-   "text": "The words people use",
-   "chapter": "06-components",
-   "url": "/phones/scenarios/<phone>/<scenario>/design",
-   "html": "06-components.html#the-words-people-use"
   },
   {
    "id": "06-components#expect-steps",
@@ -598,14 +591,6 @@
    "html": "06-components.html#when-the-reply-is-wrong"
   },
   {
-   "id": "06-components#a-scenario-only-moves-forward",
-   "kind": "section",
-   "text": "A scenario only moves forward",
-   "chapter": "06-components",
-   "url": "/phones/scenarios/<phone>/<scenario>/design",
-   "html": "06-components.html#a-scenario-only-moves-forward"
-  },
-  {
    "id": "06-components#custom-code-steps",
    "kind": "section",
    "text": "Custom code steps",
@@ -620,6 +605,14 @@
    "chapter": "06-components",
    "url": "/phones/scenarios/<phone>/<scenario>/design",
    "html": "06-components.html#parameters"
+  },
+  {
+   "id": "06-components#questions-people-ask-while-building",
+   "kind": "section",
+   "text": "Questions people ask while building",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#questions-people-ask-while-building"
   },
   {
    "id": "07-playback",
@@ -3005,7 +2998,7 @@
    "url": "/phones/<phone>/contacts",
    "element": "Add Bot (Agent) — starts the PING handshake",
    "api": {
-    "operationId": "contact_create"
+    "operationId": "contact_create_from_ping"
    },
    "mcp": true
   },
@@ -3123,11 +3116,7 @@
    "target": "errors-panel",
    "type": "highlight",
    "url": "/phones/scenarios/<phone>/<scenario>/design",
-   "element": "What would block publishing",
-   "api": {
-    "operationId": "scenario_publish"
-   },
-   "mcp": true
+   "element": "What would block publishing"
   },
   {
    "id": "find-expect-steps",
@@ -3579,11 +3568,7 @@
    "target": "errors-panel",
    "type": "highlight",
    "url": "/phones/scenarios/<phone>/<scenario>/design",
-   "element": "What would block publishing",
-   "api": {
-    "operationId": "scenario_publish"
-   },
-   "mcp": true
+   "element": "What would block publishing"
   },
   {
    "id": "diagnose-schedule-never-fires",

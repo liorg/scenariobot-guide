@@ -1,6 +1,7 @@
 ---
 id: 02-signing-in
 title: Signing in and creating an account
+label: Signing in
 screen: screen-login
 url: /
 keywords:

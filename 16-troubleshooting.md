@@ -1,6 +1,7 @@
 ---
 id: 16-troubleshooting
 title: Troubleshooting — symptoms and fixes
+label: Troubleshooting
 keywords:
   - bot (agent)
   - agent not working

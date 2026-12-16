@@ -3,7 +3,12 @@
  "site": "https://liorg.github.io/scenariobot-guide",
  "language": "en",
  "language_note": "This guide is written in English only. The product interface is not — it is translated into every enabled language and each user picks their own, so a reader may be looking at a screen in Hebrew, Arabic, Russian, German or Polish while reading this. Answer in the reader's language; quote UI labels as they appear here and expect the reader to see the translated wording. Chapter 22-languages covers how the interface language is chosen, and why the platform's own messages to a number follow that number's dial code rather than the reader's language.",
- "note": "One entry per chapter. Element-level ids are in img/index.json.",
+ "note": "One entry per chapter. Element-level ids are in img/index.json. \"label\" is the short name shown on a button (e.g. a clarifying question: Scenario · Bot (agent) · Schedule); translations are in i18n/guide_chapters.json under the chapter id.",
+ "no_clarify": [
+  "15-tips",
+  "16-troubleshooting",
+  "17-glossary"
+ ],
  "api_note": "An action with an \"api\" block names the backend operation behind it, by operationId — look the id up in openapi.public.json, a copy of the schema served at api.grossman.bot/openapi.json, for its method, path, parameters and responses. Actions without one are screen-only: a thing to point at, with no call of its own. operations.json lists every operation id in the backend, and is what this build validates against. \"mcp\": false marks an action whose operation is in operations.json but not in the public schema — the agent cannot perform it, only point at it.",
  "action_types": {
   "highlight": "The screen's URL contains ids that cannot be typed — the user has to already be on it. Point at the element.",
@@ -12,6 +17,7 @@
  "chapters": {
   "01-what-it-does": {
    "title": "What ScenarioBot does",
+   "label": "Overview",
    "file": "01-what-it-does.md",
    "html": "01-what-it-does.html",
    "url": null,
@@ -59,6 +65,7 @@
   },
   "02-signing-in": {
    "title": "Signing in and creating an account",
+   "label": "Signing in",
    "file": "02-signing-in.md",
    "html": "02-signing-in.html",
    "url": "/",
@@ -99,6 +106,7 @@
   },
   "03-phones": {
    "title": "Connecting a WhatsApp phone",
+   "label": "Phone",
    "file": "03-phones.md",
    "html": "03-phones.html",
    "url": "/phones",
@@ -167,6 +175,7 @@
   },
   "04-contacts": {
    "title": "Adding a bot (agent) and the PING/PONG handshake",
+   "label": "Bot (agent)",
    "file": "04-contacts.md",
    "html": "04-contacts.html",
    "url": "/phones/<phone>/contacts",
@@ -229,6 +238,7 @@
   },
   "05-scenarios": {
    "title": "Building a scenario in the designer",
+   "label": "Scenario",
    "file": "05-scenarios.md",
    "html": "05-scenarios.html",
    "url": "/phones/scenarios",
@@ -252,6 +262,13 @@
     "change the scenario name",
     "לשנות שם לתרחיש",
     "duplicate a scenario",
+    "same name",
+    "two scenarios with the same name",
+    "duplicate name",
+    "שני תרחישים באותו שם",
+    "שם זהה",
+    "delete a scenario",
+    "למחוק תרחיש",
     "copy a scenario",
     "לשכפל תרחיש",
     "להעתיק תרחיש",
@@ -306,6 +323,7 @@
   },
   "06-components": {
    "title": "Scenario components — EXPECT, SEND and code steps",
+   "label": "Scenario steps",
    "file": "06-components.md",
    "html": "06-components.html",
    "url": "/phones/scenarios/<phone>/<scenario>/design",
@@ -316,31 +334,6 @@
     "SEND",
     "step",
     "component",
-    "שלב",
-    "שלבים",
-    "רכיב",
-    "הודעה ראשונה",
-    "תפריט",
-    "כפתורים",
-    "תשובה",
-    "תנאי",
-    "loop",
-    "go back",
-    "goto",
-    "return to menu",
-    "repeat a step",
-    "ask again",
-    "send the menu again",
-    "לולאה",
-    "לחזור לשלב קודם",
-    "לחזור לתפריט",
-    "חזרה לשלב קודם",
-    "חזרה לתפריט",
-    "לשלוח את התפריט שוב",
-    "first message",
-    "menu step",
-    "buttons step",
-    "what is a step called",
     "pattern",
     "pattern mode",
     "regex",
@@ -370,7 +363,26 @@
     "skip",
     "stop",
     "timing",
-    "wrong reply"
+    "wrong reply",
+    "menu",
+    "buttons",
+    "choices",
+    "add a step",
+    "step order",
+    "branching",
+    "save the answer",
+    "variable",
+    "תפריט",
+    "כפתורים",
+    "תשובות לבחירה",
+    "להוסיף שלב",
+    "סדר השלבים",
+    "לחבר שלבים",
+    "הסתעפות",
+    "לחזור לתפריט",
+    "לשמור תשובה",
+    "משתנה",
+    "הודעת פתיחה"
    ],
    "related": [
     "05-scenarios",
@@ -378,7 +390,6 @@
    ],
    "sections": [
     "EXPECT and SEND — which is which",
-    "The words people use",
     "EXPECT steps",
     "Receive mail",
     "Match mode",
@@ -387,9 +398,9 @@
     "SEND steps",
     "The arrows between steps",
     "When the reply is wrong",
-    "A scenario only moves forward",
     "Custom code steps",
-    "`{{ }}` parameters"
+    "`{{ }}` parameters",
+    "Questions people ask while building"
    ],
    "actions": [
     "find-expect-steps",
@@ -399,6 +410,7 @@
   },
   "07-playback": {
    "title": "Testing a scenario with playback",
+   "label": "Playback",
    "file": "07-playback.md",
    "html": "07-playback.html",
    "url": "/phones/scenarios/<phone>/<scenario>/playback",
@@ -432,6 +444,7 @@
   },
   "08-templates": {
    "title": "Message templates and approval",
+   "label": "Template",
    "file": "08-templates.md",
    "html": "08-templates.html",
    "url": "/phones/templates",
@@ -474,6 +487,7 @@
   },
   "09-schedules": {
    "title": "Scheduling scenarios",
+   "label": "Schedule",
    "file": "09-schedules.md",
    "html": "09-schedules.html",
    "url": "/scheduling",
@@ -513,6 +527,7 @@
   },
   "10-watching-a-call": {
    "title": "Watching a call run live",
+   "label": "Live call",
    "file": "10-watching-a-call.md",
    "html": "10-watching-a-call.html",
    "url": "/phones/<phone>/contacts/<contact>/calls",
@@ -542,6 +557,7 @@
   },
   "11-reading-a-call": {
    "title": "Reading a finished call",
+   "label": "Finished call",
    "file": "11-reading-a-call.md",
    "html": "11-reading-a-call.html",
    "url": "/phones/<phone>/contacts/<contact>/calls/<call>",
@@ -580,6 +596,7 @@
   },
   "12-chat-view": {
    "title": "The chat view — talking to a bot (agent) by hand",
+   "label": "Chat",
    "file": "12-chat-view.md",
    "html": "12-chat-view.html",
    "url": "/phones/<phone>/calls",
@@ -624,6 +641,7 @@
   },
   "13-executions": {
    "title": "Parallel executions across many phones",
+   "label": "Load test",
    "file": "13-executions.md",
    "html": "13-executions.html",
    "url": "/executions",
@@ -675,6 +693,7 @@
   },
   "14-settings": {
    "title": "Settings, two-step verification and notifications",
+   "label": "Settings",
    "file": "14-settings.md",
    "html": "14-settings.html",
    "url": "/settings",
@@ -721,6 +740,7 @@
   },
   "15-tips": {
    "title": "Tips for a reliable setup",
+   "label": "Tips",
    "file": "15-tips.md",
    "html": "15-tips.html",
    "url": null,
@@ -775,6 +795,7 @@
   },
   "16-troubleshooting": {
    "title": "Troubleshooting — symptoms and fixes",
+   "label": "Troubleshooting",
    "file": "16-troubleshooting.md",
    "html": "16-troubleshooting.html",
    "url": null,
@@ -891,6 +912,7 @@
   },
   "17-glossary": {
    "title": "Glossary of terms",
+   "label": "Glossary",
    "file": "17-glossary.md",
    "html": "17-glossary.html",
    "url": null,
@@ -975,6 +997,7 @@
   },
   "18-api-explorer": {
    "title": "The API Explorer console",
+   "label": "API Explorer",
    "file": "18-api-explorer.md",
    "html": "18-api-explorer.html",
    "url": "/api",
@@ -1015,6 +1038,7 @@
   },
   "19-api-reference": {
    "title": "API reference — every endpoint",
+   "label": "API reference",
    "file": "19-api-reference.md",
    "html": "19-api-reference.html",
    "url": null,
@@ -1055,6 +1079,7 @@
   },
   "20-rented-phones": {
    "title": "Renting a physical phone",
+   "label": "Rented phone",
    "file": "20-rented-phones.md",
    "html": "20-rented-phones.html",
    "url": "/rent",
@@ -1108,6 +1133,7 @@
   },
   "21-sms": {
    "title": "SMS on a rented phone",
+   "label": "SMS",
    "file": "21-sms.md",
    "html": "21-sms.html",
    "url": "/phones/<phone>/sms",
@@ -1144,6 +1170,7 @@
   },
   "22-languages": {
    "title": "Languages and countries",
+   "label": "Languages",
    "file": "22-languages.md",
    "html": "22-languages.html",
    "url": "/settings/locale",
@@ -1197,6 +1224,7 @@
   },
   "23-unwanted": {
    "title": "When someone asks to stop — unwanted",
+   "label": "Opted-out number",
    "file": "23-unwanted.md",
    "html": "23-unwanted.html",
    "url": "/phones/<phone>/calls",
@@ -1244,6 +1272,7 @@
   },
   "24-mail": {
    "title": "Mail — every phone has an email address",
+   "label": "Mail",
    "file": "24-mail.md",
    "html": "24-mail.html",
    "url": "/phones/<phone>/mail",
@@ -1290,6 +1319,7 @@
   },
   "25-plans": {
    "title": "Your plan, your limits and the bill",
+   "label": "Plan and billing",
    "file": "25-plans.md",
    "html": "25-plans.html",
    "url": "/settings/plan",
@@ -1459,7 +1489,7 @@
    "url": "/phones/<phone>/contacts",
    "element": "Add Bot (Agent) — starts the PING handshake",
    "api": {
-    "operationId": "contact_create"
+    "operationId": "contact_create_from_ping"
    },
    "mcp": true
   },
@@ -1561,11 +1591,7 @@
    "target": "errors-panel",
    "type": "highlight",
    "url": "/phones/scenarios/<phone>/<scenario>/design",
-   "element": "What would block publishing",
-   "api": {
-    "operationId": "scenario_publish"
-   },
-   "mcp": true
+   "element": "What would block publishing"
   },
   "find-expect-steps": {
    "description": "Show the EXPECT step types",
@@ -1953,11 +1979,7 @@
    "target": "errors-panel",
    "type": "highlight",
    "url": "/phones/scenarios/<phone>/<scenario>/design",
-   "element": "What would block publishing",
-   "api": {
-    "operationId": "scenario_publish"
-   },
-   "mcp": true
+   "element": "What would block publishing"
   },
   "diagnose-schedule-never-fires": {
    "description": "A schedule is active but never fires — show when it fires next",

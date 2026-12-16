@@ -1,6 +1,7 @@
 ---
 id: 03-phones
 title: Connecting a WhatsApp phone
+label: Phone
 screen:
   - screen-phone-card
   - screen-phone-detail

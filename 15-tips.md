@@ -1,6 +1,7 @@
 ---
 id: 15-tips
 title: Tips for a reliable setup
+label: Tips
 keywords:
   - tips
   - reliable

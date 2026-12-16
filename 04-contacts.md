@@ -1,6 +1,7 @@
 ---
 id: 04-contacts
 title: Adding a bot (agent) and the PING/PONG handshake
+label: Bot (agent)
 screen: screen-contacts
 url: /phones/<phone>/contacts
 keywords:

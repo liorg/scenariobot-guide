@@ -1,6 +1,7 @@
 ---
 id: 05-scenarios
 title: Building a scenario in the designer
+label: Scenario
 screen:
   - screen-scenarios
   - screen-designer

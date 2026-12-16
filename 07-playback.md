@@ -1,6 +1,7 @@
 ---
 id: 07-playback
 title: Testing a scenario with playback
+label: Playback
 screen: screen-playback
 url: /phones/scenarios/<phone>/<scenario>/playback
 keywords:

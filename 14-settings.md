@@ -1,6 +1,7 @@
 ---
 id: 14-settings
 title: Settings, two-step verification and notifications
+label: Settings
 screen: screen-settings
 url: /settings
 keywords:

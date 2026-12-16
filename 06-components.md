@@ -1,6 +1,7 @@
 ---
 id: 06-components
 title: Scenario components — EXPECT, SEND and code steps
+label: Scenario steps
 url: /phones/scenarios/<phone>/<scenario>/design
 keywords:
   - EXPECT
