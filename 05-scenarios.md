@@ -9,29 +9,16 @@ screen:
 url: /phones/scenarios
 keywords:
   - scenario
-  - שלב
-  - שלבים
-  - רכיב
   - undo
-  - ביטול
-  - מחקתי בטעות
-  - לבטל
-  - להחזיר
   - deleted a step by mistake
   - rename a scenario
   - change the scenario name
-  - לשנות שם לתרחיש
   - duplicate a scenario
   - same name
   - two scenarios with the same name
   - duplicate name
-  - שני תרחישים באותו שם
-  - שם זהה
   - delete a scenario
-  - למחוק תרחיש
   - copy a scenario
-  - לשכפל תרחיש
-  - להעתיק תרחיש
   - designer
   - canvas
   - build a flow
@@ -57,6 +44,11 @@ keywords:
   - long scenario
   - scroll canvas
   - pin panel
+  - step
+  - steps
+  - component
+  - deleted by mistake
+  - bring back
 related:
   - 06-components
   - 07-playback
@@ -80,8 +72,14 @@ actions:
     target: sc-0-status
     type: highlight
     api: scenario_list_mine
-  - id: save-or-publish
-    description: Show Save, Publish, Import and Export
+  - id: save-scenario
+    description: Show where to save the scenario
+    screen: screen-designer
+    target: designer-ribbon
+    type: highlight
+    api: scenario_update
+  - id: publish-scenario
+    description: Show where to publish the scenario
     screen: screen-designer
     target: designer-ribbon
     type: highlight
@@ -144,7 +142,7 @@ touch on a tablet.
 | Export / import | buttons on the ribbon — see below |
 
 **Deleted a step by mistake?** **Ctrl/Cmd + Z** takes it back — up to 50 steps
-of history (מחקתי בטעות · לבטל · להחזיר). Nothing is written until you save, so
+of history. Nothing is written until you save, so
 undo is the fix for anything on the canvas.
 
 An **errors panel** flags problems as you go and pops open by itself whenever
@@ -174,10 +172,10 @@ The list is **newest first, 10 to a page**, with the count beside the title.
 - **Filter to one phone** and the chip goes away — the phone is in the address.
 - Switching the filter always returns you to **page 1**.
 - The ↻ button reloads without touching your filter.
-- **Deleting a scenario** (למחוק תרחיש) is done from this list, on its row —
+- **Deleting a scenario** is done from this list, on its row —
   not from the designer.
 
-**Two scenarios can have the same name** (שני תרחישים באותו שם). Nothing stops
+**Two scenarios can have the same name**. Nothing stops
 it when you create or rename one — only an import checks names. The list then
 shows two identical rows, and the way to tell them apart is to **open each in
 🧩 Design** and look at its steps. Rename one in ⚙️ settings once you know which
@@ -260,7 +258,7 @@ anything.
 unpublished — the new content hasn't been checked yet, so it is not allowed to
 keep running. Publish it again once you're happy with it.
 
-**This is also how you copy a scenario** (לשכפל תרחיש · להעתיק תרחיש). There is
+**This is also how you copy a scenario**. There is
 no duplicate button: export it, import the file, and choose **New**. It works
 onto the same phone as well as onto another one — importing a scenario back onto
 the phone it came from gives you a second copy under the suggested free name.
@@ -304,7 +302,7 @@ file on disk changes nothing about the import.
 The **⚙️ settings** button on the ribbon holds everything that applies to the
 whole scenario rather than one step:
 
-- **the name** — this is where you rename a scenario (לשנות שם לתרחיש); the
+- **the name** — this is where you rename a scenario; the
   ribbon shows the name, the settings dialog is where it is changed
 - description
 - **bot (agent)** — which bot (agent) identity the bot presents as

@@ -12,7 +12,10 @@
     ],
     "run": [
       "run",
-      "start"
+      "start",
+      "activate",
+      "launch",
+      "execute"
     ],
     "filter|search|find": [
       "filter",
@@ -27,8 +30,11 @@
       "modify",
       "update"
     ],
-    "publish|save": [
+    "publish": [
       "publish"
+    ],
+    "save": [
+      "save"
     ],
     "end|disconnect": [
       "disconnect",

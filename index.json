@@ -149,7 +149,10 @@
    ],
    "run": [
     "run",
-    "start"
+    "start",
+    "activate",
+    "launch",
+    "execute"
    ],
    "filter|search|find": [
     "filter",
@@ -164,8 +167,11 @@
     "modify",
     "update"
    ],
-   "publish|save": [
+   "publish": [
     "publish"
+   ],
+   "save": [
+    "save"
    ],
    "end|disconnect": [
     "disconnect",
@@ -225,9 +231,12 @@
     "22-languages",
     "25-plans"
    ],
-   "publish|save": [
+   "publish": [
     "05-scenarios",
-    "08-templates",
+    "08-templates"
+   ],
+   "save": [
+    "05-scenarios",
     "14-settings"
    ],
    "end|disconnect": [
@@ -481,10 +490,7 @@
     "regulated",
     "context for the bot",
     "edit bot",
-    "פרופיל הבוט",
-    "תפקיד הבוט",
-    "תחום",
-    "יכולות"
+    "domain"
    ],
    "terms": [
     "bot",
@@ -525,29 +531,16 @@
    "two_fa": null,
    "keywords": [
     "scenario",
-    "שלב",
-    "שלבים",
-    "רכיב",
     "undo",
-    "ביטול",
-    "מחקתי בטעות",
-    "לבטל",
-    "להחזיר",
     "deleted a step by mistake",
     "rename a scenario",
     "change the scenario name",
-    "לשנות שם לתרחיש",
     "duplicate a scenario",
     "same name",
     "two scenarios with the same name",
     "duplicate name",
-    "שני תרחישים באותו שם",
-    "שם זהה",
     "delete a scenario",
-    "למחוק תרחיש",
     "copy a scenario",
-    "לשכפל תרחיש",
-    "להעתיק תרחיש",
     "designer",
     "canvas",
     "build a flow",
@@ -572,7 +565,12 @@
     "add component",
     "long scenario",
     "scroll canvas",
-    "pin panel"
+    "pin panel",
+    "step",
+    "steps",
+    "component",
+    "deleted by mistake",
+    "bring back"
    ],
    "terms": [
     "scenario",
@@ -599,7 +597,8 @@
     "new-scenario",
     "open-designer",
     "check-scenario-status",
-    "save-or-publish",
+    "save-scenario",
+    "publish-scenario",
     "why-publish-blocked"
    ]
   },
@@ -628,11 +627,6 @@
     "five digits",
     "six digits",
     "condition",
-    "ביטוי רגולרי",
-    "תבנית התאמה",
-    "מצב תבנית",
-    "איך כותבים regex",
-    "התאמת תשובה",
     "custom code",
     "Deno",
     "fetch",
@@ -655,17 +649,12 @@
     "branching",
     "save the answer",
     "variable",
-    "תפריט",
-    "כפתורים",
-    "תשובות לבחירה",
-    "להוסיף שלב",
-    "סדר השלבים",
-    "לחבר שלבים",
-    "הסתעפות",
-    "לחזור לתפריט",
-    "לשמור תשובה",
-    "משתנה",
-    "הודעת פתיחה"
+    "matching pattern",
+    "multiple choice answers",
+    "connect steps",
+    "back to the menu",
+    "opening message",
+    "welcome message"
    ],
    "terms": [
     "step",
@@ -996,9 +985,7 @@
     "how many at once",
     "test the bot under load",
     "how fast does the bot answer",
-    "בדיקת ביצועים",
-    "בדיקת עומס",
-    "הרצה מקבילה"
+    "parallel run"
    ],
    "terms": [
     "load test",
@@ -1165,13 +1152,10 @@
     "load test",
     "under load",
     "slow replies",
-    "בדיקת עומס",
-    "בדיקת ביצועים",
     "no button matched",
     "nothing matched",
-    "תשובה שלא תואמת",
-    "לא תואם אף כפתור",
-    "אין התאמה"
+    "reply does not match",
+    "no match"
    ],
    "terms": [],
    "related": [
@@ -1284,12 +1268,7 @@
     "what does it mean",
     "meaning",
     "what is a pattern",
-    "ביטוי רגולרי",
-    "מה זה תרחיש",
-    "מה זה בוט",
-    "מה זה שיחה",
-    "מילון מונחים",
-    "הגדרות"
+    "regular expression"
    ],
    "terms": [],
    "related": [
@@ -1301,18 +1280,18 @@
     "Aborted",
     "Active",
     "Balance",
-    "Bot (agent) · בוט · נציג דיגיטלי",
+    "Bot (agent)",
     "Bot (agent) language",
     "Bot (agent) setting",
-    "Bot profile · פרופיל הבוט",
-    "Call · שיחה",
+    "Bot profile",
+    "Call",
     "Canvas",
-    "Capability · תפקיד · יכולת",
+    "Capability",
     "Code card",
     "Cooldown",
-    "Designer · מעצב התרחישים",
+    "Designer",
     "Disconnected",
-    "Domain · תחום עיסוק",
+    "Domain",
     "Draft",
     "Events tab",
     "EXPECT",
@@ -1325,21 +1304,21 @@
     "Mother tongue",
     "Opt-in message",
     "Override",
-    "Parallel execution · הרצה מקבילה · בדיקת עומס",
-    "Pattern · תבנית התאמה · ביטוי רגולרי",
-    "Phone · טלפון",
+    "Parallel execution",
+    "Pattern",
+    "Phone",
     "PING / PONG",
     "Placeholder",
     "Plan",
     "Playback",
     "Published",
-    "Risk level · רמת סיכון",
-    "Scenario · תרחיש",
+    "Risk level",
+    "Scenario",
     "ScenarioBot",
-    "Schedule · תזמון",
+    "Schedule",
     "SEND",
     "Snapshot",
-    "Template · תבנית",
+    "Template",
     "Trigger",
     "Unwanted"
    ],
@@ -1744,7 +1723,7 @@
     "wait before adding",
     "performance test price",
     "load test price",
-    "כמה עולה בדיקת עומס"
+    "how much does a load test cost"
    ],
    "terms": [
     "plan",
@@ -1987,9 +1966,23 @@
    },
    "mcp": true
   },
-  "save-or-publish": {
-   "description": "Show Save, Publish, Import and Export",
-   "description_key": "guideActionSaveOrPublish",
+  "save-scenario": {
+   "description": "Show where to save the scenario",
+   "description_key": "guideActionSaveScenario",
+   "chapter": "05-scenarios",
+   "screen": "screen-designer",
+   "target": "designer-ribbon",
+   "type": "highlight",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "element": "Save, Publish, Import, Export, Settings, Help",
+   "api": {
+    "operationId": "scenario_update"
+   },
+   "mcp": true
+  },
+  "publish-scenario": {
+   "description": "Show where to publish the scenario",
+   "description_key": "guideActionPublishScenario",
    "chapter": "05-scenarios",
    "screen": "screen-designer",
    "target": "designer-ribbon",

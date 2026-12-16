@@ -24,9 +24,7 @@ keywords:
   - how many at once
   - test the bot under load
   - how fast does the bot answer
-  - בדיקת ביצועים
-  - בדיקת עומס
-  - הרצה מקבילה
+  - parallel run
 related:
   - 09-schedules
   - 08-templates

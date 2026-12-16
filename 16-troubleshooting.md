@@ -19,13 +19,10 @@ keywords:
   - load test
   - under load
   - slow replies
-  - בדיקת עומס
-  - בדיקת ביצועים
   - no button matched
   - nothing matched
-  - תשובה שלא תואמת
-  - לא תואם אף כפתור
-  - אין התאמה
+  - reply does not match
+  - no match
 related:
   - 10-watching-a-call
   - 11-reading-a-call
@@ -107,7 +104,7 @@ the step still failed, change the EXPECT step from **exact** to **contains**.
 
 ## A reply matched no button and no menu option
 
-תשובה שלא תואמת אף כפתור או אף אפשרות בתפריט — אין התאמה.
+A reply that matches no button and no menu option — no match.
 
 **This is a match, not a crash** — and what happens next is the step's own
 setting, not a global rule.

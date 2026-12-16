@@ -34,10 +34,7 @@ keywords:
   - regulated
   - context for the bot
   - edit bot
-  - פרופיל הבוט
-  - תפקיד הבוט
-  - תחום
-  - יכולות
+  - domain
 related:
   - 10-watching-a-call
   - 16-troubleshooting

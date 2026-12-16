@@ -32,7 +32,7 @@ keywords:
   - wait before adding
   - performance test price
   - load test price
-  - כמה עולה בדיקת עומס
+  - how much does a load test cost
 related:
   - 14-settings
   - 20-rented-phones

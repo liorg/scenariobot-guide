@@ -19,12 +19,7 @@ keywords:
   - what does it mean
   - meaning
   - what is a pattern
-  - ביטוי רגולרי
-  - מה זה תרחיש
-  - מה זה בוט
-  - מה זה שיחה
-  - מילון מונחים
-  - הגדרות
+  - regular expression
 related:
   - 01-what-it-does
   - 06-components
@@ -50,7 +45,7 @@ A phone whose WhatsApp session is connected and working.
 What you have been charged minus what you have paid. Charges accrue as you go;
 you pay when you choose.
 
-## Bot (agent) · בוט · נציג דיגיטלי
+## Bot (agent)
 
 A verified WhatsApp identity a phone can talk to. Verified through the
 PING/PONG handshake. The API and the URLs still call this a `contact`.
@@ -65,14 +60,14 @@ code, not from your interface language.
 Which bot (agent) a scenario talks to, set in scenario settings. Stored as
 `bot_contact`.
 
-## Bot profile · פרופיל הבוט
+## Bot profile
 
 What a bot (agent) is for: its **role**, its **field of activity** and a
 free-text note. Set in the bot's **Edit** dialog
 ([Chapter 04](04-contacts.md#what-the-bot-agent-is-for)). It describes the bot
 being tested, not the test.
 
-## Call · שיחה
+## Call
 
 One run of one scenario against one bot (agent). A bot (agent) can only have one
 running at a time.
@@ -81,7 +76,7 @@ running at a time.
 
 The middle column of the designer, holding the conversation top to bottom.
 
-## Capability · תפקיד · יכולת
+## Capability
 
 **The bot's role** — what it is expected to do. One of fifteen: Customer
 Support, Technical Support, Sales, Lead Generation, Appointment Scheduling,
@@ -100,7 +95,7 @@ A step that runs your own TypeScript, as one default async function taking
 The 24 hours a removed bot (agent) keeps its plan slot, so a small plan cannot
 be cycled through many numbers.
 
-## Designer · מעצב התרחישים
+## Designer
 
 The full-screen scenario editor.
 
@@ -108,7 +103,7 @@ The full-screen scenario editor.
 
 A phone whose WhatsApp session has dropped. Nothing runs against it.
 
-## Domain · תחום עיסוק
+## Domain
 
 **The bot's field of activity** — one of fifteen: Banking, Insurance, Finance,
 Healthcare, E-Commerce, Retail, Telecommunications, Education, Government,
@@ -170,13 +165,13 @@ STOP, and an unsubscribe link.
 The wizard's answer when a partly-finished bot (agent) already exists for a
 number.
 
-## Parallel execution · הרצה מקבילה · בדיקת עומס
+## Parallel execution
 
 Running one scenario against many phones at once. This is how load and
-performance are measured — בדיקת ביצועים ובדיקת עומס —
+performance are measured
 ([Chapter 13](13-executions.md#this-is-how-you-test-performance)).
 
-## Pattern · תבנית התאמה · ביטוי רגולרי
+## Pattern
 
 The regular expression a reply has to match, used by the **pattern** match
 mode. You describe the condition in your own words — Hebrew, English, Russian
@@ -184,7 +179,7 @@ or Arabic — and the platform generates the regex for you
 ([Chapter 06](06-components.md#pattern-mode-writes-the-pattern-for-you)), with
 a sample box to test it against real messages before you rely on it.
 
-## Phone · טלפון
+## Phone
 
 A connected WhatsApp number. Owns its own bots (agents) and scenarios.
 
@@ -211,7 +206,7 @@ anything.
 
 A scenario cleared to run. Read-only until unpublished.
 
-## Risk level · רמת סיכון
+## Risk level
 
 How sensitive a field of activity is. It belongs to the field, not to the bot,
 and shows as a coloured dot on the domain chip:
@@ -221,7 +216,7 @@ and shows as a coloured dot on the domain chip:
 - **Sensitive** — Telecommunications, Travel & Tourism, Real Estate
 - **Normal** — E-Commerce, Retail, Education, Logistics, Technology, General
 
-## Scenario · תרחיש
+## Scenario
 
 The conversation script: a WhatsApp conversation drawn as a flow — what the bot
 sends, what it expects back, and what to do when the answer isn't what you
@@ -234,7 +229,7 @@ serves automation, load testing and monitoring.
 The product itself: designing, testing, automating and monitoring WhatsApp
 conversational scenarios. Built by Grossman.bot.
 
-## Schedule · תזמון
+## Schedule
 
 A rule that fires a scenario at chosen times.
 
@@ -247,7 +242,7 @@ What the reply side supplies. The other side column of the designer.
 The copy of a scenario stored with each call, so old reports never change when
 you edit.
 
-## Template · תבנית
+## Template
 
 A WhatsApp-approved message format with numbered slots. Required outside the
 24-hour window.

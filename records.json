@@ -1,6 +1,6 @@
 {
  "note": "One flat record per retrievable thing: a chapter, a section of a chapter, or an action. kind says which. An action's api block names the backend operation behind it; operations.json has them all.",
- "count": 370,
+ "count": 371,
  "records": [
   {
    "id": "01-what-it-does",
@@ -277,10 +277,7 @@
     "regulated",
     "context for the bot",
     "edit bot",
-    "פרופיל הבוט",
-    "תפקיד הבוט",
-    "תחום",
-    "יכולות"
+    "domain"
    ],
    "html": "04-contacts.html"
   },
@@ -340,29 +337,16 @@
    "url": "/phones/scenarios",
    "keywords": [
     "scenario",
-    "שלב",
-    "שלבים",
-    "רכיב",
     "undo",
-    "ביטול",
-    "מחקתי בטעות",
-    "לבטל",
-    "להחזיר",
     "deleted a step by mistake",
     "rename a scenario",
     "change the scenario name",
-    "לשנות שם לתרחיש",
     "duplicate a scenario",
     "same name",
     "two scenarios with the same name",
     "duplicate name",
-    "שני תרחישים באותו שם",
-    "שם זהה",
     "delete a scenario",
-    "למחוק תרחיש",
     "copy a scenario",
-    "לשכפל תרחיש",
-    "להעתיק תרחיש",
     "designer",
     "canvas",
     "build a flow",
@@ -387,7 +371,12 @@
     "add component",
     "long scenario",
     "scroll canvas",
-    "pin panel"
+    "pin panel",
+    "step",
+    "steps",
+    "component",
+    "deleted by mistake",
+    "bring back"
    ],
    "html": "05-scenarios.html"
   },
@@ -477,11 +466,6 @@
     "five digits",
     "six digits",
     "condition",
-    "ביטוי רגולרי",
-    "תבנית התאמה",
-    "מצב תבנית",
-    "איך כותבים regex",
-    "התאמת תשובה",
     "custom code",
     "Deno",
     "fetch",
@@ -504,17 +488,12 @@
     "branching",
     "save the answer",
     "variable",
-    "תפריט",
-    "כפתורים",
-    "תשובות לבחירה",
-    "להוסיף שלב",
-    "סדר השלבים",
-    "לחבר שלבים",
-    "הסתעפות",
-    "לחזור לתפריט",
-    "לשמור תשובה",
-    "משתנה",
-    "הודעת פתיחה"
+    "matching pattern",
+    "multiple choice answers",
+    "connect steps",
+    "back to the menu",
+    "opening message",
+    "welcome message"
    ],
    "html": "06-components.html"
   },
@@ -1010,9 +989,7 @@
     "how many at once",
     "test the bot under load",
     "how fast does the bot answer",
-    "בדיקת ביצועים",
-    "בדיקת עומס",
-    "הרצה מקבילה"
+    "parallel run"
    ],
    "html": "13-executions.html"
   },
@@ -1232,13 +1209,10 @@
     "load test",
     "under load",
     "slow replies",
-    "בדיקת עומס",
-    "בדיקת ביצועים",
     "no button matched",
     "nothing matched",
-    "תשובה שלא תואמת",
-    "לא תואם אף כפתור",
-    "אין התאמה"
+    "reply does not match",
+    "no match"
    ],
    "html": "16-troubleshooting.html"
   },
@@ -1809,12 +1783,7 @@
     "what does it mean",
     "meaning",
     "what is a pattern",
-    "ביטוי רגולרי",
-    "מה זה תרחיש",
-    "מה זה בוט",
-    "מה זה שיחה",
-    "מילון מונחים",
-    "הגדרות"
+    "regular expression"
    ],
    "html": "17-glossary.html"
   },
@@ -1845,7 +1814,7 @@
   {
    "id": "17-glossary#bot-agent",
    "kind": "section",
-   "text": "Bot (agent) · בוט · נציג דיגיטלי",
+   "text": "Bot (agent)",
    "chapter": "17-glossary",
    "url": null,
    "html": "17-glossary.html#bot-agent"
@@ -1869,7 +1838,7 @@
   {
    "id": "17-glossary#bot-profile",
    "kind": "section",
-   "text": "Bot profile · פרופיל הבוט",
+   "text": "Bot profile",
    "chapter": "17-glossary",
    "url": null,
    "html": "17-glossary.html#bot-profile"
@@ -1877,7 +1846,7 @@
   {
    "id": "17-glossary#call",
    "kind": "section",
-   "text": "Call · שיחה",
+   "text": "Call",
    "chapter": "17-glossary",
    "url": null,
    "html": "17-glossary.html#call"
@@ -1893,7 +1862,7 @@
   {
    "id": "17-glossary#capability",
    "kind": "section",
-   "text": "Capability · תפקיד · יכולת",
+   "text": "Capability",
    "chapter": "17-glossary",
    "url": null,
    "html": "17-glossary.html#capability"
@@ -1917,7 +1886,7 @@
   {
    "id": "17-glossary#designer",
    "kind": "section",
-   "text": "Designer · מעצב התרחישים",
+   "text": "Designer",
    "chapter": "17-glossary",
    "url": null,
    "html": "17-glossary.html#designer"
@@ -1933,7 +1902,7 @@
   {
    "id": "17-glossary#domain",
    "kind": "section",
-   "text": "Domain · תחום עיסוק",
+   "text": "Domain",
    "chapter": "17-glossary",
    "url": null,
    "html": "17-glossary.html#domain"
@@ -2037,7 +2006,7 @@
   {
    "id": "17-glossary#parallel-execution",
    "kind": "section",
-   "text": "Parallel execution · הרצה מקבילה · בדיקת עומס",
+   "text": "Parallel execution",
    "chapter": "17-glossary",
    "url": null,
    "html": "17-glossary.html#parallel-execution"
@@ -2045,7 +2014,7 @@
   {
    "id": "17-glossary#pattern",
    "kind": "section",
-   "text": "Pattern · תבנית התאמה · ביטוי רגולרי",
+   "text": "Pattern",
    "chapter": "17-glossary",
    "url": null,
    "html": "17-glossary.html#pattern"
@@ -2053,7 +2022,7 @@
   {
    "id": "17-glossary#phone",
    "kind": "section",
-   "text": "Phone · טלפון",
+   "text": "Phone",
    "chapter": "17-glossary",
    "url": null,
    "html": "17-glossary.html#phone"
@@ -2101,7 +2070,7 @@
   {
    "id": "17-glossary#risk-level",
    "kind": "section",
-   "text": "Risk level · רמת סיכון",
+   "text": "Risk level",
    "chapter": "17-glossary",
    "url": null,
    "html": "17-glossary.html#risk-level"
@@ -2109,7 +2078,7 @@
   {
    "id": "17-glossary#scenario",
    "kind": "section",
-   "text": "Scenario · תרחיש",
+   "text": "Scenario",
    "chapter": "17-glossary",
    "url": null,
    "html": "17-glossary.html#scenario"
@@ -2125,7 +2094,7 @@
   {
    "id": "17-glossary#schedule",
    "kind": "section",
-   "text": "Schedule · תזמון",
+   "text": "Schedule",
    "chapter": "17-glossary",
    "url": null,
    "html": "17-glossary.html#schedule"
@@ -2149,7 +2118,7 @@
   {
    "id": "17-glossary#template",
    "kind": "section",
-   "text": "Template · תבנית",
+   "text": "Template",
    "chapter": "17-glossary",
    "url": null,
    "html": "17-glossary.html#template"
@@ -2808,7 +2777,7 @@
     "wait before adding",
     "performance test price",
     "load test price",
-    "כמה עולה בדיקת עומס"
+    "how much does a load test cost"
    ],
    "html": "25-plans.html"
   },
@@ -3093,9 +3062,24 @@
    "mcp": true
   },
   {
-   "id": "save-or-publish",
+   "id": "save-scenario",
    "kind": "action",
-   "text": "Show Save, Publish, Import and Export",
+   "text": "Show where to save the scenario",
+   "chapter": "05-scenarios",
+   "screen": "screen-designer",
+   "target": "designer-ribbon",
+   "type": "highlight",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "element": "Save, Publish, Import, Export, Settings, Help",
+   "api": {
+    "operationId": "scenario_update"
+   },
+   "mcp": true
+  },
+  {
+   "id": "publish-scenario",
+   "kind": "action",
+   "text": "Show where to publish the scenario",
    "chapter": "05-scenarios",
    "screen": "screen-designer",
    "target": "designer-ribbon",
