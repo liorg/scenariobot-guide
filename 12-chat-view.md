@@ -2,6 +2,7 @@
 id: 12-chat-view
 title: The chat view — talking to a bot (agent) by hand
 label: Chat
+terms: ["chat", "conversation", "inbox"]
 screen:
   - screen-calls-list
   - screen-chat-view

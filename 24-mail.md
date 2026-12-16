@@ -2,6 +2,7 @@
 id: 24-mail
 title: Mail — every phone has an email address
 label: Mail
+terms: ["mail", "email", "e-mail"]
 screen: screen-mail
 url: /phones/<phone>/mail
 keywords:

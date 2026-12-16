@@ -2,6 +2,7 @@
 id: 03-phones
 title: Connecting a WhatsApp phone
 label: Phone
+terms: ["phone", "device", "whatsapp", "qr", "number", "pair code"]
 screen:
   - screen-phone-card
   - screen-phone-detail

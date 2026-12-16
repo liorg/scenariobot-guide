@@ -2,6 +2,7 @@
 id: 22-languages
 title: Languages and countries
 label: Languages
+terms: ["language", "country"]
 screen:
   - screen-lang-menu
   - screen-settings-locale

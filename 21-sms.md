@@ -2,6 +2,7 @@
 id: 21-sms
 title: SMS on a rented phone
 label: SMS
+terms: ["sms", "text message"]
 screen: screen-sms
 url: /phones/<phone>/sms
 keywords:

@@ -2,6 +2,7 @@
 id: 08-templates
 title: Message templates and approval
 label: Template
+terms: ["template"]
 screen: screen-templates
 url: /phones/templates
 keywords:

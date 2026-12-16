@@ -2,6 +2,7 @@
 id: 14-settings
 title: Settings, two-step verification and notifications
 label: Settings
+terms: ["settings", "profile", "avatar", "2fa", "two-step", "verification", "notification"]
 screen: screen-settings
 url: /settings
 keywords:

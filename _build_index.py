@@ -64,16 +64,26 @@ for md in sorted(GUIDE.glob("[0-9]*.md")):
         problems.append(f"{md.name}: id is {fm['id']}")
 
     if not fm.get("label"):
-        problems.append(f"{md.name}: no label (the short name shown on a button, English — translated via i18n/guide_chapters.json)")
+        problems.append(f"{md.name}: no label (the short name shown on a button, English — translated via i18n/guide.json)")
+    terms = fm.get("terms") or []
+    if not isinstance(terms, list) or not all(isinstance(x, str) and x.strip() for x in terms):
+        problems.append(f"{md.name}: terms must be a list of words")
+        terms = []
+    if any(re.search(r"[^\x00-\x7F]", x) for x in terms):
+        problems.append(f"{md.name}: terms are English only — a question in another language is matched on its translation")
+    if fm["id"] in NO_CLARIFY and terms:
+        problems.append(f"{md.name}: has terms but is in NO_CLARIFY")
     chapters[fm["id"]] = {
         "title": fm["title"],
         "label": fm.get("label"),
+        "label_key": "guideChapter" + "".join(p[:1].upper() + p[1:] for p in re.split(r"[^A-Za-z0-9]+", fm["id"]) if p),
         "file": md.name,
         "html": md.stem + ".html",
         "url": fm.get("url"),
         "screens": sc,
         "two_fa": fm.get("two_fa"),
         "keywords": fm.get("keywords", []),
+        "terms": terms,
         "related": fm.get("related", []),
         "sections": re.findall(r"^## (.+)$", text, re.M),
         "actions": [a["id"] for a in fm.get("actions", [])],
@@ -94,6 +104,7 @@ for md in sorted(GUIDE.glob("[0-9]*.md")):
             problems.append(f"{md.name}/{a['id']}: action id already used in {actions[a['id']]['chapter']}")
         actions[a["id"]] = {
             "description": a["description"],
+            "description_key": "guideAction" + "".join(p[:1].upper() + p[1:] for p in re.split(r"[^A-Za-z0-9]+", a["id"]) if p),
             "chapter": fm["id"],
             "screen": sc,
             "target": tgt,
@@ -107,6 +118,38 @@ for md in sorted(GUIDE.glob("[0-9]*.md")):
         }
         if op and PUBLIC is not None and op not in PUBLIC:
             screen_only.append(f"{a['id']} -> {op}")
+
+# ── clarify.json → index.json "clarify": verb → chapters that offer it ──
+CLARIFY = json.loads((GUIDE / "clarify.json").read_text("utf-8"))
+_sections = {}   # chapter → its sections' text, for verbs with no action
+for md in sorted(GUIDE.glob("[0-9]*.md")):
+    body = md.read_text(encoding="utf-8").split("---\n", 2)[2]
+    _sections[md.stem] = re.split(r"^## ", body, flags=re.M)
+for key, words in CLARIFY["verbs"].items():
+    if any(re.search(r"[^\x00-\x7F]", w) for w in words):
+        problems.append(f"clarify.json: verb {key} — English only")
+verb_chapters = {}
+for key in CLARIFY["verbs"]:
+    verbs = key.split("|")
+    chs = {a["chapter"] for aid, a in actions.items() if aid.split("-")[0] in verbs}
+    pat = CLARIFY.get("text", {}).get(key)
+    if pat:
+        chs |= {cid for cid, secs in _sections.items()
+                if cid not in CLARIFY.get("text_exclude", [])
+                and sum(bool(re.search(pat, s)) for s in secs) >= CLARIFY.get("min_sections", 2)}
+    verb_chapters[key] = sorted(c for c in chs if c in chapters and c not in NO_CLARIFY)
+    if len(verb_chapters[key]) < 2:
+        problems.append(f"clarify.json: verb {key} leads to {len(verb_chapters[key])} chapter(s) — nothing to ask")
+_seen = {}
+for cid, c in chapters.items():
+    for w in c["terms"]:
+        if w in _seen:
+            problems.append(f"{cid}: term {w!r} is also in {_seen[w]}")
+        _seen[w] = cid
+    for v, words in CLARIFY["verbs"].items():
+        for w in c["terms"]:
+            if w in words:
+                problems.append(f"{cid}: term {w!r} is also a verb ({v})")
 
 for cid, c in chapters.items():
     for r in c["related"]:
@@ -129,8 +172,12 @@ for cid, c in chapters.items():
     ),
     "note": ("One entry per chapter. Element-level ids are in img/index.json. \"label\" is the short "
              "name shown on a button (e.g. a clarifying question: Scenario · Bot (agent) · Schedule); "
-             "translations are in i18n/guide_chapters.json under the chapter id."),
+             "its English text and translations live under label_key in the UI's \"guide\" namespace (i18n/guide.json)."),
     "no_clarify": sorted(NO_CLARIFY),
+    "clarify": {"note": CLARIFY["note"], "max_options": CLARIFY.get("max_options", 4),
+                "terms": {cid: c["terms"] for cid, c in chapters.items() if c["terms"]},
+                "verbs": CLARIFY["verbs"], "verb_chapters": verb_chapters,
+                "messages": sorted(CLARIFY.get("messages", {}))},
     "api_note": (
         "An action with an \"api\" block names the backend operation behind it, by "
         "operationId — look the id up in openapi.public.json, a copy of the schema "
@@ -190,24 +237,23 @@ for aid, a in actions.items():
     "records": records,
 }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
-# ── i18n/ — what the product shows the user, as translation sources ────────
-# English only; the product's translation pipeline fills the other languages.
-# Key = chapter id / action id, so it never changes when the text does. Existing
-# translations are kept while their English source is unchanged, and dropped
-# (to be translated again) when it changes.
-def write_i18n(namespace, source):
-    path = GUIDE / "i18n" / f"{namespace}.json"
-    old = json.loads(path.read_text("utf-8")) if path.exists() else {}
-    out = {"$namespace": namespace}
-    for key, en in source.items():
-        prev = old.get(key) or {}
-        out[key] = {**prev, "en": en} if prev.get("en") == en else {"en": en}
-    path.parent.mkdir(exist_ok=True)
-    path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    return len(source)
-n_ch = write_i18n("guide_chapters", {cid: c["label"] for cid, c in chapters.items() if c.get("label")})
-n_ac = write_i18n("guide_actions", {aid: a["description"] for aid, a in actions.items()})
-print(f"i18n: guide_chapters {n_ch} · guide_actions {n_ac}")
+# ── i18n/guide.json — what the product shows the user, as one namespace file ──
+# Same shape as the UI's own namespace files ({"$namespace": ..., key: "English"}),
+# so the UI's pipeline merges it into fallback.en.json and translates it like the
+# rest of the interface. English only. The key is derived from the id, so it never
+# changes when the text does; index.json carries it as label_key / description_key.
+def i18n_key(prefix, id_):
+    return prefix + "".join(p[:1].upper() + p[1:] for p in re.split(r"[^A-Za-z0-9]+", id_) if p)
+strings = {"$namespace": "guide"}
+for cid, c in chapters.items():
+    if c.get("label"):
+        strings[c["label_key"]] = c["label"]
+for aid, a in actions.items():
+    strings[a["description_key"]] = a["description"]
+strings.update(CLARIFY.get("messages", {}))   # guideClarifyQuestion, guideNoInfo, guideNotOnPage, guideVagueOnScreen
+(GUIDE / "i18n").mkdir(exist_ok=True)
+(GUIDE / "i18n" / "guide.json").write_text(json.dumps(strings, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+print(f"i18n/guide.json: {len(strings) - 1} strings")
 
 by_kind = {}
 for r in records:

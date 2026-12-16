@@ -2,6 +2,7 @@
 id: 09-schedules
 title: Scheduling scenarios
 label: Schedule
+terms: ["schedule", "cron"]
 screen: screen-schedules
 url: /scheduling
 two_fa: run-blocked

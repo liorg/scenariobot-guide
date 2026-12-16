@@ -2,6 +2,7 @@
 id: 07-playback
 title: Testing a scenario with playback
 label: Playback
+terms: ["playback", "simulation", "dry run"]
 screen: screen-playback
 url: /phones/scenarios/<phone>/<scenario>/playback
 keywords:

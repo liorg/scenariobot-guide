@@ -2,6 +2,7 @@
 id: 18-api-explorer
 title: The API Explorer console
 label: API Explorer
+terms: ["api", "token", "console", "endpoint"]
 screen: screen-api
 url: /api
 two_fa: tab-hidden

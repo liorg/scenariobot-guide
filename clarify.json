@@ -1,0 +1,66 @@
+{
+  "note": "Clarifying questions. English only, like the rest of the guide: a question in any other language is matched on its English translation. A question is ambiguous when it has one of these verbs and none of the chapters' terms (terms: in each chapter's frontmatter) — \"how do I add a new one?\". The options are the chapters that have an action whose id starts with the verb (new-scenario, add-contact …); a verb with no action (delete, greyed out) takes the chapters whose text matches `text` in at least `min_sections` sections. Words match as whole words, with s/es/d/ed/ing.",
+  "verbs": {
+    "new|add": [
+      "add",
+      "new",
+      "create"
+    ],
+    "check": [
+      "status",
+      "check"
+    ],
+    "run": [
+      "run",
+      "start"
+    ],
+    "filter|search|find": [
+      "filter",
+      "search",
+      "find",
+      "look up"
+    ],
+    "edit|change": [
+      "edit",
+      "change",
+      "rename",
+      "modify",
+      "update"
+    ],
+    "publish|save": [
+      "publish"
+    ],
+    "end|disconnect": [
+      "disconnect",
+      "cancel",
+      "end",
+      "stop"
+    ],
+    "delete": [
+      "delete",
+      "remove"
+    ],
+    "grey": [
+      "greyed",
+      "grey",
+      "gray",
+      "disabled"
+    ]
+  },
+  "text": {
+    "delete": "\\b[Dd]elet",
+    "grey": "(?i)\\bgr[ae]yed out|\\bdisabled"
+  },
+  "min_sections": 2,
+  "text_exclude": [
+    "18-api-explorer",
+    "19-api-reference"
+  ],
+  "max_options": 4,
+  "messages": {
+    "guideClarifyQuestion": "What did you mean?",
+    "guideNoInfo": "I couldn't find this in the guide.",
+    "guideNotOnPage": "This isn't on this screen. From the guide:",
+    "guideVagueOnScreen": "Not sure what you meant. On this screen you can:"
+  }
+}

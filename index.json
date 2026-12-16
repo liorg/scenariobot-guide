@@ -3,12 +3,258 @@
  "site": "https://liorg.github.io/scenariobot-guide",
  "language": "en",
  "language_note": "This guide is written in English only. The product interface is not — it is translated into every enabled language and each user picks their own, so a reader may be looking at a screen in Hebrew, Arabic, Russian, German or Polish while reading this. Answer in the reader's language; quote UI labels as they appear here and expect the reader to see the translated wording. Chapter 22-languages covers how the interface language is chosen, and why the platform's own messages to a number follow that number's dial code rather than the reader's language.",
- "note": "One entry per chapter. Element-level ids are in img/index.json. \"label\" is the short name shown on a button (e.g. a clarifying question: Scenario · Bot (agent) · Schedule); translations are in i18n/guide_chapters.json under the chapter id.",
+ "note": "One entry per chapter. Element-level ids are in img/index.json. \"label\" is the short name shown on a button (e.g. a clarifying question: Scenario · Bot (agent) · Schedule); its English text and translations live under label_key in the UI's \"guide\" namespace (i18n/guide.json).",
  "no_clarify": [
   "15-tips",
   "16-troubleshooting",
   "17-glossary"
  ],
+ "clarify": {
+  "note": "Clarifying questions. English only, like the rest of the guide: a question in any other language is matched on its English translation. A question is ambiguous when it has one of these verbs and none of the chapters' terms (terms: in each chapter's frontmatter) — \"how do I add a new one?\". The options are the chapters that have an action whose id starts with the verb (new-scenario, add-contact …); a verb with no action (delete, greyed out) takes the chapters whose text matches `text` in at least `min_sections` sections. Words match as whole words, with s/es/d/ed/ing.",
+  "max_options": 4,
+  "terms": {
+   "02-signing-in": [
+    "login",
+    "log in",
+    "sign in",
+    "sign up",
+    "account",
+    "register",
+    "password"
+   ],
+   "03-phones": [
+    "phone",
+    "device",
+    "whatsapp",
+    "qr",
+    "number",
+    "pair code"
+   ],
+   "04-contacts": [
+    "bot",
+    "agent",
+    "contact",
+    "customer"
+   ],
+   "05-scenarios": [
+    "scenario",
+    "designer",
+    "canvas",
+    "flow"
+   ],
+   "06-components": [
+    "step",
+    "component",
+    "menu",
+    "button",
+    "variable",
+    "pattern",
+    "regex",
+    "expect",
+    "reply"
+   ],
+   "07-playback": [
+    "playback",
+    "simulation",
+    "dry run"
+   ],
+   "08-templates": [
+    "template"
+   ],
+   "09-schedules": [
+    "schedule",
+    "cron"
+   ],
+   "10-watching-a-call": [
+    "live call",
+    "active call"
+   ],
+   "11-reading-a-call": [
+    "call",
+    "history",
+    "report"
+   ],
+   "12-chat-view": [
+    "chat",
+    "conversation",
+    "inbox"
+   ],
+   "13-executions": [
+    "load test",
+    "performance",
+    "execution",
+    "parallel"
+   ],
+   "14-settings": [
+    "settings",
+    "profile",
+    "avatar",
+    "2fa",
+    "two-step",
+    "verification",
+    "notification"
+   ],
+   "18-api-explorer": [
+    "api",
+    "token",
+    "console",
+    "endpoint"
+   ],
+   "20-rented-phones": [
+    "rent",
+    "rental",
+    "handset"
+   ],
+   "21-sms": [
+    "sms",
+    "text message"
+   ],
+   "22-languages": [
+    "language",
+    "country"
+   ],
+   "23-unwanted": [
+    "unwanted",
+    "opt out",
+    "opt-out",
+    "unsubscribe"
+   ],
+   "24-mail": [
+    "mail",
+    "email",
+    "e-mail"
+   ],
+   "25-plans": [
+    "plan",
+    "billing",
+    "balance",
+    "price",
+    "invoice",
+    "payment",
+    "subscription",
+    "quota"
+   ]
+  },
+  "verbs": {
+   "new|add": [
+    "add",
+    "new",
+    "create"
+   ],
+   "check": [
+    "status",
+    "check"
+   ],
+   "run": [
+    "run",
+    "start"
+   ],
+   "filter|search|find": [
+    "filter",
+    "search",
+    "find",
+    "look up"
+   ],
+   "edit|change": [
+    "edit",
+    "change",
+    "rename",
+    "modify",
+    "update"
+   ],
+   "publish|save": [
+    "publish"
+   ],
+   "end|disconnect": [
+    "disconnect",
+    "cancel",
+    "end",
+    "stop"
+   ],
+   "delete": [
+    "delete",
+    "remove"
+   ],
+   "grey": [
+    "greyed",
+    "grey",
+    "gray",
+    "disabled"
+   ]
+  },
+  "verb_chapters": {
+   "new|add": [
+    "04-contacts",
+    "05-scenarios",
+    "08-templates",
+    "09-schedules",
+    "13-executions",
+    "22-languages"
+   ],
+   "check": [
+    "03-phones",
+    "04-contacts",
+    "05-scenarios",
+    "08-templates",
+    "09-schedules",
+    "11-reading-a-call",
+    "12-chat-view",
+    "13-executions",
+    "20-rented-phones",
+    "24-mail"
+   ],
+   "run": [
+    "07-playback",
+    "09-schedules",
+    "13-executions"
+   ],
+   "filter|search|find": [
+    "04-contacts",
+    "06-components",
+    "08-templates",
+    "09-schedules",
+    "11-reading-a-call",
+    "18-api-explorer",
+    "21-sms",
+    "24-mail"
+   ],
+   "edit|change": [
+    "04-contacts",
+    "14-settings",
+    "22-languages",
+    "25-plans"
+   ],
+   "publish|save": [
+    "05-scenarios",
+    "08-templates",
+    "14-settings"
+   ],
+   "end|disconnect": [
+    "03-phones",
+    "20-rented-phones"
+   ],
+   "delete": [
+    "03-phones",
+    "04-contacts",
+    "05-scenarios",
+    "13-executions",
+    "20-rented-phones",
+    "23-unwanted",
+    "25-plans"
+   ],
+   "grey": [
+    "03-phones",
+    "12-chat-view",
+    "13-executions"
+   ]
+  },
+  "messages": [
+   "guideClarifyQuestion",
+   "guideNoInfo",
+   "guideNotOnPage",
+   "guideVagueOnScreen"
+  ]
+ },
  "api_note": "An action with an \"api\" block names the backend operation behind it, by operationId — look the id up in openapi.public.json, a copy of the schema served at api.grossman.bot/openapi.json, for its method, path, parameters and responses. Actions without one are screen-only: a thing to point at, with no call of its own. operations.json lists every operation id in the backend, and is what this build validates against. \"mcp\": false marks an action whose operation is in operations.json but not in the public schema — the agent cannot perform it, only point at it.",
  "action_types": {
   "highlight": "The screen's URL contains ids that cannot be typed — the user has to already be on it. Point at the element.",
@@ -18,6 +264,7 @@
   "01-what-it-does": {
    "title": "What ScenarioBot does",
    "label": "Overview",
+   "label_key": "guideChapter01WhatItDoes",
    "file": "01-what-it-does.md",
    "html": "01-what-it-does.html",
    "url": null,
@@ -49,6 +296,7 @@
     "plan limits",
     "pricing"
    ],
+   "terms": [],
    "related": [
     "17-glossary",
     "05-scenarios",
@@ -66,6 +314,7 @@
   "02-signing-in": {
    "title": "Signing in and creating an account",
    "label": "Signing in",
+   "label_key": "guideChapter02SigningIn",
    "file": "02-signing-in.md",
    "html": "02-signing-in.html",
    "url": "/",
@@ -84,6 +333,15 @@
     "sign up",
     "sign out",
     "privacy policy"
+   ],
+   "terms": [
+    "login",
+    "log in",
+    "sign in",
+    "sign up",
+    "account",
+    "register",
+    "password"
    ],
    "related": [
     "14-settings",
@@ -107,6 +365,7 @@
   "03-phones": {
    "title": "Connecting a WhatsApp phone",
    "label": "Phone",
+   "label_key": "guideChapter03Phones",
    "file": "03-phones.md",
    "html": "03-phones.html",
    "url": "/phones",
@@ -149,6 +408,14 @@
     "what happens when I delete a phone",
     "when does the slot free up"
    ],
+   "terms": [
+    "phone",
+    "device",
+    "whatsapp",
+    "qr",
+    "number",
+    "pair code"
+   ],
    "related": [
     "20-rented-phones",
     "04-contacts",
@@ -176,6 +443,7 @@
   "04-contacts": {
    "title": "Adding a bot (agent) and the PING/PONG handshake",
    "label": "Bot (agent)",
+   "label_key": "guideChapter04Contacts",
    "file": "04-contacts.md",
    "html": "04-contacts.html",
    "url": "/phones/<phone>/contacts",
@@ -217,6 +485,12 @@
     "תחום",
     "יכולות"
    ],
+   "terms": [
+    "bot",
+    "agent",
+    "contact",
+    "customer"
+   ],
    "related": [
     "10-watching-a-call",
     "16-troubleshooting"
@@ -239,6 +513,7 @@
   "05-scenarios": {
    "title": "Building a scenario in the designer",
    "label": "Scenario",
+   "label_key": "guideChapter05Scenarios",
    "file": "05-scenarios.md",
    "html": "05-scenarios.html",
    "url": "/phones/scenarios",
@@ -298,6 +573,12 @@
     "scroll canvas",
     "pin panel"
    ],
+   "terms": [
+    "scenario",
+    "designer",
+    "canvas",
+    "flow"
+   ],
    "related": [
     "06-components",
     "07-playback",
@@ -324,6 +605,7 @@
   "06-components": {
    "title": "Scenario components — EXPECT, SEND and code steps",
    "label": "Scenario steps",
+   "label_key": "guideChapter06Components",
    "file": "06-components.md",
    "html": "06-components.html",
    "url": "/phones/scenarios/<phone>/<scenario>/design",
@@ -384,6 +666,17 @@
     "משתנה",
     "הודעת פתיחה"
    ],
+   "terms": [
+    "step",
+    "component",
+    "menu",
+    "button",
+    "variable",
+    "pattern",
+    "regex",
+    "expect",
+    "reply"
+   ],
    "related": [
     "05-scenarios",
     "10-watching-a-call"
@@ -411,6 +704,7 @@
   "07-playback": {
    "title": "Testing a scenario with playback",
    "label": "Playback",
+   "label_key": "guideChapter07Playback",
    "file": "07-playback.md",
    "html": "07-playback.html",
    "url": "/phones/scenarios/<phone>/<scenario>/playback",
@@ -426,6 +720,11 @@
     "preview",
     "without sending",
     "safe test"
+   ],
+   "terms": [
+    "playback",
+    "simulation",
+    "dry run"
    ],
    "related": [
     "05-scenarios",
@@ -445,6 +744,7 @@
   "08-templates": {
    "title": "Message templates and approval",
    "label": "Template",
+   "label_key": "guideChapter08Templates",
    "file": "08-templates.md",
    "html": "08-templates.html",
    "url": "/phones/templates",
@@ -463,6 +763,9 @@
     "create template",
     "edit template",
     "seed templates"
+   ],
+   "terms": [
+    "template"
    ],
    "related": [
     "05-scenarios",
@@ -488,6 +791,7 @@
   "09-schedules": {
    "title": "Scheduling scenarios",
    "label": "Schedule",
+   "label_key": "guideChapter09Schedules",
    "file": "09-schedules.md",
    "html": "09-schedules.html",
    "url": "/scheduling",
@@ -505,6 +809,10 @@
     "next run",
     "schedule log",
     "never fires"
+   ],
+   "terms": [
+    "schedule",
+    "cron"
    ],
    "related": [
     "13-executions",
@@ -528,6 +836,7 @@
   "10-watching-a-call": {
    "title": "Watching a call run live",
    "label": "Live call",
+   "label_key": "guideChapter10WatchingACall",
    "file": "10-watching-a-call.md",
    "html": "10-watching-a-call.html",
    "url": "/phones/<phone>/contacts/<contact>/calls",
@@ -542,6 +851,10 @@
     "restart call",
     "multiple active calls",
     "live panel"
+   ],
+   "terms": [
+    "live call",
+    "active call"
    ],
    "related": [
     "11-reading-a-call",
@@ -558,6 +871,7 @@
   "11-reading-a-call": {
    "title": "Reading a finished call",
    "label": "Finished call",
+   "label_key": "guideChapter11ReadingACall",
    "file": "11-reading-a-call.md",
    "html": "11-reading-a-call.html",
    "url": "/phones/<phone>/contacts/<contact>/calls/<call>",
@@ -576,6 +890,11 @@
     "completed",
     "failed",
     "debug a call"
+   ],
+   "terms": [
+    "call",
+    "history",
+    "report"
    ],
    "related": [
     "10-watching-a-call",
@@ -597,6 +916,7 @@
   "12-chat-view": {
    "title": "The chat view — talking to a bot (agent) by hand",
    "label": "Chat",
+   "label_key": "guideChapter12ChatView",
    "file": "12-chat-view.md",
    "html": "12-chat-view.html",
    "url": "/phones/<phone>/calls",
@@ -617,6 +937,11 @@
     "inbox",
     "conversation list",
     "free text"
+   ],
+   "terms": [
+    "chat",
+    "conversation",
+    "inbox"
    ],
    "related": [
     "08-templates",
@@ -642,6 +967,7 @@
   "13-executions": {
    "title": "Parallel executions across many phones",
    "label": "Load test",
+   "label_key": "guideChapter13Executions",
    "file": "13-executions.md",
    "html": "13-executions.html",
    "url": "/executions",
@@ -672,6 +998,12 @@
     "בדיקת עומס",
     "הרצה מקבילה"
    ],
+   "terms": [
+    "load test",
+    "performance",
+    "execution",
+    "parallel"
+   ],
    "related": [
     "09-schedules",
     "08-templates",
@@ -694,6 +1026,7 @@
   "14-settings": {
    "title": "Settings, two-step verification and notifications",
    "label": "Settings",
+   "label_key": "guideChapter14Settings",
    "file": "14-settings.md",
    "html": "14-settings.html",
    "url": "/settings",
@@ -714,6 +1047,15 @@
     "notifications",
     "email alerts",
     "advanced"
+   ],
+   "terms": [
+    "settings",
+    "profile",
+    "avatar",
+    "2fa",
+    "two-step",
+    "verification",
+    "notification"
    ],
    "related": [
     "02-signing-in",
@@ -741,6 +1083,7 @@
   "15-tips": {
    "title": "Tips for a reliable setup",
    "label": "Tips",
+   "label_key": "guideChapter15Tips",
    "file": "15-tips.md",
    "html": "15-tips.html",
    "url": null,
@@ -781,6 +1124,7 @@
     "who do I contact",
     "what to tell support"
    ],
+   "terms": [],
    "related": [
     "03-phones",
     "16-troubleshooting",
@@ -796,6 +1140,7 @@
   "16-troubleshooting": {
    "title": "Troubleshooting — symptoms and fixes",
    "label": "Troubleshooting",
+   "label_key": "guideChapter16Troubleshooting",
    "file": "16-troubleshooting.md",
    "html": "16-troubleshooting.html",
    "url": null,
@@ -826,6 +1171,7 @@
     "לא תואם אף כפתור",
     "אין התאמה"
    ],
+   "terms": [],
    "related": [
     "10-watching-a-call",
     "11-reading-a-call",
@@ -913,6 +1259,7 @@
   "17-glossary": {
    "title": "Glossary of terms",
    "label": "Glossary",
+   "label_key": "guideChapter17Glossary",
    "file": "17-glossary.md",
    "html": "17-glossary.html",
    "url": null,
@@ -942,6 +1289,7 @@
     "מילון מונחים",
     "הגדרות"
    ],
+   "terms": [],
    "related": [
     "01-what-it-does",
     "06-components",
@@ -998,6 +1346,7 @@
   "18-api-explorer": {
    "title": "The API Explorer console",
    "label": "API Explorer",
+   "label_key": "guideChapter18ApiExplorer",
    "file": "18-api-explorer.md",
    "html": "18-api-explorer.html",
    "url": "/api",
@@ -1016,6 +1365,12 @@
     "request",
     "response",
     "API button missing"
+   ],
+   "terms": [
+    "api",
+    "token",
+    "console",
+    "endpoint"
    ],
    "related": [
     "19-api-reference",
@@ -1039,6 +1394,7 @@
   "19-api-reference": {
    "title": "API reference — every endpoint",
    "label": "API reference",
+   "label_key": "guideChapter19ApiReference",
    "file": "19-api-reference.md",
    "html": "19-api-reference.html",
    "url": null,
@@ -1055,6 +1411,7 @@
     "resume",
     "integration"
    ],
+   "terms": [],
    "related": [
     "18-api-explorer"
    ],
@@ -1080,6 +1437,7 @@
   "20-rented-phones": {
    "title": "Renting a physical phone",
    "label": "Rented phone",
+   "label_key": "guideChapter20RentedPhones",
    "file": "20-rented-phones.md",
    "html": "20-rented-phones.html",
    "url": "/rent",
@@ -1108,6 +1466,11 @@
     "did not get an SMS",
     "which number texted me"
    ],
+   "terms": [
+    "rent",
+    "rental",
+    "handset"
+   ],
    "related": [
     "21-sms",
     "03-phones",
@@ -1134,6 +1497,7 @@
   "21-sms": {
    "title": "SMS on a rented phone",
    "label": "SMS",
+   "label_key": "guideChapter21Sms",
    "file": "21-sms.md",
    "html": "21-sms.html",
    "url": "/phones/<phone>/sms",
@@ -1150,6 +1514,10 @@
     "inbox",
     "forwarded SMS",
     "no SMS tab"
+   ],
+   "terms": [
+    "sms",
+    "text message"
    ],
    "related": [
     "20-rented-phones",
@@ -1171,6 +1539,7 @@
   "22-languages": {
    "title": "Languages and countries",
    "label": "Languages",
+   "label_key": "guideChapter22Languages",
    "file": "22-languages.md",
    "html": "22-languages.html",
    "url": "/settings/locale",
@@ -1200,6 +1569,10 @@
     "translation missing",
     "English instead of my language"
    ],
+   "terms": [
+    "language",
+    "country"
+   ],
    "related": [
     "14-settings",
     "04-contacts",
@@ -1225,6 +1598,7 @@
   "23-unwanted": {
    "title": "When someone asks to stop — unwanted",
    "label": "Opted-out number",
+   "label_key": "guideChapter23Unwanted",
    "file": "23-unwanted.md",
    "html": "23-unwanted.html",
    "url": "/phones/<phone>/calls",
@@ -1248,6 +1622,12 @@
     "reference number",
     "UNW",
     "unblock"
+   ],
+   "terms": [
+    "unwanted",
+    "opt out",
+    "opt-out",
+    "unsubscribe"
    ],
    "related": [
     "04-contacts",
@@ -1273,6 +1653,7 @@
   "24-mail": {
    "title": "Mail — every phone has an email address",
    "label": "Mail",
+   "label_key": "guideChapter24Mail",
    "file": "24-mail.md",
    "html": "24-mail.html",
    "url": "/phones/<phone>/mail",
@@ -1297,6 +1678,11 @@
     "no mail arrived",
     "not sent to scenario"
    ],
+   "terms": [
+    "mail",
+    "email",
+    "e-mail"
+   ],
    "related": [
     "06-components",
     "21-sms",
@@ -1320,6 +1706,7 @@
   "25-plans": {
    "title": "Your plan, your limits and the bill",
    "label": "Plan and billing",
+   "label_key": "guideChapter25Plans",
    "file": "25-plans.md",
    "html": "25-plans.html",
    "url": "/settings/plan",
@@ -1356,6 +1743,16 @@
     "load test price",
     "כמה עולה בדיקת עומס"
    ],
+   "terms": [
+    "plan",
+    "billing",
+    "balance",
+    "price",
+    "invoice",
+    "payment",
+    "subscription",
+    "quota"
+   ],
    "related": [
     "14-settings",
     "20-rented-phones",
@@ -1381,6 +1778,7 @@
  "actions": {
   "sign-in": {
    "description": "Show where to sign in",
+   "description_key": "guideActionSignIn",
    "chapter": "02-signing-in",
    "screen": "screen-login",
    "target": "lg-email",
@@ -1390,6 +1788,7 @@
   },
   "sign-in-submit": {
    "description": "Show the Sign in button",
+   "description_key": "guideActionSignInSubmit",
    "chapter": "02-signing-in",
    "screen": "screen-login",
    "target": "lg-submit",
@@ -1399,6 +1798,7 @@
   },
   "sign-in-with-google": {
    "description": "Show sign-in with Google or GitHub",
+   "description_key": "guideActionSignInWithGoogle",
    "chapter": "02-signing-in",
    "screen": "screen-login",
    "target": "lg-google",
@@ -1408,6 +1808,7 @@
   },
   "manage-phone": {
    "description": "Open phone management",
+   "description_key": "guideActionManagePhone",
    "chapter": "03-phones",
    "screen": "screen-phone-card",
    "target": "btn-manage",
@@ -1421,6 +1822,7 @@
   },
   "disconnect-phone": {
    "description": "Show where to disconnect a phone",
+   "description_key": "guideActionDisconnectPhone",
    "chapter": "03-phones",
    "screen": "screen-phone-card",
    "target": "btn-disconnect",
@@ -1434,6 +1836,7 @@
   },
   "check-phone-status": {
    "description": "Show the phone connection status",
+   "description_key": "guideActionCheckPhoneStatus",
    "chapter": "03-phones",
    "screen": "screen-phone-card",
    "target": "status-badge",
@@ -1447,6 +1850,7 @@
   },
   "check-phone-signal": {
    "description": "Show the reception indicator on a phone card",
+   "description_key": "guideActionCheckPhoneSignal",
    "chapter": "03-phones",
    "screen": "screen-phone-card",
    "target": "signal-bars",
@@ -1460,6 +1864,7 @@
   },
   "check-rental-battery": {
    "description": "Show how much rental time is left on a card",
+   "description_key": "guideActionCheckRentalBattery",
    "chapter": "03-phones",
    "screen": "screen-phone-card",
    "target": "rent-battery-fill",
@@ -1473,6 +1878,7 @@
   },
   "open-phone-tabs": {
    "description": "Show the tabs inside a phone",
+   "description_key": "guideActionOpenPhoneTabs",
    "chapter": "03-phones",
    "screen": "screen-phone-detail",
    "target": "pd-tab-0",
@@ -1482,6 +1888,7 @@
   },
   "add-contact": {
    "description": "Show where to add a bot (agent)",
+   "description_key": "guideActionAddContact",
    "chapter": "04-contacts",
    "screen": "screen-contacts",
    "target": "ct-add",
@@ -1495,6 +1902,7 @@
   },
   "check-contact-status": {
    "description": "Show a bot (agent)'s state",
+   "description_key": "guideActionCheckContactStatus",
    "chapter": "04-contacts",
    "screen": "screen-contacts",
    "target": "ct-0-status",
@@ -1508,6 +1916,7 @@
   },
   "edit-contact": {
    "description": "Show where to edit a bot (agent)",
+   "description_key": "guideActionEditContact",
    "chapter": "04-contacts",
    "screen": "screen-contacts",
    "target": "ct-0-edit",
@@ -1521,6 +1930,7 @@
   },
   "find-contact": {
    "description": "Show the bot (agent) search",
+   "description_key": "guideActionFindContact",
    "chapter": "04-contacts",
    "screen": "screen-contacts",
    "target": "ct-search",
@@ -1534,6 +1944,7 @@
   },
   "new-scenario": {
    "description": "Show where to create a scenario",
+   "description_key": "guideActionNewScenario",
    "chapter": "05-scenarios",
    "screen": "screen-scenarios",
    "target": "sc-new",
@@ -1547,6 +1958,7 @@
   },
   "open-designer": {
    "description": "Open a scenario in the designer",
+   "description_key": "guideActionOpenDesigner",
    "chapter": "05-scenarios",
    "screen": "screen-scenarios",
    "target": "sc-0-design",
@@ -1560,6 +1972,7 @@
   },
   "check-scenario-status": {
    "description": "Show whether a scenario is draft or active",
+   "description_key": "guideActionCheckScenarioStatus",
    "chapter": "05-scenarios",
    "screen": "screen-scenarios",
    "target": "sc-0-status",
@@ -1573,6 +1986,7 @@
   },
   "save-or-publish": {
    "description": "Show Save, Publish, Import and Export",
+   "description_key": "guideActionSaveOrPublish",
    "chapter": "05-scenarios",
    "screen": "screen-designer",
    "target": "designer-ribbon",
@@ -1586,6 +2000,7 @@
   },
   "why-publish-blocked": {
    "description": "Show what is blocking publishing",
+   "description_key": "guideActionWhyPublishBlocked",
    "chapter": "05-scenarios",
    "screen": "screen-designer",
    "target": "errors-panel",
@@ -1595,6 +2010,7 @@
   },
   "find-expect-steps": {
    "description": "Show the EXPECT step types",
+   "description_key": "guideActionFindExpectSteps",
    "chapter": "06-components",
    "screen": "screen-designer",
    "target": "panel-expect",
@@ -1604,6 +2020,7 @@
   },
   "find-send-steps": {
    "description": "Show the SEND step types",
+   "description_key": "guideActionFindSendSteps",
    "chapter": "06-components",
    "screen": "screen-designer",
    "target": "panel-send",
@@ -1613,6 +2030,7 @@
   },
   "read-scenario-canvas": {
    "description": "Show the conversation canvas",
+   "description_key": "guideActionReadScenarioCanvas",
    "chapter": "06-components",
    "screen": "screen-designer",
    "target": "panel-canvas",
@@ -1622,6 +2040,7 @@
   },
   "run-playback": {
    "description": "Show where to start playback",
+   "description_key": "guideActionRunPlayback",
    "chapter": "07-playback",
    "screen": "screen-playback",
    "target": "pb-play",
@@ -1631,6 +2050,7 @@
   },
   "trace-step": {
    "description": "Show which step produced a message",
+   "description_key": "guideActionTraceStep",
    "chapter": "07-playback",
    "screen": "screen-playback",
    "target": "pb-msg-0-step",
@@ -1640,6 +2060,7 @@
   },
   "new-template": {
    "description": "Show where to create a template",
+   "description_key": "guideActionNewTemplate",
    "chapter": "08-templates",
    "screen": "screen-templates",
    "target": "tpl-new",
@@ -1653,6 +2074,7 @@
   },
   "check-template-status": {
    "description": "Show a template's approval status",
+   "description_key": "guideActionCheckTemplateStatus",
    "chapter": "08-templates",
    "screen": "screen-templates",
    "target": "tpl-0-status",
@@ -1666,6 +2088,7 @@
   },
   "publish-template": {
    "description": "Show whether a template is published",
+   "description_key": "guideActionPublishTemplate",
    "chapter": "08-templates",
    "screen": "screen-templates",
    "target": "tpl-0-published",
@@ -1679,6 +2102,7 @@
   },
   "filter-templates": {
    "description": "Filter templates by status",
+   "description_key": "guideActionFilterTemplates",
    "chapter": "08-templates",
    "screen": "screen-templates",
    "target": "tpl-filter-2",
@@ -1692,6 +2116,7 @@
   },
   "new-schedule": {
    "description": "Show where to create a schedule",
+   "description_key": "guideActionNewSchedule",
    "chapter": "09-schedules",
    "screen": "screen-schedules",
    "target": "sh-new",
@@ -1705,6 +2130,7 @@
   },
   "run-schedule-now": {
    "description": "Show where to run a schedule immediately",
+   "description_key": "guideActionRunScheduleNow",
    "chapter": "09-schedules",
    "screen": "screen-schedules",
    "target": "sh-0-run",
@@ -1718,6 +2144,7 @@
   },
   "check-next-run": {
    "description": "Show when a schedule fires next",
+   "description_key": "guideActionCheckNextRun",
    "chapter": "09-schedules",
    "screen": "screen-schedules",
    "target": "sh-0-next",
@@ -1731,6 +2158,7 @@
   },
   "filter-schedules": {
    "description": "Filter schedules to one phone",
+   "description_key": "guideActionFilterSchedules",
    "chapter": "09-schedules",
    "screen": "screen-schedules",
    "target": "sh-phone-filter",
@@ -1744,6 +2172,7 @@
   },
   "check-call-outcome": {
    "description": "Show how a call ended",
+   "description_key": "guideActionCheckCallOutcome",
    "chapter": "11-reading-a-call",
    "screen": "screen-call-history",
    "target": "ch-outcome",
@@ -1757,6 +2186,7 @@
   },
   "find-unmatched-replies": {
    "description": "Show replies that matched no branch",
+   "description_key": "guideActionFindUnmatchedReplies",
    "chapter": "11-reading-a-call",
    "screen": "screen-call-history",
    "target": "ch-stat-2-value",
@@ -1770,6 +2200,7 @@
   },
   "find-last-step": {
    "description": "Show the last step a call reached",
+   "description_key": "guideActionFindLastStep",
    "chapter": "11-reading-a-call",
    "screen": "screen-call-history",
    "target": "ch-stat-3-value",
@@ -1783,6 +2214,7 @@
   },
   "inspect-failed-reply": {
    "description": "Show the reply that did not match",
+   "description_key": "guideActionInspectFailedReply",
    "chapter": "11-reading-a-call",
    "screen": "screen-call-history",
    "target": "ch-ev-2-flag",
@@ -1796,6 +2228,7 @@
   },
   "connect-unsynced-contact": {
    "description": "Show where to connect an unidentified chat",
+   "description_key": "guideActionConnectUnsyncedContact",
    "chapter": "12-chat-view",
    "screen": "screen-calls-list",
    "target": "cl-unsynced-0-connect",
@@ -1809,6 +2242,7 @@
   },
   "check-24h-window": {
    "description": "Show whether the 24-hour window is open",
+   "description_key": "guideActionCheck24hWindow",
    "chapter": "12-chat-view",
    "screen": "screen-chat-view",
    "target": "chat-window-banner",
@@ -1822,6 +2256,7 @@
   },
   "send-template-message": {
    "description": "Show where to send a template",
+   "description_key": "guideActionSendTemplateMessage",
    "chapter": "12-chat-view",
    "screen": "screen-chat-view",
    "target": "chat-template-btn",
@@ -1831,6 +2266,7 @@
   },
   "send-free-text": {
    "description": "Show where to send free text",
+   "description_key": "guideActionSendFreeText",
    "chapter": "12-chat-view",
    "screen": "screen-chat-view",
    "target": "chat-send-btn",
@@ -1844,6 +2280,7 @@
   },
   "new-execution": {
    "description": "Show where to create an execution",
+   "description_key": "guideActionNewExecution",
    "chapter": "13-executions",
    "screen": "screen-executions",
    "target": "ex-new",
@@ -1857,6 +2294,7 @@
   },
   "check-execution-status": {
    "description": "Show an execution's status",
+   "description_key": "guideActionCheckExecutionStatus",
    "chapter": "13-executions",
    "screen": "screen-executions",
    "target": "ex-0-status",
@@ -1870,6 +2308,7 @@
   },
   "run-execution": {
    "description": "Show where to run an execution",
+   "description_key": "guideActionRunExecution",
    "chapter": "13-executions",
    "screen": "screen-executions",
    "target": "ex-0-run",
@@ -1883,6 +2322,7 @@
   },
   "open-two-step-verification": {
    "description": "Open two-step verification",
+   "description_key": "guideActionOpenTwoStepVerification",
    "chapter": "14-settings",
    "screen": "screen-settings",
    "target": "settings-tab-two-step",
@@ -1896,6 +2336,7 @@
   },
   "open-trusted-domains": {
    "description": "Open trusted domains and email notifications",
+   "description_key": "guideActionOpenTrustedDomains",
    "chapter": "14-settings",
    "screen": "screen-settings",
    "target": "settings-tab-advanced",
@@ -1909,6 +2350,7 @@
   },
   "edit-personal-details": {
    "description": "Open personal details",
+   "description_key": "guideActionEditPersonalDetails",
    "chapter": "14-settings",
    "screen": "screen-settings",
    "target": "settings-tab-personal",
@@ -1922,6 +2364,7 @@
   },
   "change-avatar": {
    "description": "Show where to upload a picture",
+   "description_key": "guideActionChangeAvatar",
    "chapter": "14-settings",
    "screen": "screen-settings",
    "target": "settings-avatar",
@@ -1935,6 +2378,7 @@
   },
   "save-settings": {
    "description": "Show the Save button",
+   "description_key": "guideActionSaveSettings",
    "chapter": "14-settings",
    "screen": "screen-settings",
    "target": "settings-save",
@@ -1948,6 +2392,7 @@
   },
   "diagnose-phone-offline": {
    "description": "The phone shows disconnected — show its status on the card",
+   "description_key": "guideActionDiagnosePhoneOffline",
    "chapter": "16-troubleshooting",
    "screen": "screen-phone-card",
    "target": "status-badge",
@@ -1961,6 +2406,7 @@
   },
   "diagnose-contact-handshake": {
    "description": "A bot (agent) was added but nothing works — show its handshake state",
+   "description_key": "guideActionDiagnoseContactHandshake",
    "chapter": "16-troubleshooting",
    "screen": "screen-contacts",
    "target": "ct-0-status",
@@ -1974,6 +2420,7 @@
   },
   "diagnose-blocked-publish": {
    "description": "Publish is blocked — show the errors panel",
+   "description_key": "guideActionDiagnoseBlockedPublish",
    "chapter": "16-troubleshooting",
    "screen": "screen-designer",
    "target": "errors-panel",
@@ -1983,6 +2430,7 @@
   },
   "diagnose-schedule-never-fires": {
    "description": "A schedule is active but never fires — show when it fires next",
+   "description_key": "guideActionDiagnoseScheduleNeverFires",
    "chapter": "16-troubleshooting",
    "screen": "screen-schedules",
    "target": "sh-0-next",
@@ -1996,6 +2444,7 @@
   },
   "diagnose-two-step-required": {
    "description": "A schedule or run is refused — open two-step verification",
+   "description_key": "guideActionDiagnoseTwoStepRequired",
    "chapter": "16-troubleshooting",
    "screen": "screen-settings",
    "target": "settings-tab-two-step",
@@ -2009,6 +2458,7 @@
   },
   "send-api-request": {
    "description": "Show where to send a request",
+   "description_key": "guideActionSendApiRequest",
    "chapter": "18-api-explorer",
    "screen": "screen-api",
    "target": "api-send",
@@ -2018,6 +2468,7 @@
   },
   "find-api-token": {
    "description": "Show the session token",
+   "description_key": "guideActionFindApiToken",
    "chapter": "18-api-explorer",
    "screen": "screen-api",
    "target": "api-token",
@@ -2027,6 +2478,7 @@
   },
   "read-api-response": {
    "description": "Show the response panel",
+   "description_key": "guideActionReadApiResponse",
    "chapter": "18-api-explorer",
    "screen": "screen-api",
    "target": "api-response",
@@ -2036,6 +2488,7 @@
   },
   "try-endpoint-live": {
    "description": "Open the API console to try an endpoint",
+   "description_key": "guideActionTryEndpointLive",
    "chapter": "19-api-reference",
    "screen": "screen-api",
    "target": "api-send",
@@ -2045,6 +2498,7 @@
   },
   "rent-phone": {
    "description": "Show where to rent a phone",
+   "description_key": "guideActionRentPhone",
    "chapter": "20-rented-phones",
    "screen": "screen-rent-list",
    "target": "rent-row-1-btn",
@@ -2058,6 +2512,7 @@
   },
   "end-rental": {
    "description": "Show where to end your rental",
+   "description_key": "guideActionEndRental",
    "chapter": "20-rented-phones",
    "screen": "screen-rent-list",
    "target": "rent-row-1-btn",
@@ -2071,6 +2526,7 @@
   },
   "check-rental-time-left": {
    "description": "Show how long is left on a rental",
+   "description_key": "guideActionCheckRentalTimeLeft",
    "chapter": "20-rented-phones",
    "screen": "screen-rent-list",
    "target": "rent-row-1-left",
@@ -2084,6 +2540,7 @@
   },
   "check-handset-online": {
    "description": "Show whether the handset is online",
+   "description_key": "guideActionCheckHandsetOnline",
    "chapter": "20-rented-phones",
    "screen": "screen-rent-list",
    "target": "rent-row-1-dot",
@@ -2097,6 +2554,7 @@
   },
   "check-whatsapp-installed": {
    "description": "Show whether WhatsApp is on the handset",
+   "description_key": "guideActionCheckWhatsappInstalled",
    "chapter": "20-rented-phones",
    "screen": "screen-rent-list",
    "target": "rent-row-1-whatsapp",
@@ -2110,6 +2568,7 @@
   },
   "read-sms": {
    "description": "Show where to open an SMS conversation",
+   "description_key": "guideActionReadSms",
    "chapter": "21-sms",
    "screen": "screen-sms",
    "target": "sms-0-sender",
@@ -2123,6 +2582,7 @@
   },
   "search-sms": {
    "description": "Search the SMS list",
+   "description_key": "guideActionSearchSms",
    "chapter": "21-sms",
    "screen": "screen-sms",
    "target": "sms-search",
@@ -2136,6 +2596,7 @@
   },
   "find-unknown-sender-sms": {
    "description": "Show where messages with no sender land",
+   "description_key": "guideActionFindUnknownSenderSms",
    "chapter": "21-sms",
    "screen": "screen-sms",
    "target": "sms-2-sender",
@@ -2149,6 +2610,7 @@
   },
   "change-language": {
    "description": "Show where to change the interface language",
+   "description_key": "guideActionChangeLanguage",
    "chapter": "22-languages",
    "screen": "screen-lang-menu",
    "target": "lang-btn",
@@ -2162,6 +2624,7 @@
   },
   "manage-my-languages": {
    "description": "Open the language and country settings",
+   "description_key": "guideActionManageMyLanguages",
    "chapter": "22-languages",
    "screen": "screen-settings-locale",
    "target": "loc-tabs-1",
@@ -2175,6 +2638,7 @@
   },
   "add-a-language": {
    "description": "Show where to add a language to the menu",
+   "description_key": "guideActionAddALanguage",
    "chapter": "22-languages",
    "screen": "screen-settings-locale",
    "target": "loc-lang-2",
@@ -2188,6 +2652,7 @@
   },
   "pick-countries": {
    "description": "Show where to choose which countries appear in phone fields",
+   "description_key": "guideActionPickCountries",
    "chapter": "22-languages",
    "screen": "screen-settings-locale",
    "target": "loc-country-table",
@@ -2201,6 +2666,7 @@
   },
   "set-default-country": {
    "description": "Show where to set the default country for phone numbers",
+   "description_key": "guideActionSetDefaultCountry",
    "chapter": "22-languages",
    "screen": "screen-settings-locale",
    "target": "loc-default-1",
@@ -2214,6 +2680,7 @@
   },
   "spot-unwanted-bot": {
    "description": "Show how a bot (agent) that opted out is marked",
+   "description_key": "guideActionSpotUnwantedBot",
    "chapter": "23-unwanted",
    "screen": "screen-calls-list",
    "target": "cl-unwanted-0-badge",
@@ -2227,6 +2694,7 @@
   },
   "read-unwanted-banner": {
    "description": "Show the banner explaining why sending is blocked",
+   "description_key": "guideActionReadUnwantedBanner",
    "chapter": "23-unwanted",
    "screen": "screen-unwanted",
    "target": "unw-body",
@@ -2236,6 +2704,7 @@
   },
   "open-mail-tab": {
    "description": "Open the mail a phone has received",
+   "description_key": "guideActionOpenMailTab",
    "chapter": "24-mail",
    "screen": "screen-mail",
    "target": "mail-title",
@@ -2249,6 +2718,7 @@
   },
   "find-mail-address": {
    "description": "Show where to find the phone's email address",
+   "description_key": "guideActionFindMailAddress",
    "chapter": "24-mail",
    "screen": "screen-phone-card",
    "target": "btn-manage",
@@ -2262,6 +2732,7 @@
   },
   "search-mail": {
    "description": "Search the mail by sender, subject or text",
+   "description_key": "guideActionSearchMail",
    "chapter": "24-mail",
    "screen": "screen-mail",
    "target": "mail-search",
@@ -2275,6 +2746,7 @@
   },
   "check-mail-forwarded": {
    "description": "Show whether a mail reached the scenario",
+   "description_key": "guideActionCheckMailForwarded",
    "chapter": "24-mail",
    "screen": "screen-mail",
    "target": "mail-0-status",
@@ -2288,6 +2760,7 @@
   },
   "see-my-plan": {
    "description": "Show the current plan and what is used",
+   "description_key": "guideActionSeeMyPlan",
    "chapter": "25-plans",
    "screen": "screen-plan",
    "target": "plan-usage",
@@ -2301,6 +2774,7 @@
   },
   "change-plan": {
    "description": "Show where to change plan",
+   "description_key": "guideActionChangePlan",
    "chapter": "25-plans",
    "screen": "screen-plan",
    "target": "plan-change",
@@ -2314,6 +2788,7 @@
   },
   "open-billing": {
    "description": "Show what is owed, on the billing tab",
+   "description_key": "guideActionOpenBilling",
    "chapter": "25-plans",
    "screen": "screen-plan",
    "target": "plan-balance",
@@ -2327,6 +2802,7 @@
   },
   "pay-balance": {
    "description": "Show where to pay the balance",
+   "description_key": "guideActionPayBalance",
    "chapter": "25-plans",
    "screen": "screen-plan",
    "target": "plan-pay",

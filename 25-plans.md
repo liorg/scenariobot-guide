@@ -2,6 +2,7 @@
 id: 25-plans
 title: Your plan, your limits and the bill
 label: Plan and billing
+terms: ["plan", "billing", "balance", "price", "invoice", "payment", "subscription", "quota"]
 screen: screen-plan
 url: /settings/plan
 keywords:

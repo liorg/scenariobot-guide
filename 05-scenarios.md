@@ -2,6 +2,7 @@
 id: 05-scenarios
 title: Building a scenario in the designer
 label: Scenario
+terms: ["scenario", "designer", "canvas", "flow"]
 screen:
   - screen-scenarios
   - screen-designer

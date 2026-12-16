@@ -2,6 +2,7 @@
 id: 13-executions
 title: Parallel executions across many phones
 label: Load test
+terms: ["load test", "performance", "execution", "parallel"]
 screen: screen-executions
 url: /executions
 keywords:
