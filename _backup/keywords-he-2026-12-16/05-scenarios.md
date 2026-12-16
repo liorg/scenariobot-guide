@@ -1,0 +1,355 @@
+---
+id: 05-scenarios
+title: Building a scenario in the designer
+label: Scenario
+terms: ["scenario", "designer", "canvas", "flow"]
+screen:
+  - screen-scenarios
+  - screen-designer
+url: /phones/scenarios
+keywords:
+  - scenario
+  - שלב
+  - שלבים
+  - רכיב
+  - undo
+  - ביטול
+  - מחקתי בטעות
+  - לבטל
+  - להחזיר
+  - deleted a step by mistake
+  - rename a scenario
+  - change the scenario name
+  - לשנות שם לתרחיש
+  - duplicate a scenario
+  - same name
+  - two scenarios with the same name
+  - duplicate name
+  - שני תרחישים באותו שם
+  - שם זהה
+  - delete a scenario
+  - למחוק תרחיש
+  - copy a scenario
+  - לשכפל תרחיש
+  - להעתיק תרחיש
+  - designer
+  - canvas
+  - build a flow
+  - save
+  - publish
+  - draft
+  - active
+  - export
+  - import
+  - fullscreen
+  - Monaco
+  - scenario settings
+  - all phones
+  - every phone
+  - filter by phone
+  - where are my scenarios
+  - scenarios moved
+  - navigate
+  - navigator
+  - go to component
+  - component palette
+  - add component
+  - long scenario
+  - scroll canvas
+  - pin panel
+related:
+  - 06-components
+  - 07-playback
+  - 08-templates
+actions:
+  - id: new-scenario
+    description: Show where to create a scenario
+    screen: screen-scenarios
+    target: sc-new
+    type: highlight
+    api: scenario_create
+  - id: open-designer
+    description: Open a scenario in the designer
+    screen: screen-scenarios
+    target: sc-0-design
+    type: highlight
+    api: scenario_retrieve_mine
+  - id: check-scenario-status
+    description: Show whether a scenario is draft or active
+    screen: screen-scenarios
+    target: sc-0-status
+    type: highlight
+    api: scenario_list_mine
+  - id: save-scenario
+    description: Show where to save the scenario
+    screen: screen-designer
+    target: designer-ribbon
+    type: highlight
+    api: scenario_update
+  - id: publish-scenario
+    description: Show where to publish the scenario
+    screen: screen-designer
+    target: designer-ribbon
+    type: highlight
+    api: scenario_publish
+  - id: why-publish-blocked
+    description: Show what is blocking publishing
+    screen: screen-designer
+    target: errors-panel
+    type: highlight
+---
+# 05. Building a scenario
+
+**What a scenario is:** a scripted WhatsApp conversation, drawn as a flow — what
+the bot sends, what it expects back, and what happens when the answer isn't what
+you expected. This chapter is how you create one, build it in the designer, and
+save and publish it; [Chapter 09](09-schedules.md) is how you run it — on a
+schedule or with **Run now**.
+
+**How to get there:** **Top bar → Phones → 🤖 Scenarios tab**. It sits next to
+**My phones** and **Templates**, not inside a phone.
+
+**URL:** [`grossman.bot/phones/scenarios`](https://grossman.bot/phones/scenarios)
+
+> **This moved.** Scenarios used to be a tab *inside* a phone, so you had to
+> pick the phone before you could see its scenarios. Now the tab shows
+> **every scenario on every phone you own** in one list, and a phone is a
+> filter rather than a detour. An old `/phones/<phone>/scenarios` link still
+> works — it lands on the new screen with that phone already filtered.
+
+**One phone only:** pick it in the filter, or go straight to
+`grossman.bot/phones/scenarios/<phone>`.
+
+## The three columns
+
+```
+EXPECT  |  CANVAS  |  SEND
+```
+
+- **CANVAS** in the middle is the conversation, top to bottom.
+- **EXPECT** is what the **bot sends and then waits on**.
+- **SEND** is what the **reply side supplies**.
+
+That naming reads backwards to most people the first time. The full explanation
+and every step type is in [Chapter 06](06-components.md).
+
+A conversation alternates **EXPECT → SEND → EXPECT → SEND** down the canvas.
+
+Drag components onto the canvas and connect them. Works with a mouse and with
+touch on a tablet.
+
+## While you work
+
+| Action | How |
+|---|---|
+| Save | **Ctrl/Cmd + S**, or the save button |
+| Undo | **Ctrl/Cmd + Z** — up to 50 steps |
+| Redo | **Ctrl/Cmd + Y** or **Ctrl/Cmd + Shift + Z** |
+| Duplicate a step | the duplicate action on the step |
+| Reorder | drag, or the up/down arrows |
+| Export / import | buttons on the ribbon — see below |
+
+**Deleted a step by mistake?** **Ctrl/Cmd + Z** takes it back — up to 50 steps
+of history (מחקתי בטעות · לבטל · להחזיר). Nothing is written until you save, so
+undo is the fix for anything on the canvas.
+
+An **errors panel** flags problems as you go and pops open by itself whenever
+new issues are found.
+
+The two side columns can be **resized, pinned and collapsed**, and your layout
+choice is remembered between sessions.
+
+![The scenarios tab](img/screen-scenarios.svg)
+
+| # | What it is |
+|---|---|
+| **1** | The tab — beside **My phones** and **Templates** |
+| **2** | The phone filter — **All phones**, or one of them |
+| **3** | **+ New** — on *All phones* you pick the phone first |
+| **4** | Which phone a scenario belongs to — shown only on *All phones* |
+| **5** | The bot (agent) this scenario talks to |
+| **6** | draft or active — only an active one runs |
+| **7** | Design — opens the canvas |
+| **8** | Playback — replay it without sending |
+
+## Finding one
+
+The list is **newest first, 10 to a page**, with the count beside the title.
+
+- **All phones** is the default, and each row carries its phone as a chip.
+- **Filter to one phone** and the chip goes away — the phone is in the address.
+- Switching the filter always returns you to **page 1**.
+- The ↻ button reloads without touching your filter.
+- **Deleting a scenario** (למחוק תרחיש) is done from this list, on its row —
+  not from the designer.
+
+**Two scenarios can have the same name** (שני תרחישים באותו שם). Nothing stops
+it when you create or rename one — only an import checks names. The list then
+shows two identical rows, and the way to tell them apart is to **open each in
+🧩 Design** and look at its steps. Rename one in ⚙️ settings once you know which
+is which.
+
+Both the filter and the open scenario live in the URL, so a link to a scenario
+is a link anyone with access can open — and the browser's Back button closes
+the designer rather than leaving the app.
+
+## The designer
+
+![The scenario designer](img/screen-designer.svg)
+
+| # | Component | What it is |
+|---|---|---|
+| **1** | Ribbon | grouped tools — History, File, **View**, Scenario — and the scenario's name |
+| **2** | EXPECT panel | the step types that **wait for a reply** — drag one onto the canvas |
+| **3** | Canvas | the conversation itself, top to bottom. A blue edge is an EXPECT step, an amber one a SEND step |
+| **4** | SEND panel | the step types that **send something** |
+| **5** | Errors panel | what is wrong, and what publishing would reject |
+| **6** | Status bar | event type, interval, step count, draft or active, saved or not |
+
+The two panels can be pinned open or left to slide out on hover, and the
+preference is remembered between sessions. **📌 pins one open**; unpinned, it
+closes again when the pointer leaves.
+
+### Two ways round a long scenario
+
+A scenario of thirty steps is hard to work with by scrolling, so the ribbon's
+**View** group has two dialogs:
+
+| | |
+|---|---|
+| **🧭 Navigate** | every step in the scenario as a list — pick one and the canvas scrolls to it and selects it |
+| **🧩 Components** | every step type there is, EXPECT and SEND together, to add without hunting through the side panels |
+
+**🧩 Components adds *after the step you have selected*,** not at the bottom —
+and then selects what it just added, so adding three in a row builds them in
+order in the middle of an existing flow. Close it and the canvas scrolls to the
+last one you added.
+
+The canvas also has **▲ ▼ buttons** when there is more above or below. Click to
+page, hold to scroll continuously — and **dragging a card over one scrolls the
+canvas while you drag**, which is how you move a step a long way without
+letting go.
+
+### Adding without dragging
+
+Click a step type in a side panel instead of dragging it: it stays selected,
+marked 🎯, and **Enter** drops it at the end of the canvas. Useful for building
+a long run of steps quickly, and the only practical way on a keyboard.
+
+Drag still works — from either side panel, from the collapsed strip, and by
+touch with a long press.
+
+## Export and import
+
+**Export** writes the scenario to a `.json` file you can keep, send, or load
+onto another phone.
+
+**The templates travel with it.** If any step sends a template, the file carries
+the full definition of each one — body, header, footer, buttons, examples — so
+the scenario can be rebuilt on a phone that has never seen those templates. If a
+template the canvas uses no longer exists on this phone, the export says so and
+asks whether to continue without it.
+
+### Importing
+
+**Import** reads such a file and tells you what it will do **before** writing
+anything.
+
+**A name that already exists on this phone is a conflict, and you choose** — the one place names are checked:
+
+| Choice | Result |
+|---|---|
+| **Override** | replaces the existing scenario of that name |
+| **New** | creates a separate one, with a free name suggested for you |
+
+**Override turns the scenario back into a draft.** If it was published, it is
+unpublished — the new content hasn't been checked yet, so it is not allowed to
+keep running. Publish it again once you're happy with it.
+
+**This is also how you copy a scenario** (לשכפל תרחיש · להעתיק תרחיש). There is
+no duplicate button: export it, import the file, and choose **New**. It works
+onto the same phone as well as onto another one — importing a scenario back onto
+the phone it came from gives you a second copy under the suggested free name.
+
+### Templates are matched by content, not by file
+
+This is what makes a file portable. For each template the scenario uses:
+
+1. **Already on this phone?** Reused — nothing is created.
+2. **Same content in the same language, under any name?** That one is reused. An
+   identical template you already approved is not duplicated just because it is
+   called something else.
+3. **Neither?** It is **created and submitted for approval automatically**, under
+   its name from the file. If that name is taken by a different template, a
+   number is added — `welcome_2`.
+4. **In the file but not valid?** Listed and skipped rather than created.
+5. **Not in the file and not on the phone?** Listed as missing — the step will
+   have no template, and publishing will tell you.
+
+The preview lists the decision for every template before you commit, so you can
+see exactly what is about to be created.
+
+**A template created this way still needs approval.** It goes through the same
+submission as one you create by hand. If the provider doesn't approve it
+straight away it stays pending — the import still succeeds, and the scenario
+simply cannot be published until the template is approved
+([Chapter 08](08-templates.md)).
+
+**The file name decides nothing.** The scenario's name is the one in the
+designer, and templates are matched by their own content and name. Renaming the
+file on disk changes nothing about the import.
+
+### What is not imported
+
+- **The bot (agent)**, if it belongs to a different phone — bots (agents) are per
+  phone, so one from elsewhere is dropped rather than carried over.
+- **The publish state** — every import lands as a draft.
+
+## Scenario settings
+
+The **⚙️ settings** button on the ribbon holds everything that applies to the
+whole scenario rather than one step:
+
+- **the name** — this is where you rename a scenario (לשנות שם לתרחיש); the
+  ribbon shows the name, the settings dialog is where it is changed
+- description
+- **bot (agent)** — which bot (agent) identity the bot presents as
+- interval between messages
+- estimated duration — set by hand, or calculated automatically
+- event type — **scheduler** (started by a schedule) or **trigger** (starts on
+  an incoming message)
+- priority (default 15) — which scenario wins when several could match
+
+## Saving vs publishing
+
+**Save** keeps it as a draft. A draft can be edited freely and will not run.
+
+**Publish** makes it runnable. Publishing runs three checks first, and is
+blocked until all pass:
+
+1. components and their required fields
+2. the templates used by scheduler steps
+3. custom code compiles — the scenario is compiled on the Worker
+
+When a check fails you get the **list of issues back**, not just a refusal, and
+the errors panel shows them. Only after all three pass does the scenario become
+active.
+
+Once published, **the save button is disabled** and shows "published". To edit
+again, unpublish first.
+
+## Testing before it goes out
+
+- **Playback** reads the scenario back as a chat window →
+  [Chapter 07](07-playback.md)
+- **Check code** validates a custom-code step against a sandbox →
+  [Chapter 06](06-components.md#custom-code-steps)
+- **Load / performance** — how the bot holds up with many conversations at
+  once is a different test: a parallel execution →
+  [Chapter 13](13-executions.md#this-is-how-you-test-performance)
+
+A real send still needs a real linked bot (agent).
+
+---
+
+**Next:** [Scenario components](06-components.md)
