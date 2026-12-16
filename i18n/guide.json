@@ -41,7 +41,8 @@
   "guideActionNewScenario": "Show where to create a scenario",
   "guideActionOpenDesigner": "Open a scenario in the designer",
   "guideActionCheckScenarioStatus": "Show whether a scenario is draft or active",
-  "guideActionSaveOrPublish": "Show Save, Publish, Import and Export",
+  "guideActionSaveScenario": "Show where to save the scenario",
+  "guideActionPublishScenario": "Show where to publish the scenario",
   "guideActionWhyPublishBlocked": "Show what is blocking publishing",
   "guideActionFindExpectSteps": "Show the EXPECT step types",
   "guideActionFindSendSteps": "Show the SEND step types",
@@ -103,5 +104,9 @@
   "guideActionSeeMyPlan": "Show the current plan and what is used",
   "guideActionChangePlan": "Show where to change plan",
   "guideActionOpenBilling": "Show what is owed, on the billing tab",
-  "guideActionPayBalance": "Show where to pay the balance"
+  "guideActionPayBalance": "Show where to pay the balance",
+  "guideClarifyQuestion": "What did you mean?",
+  "guideNoInfo": "I couldn't find this in the guide.",
+  "guideNotOnPage": "This isn't on this screen. From the guide:",
+  "guideVagueOnScreen": "Not sure what you meant. On this screen you can:"
 }
