@@ -137,6 +137,11 @@ for key in CLARIFY["verbs"]:
         chs |= {cid for cid, secs in _sections.items()
                 if cid not in CLARIFY.get("text_exclude", [])
                 and sum(bool(re.search(pat, s)) for s in secs) >= CLARIFY.get("min_sections", 2)}
+    for c in CLARIFY.get("include", {}).get(key, []) + CLARIFY.get("exclude", {}).get(key, []):
+        if c not in chapters:
+            problems.append(f"clarify.json: {key} include/exclude -> {c} is not a chapter")
+    chs |= set(CLARIFY.get("include", {}).get(key, []))
+    chs -= set(CLARIFY.get("exclude", {}).get(key, []))
     verb_chapters[key] = sorted(c for c in chs if c in chapters and c not in NO_CLARIFY)
     if len(verb_chapters[key]) < 2:
         problems.append(f"clarify.json: verb {key} leads to {len(verb_chapters[key])} chapter(s) — nothing to ask")
@@ -150,6 +155,32 @@ for cid, c in chapters.items():
         for w in c["terms"]:
             if w in words:
                 problems.append(f"{cid}: term {w!r} is also a verb ({v})")
+
+# ── IDF per chapter: suggestions only, never fails the build ──
+# A term should point at its own chapter: a word in few chapters' text. A word in many is a weak term
+# ("number" is everywhere) and may make a vague question look specific.
+_words = {cid: set(re.findall(r"[a-z][a-z-]{2,}", " ".join(s.lower() for s in secs))) for cid, secs in _sections.items()}
+_df = {}
+for ws in _words.values():
+    for w in ws:
+        _df[w] = _df.get(w, 0) + 1
+_all_terms = {w for c in chapters.values() for w in c["terms"]}
+_all_verbs = {w for ws in CLARIFY["verbs"].values() for w in ws}
+weak = sorted((w, _df.get(w, 0)) for w in _all_terms if " " not in w and _df.get(w, 0) > len(chapters) // 2)
+cands = {}
+for cid, c in chapters.items():
+    if cid in NO_CLARIFY:
+        continue
+    head = set(re.findall(r"[a-z][a-z-]{3,}", (c["title"] + " " + (c["label"] or "") + " " + " ".join(c["keywords"])).lower()))
+    m = sorted(w for w in head if _df.get(w, 99) <= 2 and w not in _all_terms and w not in _all_verbs)
+    if m:
+        cands[cid] = m
+if weak:
+    print("clarify: terms in more than half the chapters (normal for the core nouns — check the rest):", ", ".join(f"{w} {n}" for w, n in weak))
+if cands:
+    print("clarify: candidate terms (title/label/keywords, in 1-2 chapters):")
+    for cid, m in cands.items():
+        print(f"   {cid}: {', '.join(m)}")
 
 for cid, c in chapters.items():
     for r in c["related"]:

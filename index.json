@@ -10,8 +10,8 @@
   "17-glossary"
  ],
  "clarify": {
-  "note": "Clarifying questions. English only, like the rest of the guide: a question in any other language is matched on its English translation. A question is ambiguous when it has one of these verbs and none of the chapters' terms (terms: in each chapter's frontmatter) — \"how do I add a new one?\". The options are the chapters that have an action whose id starts with the verb (new-scenario, add-contact …); a verb with no action (delete, greyed out) takes the chapters whose text matches `text` in at least `min_sections` sections. Words match as whole words, with s/es/d/ed/ing.",
-  "max_options": 4,
+  "note": "Clarifying questions. English only, like the rest of the guide: a question in any other language is matched on its English translation. A question is ambiguous when it has one of these verbs and none of the chapters' terms (terms: in each chapter's frontmatter) — \"how do I add a new one?\". The options are the chapters that have an action whose id starts with the verb (new-scenario, add-contact …); a verb with no action (delete, greyed out) takes the chapters whose text matches `text` in at least `min_sections` sections. Words match as whole words, with s/es/d/ed/ing. `include` adds a chapter to a verb when the guide describes it but has no action for it yet (03-phones: \"+ Add Phone\" has no element in img/index.json); `exclude` removes one a user would not mean (\"add a new one\" is not a language).",
+  "max_options": 6,
   "terms": {
    "02-signing-in": [
     "login",
@@ -184,12 +184,12 @@
   },
   "verb_chapters": {
    "new|add": [
+    "03-phones",
     "04-contacts",
     "05-scenarios",
     "08-templates",
     "09-schedules",
-    "13-executions",
-    "22-languages"
+    "13-executions"
    ],
    "check": [
     "03-phones",
