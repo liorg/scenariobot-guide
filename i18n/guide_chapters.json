@@ -1,0 +1,78 @@
+{
+ "$namespace": "guide_chapters",
+ "01-what-it-does": {
+  "en": "Overview"
+ },
+ "02-signing-in": {
+  "en": "Signing in"
+ },
+ "03-phones": {
+  "en": "Phone"
+ },
+ "04-contacts": {
+  "en": "Bot (agent)"
+ },
+ "05-scenarios": {
+  "en": "Scenario"
+ },
+ "06-components": {
+  "en": "Scenario steps"
+ },
+ "07-playback": {
+  "en": "Playback"
+ },
+ "08-templates": {
+  "en": "Template"
+ },
+ "09-schedules": {
+  "en": "Schedule"
+ },
+ "10-watching-a-call": {
+  "en": "Live call"
+ },
+ "11-reading-a-call": {
+  "en": "Finished call"
+ },
+ "12-chat-view": {
+  "en": "Chat"
+ },
+ "13-executions": {
+  "en": "Load test"
+ },
+ "14-settings": {
+  "en": "Settings"
+ },
+ "15-tips": {
+  "en": "Tips"
+ },
+ "16-troubleshooting": {
+  "en": "Troubleshooting"
+ },
+ "17-glossary": {
+  "en": "Glossary"
+ },
+ "18-api-explorer": {
+  "en": "API Explorer"
+ },
+ "19-api-reference": {
+  "en": "API reference"
+ },
+ "20-rented-phones": {
+  "en": "Rented phone"
+ },
+ "21-sms": {
+  "en": "SMS"
+ },
+ "22-languages": {
+  "en": "Languages"
+ },
+ "23-unwanted": {
+  "en": "Opted-out number"
+ },
+ "24-mail": {
+  "en": "Mail"
+ },
+ "25-plans": {
+  "en": "Plan and billing"
+ }
+}

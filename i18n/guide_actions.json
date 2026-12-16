@@ -1,0 +1,240 @@
+{
+ "$namespace": "guide_actions",
+ "sign-in": {
+  "en": "Show where to sign in"
+ },
+ "sign-in-submit": {
+  "en": "Show the Sign in button"
+ },
+ "sign-in-with-google": {
+  "en": "Show sign-in with Google or GitHub"
+ },
+ "manage-phone": {
+  "en": "Open phone management"
+ },
+ "disconnect-phone": {
+  "en": "Show where to disconnect a phone"
+ },
+ "check-phone-status": {
+  "en": "Show the phone connection status"
+ },
+ "check-phone-signal": {
+  "en": "Show the reception indicator on a phone card"
+ },
+ "check-rental-battery": {
+  "en": "Show how much rental time is left on a card"
+ },
+ "open-phone-tabs": {
+  "en": "Show the tabs inside a phone"
+ },
+ "add-contact": {
+  "en": "Show where to add a bot (agent)"
+ },
+ "check-contact-status": {
+  "en": "Show a bot (agent)'s state"
+ },
+ "edit-contact": {
+  "en": "Show where to edit a bot (agent)"
+ },
+ "find-contact": {
+  "en": "Show the bot (agent) search"
+ },
+ "new-scenario": {
+  "en": "Show where to create a scenario"
+ },
+ "open-designer": {
+  "en": "Open a scenario in the designer"
+ },
+ "check-scenario-status": {
+  "en": "Show whether a scenario is draft or active"
+ },
+ "save-or-publish": {
+  "en": "Show Save, Publish, Import and Export"
+ },
+ "why-publish-blocked": {
+  "en": "Show what is blocking publishing"
+ },
+ "find-expect-steps": {
+  "en": "Show the EXPECT step types"
+ },
+ "find-send-steps": {
+  "en": "Show the SEND step types"
+ },
+ "read-scenario-canvas": {
+  "en": "Show the conversation canvas"
+ },
+ "run-playback": {
+  "en": "Show where to start playback"
+ },
+ "trace-step": {
+  "en": "Show which step produced a message"
+ },
+ "new-template": {
+  "en": "Show where to create a template"
+ },
+ "check-template-status": {
+  "en": "Show a template's approval status"
+ },
+ "publish-template": {
+  "en": "Show whether a template is published"
+ },
+ "filter-templates": {
+  "en": "Filter templates by status"
+ },
+ "new-schedule": {
+  "en": "Show where to create a schedule"
+ },
+ "run-schedule-now": {
+  "en": "Show where to run a schedule immediately"
+ },
+ "check-next-run": {
+  "en": "Show when a schedule fires next"
+ },
+ "filter-schedules": {
+  "en": "Filter schedules to one phone"
+ },
+ "check-call-outcome": {
+  "en": "Show how a call ended"
+ },
+ "find-unmatched-replies": {
+  "en": "Show replies that matched no branch"
+ },
+ "find-last-step": {
+  "en": "Show the last step a call reached"
+ },
+ "inspect-failed-reply": {
+  "en": "Show the reply that did not match"
+ },
+ "connect-unsynced-contact": {
+  "en": "Show where to connect an unidentified chat"
+ },
+ "check-24h-window": {
+  "en": "Show whether the 24-hour window is open"
+ },
+ "send-template-message": {
+  "en": "Show where to send a template"
+ },
+ "send-free-text": {
+  "en": "Show where to send free text"
+ },
+ "new-execution": {
+  "en": "Show where to create an execution"
+ },
+ "check-execution-status": {
+  "en": "Show an execution's status"
+ },
+ "run-execution": {
+  "en": "Show where to run an execution"
+ },
+ "open-two-step-verification": {
+  "en": "Open two-step verification"
+ },
+ "open-trusted-domains": {
+  "en": "Open trusted domains and email notifications"
+ },
+ "edit-personal-details": {
+  "en": "Open personal details"
+ },
+ "change-avatar": {
+  "en": "Show where to upload a picture"
+ },
+ "save-settings": {
+  "en": "Show the Save button"
+ },
+ "diagnose-phone-offline": {
+  "en": "The phone shows disconnected — show its status on the card"
+ },
+ "diagnose-contact-handshake": {
+  "en": "A bot (agent) was added but nothing works — show its handshake state"
+ },
+ "diagnose-blocked-publish": {
+  "en": "Publish is blocked — show the errors panel"
+ },
+ "diagnose-schedule-never-fires": {
+  "en": "A schedule is active but never fires — show when it fires next"
+ },
+ "diagnose-two-step-required": {
+  "en": "A schedule or run is refused — open two-step verification"
+ },
+ "send-api-request": {
+  "en": "Show where to send a request"
+ },
+ "find-api-token": {
+  "en": "Show the session token"
+ },
+ "read-api-response": {
+  "en": "Show the response panel"
+ },
+ "try-endpoint-live": {
+  "en": "Open the API console to try an endpoint"
+ },
+ "rent-phone": {
+  "en": "Show where to rent a phone"
+ },
+ "end-rental": {
+  "en": "Show where to end your rental"
+ },
+ "check-rental-time-left": {
+  "en": "Show how long is left on a rental"
+ },
+ "check-handset-online": {
+  "en": "Show whether the handset is online"
+ },
+ "check-whatsapp-installed": {
+  "en": "Show whether WhatsApp is on the handset"
+ },
+ "read-sms": {
+  "en": "Show where to open an SMS conversation"
+ },
+ "search-sms": {
+  "en": "Search the SMS list"
+ },
+ "find-unknown-sender-sms": {
+  "en": "Show where messages with no sender land"
+ },
+ "change-language": {
+  "en": "Show where to change the interface language"
+ },
+ "manage-my-languages": {
+  "en": "Open the language and country settings"
+ },
+ "add-a-language": {
+  "en": "Show where to add a language to the menu"
+ },
+ "pick-countries": {
+  "en": "Show where to choose which countries appear in phone fields"
+ },
+ "set-default-country": {
+  "en": "Show where to set the default country for phone numbers"
+ },
+ "spot-unwanted-bot": {
+  "en": "Show how a bot (agent) that opted out is marked"
+ },
+ "read-unwanted-banner": {
+  "en": "Show the banner explaining why sending is blocked"
+ },
+ "open-mail-tab": {
+  "en": "Open the mail a phone has received"
+ },
+ "find-mail-address": {
+  "en": "Show where to find the phone's email address"
+ },
+ "search-mail": {
+  "en": "Search the mail by sender, subject or text"
+ },
+ "check-mail-forwarded": {
+  "en": "Show whether a mail reached the scenario"
+ },
+ "see-my-plan": {
+  "en": "Show the current plan and what is used"
+ },
+ "change-plan": {
+  "en": "Show where to change plan"
+ },
+ "open-billing": {
+  "en": "Show what is owed, on the billing tab"
+ },
+ "pay-balance": {
+  "en": "Show where to pay the balance"
+ }
+}
