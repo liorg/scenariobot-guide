@@ -33,8 +33,7 @@
     "end|disconnect": [
       "disconnect",
       "cancel",
-      "end",
-      "stop"
+      "end"
     ],
     "delete": [
       "delete",

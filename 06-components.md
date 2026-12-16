@@ -2,7 +2,7 @@
 id: 06-components
 title: Scenario components — EXPECT, SEND and code steps
 label: Scenario steps
-terms: ["step", "component", "menu", "button", "variable", "pattern", "regex", "expect", "reply"]
+terms: ["step", "component", "menu", "button", "variable", "pattern", "regex", "expect", "reply", "match"]
 url: /phones/scenarios/<phone>/<scenario>/design
 keywords:
   - EXPECT

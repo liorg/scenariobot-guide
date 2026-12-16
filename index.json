@@ -51,7 +51,8 @@
     "pattern",
     "regex",
     "expect",
-    "reply"
+    "reply",
+    "match"
    ],
    "07-playback": [
     "playback",
@@ -117,7 +118,8 @@
     "unwanted",
     "opt out",
     "opt-out",
-    "unsubscribe"
+    "unsubscribe",
+    "stop"
    ],
    "24-mail": [
     "mail",
@@ -168,8 +170,7 @@
    "end|disconnect": [
     "disconnect",
     "cancel",
-    "end",
-    "stop"
+    "end"
    ],
    "delete": [
     "delete",
@@ -675,7 +676,8 @@
     "pattern",
     "regex",
     "expect",
-    "reply"
+    "reply",
+    "match"
    ],
    "related": [
     "05-scenarios",
@@ -1627,7 +1629,8 @@
     "unwanted",
     "opt out",
     "opt-out",
-    "unsubscribe"
+    "unsubscribe",
+    "stop"
    ],
    "related": [
     "04-contacts",

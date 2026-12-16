@@ -2,7 +2,7 @@
 id: 23-unwanted
 title: When someone asks to stop — unwanted
 label: Opted-out number
-terms: ["unwanted", "opt out", "opt-out", "unsubscribe"]
+terms: ["unwanted", "opt out", "opt-out", "unsubscribe", "stop"]
 screen: screen-unwanted
 url: /phones/<phone>/calls
 keywords:
