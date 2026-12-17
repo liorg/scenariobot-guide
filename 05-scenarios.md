@@ -173,7 +173,7 @@ The list is **newest first, 10 to a page**, with the count beside the title.
 - Switching the filter always returns you to **page 1**.
 - The ↻ button reloads without touching your filter.
 - **Deleting a scenario** is done from this list, on its row —
-  not from the designer.
+  not from the designer ([Deleting a scenario](#deleting-a-scenario)).
 
 **Two scenarios can have the same name**. Nothing stops
 it when you create or rename one — only an import checks names. The list then
@@ -184,6 +184,14 @@ is which.
 Both the filter and the open scenario live in the URL, so a link to a scenario
 is a link anyone with access can open — and the browser's Back button closes
 the designer rather than leaving the app.
+
+## Deleting a scenario
+
+You delete a scenario from the **Scenarios list** — Top bar → Phones →
+🤖 Scenarios — on the scenario's own row. The designer has no delete: open the
+list, find the row (filter to its phone if the list is long), and delete it
+there. From code, the same thing is the API operation `scenario_delete`
+([Chapter 19](19-api-reference.md)).
 
 ## The designer
 
