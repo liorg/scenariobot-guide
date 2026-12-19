@@ -161,8 +161,8 @@ answer "where do I do X" without reading every chapter:
 
 | File | One entry per | Holds |
 |---|---|---|
-| `index.json` | chapter | title, URL, screens, keywords, section headings, related chapters, 2FA gate |
-| `records.json` | retrievable thing | one flat record per chapter, `##` section and action — this is the retrieval corpus |
+| `index.json` | chapter | what the assistant and the UI read at runtime: title, button `label` + `label_key`, screens — and the `clarify` rules |
+| `records.json` | retrievable thing | one flat record per chapter, `##` section and action — the retrieval corpus, and the action catalogue (URL, element, `api`, `mcp`) |
 | `img/index.json` | screen element | every `id` in every diagram, what it is, which chapter it belongs to |
 | `operations.json` | backend operation | every `operationId`, with its method, path and source file |
 | `openapi.public.json` | API operation | a copy of the schema served at `api.grossman.bot/openapi.json` |
@@ -182,8 +182,7 @@ curl -s https://api.grossman.bot/openapi.json > openapi.public.json
 Only `openapi.public.json` is fetched rather than generated; the build reads it
 and says nothing if it is missing, except that `mcp:` will not be set.
 
-`index.json` opens with `language: "en"` and a `language_note`. **The guide is
-English; the product is not.** A reader may be looking at the interface in
+**The guide is English; the product is not.** A reader may be looking at the interface in
 Hebrew, Arabic, Russian, German or Polish, so an assistant answering from these
 files should reply in the reader's language even though the source is English.
 
@@ -243,18 +242,24 @@ actions:
 | `target` | an element `id` in that diagram, checked against `img/index.json` |
 | `type` | `navigate-highlight` — open the screen's URL, then point at the element. `highlight` — the screen's URL contains ids that can't be typed, so the user has to already be on it |
 
-`index.json` resolves every action into one flat record under `actions`, with
-the URL to open, the element to highlight, that element's own description and
-the chapter to read for the rest:
+`records.json` resolves every action into one flat record (`kind: "action"`),
+with the URL to open, the element to highlight, that element's own description,
+the chapter to read for the rest, and the backend operation behind it if there
+is one:
 
 ```json
-"disconnect-phone": {
-  "description": "Show where to disconnect a phone",
+{
+  "id": "disconnect-phone", "kind": "action",
+  "text": "Show where to disconnect a phone",
   "chapter": "03-phones", "screen": "screen-phone-card",
   "target": "btn-disconnect", "type": "navigate-highlight",
-  "url": "/phones", "element": "Disconnect — asks first"
+  "url": "/phones", "element": "Disconnect — asks first",
+  "api": {"operationId": "phone_logout"}
 }
 ```
+
+Its i18n key is `guideAction` + the id in CamelCase (`guideActionDisconnectPhone`),
+in `i18n/guide.json`.
 
 An action's `screen` doesn't have to be the chapter's own — Troubleshooting
 points at five different screens.

@@ -187,49 +187,23 @@ for cid, c in chapters.items():
         if r not in chapters:
             problems.append(f"{cid}: related -> {r} does not exist")
 
+# ── index.json — what the assistant (rag-api) and the UI read at runtime ──
+# Only lookup data: chapter → title / button label / i18n key / screens, and the
+# clarify rules. Everything else has one home: the text, URLs, keywords, sections
+# and actions (with api / mcp) are records in records.json; related, two_fa and the
+# rest stay in the frontmatter, where this build checks them.
 (GUIDE / "index.json").write_text(json.dumps({
-    "guide": "ScenarioBot user guide",
-    "site": "https://liorg.github.io/scenariobot-guide",
-    "language": "en",
-    "language_note": (
-        "This guide is written in English only. The product interface is not — it is "
-        "translated into every enabled language and each user picks their own, so a "
-        "reader may be looking at a screen in Hebrew, Arabic, Russian, German or "
-        "Polish while reading this. Answer in the reader's language; quote UI labels "
-        "as they appear here and expect the reader to see the translated wording. "
-        "Chapter 22-languages covers how the interface language is chosen, and why "
-        "the platform's own messages to a number follow that number's dial code "
-        "rather than the reader's language."
-    ),
-    "note": ("One entry per chapter. Element-level ids are in img/index.json. \"label\" is the short "
-             "name shown on a button (e.g. a clarifying question: Scenario · Bot (agent) · Schedule); "
-             "its English text and translations live under label_key in the UI's \"guide\" namespace (i18n/guide.json)."),
+    "chapters": {cid: {"title": c["title"], "label": c["label"], "label_key": c["label_key"],
+                       "screens": c["screens"]} for cid, c in chapters.items()},
     "no_clarify": sorted(NO_CLARIFY),
-    "clarify": {"note": CLARIFY["note"], "max_options": CLARIFY.get("max_options", 4),
-                "terms": {cid: c["terms"] for cid, c in chapters.items() if c["terms"]},
+    "clarify": {"terms": {cid: c["terms"] for cid, c in chapters.items() if c["terms"]},
                 "verbs": CLARIFY["verbs"], "verb_chapters": verb_chapters,
+                "max_options": CLARIFY.get("max_options", 4),
                 "messages": sorted(CLARIFY.get("messages", {}))},
-    "api_note": (
-        "An action with an \"api\" block names the backend operation behind it, by "
-        "operationId — look the id up in openapi.public.json, a copy of the schema "
-        "served at api.grossman.bot/openapi.json, for its method, path, parameters "
-        "and responses. Actions without one are screen-only: a thing to point at, "
-        "with no call of its own. operations.json lists every operation id in the "
-        "backend, and is what this build validates against. \"mcp\": false marks an "
-        "action whose operation is in operations.json but not in the public schema — "
-        "the agent cannot perform it, only point at it."
-    ),
-    "action_types": {
-        "highlight": "The screen's URL contains ids that cannot be typed — "
-                     "the user has to already be on it. Point at the element.",
-        "navigate-highlight": "Open the screen's url, then point at the element.",
-    },
-    "chapters": chapters,
-    "actions": actions,
 }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 # ── records.json — one flat record per retrievable thing ────────────────────
-# index.json is for lookup by id; this is the retrieval corpus. Every record
+# index.json is the runtime lookup; this is the retrieval corpus and the action catalogue. Every record
 # carries the same keys, so an embedder or an MCP tool can treat them alike.
 def slug(h):
     return re.sub(r"[^a-z0-9]+", "-", h.lower()).strip("-")
@@ -272,7 +246,7 @@ for aid, a in actions.items():
 # Same shape as the UI's own namespace files ({"$namespace": ..., key: "English"}),
 # so the UI's pipeline merges it into fallback.en.json and translates it like the
 # rest of the interface. English only. The key is derived from the id, so it never
-# changes when the text does; index.json carries it as label_key / description_key.
+# changes when the text does; index.json carries the chapter one as label_key.
 def i18n_key(prefix, id_):
     return prefix + "".join(p[:1].upper() + p[1:] for p in re.split(r"[^A-Za-z0-9]+", id_) if p)
 strings = {"$namespace": "guide"}
