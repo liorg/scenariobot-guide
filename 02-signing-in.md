@@ -94,6 +94,24 @@ link opens a screen where you set a new one and are then signed in.
 
 **Logout** is at the far end of the top bar, next to your avatar.
 
+## A brand-new account is held back until you verify
+
+The first thing on a new account is an orange banner across the top:
+
+> 🔓 **Two-step verification required**
+> To add phones and create schedules, add your mobile number and verify it via
+> WhatsApp.   **[ Verify now ]**
+
+It is not advice. **+ Add Phone is greyed out** while the banner is up, and a
+schedule saved without verification never fires
+([Chapter 09](09-schedules.md#creating-one)). **Verify now** goes straight to
+[Settings → 🔐](https://grossman.bot/settings/2fa) — one field, one code over
+WhatsApp, and the banner is gone ([Chapter 14](14-settings.md)).
+
+Until then the screen is honest about being empty: **0 Total Phones · 0 Active
+· 0 Disconnected**, and the only tile is **+ Add Phone**, marked *Beta
+version*, offering **✉ Email** and **💬 WhatsApp**.
+
 ## After signing in
 
 You land on `/phones`. From there every screen has its own address — see

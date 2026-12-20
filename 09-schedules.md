@@ -3,7 +3,9 @@ id: 09-schedules
 title: Scheduling scenarios
 label: Schedule
 terms: ["schedule", "cron"]
-screen: screen-schedules
+screen:
+  - screen-schedules
+  - screen-schedule-edit
 url: /scheduling
 two_fa: run-blocked
 keywords:
@@ -29,10 +31,16 @@ actions:
     api: schedule_create
   - id: run-schedule-now
     description: Show where to run a schedule immediately
-    screen: screen-schedules
-    target: sh-0-run
+    screen: screen-schedule-edit
+    target: se-run-now
     type: navigate-highlight
     api: schedule_run
+  - id: read-schedule-log
+    description: Show the log of the runs a schedule produced
+    screen: screen-schedule-edit
+    target: se-log-preview
+    type: navigate-highlight
+    api: schedule_list_paged
   - id: check-next-run
     description: Show when a schedule fires next
     screen: screen-schedules
@@ -85,11 +93,26 @@ shortest route.
 A schedule that looks active but never produces a call is the symptom, so check
 the banner before anything else.
 
-Create a schedule and choose three things:
+**New Schedule** — *Configure a schedule for a published scenario* — asks for
+four things and nothing else:
 
-1. **the phone** it runs from
-2. **the scenario** to run — it must belong to that phone
-3. **the timing** — either a one-off time, or a repeating cron expression
+| Field | What goes in it |
+|---|---|
+| **Schedule name** | yours to choose; it is what the list and the log call this schedule |
+| **Phone** | a dropdown of your phones, each as *number — label* |
+| **Scenario (published)** | only published scenarios **of that phone** appear |
+| **Schedule type** | **Hourly**, **Daily**, **Weekly** or **Monthly** |
+| **Run time** | the clock time, `09:00 AM` |
+
+**You do not write cron.** You pick a type and a time, and the platform turns
+the two into one — `0 9 * * *` for daily at nine — which it then shows you,
+read-only, at the top of the schedule. A **Summary** box under the form spells
+the whole thing back in a sentence before you commit:
+
+> **"transfer agent"**
+> Scenario (published): **NEW TEST TRANSFER AGENT** · Daily · 09:00
+
+Then **✓ Create Schedule**.
 
 **You do not pick the bot (agent).** It comes from the scenario, and is overwritten
 whenever you change which scenario the schedule runs.
@@ -98,22 +121,79 @@ The scenario must be **published**
 ([Chapter 05](05-scenarios.md#saving-vs-publishing)) and its bot (agent) must be
 **linked** ([Chapter 04](04-contacts.md)), or nothing will run.
 
-## Running one now
+## Opening one
 
-**Play** on a schedule runs it immediately — or as close as the system gets. It
-queues the schedule for right now and the Scheduler fires it on its next tick,
-so it starts **within moments rather than instantly**. A short delay is normal
-and not a fault.
+Open a schedule and the same three facts sit above everything, on every tab:
 
-If the schedule is already firing, play is refused until it finishes.
+> **transfer agent**  · ● Ready
+> Last Run: **—** · Next Run: **12/21/26, 07:00 AM**
+> `cron: 0 9 * * *`
 
-A schedule you control is either **active** or **paused**. The other states you
-may see — *firing*, *completed*, *error* — are set by the Scheduler itself.
+**Last Run and Next Run are the two that matter.** A schedule with no Next Run
+is not going to fire, whatever else the screen says. The grey `cron:` line is
+the expression your type and time were turned into — there to be read, not
+edited.
 
-## The log
+![A schedule and its three tabs](img/screen-schedule-edit.svg)
 
-Each schedule keeps its own log of the calls it produced. That's the place to
-check whether last night's run actually happened.
+| # | What it is |
+|---|---|
+| **1** | When it fires next — the clearest sign it is really set up |
+| **2** | Your type and time, turned into one line — read-only |
+| **3** | Run it now, without waiting for the clock |
+| **4** | Every run this schedule produced, newest first |
+| **5** | The schedule's own word for the firing — not the call's status |
+
+Three tabs follow.
+
+### ⏰ Schedule
+
+The same form as when you created it, with **💾 Save Changes**, **Cancel**,
+and a red **🗑 Delete** at the other end. One difference: the **phone is
+fixed** — it shows as plain text with a *Fixed* label instead of a dropdown.
+A schedule belongs to the phone it was made on, so moving it means making a new
+one.
+
+### ▶ Run
+
+**▶ Run Now**, and beside it the sentence that saves the support ticket: *The
+scheduler fires on its next pass after you click.* It queues the schedule for
+now; the Scheduler picks it up on its next tick, so it starts **within moments
+rather than instantly**. A short delay is normal and not a fault.
+
+Under the button, the same three facts as a small table — **Next run**, **Last
+run**, **Status**.
+
+If the schedule is already firing, Run Now is refused until it finishes.
+
+### 📋 Event Log
+
+Every run this schedule produced, newest first, each one a block you can fold
+open.
+
+The block's header line is the summary: the **bot (agent)** and the
+**scenario**, a status chip, when it started, 🏁 when it finished, what
+started it (`scheduler`), how long it took (**110s**), and a count of messages.
+
+Open it and you get the raw events — `step_started`, `message_sent`,
+`step_done`, `reply_received` — each with the step id, the step's kind in
+brackets (`send_message`, `wait_reply`), a timestamp, and the payload as JSON:
+
+```json
+{ "message": "yes",
+  "contact_id": "f246329d-e570-499d-ac83-4785fb63c9fb" }
+```
+
+It is the same material as a call's own Events tab
+([Chapter 11](11-reading-a-call.md#the-events-tab)), gathered by schedule
+instead of by call. Use this one to answer *did last night's run happen*, and
+that one to answer *what went wrong in this call*.
+
+**A schedule's status chip and a call's status are not the same word.** The
+schedule says **Ready**, **Stuck** or **Error** about the firing; the call says
+**Completed** or **Failed** about the conversation. A run can be Stuck in the
+log and Completed in the calls list — the call ran, the schedule did not get a
+clean finish back.
 
 ## What can stop a scheduled call
 

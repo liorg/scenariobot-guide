@@ -2,30 +2,35 @@
 id: 07-playback
 title: Testing a scenario with playback
 label: Playback
-terms: ["playback", "simulation", "dry run"]
+terms: ["playback", "recording", "record a call"]
 screen: screen-playback
 url: /phones/scenarios/<phone>/<scenario>/playback
 keywords:
   - playback
   - test a scenario
-  - dry run
-  - simulate
+  - record a call
+  - recording duration
+  - opening message
+  - try a scenario by hand
   - preview
-  - without sending
-  - safe test
 related:
   - 05-scenarios
   - 10-watching-a-call
 actions:
   - id: run-playback
-    description: Show where to start playback
+    description: Show where to start a playback recording
     screen: screen-playback
-    target: pb-play
+    target: pb-start
     type: highlight
-  - id: trace-step
-    description: Show which step produced a message
+  - id: set-recording-duration
+    description: Show where to set how long the recording stays open
     screen: screen-playback
-    target: pb-msg-0-step
+    target: pb-duration
+    type: highlight
+  - id: set-opening-message
+    description: Show where to choose the message that opens the call
+    screen: screen-playback
+    target: pb-opening
     type: highlight
 ---
 # 07. Playback
@@ -41,38 +46,80 @@ The parts in `<angle brackets>` are ids filled in as you click, so this one cann
 
 | # | What it is |
 |---|---|
-| **1** | The conversation as it would happen — nothing is sent |
-| **2** | Which step produced this message |
-| **3** | What the scenario was waiting for |
-| **4** | Play, or walk it one step at a time |
+| **1** | How long the call stays open |
+| **2** | The message that opens it |
+| **3** | When the window closes if you do nothing |
+| **4** | Start recording |
 
 ## What it is
 
-A scenario replayed as a **chat window** — bot messages on one side, expected
-replies on the other — instead of as a diagram.
+A scenario as a **chat window** — one side's messages against the other's —
+instead of as a diagram, **for a length of time you set**.
 
-## Why use it
+Reading a flow chart tells you the structure. Reading a chat tells you how it
+will actually feel to the person on the other end. Playback is the fastest way
+to catch an awkward sentence, a missing greeting, or two messages that read
+oddly back-to-back.
 
-Reading a flow diagram tells you the structure. Reading a chat tells you how it
-will actually feel to the person receiving it. Playback is the fastest way to
-catch an awkward sentence, a missing greeting, or two messages that read oddly
-back-to-back, before any of it reaches a real person.
+> **This opens a real call.** The screen shows a call id and an **Active**
+> chip, the opening message goes out over WhatsApp, and the window counts
+> down. Use a bot (agent) you are happy to message.
 
-## What it doesn't do
+## Starting one
 
-It does not send anything and does not create a call. Placeholders show as
-placeholders; custom code is not run.
+**Playback** asks two questions before anything happens, in a dialog headed
+**⏱ Set Recording Duration** with the scenario and the bot (agent) named under
+it — *NEW TEST TRANSFER AGENT · TEST AGENT*.
 
-For a real test you need a real linked bot (agent) and an actual run.
+**Duration** — how long the call stays open, in minutes. A **− 05 +** stepper,
+with **2′ 5′ 10′ 15′ 30′** beside it for the common ones. This is the budget
+for the whole conversation, not per step.
+
+**📤 Opening message** — *Sent automatically when the call opens, as in the
+Cloud API.* Two ways to fill it:
+
+| | |
+|---|---|
+| **A template** | a dropdown of this phone's approved templates, each with its language and how many parameters it takes — `check_contact (en_US) · 0 params` |
+| **Free text** | a box under it, for a number that has already written to you |
+
+The choice is the same one WhatsApp imposes everywhere else: outside an open
+conversation window only a template may start a conversation
+([Chapter 08](08-templates.md)).
+
+Under both, in plain words, **⏰ Expires at: 05:32 PM** — the duration turned
+into a clock time, so you can see when the window shuts before you commit.
+
+Then **▶ Start Recording**.
+
+## While it runs
+
+The header becomes the status line, and it is worth reading left to right:
+
+> ⏱ **Playback**   call: `65c69125…`   ● **Active**   ✓ `check_contact`
+>    **04:31**
+
+The call id is the same one the call will be filed under afterwards, the chip
+names the template that opened it, and the clock counts **down** — not up.
+
+Under it, **💬 Chat** with a message count, the conversation so far, and
+**‹•••› ⏳ Waiting for reply…** whenever the scenario is sitting on an expect
+step. A compose box and **Send** run along the bottom.
+
+Four buttons at the top right:
+
+| Button | What it does |
+|---|---|
+| **■ End** | closes the call now, without waiting for the clock |
+| **↻** | refreshes the conversation |
+| **🧩 Design** | jumps straight into the designer for this scenario |
+| **⌃ Back** | leaves the screen; the call keeps its own clock |
+
+## What it is not
 
 It is not a performance or load test — it says nothing about how the bot holds
 up when it is busy. For that, see
 [Chapter 13](13-executions.md#this-is-how-you-test-performance).
-
-## Getting back to editing
-
-There's a button to jump straight into the designer for the scenario you're
-reading.
 
 ---
 

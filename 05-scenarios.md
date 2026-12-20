@@ -306,6 +306,63 @@ simply cannot be published until the template is approved
 designer, and templates are matched by their own content and name. Renaming the
 file on disk changes nothing about the import.
 
+### What is in the file
+
+One JSON object. You never have to edit it by hand, but it is worth knowing
+what travels, because that is exactly what will exist at the other end:
+
+| Key | What it holds |
+|---|---|
+| `fileName` | the scenario's name — the one checked for a conflict on import |
+| `description` | the description from ⚙ settings |
+| `phone` / `botContact` | the phone it came from, with its label and number |
+| `eventType` | `trigger` or `scheduler` |
+| `interval` | the wait between steps, as `{mins, secs}` |
+| `estimatedTime` | the duration estimate, with `stepCount` and `totalSeconds` |
+| `endMessage` | the end-of-call message |
+| `canvas` | the steps, in order |
+| `arrowData` | the links drawn between them |
+| `metadata` | `version`, `exportedAt`, and the full definition of every template used |
+
+**`canvas` is the scenario.** Each step is one object with an `id`, a `side`
+(`send` or `expect`) and a `type` — and the rest of its keys depend on that
+type. A send step carries a `value`, or a `templateId` with its name and
+language. An expect step carries what it is matching on. The six steps of a
+transfer test look like this, trimmed to the fields that matter:
+
+```json
+{ "id": "pewu7o4", "side": "send",   "type": "input",
+  "templateName": "check_contact", "templateLang": "en_US" }
+
+{ "id": "kzb6l2d", "side": "expect", "type": "text",
+  "value": "yes", "matchMode": "contain" }
+
+{ "id": "41zsefp", "side": "send",   "type": "input",
+  "value": "i want agent please" }
+
+{ "id": "5lh1n82", "side": "expect", "type": "text",
+  "value": "transfer", "matchMode": "contain" }
+
+{ "id": "2dp21ig", "side": "expect", "type": "agent_transfer",
+  "match":    { "mode": "format", "format": "hello  <?> how can " },
+  "compiled": { "text_regex": "hello\\s+(?<name>.+?)\\s+how\\s+can" },
+  "agentKind": "unknown" }
+
+{ "id": "6fwl7bt", "side": "send",   "type": "agent_send_back",
+  "value": "this is your name {{AgentName}}" }
+```
+
+**Note the `compiled` block.** You wrote `hello <?> how can`; the platform
+stored the regular expression it turned into, with a named group. That is what
+fills `{{AgentName}}` in the step after it
+([Chapter 06](06-components.md#agent-transfer-and-reply-to-agent)). Compiling
+happens when you save, not when the call runs, so the file is self-contained.
+
+**The step ids are the ones you will see again.** `pewu7o4` and `kzb6l2d` turn
+up in the flow chart and in every event the call writes
+([Chapter 11](11-reading-a-call.md)) — which is how a line in a log is tied
+back to a card on the canvas.
+
 ### What is not imported
 
 - **The bot (agent)**, if it belongs to a different phone — bots (agents) are per
@@ -355,6 +412,12 @@ The last thing a call sends before the 🏁 marker that closes it.
 **Left alone it is "the end".** Write your own and that is sent instead — up
 to 1,000 characters — and the **↺** button beside the label puts the default
 back. Clear the field and nothing is sent but the 🏁.
+
+**Three messages close a call, in this order.** A ✅ when the last step
+succeeded, then the end-of-call message, then 🏁🏁. They arrive within seconds
+of each other, and the last of them is what the bot (agent) table shows as the
+**last message** — so a row whose last message is 🏁🏁 is a row whose call
+finished.
 
 **The message is fixed when the call starts, not when it ends.** Each call
 takes a copy at the moment it is created, so editing the scenario changes the

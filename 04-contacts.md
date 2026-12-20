@@ -107,16 +107,25 @@ properly is the single most important setup step.
 
 ## The wizard, step by step
 
+The dialog says **Step 1 / 3** in its corner and counts up as you go.
+
 ### 1. Name and number
 
-You enter both. The number is checked immediately and you get one of three
-answers:
+**Create Bot (Agent)** — *Enter a mobile number and a PING will be sent to
+identify the LID.*
+
+**Name (optional)** and **Mobile number** — the dial code is its own dropdown
+(🇮🇱 +972) and you type the national part beside it, `54-6252491`. The number is
+checked as you type and you get one of three answers:
 
 | Answer | Meaning | What to do |
 |---|---|---|
 | **new** | no bot (agent) for this number | continue |
 | **override** | a bot (agent) exists and can be reset | restart the handshake and continue |
 | **blocked** | already linked to a real WhatsApp identity | cancel — edit it from the table instead |
+
+A green line under the field says which one you got — **✅ New number — a PING
+can be sent** — and only then does **🖋 Send PING** do anything.
 
 The check also reports how far any half-finished handshake got: **pending** (the
 PING hasn't gone yet) or **waiting_reply** (it has, and nothing has come back).
@@ -147,13 +156,18 @@ if it was deleted. See [Chapter 08](08-templates.md).
 
 ### 3. They reply — and you pick the reply
 
-The wizard polls for incoming replies and lists them as they arrive. **You pick
-the one that came from the person you meant.**
+**Pick a reply** — *Waiting for replies from the recipient…* The wizard polls
+and lists them as they arrive, with a count above the list (**1 replies**).
+Each card carries the sender's WhatsApp name and the text they sent, and
+**✓ Selected** marks the one you chose. **You pick the one that came from the
+person you meant.**
 
-Each candidate has a **Chat** button so you can read the full conversation
-before choosing.
+Open a card and you get the whole conversation with that number — the template
+that went out, the reply that came back, each with its time — so you can be
+sure before you commit.
 
-If the list is empty, the person hasn't replied yet. Press **Refresh**.
+Two buttons sit above the list. **↻ Refresh** looks again. **🖋 PING RETRY**
+sends the PING a second time, for a number that never answered the first.
 
 Replies are only offered **from the last 24 hours**. A handshake left open for
 days will show an empty list even though the person did answer — start it again
@@ -161,13 +175,23 @@ rather than waiting.
 
 ### 4. PONG
 
-Picking the reply links the bot (agent) to the real WhatsApp identity behind it —
+**PONG 🖋** is the button at the foot of the list, and it is the one that
+commits your choice. Picking the reply links the bot (agent) to the real WhatsApp identity behind it —
 its **LID** — and tags the bot (agent) **active**. This is the step that makes the
 bot (agent) usable.
 
 ### 5. Summary
 
-Confirm, and the bot (agent) is ready.
+Four lines, and the last two are the prize:
+
+| | |
+|---|---|
+| **Name** | what you typed, or the number if you left it blank |
+| **Number** | as it will be stored, with the country code |
+| **Linked to** | the WhatsApp name that actually replied |
+| **LID** | the identity behind it — `46037871886515…` |
+
+**Confirm and finish**, and the bot (agent) is ready.
 
 ## The bot (agent) table
 
@@ -242,6 +266,11 @@ close the dialog without saving the General tab.
 
 The **Domain & role** tab is **🎯 Bot profile** — what this bot is supposed to
 do. It describes the bot you are testing, not the test.
+
+The tab carries a **number badge**: how many chips are ticked across both
+lists together. Two capabilities and two domains show **4**. A bot with no
+profile shows none, which is the quickest way to spot one you never filled
+in.
 
 Three parts, and the first two are the whole idea: **what the bot does**, and
 **what it does it about**.

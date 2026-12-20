@@ -29,7 +29,7 @@ phone or bot (agent), the URL is a live link you can follow from here.
 | 08 | [Templates](08-templates.md) | WhatsApp approved templates |
 | 09 | [Schedules](09-schedules.md) | running a scenario on a timer |
 | 10 | [Watching a call run](10-watching-a-call.md) | the live panel |
-| 11 | [Reading a finished call](11-reading-a-call.md) | history, flow diagram, events |
+| 11 | [Reading a finished call](11-reading-a-call.md) | history, flow chart, events |
 | 12 | [The chat view](12-chat-view.md) | plain WhatsApp conversation with a bot (agent) |
 | 13 | [Parallel executions](13-executions.md) | copying one scenario onto many phones, the wizard, running them |
 | 14 | [Settings and account](14-settings.md) | the three settings tabs, two-step verification, email notifications |
@@ -74,7 +74,7 @@ The product is a single web app, but **each screen has its own URL**. That means
 /phones/<phone>/contacts/<c>/edit     edit a contact
 /phones/<phone>/contacts/<c>/chat     the full conversation
 /phones/<phone>/contacts/<c>/calls    that contact's scenario calls
-/phones/<phone>/contacts/<c>/calls/<call>   one call — flow diagram and events
+/phones/<phone>/contacts/<c>/calls/<call>   one call — flow chart and events
 /phones/scenarios                     🤖 Scenarios tab — every phone
 /phones/scenarios/<phone>             filtered to one phone
 /phones/scenarios/all/<s>/design      the designer

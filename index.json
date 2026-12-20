@@ -70,7 +70,8 @@
    "label": "Schedule",
    "label_key": "guideChapter09Schedules",
    "screens": [
-    "screen-schedules"
+    "screen-schedules",
+    "screen-schedule-edit"
    ]
   },
   "10-watching-a-call": {
@@ -84,7 +85,9 @@
    "label": "Finished call",
    "label_key": "guideChapter11ReadingACall",
    "screens": [
-    "screen-call-history"
+    "screen-call-history",
+    "screen-call-grid",
+    "screen-call-flow"
    ]
   },
   "12-chat-view": {
@@ -252,8 +255,8 @@
    ],
    "07-playback": [
     "playback",
-    "simulation",
-    "dry run"
+    "recording",
+    "record a call"
    ],
    "08-templates": [
     "template"

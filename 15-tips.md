@@ -105,7 +105,7 @@ and a long conversation:
 3. **What you expected versus what happened** — for example, "the customer
    replied but the call still expired."
 
-If it concerns a specific call, that call's screen has the flow diagram and the
+If it concerns a specific call, that call's screen has the flow chart and the
 events tab ([Chapter 11](11-reading-a-call.md)); saying which call it was lets
 support look at exactly that run.
 

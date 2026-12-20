@@ -165,7 +165,7 @@ Skip next, or Stop, which is the default
 sooner than you expected was almost always on Stop.
 
 How many replies matched nothing is counted on the call itself
-([Chapter 11](11-reading-a-call.md#the-flow-diagram)), with the reply and what
+([Chapter 11](11-reading-a-call.md#the-flow-chart)), with the reply and what
 was expected beside it.
 
 → [Chapter 06](06-components.md#when-the-reply-is-wrong)
@@ -207,7 +207,7 @@ differently-named key succeeds and stores nothing.
 ## Editing a scenario changed my old reports
 
 **It didn't.** Each call stores a snapshot of the scenario as it was at run
-time, and that snapshot is what the flow diagram renders.
+time, and that snapshot is what the flow chart renders.
 
 → [Chapter 11](11-reading-a-call.md)
 
