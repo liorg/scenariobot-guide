@@ -152,7 +152,8 @@
    "label": "Rented phone",
    "label_key": "guideChapter20RentedPhones",
    "screens": [
-    "screen-rent-list"
+    "screen-rent-list",
+    "screen-rent-dialog"
    ]
   },
   "21-sms": {

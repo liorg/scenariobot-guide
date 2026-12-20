@@ -3,7 +3,9 @@ id: 20-rented-phones
 title: Renting a physical phone
 label: Rented phone
 terms: ["rent", "rental", "handset"]
-screen: screen-rent-list
+screen:
+  - screen-rent-list
+  - screen-rent-dialog
 url: /rent
 two_fa: tab-hidden
 keywords:
@@ -36,6 +38,12 @@ actions:
     screen: screen-rent-list
     target: rent-row-1-btn
     type: navigate-highlight
+    api: rent_start
+  - id: choose-rental-length
+    description: Show where to choose how long to rent for, and what it costs
+    screen: screen-rent-dialog
+    target: rd-opt-1
+    type: highlight
     api: rent_start
   - id: end-rental
     description: Show where to end your rental
@@ -115,14 +123,40 @@ disappears without you reloading.
 
 ## Renting one
 
-Press **Rent** on an available row. A dialog tells you how long you get —
-**free of charge** — and what it means:
+Press **Rent** on an available row. The dialog is headed with the number you
+are renting, and asks one question: **how long**.
+
+![Renting a phone](img/screen-rent-dialog.svg)
+
+| # | What it is |
+|---|---|
+| **1** | Pick how long — each length has its own price |
+| **2** | It is not paid now — it joins this month's bill |
+| **3** | What you get, and what is lost at the end |
+| **4** | **Start** — the phone is yours, and the clock begins |
+
+**Four lengths, each with its own price:**
+
+| Rental time | Price |
+|---|---|
+| **1 hour** | $5 |
+| **3 hours** | $15 |
+| **8 hours** | $40 |
+| **24 hours** | $120 |
+
+**Nothing is charged to a card here.** The line under the choices says where
+the money goes instead — *$15 is added to your balance (Settings →
+Billing)* — and the figure follows whichever length you picked. It joins the
+current month's bill, on its own **Phone rental** line beside the plan
+([Chapter 25](25-plans.md#renting-a-phone)).
+
+And under that, the terms, in the dialog's own words:
 
 > The phone is handed over clean (setup templates are kept). When the time is up
 > it returns to the pool and everything created on it is deleted.
 
 Press **Start** and the phone is yours. It appears in your phone list straight
-away.
+away, and the clock starts at once — not when you first use it.
 
 **Rent is disabled when:**
 
@@ -132,15 +166,34 @@ away.
 | **WhatsApp is not installed** on that SIM | pick another number; nothing can run on it |
 | another action is still running | wait a second |
 
-The rental length is a platform setting, usually an hour. It is the same for
-everyone and cannot be extended from this screen.
+**The price is the same per hour at every length** — $5, whether you take one
+hour or twenty-four. There is no discount for the long blocks, so the length
+is a question about the work, not about the money.
+
+**What the long block buys is certainty.** The dialog offers no way to add an
+hour to a rental already running, and the terms say that when the time is up
+the phone returns to the pool and **everything created on it is deleted**. So
+a one-hour rental that runs out is not a rental you can top up — renting
+again gives you a phone handed over clean, and the bots, scenarios and calls
+from the first hour are gone. Pick the length by how long the work will
+really take.
 
 ## While it is yours
 
-The phone is a normal phone:
+**A rented phone and one of your own are the same phone.** The card, the
+buttons, the tabs, the bots, the scenarios, the schedules — all identical.
+Exactly two things are added, and both only while the rental runs:
 
-- it is in **Phones**, with its own bots (agents), scenarios and schedules
-- it has an extra **SMS** tab ([Chapter 21](21-sms.md))
+| | |
+|---|---|
+| **An 📬 SMS tab** | the fourth tab on the phone, beside Calls, Bots (Agents) and Mail ([Chapter 21](21-sms.md)) |
+| **The striped frame** | green and white, around the card in the phone list, with the rental battery beside the signal bars ([Chapter 03](03-phones.md#reading-a-card-at-a-glance)) |
+
+**The SMS tab is not just for reading.** It is what a scenario reaches for
+when a step needs a code or a message that arrived by text rather than by
+WhatsApp — the 🔢 Expected SMS and 🔢 Send SMS value steps in the designer
+([Chapter 06](06-components.md#expected-sms-and-send-sms-value)). A scenario
+that needs those needs a rented phone to run on.
 
 ### How it looks in the phone list
 

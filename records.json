@@ -1,6 +1,6 @@
 {
  "note": "One flat record per retrievable thing: a chapter, a section of a chapter, or an action. kind says which. An action's api block names the backend operation behind it; operations.json has them all.",
- "count": 408,
+ "count": 409,
  "records": [
   {
    "id": "01-what-it-does",
@@ -3962,6 +3962,21 @@
    "type": "navigate-highlight",
    "url": "/rent",
    "element": "Rent on an available row, End on yours",
+   "api": {
+    "operationId": "rent_start"
+   },
+   "mcp": false
+  },
+  {
+   "id": "choose-rental-length",
+   "kind": "action",
+   "text": "Show where to choose how long to rent for, and what it costs",
+   "chapter": "20-rented-phones",
+   "screen": "screen-rent-dialog",
+   "target": "rd-opt-1",
+   "type": "highlight",
+   "url": "/rent",
+   "element": "Pick how long — each length has its own price",
    "api": {
     "operationId": "rent_start"
    },

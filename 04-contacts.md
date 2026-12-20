@@ -107,7 +107,9 @@ properly is the single most important setup step.
 
 ## The wizard, step by step
 
-The dialog says **Step 1 / 3** in its corner and counts up as you go.
+The dialog says **Step 1 / 3** in its corner and counts up as you go. Closing
+it does not lose the number — what you typed is kept, and reopening brings you
+back to where you were.
 
 ### 1. Name and number
 
@@ -166,8 +168,22 @@ Open a card and you get the whole conversation with that number — the template
 that went out, the reply that came back, each with its time — so you can be
 sure before you commit.
 
-Two buttons sit above the list. **↻ Refresh** looks again. **🖋 PING RETRY**
-sends the PING a second time, for a number that never answered the first.
+Two buttons sit above the list. **↻ Refresh** looks again.
+
+**🖋 PING RETRY takes you back to step 1**, with the number still filled in
+and checked again from scratch — the step's heading even changes to
+*🔁 PING RETRY* to say so. It is not a resend in place: you land on the same
+form, and press Send PING again when you are ready.
+
+**The list stops refreshing by itself after five minutes.** It polls every few
+seconds up to that point. After it, Refresh is the only thing that will show
+you a reply that has since arrived — which is why a handshake you walked away
+from looks stuck when you come back to it.
+
+Each card is two things at once: **the card body opens the conversation**, and
+the button under it, **Pick this reply**, is what chooses it. The button
+becomes **✓ Selected**. Pressing PONG with nothing selected is refused with a
+warning rather than guessing.
 
 Replies are only offered **from the last 24 hours**. A handshake left open for
 days will show an empty list even though the person did answer — start it again
@@ -226,6 +242,12 @@ a bot (agent), and open its calls.
 | **6** | Only in Shabbat mode |
 | **7** | This box saves itself |
 
+**A bot that never finished the handshake says so, at the top of the dialog.**
+A 📋 *Not linked yet* banner appears on any bot still at **NEW**, with a
+**🔍 Step 2** button that reopens the wizard at the pick-a-reply step rather
+than starting the whole thing again. That is the shortest route back for a
+handshake you abandoned.
+
 **👤 General** is the bot's identity. Only three fields can be typed in — the
 **full name**, which is required, the **email**, and the **messaging
 language**, picked from 🇮🇱 עברית, 🇬🇧 English, 🇷🇺 Русский or 🇸🇦 العربية.
@@ -233,8 +255,14 @@ That language is the one the platform writes to *this number* in, for test
 messages and for what scenarios send it — not your interface language.
 
 The rest of the tab is read-only, because it comes from WhatsApp rather than
-from you: the **WhatsApp name**, the **phone number**, and the **UID / LID**,
-which stays empty until the handshake links the bot.
+from you: the **WhatsApp name** (shown only once there is one), the **phone
+number**, and the **UID / LID**, which reads *filled in automatically after
+linking* until the handshake links the bot.
+
+**The three tabs keep what you typed when you switch between them.** Only
+**💾 Save** at the foot commits the General and Domain & role tabs — and if
+the name is empty it refuses, and jumps you back to General to show you
+why.
 
 **💤 Rest** answers two questions about this bot.
 
