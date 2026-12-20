@@ -37,7 +37,11 @@ actions:
 # 07. Playback
 
 **How to get there:** open a scenario in the designer, then the **playback**
-action. Or from the **🤖 Scenarios** tab on a phone.
+action. Or **▶ Playback** on its row in the **🤖 Scenarios** tab.
+
+**The button is only on a scenario that has a bot (agent).** Playback opens a
+real conversation, so there has to be someone to have it with — a scenario
+with no bot assigned in ⚙ settings shows 🧩 Design and 🗑 and nothing else.
 
 **URL:** `grossman.bot/phones/scenarios/<phone>/<scenario>/playback`
 

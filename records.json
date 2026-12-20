@@ -3186,7 +3186,7 @@
    "target": "btn-disconnect",
    "type": "navigate-highlight",
    "url": "/phones",
-   "element": "Disconnect — asks first",
+   "element": "On a rental: Remove from rental. On your own phone: Disconnect, or Reconnect",
    "api": {
     "operationId": "phone_logout"
    },

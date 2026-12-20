@@ -120,7 +120,7 @@ rather than to one phone, which is why they live out here beside the list.
 | **1** | The card itself | the nickname you gave it and the number, and a click anywhere but a button opens the phone |
 | **2** | Signal bars | reception — **green** active, **grey** busy, **outline** disconnected |
 | **3** | Status badge | the same thing in words, as a coloured bar |
-| **4** | **Disconnect** | drops the link to WhatsApp — it asks first. On a disconnected phone it reads **Reconnect** |
+| **4** | The first button **depends on the phone** | see below |
 | **5** | **Manage** | opens the phone — its calls, bots (agents), SMS and mail |
 | **6** | **ℹ Phone details** | the mail address, the SMS number, and where a phone is deleted |
 | **7** | Rental battery | beside the bars, and only on a rented phone — it drains as the rental runs ([Chapter 20](20-rented-phones.md)) |
@@ -128,6 +128,18 @@ rather than to one phone, which is why they live out here beside the list.
 
 **The last two only ever appear together.** A phone of your own has neither, so
 a card with a striped frame is a card with a clock running on it.
+
+**⚙️ Manage and ℹ️ Phone details are on every card. The first button is not:**
+
+| The phone is | The button |
+|---|---|
+| **rented** | **⏏ Remove from rental** — ends the rental early. The handset stays linked to WhatsApp and goes back to the pool |
+| your own, **active** | **🔌 Disconnect** — drops the link to WhatsApp; it asks first |
+| your own, **disconnected** | **🔗 Reconnect** |
+
+**A rented phone cannot be disconnected at all**, and that is deliberate: the
+handset is not yours to unlink. Ending the rental is the only thing you can do
+to it from here ([Chapter 20](20-rented-phones.md#ending-it)).
 
 Clicking anywhere on the card except a button opens the phone.
 
