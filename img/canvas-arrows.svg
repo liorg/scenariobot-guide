@@ -38,7 +38,7 @@
 <path class="line" d="M323 126 V 170" marker-end="url(#ar)"/>
 <rect class="pill" x="356" y="134" width="150" height="28" rx="14"/>
 <text class="t" x="372" y="152">⏳ wait 2m 30s</text>
-<text class="t-mut" x="516" y="152">a fixed pause</text>
+<text class="t-mut" x="516" y="152">before an EXPECT: its timeout</text>
 
 <!-- card 2 : EXPECT -->
 <rect class="card exp" x="200" y="176" width="246" height="42" rx="10"/>
@@ -50,8 +50,8 @@
 <!-- arrow 2 : skip -->
 <path class="line" d="M323 218 V 262" marker-end="url(#ar)"/>
 <rect class="pill" x="356" y="226" width="150" height="28" rx="14"/>
-<text class="t" x="372" y="244">⏭ skip 3 intervals</text>
-<text class="t-mut" x="516" y="244">3 × the interval</text>
+<text class="t" x="372" y="244">⏭ skip 3 steps</text>
+<text class="t-mut" x="516" y="244">jumps forward, no wait</text>
 
 <!-- card 3 : SEND -->
 <rect class="card snd" x="200" y="268" width="246" height="42" rx="10"/>
