@@ -89,6 +89,19 @@ for md in sorted(GUIDE.glob("[0-9]*.md")):
         "actions": [a["id"] for a in fm.get("actions", [])],
     }
 
+    # every callout in a diagram needs a row in the table under it
+    body = text.split("---\n", 2)[2]
+    for img, table in re.findall(
+            r"^!\[[^\]]*\]\(img/(screen-[a-z0-9-]+)\.svg\)\s*\n+((?:\|.*\n)+)", body, re.M):
+        n_call = len(screens.get(img, {}).get("callouts", {}))
+        if not n_call:
+            continue                      # hand-drawn screen: no callout map to check
+        nums = [int(x) for x in re.findall(r"^\|\s*\*\*(\d+)\*\*\s*\|", table, re.M)]
+        if nums != list(range(1, n_call + 1)):
+            problems.append(
+                f"{md.name}: {img}.svg has {n_call} callouts, its table has rows {nums} "
+                f"(expected 1..{n_call})")
+
     for a in fm.get("actions", []):
         sc, tgt = a["screen"], a["target"]
         if a["type"] not in ACTION_TYPES:
@@ -275,5 +288,34 @@ elif screen_only:
     print(f"screen-only (not in the public API): {len(screen_only)} actions, "
           f"{len({x.split(' -> ')[1] for x in screen_only})} operations")
     for x in sorted(screen_only): print("  ", x)
+# ── every cross-chapter link must land on a heading that exists, once ──
+def _slug(h):
+    """GitHub's heading slug: lowercase, drop all but word chars, spaces and
+    hyphens, then spaces to hyphens. Leading hyphens from a stripped emoji are
+    part of the anchor and are kept."""
+    h = re.sub(r"[`*_]", "", h.strip().lower())
+    h = re.sub(r"[^\w\s-]", "", h, flags=re.UNICODE)
+    return re.sub(r"\s", "-", h)       # one hyphen per space, never collapsed
+
+heads = {}
+for md in sorted(GUIDE.glob("*.md")):
+    body = md.read_text(encoding="utf-8")
+    hs = [_slug(h) for h in re.findall(r"^#{2,6}\s+(.*)$", body, re.M)]
+    heads[md.name] = hs
+    for a in sorted({h for h in hs if hs.count(h) > 1}):
+        problems.append(f"{md.name}: two headings both anchor to #{a} — "
+                        f"a deep link can only reach the first")
+
+for md in sorted(GUIDE.glob("*.md")):
+    body = md.read_text(encoding="utf-8")
+    for tgt, anc in re.findall(r"\]\(([0-9a-zA-Z-]+\.md)#([^)]+)\)", body):
+        if tgt not in heads:
+            problems.append(f"{md.name}: link to {tgt}#{anc} — no such file")
+        elif anc not in heads[tgt]:
+            problems.append(f"{md.name}: link to {tgt}#{anc} — no such heading")
+    for anc in re.findall(r"\]\(#([^)]+)\)", body):
+        if anc not in heads[md.name]:
+            problems.append(f"{md.name}: link to #{anc} — no such heading here")
+
 if problems:
     print("PROBLEMS:"); [print(" ", p) for p in problems]; sys.exit(1)

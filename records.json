@@ -1,6 +1,6 @@
 {
  "note": "One flat record per retrievable thing: a chapter, a section of a chapter, or an action. kind says which. An action's api block names the backend operation behind it; operations.json has them all.",
- "count": 410,
+ "count": 412,
  "records": [
   {
    "id": "01-what-it-does",
@@ -1096,6 +1096,22 @@
    "chapter": "13-executions",
    "url": "/executions",
    "html": "13-executions.html#running-one"
+  },
+  {
+   "id": "13-executions#deleting-it-takes-the-copies-with-it",
+   "kind": "section",
+   "text": "Deleting — it takes the copies with it",
+   "chapter": "13-executions",
+   "url": "/executions",
+   "html": "13-executions.html#deleting-it-takes-the-copies-with-it"
+  },
+  {
+   "id": "13-executions#deleting-one-of-the-copied-scenarios",
+   "kind": "section",
+   "text": "Deleting one of the copied scenarios",
+   "chapter": "13-executions",
+   "url": "/executions",
+   "html": "13-executions.html#deleting-one-of-the-copied-scenarios"
   },
   {
    "id": "13-executions#worth-knowing",

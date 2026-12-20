@@ -526,7 +526,7 @@ The spec labels the flat list **legacy** and points at `/paged`. Both are
 registered twice — with and without the trailing slash — so `/api/schedules` and
 `/api/schedules/` are the same endpoint listed twice in the Explorer.
 
-### Create
+### Create a schedule
 
 ```json
 {
@@ -717,7 +717,7 @@ The mapping `create` needs:
 **`contact_id` is per phone** — the same person is a different bot (agent) row on
 each phone, which is why a target carries both ids.
 
-### Create
+### Create an execution
 
 ```json
 { "name": "run_20261025_1130",
