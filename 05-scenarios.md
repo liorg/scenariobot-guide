@@ -213,7 +213,22 @@ there. From code, the same thing is the API operation `scenario_delete`
 | **5** | ↩️ Reply to agent | its partner on the SEND side — the two are almost always used together |
 | **6** | Canvas | the conversation itself, top to bottom. A blue edge is an EXPECT step, an amber one a SEND step |
 | **7** | Errors panel | what is wrong, and what publishing would reject |
-| **8** | Status bar | event type, interval, step count, draft or active, saved or not |
+| **8** | Status bar | event type, interval, the time estimate and step count, **how many steps are valid**, draft or active, saved or not |
+
+**The ribbon's Scenario group has a ❓ Help button** — a reference to the
+designer itself: every step type, every arrow, and what the Deno cards can do.
+It is the fastest answer to *what does this card actually do*, and it is
+written by the same people who wrote the card.
+
+**Save is greyed out while a scenario is published**, and reads *Published*
+instead. That is the rule from [Saving vs publishing](#saving-vs-publishing)
+shown as a disabled button: unpublish first, or you cannot edit. **Publish**
+is greyed out the other way round — until every step is valid, with a tooltip
+saying so.
+
+**The status bar's `✓ N valid` / `⚠ N errors` counter is the one to watch.**
+It is the same check publishing runs, live, as you type — so a scenario that
+says ✓ will publish, and one that says ⚠ will not.
 
 The two panels can be pinned open or left to slide out on hover, and the
 preference is remembered between sessions. **📌 pins one open**; unpinned, it

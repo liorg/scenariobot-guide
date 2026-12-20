@@ -314,9 +314,25 @@ happens in the gap.**
 | Set it to | What it does |
 |---|---|
 | *(nothing)* | wait the scenario's interval, then carry on |
-| **a fixed pause** | wait the minutes and seconds you give it |
-| **skip n intervals** | wait n × the scenario's interval |
+| **a time** | **before an EXPECT it is that step's timeout**; anywhere else it is a fixed pause |
+| **skip n** | **jump forward n steps** — it is not a wait |
+| **wait until** | let the next EXPECT ignore up to *maxSkips* replies that don't match, instead of failing on the first |
 | **stop** | the flow ends here |
+
+**A time on an arrow means two different things.** Put it before an EXPECT and
+it is how long that step will wait before giving up. Put it anywhere else and
+it is a pause. Same control, same dialog — the step after it decides which.
+
+**Skip n jumps over steps; it does not pause.** The name reads like a wait and
+it is not one: the flow lands n cards further down and the ones in between
+never run. The one place it behaves like a wait is **the time estimate**,
+which counts it as n × the interval — so a scenario with skips is estimated
+longer than it runs.
+
+**Wait until is the tolerant EXPECT.** Normally the first reply that doesn't
+match ends the step; with *wait until* in front of it, the step shrugs off up
+to *maxSkips* of them and keeps listening. It is what you reach for when the
+bot says something chatty before the answer you are waiting for.
 
 There is an arrow above the first step too, so a scenario can pause before its
 first message.
@@ -333,21 +349,31 @@ pauses and watch it move.
 
 ## When the reply is wrong
 
-By default a mismatch stops the call and it's recorded as failed. Each step can
-instead be given a failure behaviour:
+Every step answers one question — *what to do if the component fails?* — and
+there are exactly three answers:
 
 | Behaviour | Effect |
 |---|---|
-| **Retry** | wait again for a reply, up to a number of attempts |
-| **Skip** | ignore non-matching messages and keep waiting until one matches |
-| **Skip next** | jump past the following step |
-| **Stop** | end the call here — the default |
+| **Skip to next step** | give up on this step and carry on — **the default** |
+| **Retry** | try again, up to a number of attempts, **and then skip** |
+| **Stop scenario** | end the call here, immediately |
 
-Retry and skip are mutually exclusive on the same step; the editor won't let you
-set both.
+**Skip is the default, not stop.** A step you never opened will let the call
+carry on past it. That is friendlier than it sounds for a long scenario and
+worse than it sounds for a short one: a call can run to the end, be recorded
+as completed, and have skipped the step you actually cared about. If a step
+matters, set it to **Stop**.
 
-On the **SEND code card** the same idea uses different words: **continue** (=
-skip), **stop**, **retry**. They mean the same things.
+**Retry is skip with patience.** It tries again — three times unless you say
+otherwise — and when the attempts run out it skips, exactly as if you had
+chosen skip. It never stops the call on its own.
+
+The attempts show on the card as a **🔁 ×N** badge, and in a finished call's
+flow chart as the same badge on the step
+([Chapter 11](11-reading-a-call.md#the-flow-chart)).
+
+On the **SEND code card** the same three use different words: **continue** (=
+skip), **retry**, **stop**.
 
 ## Custom code steps
 

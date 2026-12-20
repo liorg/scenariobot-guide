@@ -93,9 +93,9 @@ exact words you happened to use. Open the canvas and fix that
 - **Remove the steps you don't want.** Small talk, a message you sent twice,
   anything that was part of the conversation but not part of the test.
 - **Loosen the matching.** This is the big one. A recorded reply is stored as
-  what arrived, so an EXPECT step matches **equal** — and the next real reply
-  will be worded differently and fail. Switch it to **contain** and match on
-  the word that actually matters
+  what arrived, and an EXPECT step with no match mode set is **Exact** — so
+  the next real reply, worded differently, fails. Switch it to **Contains**
+  and match on the word that actually matters
   ([Chapter 06](06-components.md#match-mode)).
 - **Add what a conversation cannot express** — a Deno script step for a check
   no wording can make, a retry count, a longer wait
