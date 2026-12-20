@@ -1,6 +1,6 @@
 {
  "note": "One flat record per retrievable thing: a chapter, a section of a chapter, or an action. kind says which. An action's api block names the backend operation behind it; operations.json has them all.",
- "count": 412,
+ "count": 414,
  "records": [
   {
    "id": "01-what-it-does",
@@ -2568,6 +2568,14 @@
    "html": "20-rented-phones.html#while-it-is-yours"
   },
   {
+   "id": "20-rented-phones#what-a-rented-phone-may-not-be-used-for",
+   "kind": "section",
+   "text": "What a rented phone may not be used for",
+   "chapter": "20-rented-phones",
+   "url": "/rent",
+   "html": "20-rented-phones.html#what-a-rented-phone-may-not-be-used-for"
+  },
+  {
    "id": "20-rented-phones#you-get-told-three-times",
    "kind": "section",
    "text": "You get told three times",
@@ -2996,6 +3004,14 @@
    "chapter": "25-plans",
    "url": "/settings/plan",
    "html": "25-plans.html#the-bill"
+  },
+  {
+   "id": "25-plans#when-a-price-changes",
+   "kind": "section",
+   "text": "When a price changes",
+   "chapter": "25-plans",
+   "url": "/settings/plan",
+   "html": "25-plans.html#when-a-price-changes"
   },
   {
    "id": "25-plans#renting-a-phone",

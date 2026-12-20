@@ -238,6 +238,28 @@ directly. If you land back with a failure, **nothing was charged**.
 If you see *"Online payment is not available yet"*, card payment isn't switched
 on yet. Your balance keeps accruing correctly and is waiting for you.
 
+## When a price changes
+
+Prices are not frozen. They are set centrally, and yours can change between
+one month and the next — so the platform has a rule about **which price you
+pay for the month the change lands in**, and it is the same rule in both
+directions:
+
+| The price | What you pay |
+|---|---|
+| **goes down** | the **new, lower** price — **this month**, not next |
+| **goes up** | the **old** price for the rest of this month; the new one **from next month** |
+
+**You are never charged more than you expected for a month already under
+way.** A rise waits for the next month to begin; a drop does not wait at all.
+Between them, the month you are in can only ever get cheaper.
+
+**You are told before a rise takes effect**, not after it appears on the bill.
+The notice says the price now, the price from the next month, and the date it
+changes — which is the information you need to decide whether to stay on that
+plan. A drop is simply applied; there is nothing to decide and nothing to warn
+about.
+
 ## Renting a phone
 
 Rentals are **not** part of the plan's phone count — they are priced per

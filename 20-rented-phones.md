@@ -183,6 +183,26 @@ really take.
 
 ## While it is yours
 
+## What a rented phone may not be used for
+
+Two limits, and neither is about capacity:
+
+**It cannot be the number for your own two-step verification.** The account's
+security may not rest on a SIM that changes hands: the number was somebody
+else's last week and will be somebody else's next week, and whoever holds it
+next would receive your codes. Use a number of your own in
+[Settings → 🔐](https://grossman.bot/settings/2fa)
+([Chapter 14](14-settings.md#-two-step-verification)).
+
+This is not the same as reading a verification code **sent to the rented
+number by an outside service** — that is exactly what the 📬 SMS tab is for,
+and it is the main reason to rent a phone at all ([Chapter 21](21-sms.md)).
+
+**It belongs to one account at a time.** A phone out on rental is not
+*Available* to anybody else until the rental ends, however idle it looks. The
+list shows it as taken, and there is no sharing of a rented number between two
+accounts.
+
 **A rented phone and one of your own are the same phone.** The card, the
 buttons, the tabs, the bots, the scenarios, the schedules — all identical.
 Exactly two things are added, and both only while the rental runs:
