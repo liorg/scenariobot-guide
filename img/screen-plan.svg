@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" width="820" height="420" role="img" aria-label="Plan and billing">
-  <title>Plan and billing</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-label="The plan tab">
+  <title>The plan tab</title>
 
   <style>
     .bg{fill:#F7F9FC}.panel{fill:#FFFFFF;stroke:#E4EAF4;stroke-width:1.5}
@@ -18,76 +18,75 @@
     }
   </style>
 
-  <rect class="bg" x="0" y="0" width="820" height="420" rx="10"/>
-  <rect id="plan-dialog" x="24" y="18" width="772" height="384" rx="14" class="panel"/>
-  <text id="plan-title" x="48" y="48" font-size="15" class="t b" text-anchor="start">Settings</text>
-  <rect id="plan-tab-0" x="48" y="66" width="81.0" height="30" rx="8" class="sub"/>
-  <text id="plan-tab-0-label" x="88.5" y="85" font-size="10" class="t-mut" text-anchor="middle">👤 Personal</text>
-  <rect id="plan-tab-1" x="135.0" y="66" width="74" height="30" rx="8" class="" style="fill:#EEF2FF;stroke:#3B5BDB"/>
-  <text id="plan-tab-1-label" x="172.0" y="85" font-size="10" class="t b" text-anchor="middle" style="fill:#3B5BDB">💎 Plan</text>
-  <rect id="plan-tab-2" x="215.0" y="66" width="74" height="30" rx="8" class="sub"/>
-  <text id="plan-tab-2-label" x="252.0" y="85" font-size="10" class="t-mut" text-anchor="middle">💳 Billing</text>
-  <rect id="plan-tab-3" x="295.0" y="66" width="81.0" height="30" rx="8" class="sub"/>
-  <text id="plan-tab-3-label" x="335.5" y="85" font-size="10" class="t-mut" text-anchor="middle">🌍 Language</text>
-  <rect id="plan-tab-4" x="382.0" y="66" width="81.0" height="30" rx="8" class="sub"/>
-  <text id="plan-tab-4-label" x="422.5" y="85" font-size="10" class="t-mut" text-anchor="middle">🔐 Two-step</text>
-  <line x1="24" y1="108" x2="796" y2="108" class="line"/>
-  <text id="plan-current-label" x="48" y="136" font-size="9" class="t-mut b" text-anchor="start">CURRENT PLAN</text>
-  <text id="plan-current" x="48" y="160" font-size="17" class="t b" text-anchor="start">Advanced</text>
-  <rect id="plan-price" x="152" y="144" width="92" height="18" rx="9" class="" style="fill:#EEF2FF"/>
-  <text id="plan-price-text" x="198.0" y="157" font-size="10" class="t b" text-anchor="middle" style="fill:#3B5BDB">$149 / month</text>
-  <rect id="plan-change" x="640" y="142" width="132" height="28" rx="8" class="" style="fill:#3B5BDB"/>
-  <text id="plan-change-label" x="706.0" y="160.0" font-size="11" class="t b" text-anchor="middle" style="fill:#FFFFFF">Change plan</text>
-  <text id="plan-usage-label" x="48" y="196" font-size="9" class="t-mut b" text-anchor="start">USAGE</text>
-  <rect id="plan-usage" x="48" y="206" width="724" height="112" rx="10" class="sub"/>
-  <text id="plan-res-0" x="68" y="236" font-size="11" class="t b" text-anchor="start">Phones</text>
-  <rect id="plan-bar-0-bg" x="212" y="227" width="320" height="12" rx="6" style="fill:#E4EAF4"/>
-  <rect id="plan-bar-0" x="212" y="227" width="192" height="12" rx="6" style="fill:#3B5BDB"/>
-  <text id="plan-count-0" x="552" y="237" font-size="11" class="t-mut" text-anchor="start">3 of 5</text>
-  <text id="plan-res-1" x="68" y="268" font-size="11" class="t b" text-anchor="start">Bots (agents)</text>
-  <rect id="plan-bar-1-bg" x="212" y="259" width="320" height="12" rx="6" style="fill:#E4EAF4"/>
-  <rect id="plan-bar-1" x="212" y="259" width="288" height="12" rx="6" style="fill:#E67700"/>
-  <text id="plan-count-1" x="552" y="269" font-size="11" class="t-mut" text-anchor="start">9 of 10</text>
-  <rect id="plan-cooling" x="660" y="256" width="100" height="18" rx="9" class="" style="fill:#FFF9DB"/>
-  <text id="plan-cooling-text" x="710.0" y="269" font-size="9" class="t b" text-anchor="middle" style="fill:#E67700">⏳ 2 freeing up</text>
-  <text id="plan-res-2" x="68" y="300" font-size="11" class="t b" text-anchor="start">Schedules</text>
-  <rect id="plan-bar-2-bg" x="212" y="291" width="320" height="12" rx="6" style="fill:#E4EAF4"/>
-  <rect id="plan-bar-2" x="212" y="291" width="224" height="12" rx="6" style="fill:#3B5BDB"/>
-  <text id="plan-count-2" x="552" y="301" font-size="11" class="t-mut" text-anchor="start">14 · unlimited</text>
-  <rect id="plan-balance" x="48" y="334" width="724" height="54" rx="10" class="" style="fill:#EEF2FF"/>
-  <text id="plan-balance-label" x="68" y="356" font-size="9" class="t-mut b" text-anchor="start">BALANCE DUE</text>
-  <text id="plan-balance-amt" x="68" y="378" font-size="17" class="t b" text-anchor="start" style="fill:#3B5BDB">$298</text>
-  <text id="plan-balance-hint" x="150" y="378" font-size="11" class="t-mut" text-anchor="start">Advanced · November, plus 2 phone rentals</text>
-  <rect id="plan-pay" x="640" y="348" width="112" height="28" rx="8" class="" style="fill:#3B5BDB"/>
-  <text id="plan-pay-label" x="696.0" y="366.0" font-size="11" class="t b" text-anchor="middle" style="fill:#FFFFFF">Pay now</text>
+  <rect class="bg" x="0" y="0" width="900" height="420" rx="10"/>
+  <rect id="plan-dialog" x="20" y="16" width="860" height="388" rx="14" class="panel"/>
+  <text id="plan-dialog-title" x="44" y="46" font-size="15" class="t b" text-anchor="start">User settings</text>
+  <text id="plan-dialog-close" x="858" y="46" font-size="15" class="t-mut" text-anchor="end">×</text>
+  <line x1="20" y1="66" x2="880" y2="66" class="line"/>
+  <rect id="plan-tab-side-0" x="32" y="80" width="170" height="28" rx="8" class="" style="fill:none;stroke:none"/>
+  <text id="plan-tab-side-0-label" x="46" y="99" font-size="11" class="t" text-anchor="start">👤  Personal details</text>
+  <rect id="plan-tab-side-1" x="32" y="114" width="170" height="28" rx="8" class="" style="fill:#EEF2FF;stroke:#3B5BDB55"/>
+  <text id="plan-tab-side-1-label" x="46" y="133" font-size="11" class="t b" text-anchor="start" style="fill:#3B5BDB">💎  Plan</text>
+  <rect id="plan-tab-side-2" x="32" y="148" width="170" height="28" rx="8" class="" style="fill:none;stroke:none"/>
+  <text id="plan-tab-side-2-label" x="46" y="167" font-size="11" class="t" text-anchor="start">💳  Billing</text>
+  <rect id="plan-tab-side-3" x="32" y="182" width="170" height="28" rx="8" class="" style="fill:none;stroke:none"/>
+  <text id="plan-tab-side-3-label" x="46" y="201" font-size="11" class="t" text-anchor="start">🌍  Language &amp; countries</text>
+  <rect id="plan-tab-side-4" x="32" y="216" width="170" height="28" rx="8" class="" style="fill:none;stroke:none"/>
+  <text id="plan-tab-side-4-label" x="46" y="235" font-size="11" class="t" text-anchor="start">💤  Rest</text>
+  <rect id="plan-tab-side-5" x="32" y="250" width="170" height="28" rx="8" class="" style="fill:none;stroke:none"/>
+  <text id="plan-tab-side-5-label" x="46" y="269" font-size="11" class="t" text-anchor="start">🔐  Two-step verification</text>
+  <rect id="plan-tab-side-6" x="32" y="284" width="170" height="28" rx="8" class="" style="fill:none;stroke:none"/>
+  <text id="plan-tab-side-6-label" x="46" y="303" font-size="11" class="t" text-anchor="start">⚙️  Advanced settings</text>
+  <rect id="plan-tab-2-dot" x="188" y="160" width="7" height="7" rx="3.5" class="" style="fill:#E67700;stroke:none"/>
+  <line x1="212" y1="66" x2="212" y2="340" class="line"/>
+  <rect id="plan-current" x="236" y="92" width="620" height="76" rx="12" class="" style="fill:#EEF2FF;stroke:#3B5BDB55"/>
+  <text id="plan-current-label" x="258" y="116" font-size="9" class="t-mut b" text-anchor="start">CURRENT PLAN</text>
+  <text id="plan-current-icon" x="258" y="144" font-size="14" class="t" text-anchor="start">💎</text>
+  <text id="plan-current-name" x="282" y="145" font-size="17" class="t b" text-anchor="start">Advanced</text>
+  <text id="plan-current-price" x="282" y="162" font-size="10.5" class="t b" text-anchor="start" style="fill:#3B5BDB">$49 / month</text>
+  <rect id="plan-change" x="724" y="116" width="110" height="30" rx="8" class="" style="fill:#3B5BDB"/>
+  <text id="plan-change-label" x="779.0" y="135.0" font-size="11" class="t b" text-anchor="middle" style="fill:#FFFFFF">Change plan</text>
+  <rect id="plan-usage" x="236" y="184" width="620" height="84" rx="12" class="" style="fill:none;stroke:#E4EAF4;stroke-width:1.5"/>
+  <text id="plan-usage-0-label" x="258" y="212" font-size="10.5" class="t b" text-anchor="start">Phones</text>
+  <text id="plan-usage-0-value" x="428" y="212" font-size="10" class="t-mut" text-anchor="end">1 of 5</text>
+  <rect id="plan-usage-0-track" x="258" y="220" width="170" height="6" rx="3" class="sub"/>
+  <rect id="plan-usage-0-fill" x="258" y="220" width="34" height="6" rx="3" class="" style="fill:#3B5BDB"/>
+  <text id="plan-usage-1-label" x="456" y="212" font-size="10.5" class="t b" text-anchor="start">Bots (agents) per phone</text>
+  <text id="plan-usage-1-value" x="626" y="212" font-size="10" class="t-mut" text-anchor="end">7 of 10</text>
+  <rect id="plan-usage-1-track" x="456" y="220" width="170" height="6" rx="3" class="sub"/>
+  <rect id="plan-usage-1-fill" x="456" y="220" width="118" height="6" rx="3" class="" style="fill:#3B5BDB"/>
+  <text id="plan-usage-2-label" x="654" y="212" font-size="10.5" class="t b" text-anchor="start">Schedules</text>
+  <text id="plan-usage-2-value" x="824" y="212" font-size="10" class="t-mut" text-anchor="end">6 · unlimited</text>
+  <text id="plan-cooling" x="258" y="250" font-size="9.5" class="t" text-anchor="start" style="fill:#E67700">⏳ 2 freeing up</text>
+  <text id="plan-note" x="236" y="292" font-size="10" class="t-mut" text-anchor="start">The plan&#x27;s monthly price is added to your balance every month.</text>
+  <line x1="20" y1="340" x2="880" y2="340" class="line"/>
+  <rect id="plan-cancel" x="652" y="354" width="76" height="30" rx="8" class="panel"/>
+  <text id="plan-cancel-label" x="690.0" y="373.0" font-size="11" class="t b" text-anchor="middle">Cancel</text>
+  <rect id="plan-save" x="738" y="354" width="108" height="30" rx="8" class="" style="fill:#3B5BDB"/>
+  <text id="plan-save-label" x="792.0" y="373.0" font-size="11" class="t b" text-anchor="middle" style="fill:#FFFFFF">Save changes</text>
   <g id="callout-1">
-    <circle cx="196" cy="128" r="11" class="cal"/>
-    <text x="196" y="132" class="cal-t" text-anchor="middle">1</text>
+    <circle cx="36" cy="56" r="11" class="cal"/>
+    <text x="36" y="60" class="cal-t" text-anchor="middle">1</text>
   </g>
-  <path class="dash" d="M 196 118 L 196 96"/>
+  <path class="dash" d="M 36 66 L 36 128"/>
   <g id="callout-2">
-    <circle cx="36" cy="262" r="11" class="cal"/>
-    <text x="36" y="266" class="cal-t" text-anchor="middle">2</text>
+    <circle cx="894" cy="212" r="11" class="cal"/>
+    <text x="894" y="216" class="cal-t" text-anchor="middle">2</text>
   </g>
-  <path class="dash" d="M 47 262 L 60 262"/>
+  <path class="dash" d="M 883 212 L 860 212"/>
   <g id="callout-3">
-    <circle cx="790" cy="256" r="11" class="cal"/>
-    <text x="790" y="260" class="cal-t" text-anchor="middle">3</text>
+    <circle cx="894" cy="250" r="11" class="cal"/>
+    <text x="894" y="254" class="cal-t" text-anchor="middle">3</text>
   </g>
-  <path class="dash" d="M 779 256 L 764 256"/>
+  <path class="dash" d="M 883 250 L 340 250"/>
   <g id="callout-4">
-    <circle cx="790" cy="156" r="11" class="cal"/>
-    <text x="790" y="160" class="cal-t" text-anchor="middle">4</text>
+    <circle cx="450" cy="56" r="11" class="cal"/>
+    <text x="450" y="60" class="cal-t" text-anchor="middle">4</text>
   </g>
-  <path class="dash" d="M 779 156 L 776 156"/>
+  <path class="dash" d="M 450 66 L 740 112"/>
   <g id="callout-5">
-    <circle cx="36" cy="362" r="11" class="cal"/>
-    <text x="36" y="366" class="cal-t" text-anchor="middle">5</text>
+    <circle cx="894" cy="292" r="11" class="cal"/>
+    <text x="894" y="296" class="cal-t" text-anchor="middle">5</text>
   </g>
-  <path class="dash" d="M 47 362 L 60 362"/>
-  <g id="callout-6">
-    <circle cx="790" cy="362" r="11" class="cal"/>
-    <text x="790" y="366" class="cal-t" text-anchor="middle">6</text>
-  </g>
-  <path class="dash" d="M 779 362 L 756 362"/>
+  <path class="dash" d="M 883 292 L 660 292"/>
 </svg>

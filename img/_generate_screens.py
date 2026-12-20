@@ -347,48 +347,130 @@ d.note("sms-search", "Search covers the sender and the text", 506, 34, (517, 34,
 d.save()
 
 # ════════════════════════════════════════════════════════ plan ══
-d = Dia("screen-plan", 820, 420, "Plan and billing", "25-plans", "/settings/plan")
-d.rect("plan-dialog", 24, 18, 772, 384, rx=14)
-d.text("plan-title", 48, 48, "Settings", 15, "t b")
-d.tabs("plan-tab", 48, 66, ["👤 Personal", "💎 Plan", "💳 Billing", "🌍 Language", "🔐 Two-step"], 1)
-d.line(24, 108, 796, 108)
+d = Dia("screen-plan", 900, 420, "The plan tab", "25-plans", "/settings/plan")
+d.rect("plan-dialog", 20, 16, 860, 388, rx=14)
+d.text("plan-dialog-title", 44, 46, "User settings", 15, "t b")
+d.text("plan-dialog-close", 858, 46, "\u00D7", 15, "t-mut", "end")
+d.line(20, 66, 880, 66)
+_side = [("\U0001F464", "Personal details"), ("\U0001F48E", "Plan"), ("\U0001F4B3", "Billing"),
+         ("\U0001F30D", "Language & countries"), ("\U0001F4A4", "Rest"),
+         ("\U0001F510", "Two-step verification"), ("\u2699\uFE0F", "Advanced settings")]
+for i, (ic, lab) in enumerate(_side):
+    y = 80 + i * 34
+    on = lab == "Plan"
+    d.rect(f"plan-tab-side-{i}", 32, y, 170, 28, cls="", rx=8,
+           style=f"fill:{C['priL']};stroke:{C['pri']}55" if on else "fill:none;stroke:none")
+    d.text(f"plan-tab-side-{i}-label", 46, y + 19, f"{ic}  {lab}", 11,
+           "t b" if on else "t", style=f"fill:{C['pri']}" if on else "")
+d.rect("plan-tab-2-dot", 188, 160, 7, 7, cls="", rx=3.5, style=f"fill:{C['warn']};stroke:none")
+d.line(212, 66, 212, 340)
 
-d.text("plan-current-label", 48, 136, "CURRENT PLAN", 9, "t-mut b")
-d.text("plan-current", 48, 160, "Advanced", 17, "t b")
-d.chip("plan-price", 152, 144, 92, "$149 / month", C["pri"], C["priL"], 10)
-d.btn("plan-change", 640, 142, 132, "Change plan", "primary")
+d.rect("plan-current", 236, 92, 620, 76, cls="", rx=12,
+       style=f"fill:{C['priL']};stroke:{C['pri']}55")
+d.text("plan-current-label", 258, 116, "CURRENT PLAN", 9, "t-mut b")
+d.text("plan-current-icon", 258, 144, "\U0001F48E", 14)
+d.text("plan-current-name", 282, 145, "Advanced", 17, "t b")
+d.text("plan-current-price", 282, 162, "$49 / month", 10.5, "t b", style=f"fill:{C['pri']}")
+d.btn("plan-change", 724, 116, 110, "Change plan", "primary", 30)
 
-d.text("plan-usage-label", 48, 196, "USAGE", 9, "t-mut b")
-d.rect("plan-usage", 48, 206, 724, 112, cls="sub", rx=10)
-for i, (name, used, limit, cooling) in enumerate([("Phones", 3, 5, 0),
-                                                   ("Bots (agents)", 9, 10, 2),
-                                                   ("Schedules", 14, None, 0)]):
-    ry = 222 + i * 32
-    d.text(f"plan-res-{i}", 68, ry + 14, name, 11, "t b")
-    full = limit or 20
-    frac = min(used / full, 1.0)
-    d.raw(f'<rect id="plan-bar-{i}-bg" x="212" y="{ry+5}" width="320" height="12" rx="6" '
-          f'style="fill:#E4EAF4"/>')
-    col = C["warn"] if limit and used / limit >= 0.8 else C["pri"]
-    d.raw(f'<rect id="plan-bar-{i}" x="212" y="{ry+5}" width="{int(320*frac)}" height="12" rx="6" '
-          f'style="fill:{col}"/>')
-    label = f"{used} of {limit}" if limit else f"{used} · unlimited"
-    d.text(f"plan-count-{i}", 552, ry + 15, label, 11, "t-mut")
-    if cooling:
-        d.chip(f"plan-cooling", 660, ry + 2, 100, f"⏳ {cooling} freeing up", C["warn"], C["warnL"], 9)
+d.rect("plan-usage", 236, 184, 620, 84, cls="", rx=12,
+       style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
+_use = [("Phones", "1 of 5", 0.2, 0), ("Bots (agents) per phone", "7 of 10", 0.7, 1),
+        ("Schedules", "6 \u00B7 unlimited", None, 2)]
+for lab, val, pct, i in _use:
+    cx = 258 + i * 198
+    d.text(f"plan-usage-{i}-label", cx, 212, lab, 10.5, "t b")
+    d.text(f"plan-usage-{i}-value", cx + 170, 212, val, 10, "t-mut", "end")
+    if pct is not None:
+        d.rect(f"plan-usage-{i}-track", cx, 220, 170, 6, cls="sub", rx=3)
+        d.rect(f"plan-usage-{i}-fill", cx, 220, int(170 * pct), 6, cls="", rx=3,
+               style=f"fill:{C['pri']}")
+d.text("plan-cooling", 258, 250, "\u23F3 2 freeing up", 9.5, "t",
+       style=f"fill:{C['warn']}")
 
-d.rect("plan-balance", 48, 334, 724, 54, cls="", rx=10, style=f"fill:{C['priL']}")
-d.text("plan-balance-label", 68, 356, "BALANCE DUE", 9, "t-mut b")
-d.text("plan-balance-amt", 68, 378, "$298", 17, "t b", style=f"fill:{C['pri']}")
-d.text("plan-balance-hint", 150, 378, "Advanced · November, plus 2 phone rentals", 11, "t-mut")
-d.btn("plan-pay", 640, 348, 112, "Pay now", "primary")
+d.text("plan-note", 236, 292,
+       "The plan's monthly price is added to your balance every month.", 10, "t-mut")
 
-d.note("plan-tab-1", "The 💎 tab — 💳 Billing is next to it", 196, 128, (196, 118, 196, 96))
-d.note("plan-usage", "What you use against what the plan allows", 36, 262, (47, 262, 60, 262))
-d.note("plan-cooling", "Slots freeing up — removed bots (agents) hold theirs for 24 hours", 790, 256, (779, 256, 764, 256))
-d.note("plan-change", "Change plan — nothing is deleted when you go down", 790, 156, (779, 156, 776, 156))
-d.note("plan-balance", "What the 💳 Billing tab owes — charges minus payments", 36, 362, (47, 362, 60, 362))
-d.note("plan-pay", "Pay the whole balance, when you choose to", 790, 362, (779, 362, 756, 362))
+d.line(20, 340, 880, 340)
+d.btn("plan-cancel", 652, 354, 76, "Cancel", "ghost", 30)
+d.btn("plan-save", 738, 354, 108, "Save changes", "primary", 30)
+
+d.note("plan-tab-1", "The \U0001F48E tab \u2014 \U0001F4B3 Billing is next to it", 36, 56, (36, 66, 36, 128))
+d.note("plan-usage", "What you use against what the plan allows", 894, 212, (883, 212, 860, 212))
+d.note("plan-cooling", "Slots freeing up \u2014 removed bots hold theirs for a while", 894, 250,
+       (883, 250, 340, 250))
+d.note("plan-change", "Change plan \u2014 opens the plans, with every tier side by side", 450, 56,
+       (450, 66, 740, 112))
+d.note("plan-note", "Nothing is charged here \u2014 it joins the month's balance", 894, 292,
+       (883, 292, 660, 292))
+d.save()
+
+d = Dia("screen-billing", 900, 500, "The billing tab", "25-plans", "/settings/billing")
+d.rect("bill-dialog", 20, 16, 860, 468, rx=14)
+d.text("bill-dialog-title", 44, 46, "User settings", 15, "t b")
+d.text("bill-dialog-close", 858, 46, "\u00D7", 15, "t-mut", "end")
+d.line(20, 66, 880, 66)
+_side = [("\U0001F464", "Personal details"), ("\U0001F48E", "Plan"), ("\U0001F4B3", "Billing"),
+         ("\U0001F30D", "Language & countries"), ("\U0001F4A4", "Rest"),
+         ("\U0001F510", "Two-step verification"), ("\u2699\uFE0F", "Advanced settings")]
+for i, (ic, lab) in enumerate(_side):
+    y = 80 + i * 34
+    on = lab == "Billing"
+    d.rect(f"bill-tab-side-{i}", 32, y, 170, 28, cls="", rx=8,
+           style=f"fill:{C['priL']};stroke:{C['pri']}55" if on else "fill:none;stroke:none")
+    d.text(f"bill-tab-side-{i}-label", 46, y + 19, f"{ic}  {lab}", 11,
+           "t b" if on else "t", style=f"fill:{C['pri']}" if on else "")
+d.rect("bill-tab-2-dot", 188, 160, 7, 7, cls="", rx=3.5, style=f"fill:{C['warn']};stroke:none")
+d.line(212, 66, 212, 420)
+
+d.rect("plan-balance", 236, 90, 620, 72, cls="", rx=12,
+       style=f"fill:{C['badL']};stroke:{C['bad']}44")
+d.text("bill-balance-label", 258, 114, "BALANCE DUE", 9, "t-mut b")
+d.text("bill-balance-value", 258, 146, "$258.00", 22, "t b", style=f"fill:{C['bad']}")
+d.btn("plan-pay", 716, 112, 118, "\U0001F4B3 Pay now", "ghost", 30)
+
+d.rect("bill-notice", 236, 174, 620, 36, cls="", rx=10,
+       style=f"fill:{C['warnL']};stroke:{C['warn']}66")
+d.text("bill-notice-text", 256, 197,
+       "\u26A0 Online payment is not available yet. Your balance is kept until it is.",
+       10, "t b", style=f"fill:{C['warn']}")
+
+d.text("bill-method-label", 236, 236, "PAYMENT METHOD", 9, "t-mut b")
+d.rect("bill-method", 236, 244, 620, 40, cls="", rx=10,
+       style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
+d.text("bill-method-text", 258, 268,
+       "\U0001F4B3  No card saved. Your card is saved with the provider when you pay.", 10.5, "t-mut")
+
+d.text("bill-months-label", 236, 310, "BY MONTH", 9, "t-mut b")
+d.rect("bill-months", 236, 318, 620, 90, rx=10)
+d.head("bill", 236, 318, 620, [("m", 258, "Month"), ("p", 420, "Plan"),
+                               ("r", 500, "Phone rental"), ("t", 620, "Total"),
+                               ("s", 740, "Status")])
+for i, (mon, pl, rent, tot) in enumerate([("December 2026", "$49.00", "$10.00", "$59.00"),
+                                          ("November 2026", "$49.00", "$150.00", "$199.00")]):
+    ry = 348 + i * 30
+    d.text(f"bill-{i}-month", 258, ry + 20, "\u25C2 " + mon, 10.5, "t b")
+    d.text(f"bill-{i}-plan", 420, ry + 20, pl, 10, "t")
+    d.text(f"bill-{i}-rent", 500, ry + 20, rent, 10, "t")
+    d.text(f"bill-{i}-total", 620, ry + 20, tot, 10, "t b")
+    d.chip(f"bill-{i}-status", 740, ry + 7, 48, "Due", C["bad"], C["badL"], 9)
+    if i == 0:
+        d.line(236, ry + 30, 856, ry + 30)
+
+d.line(20, 420, 880, 420)
+d.btn("bill-cancel", 652, 434, 76, "Cancel", "ghost", 30)
+d.btn("bill-save", 738, 434, 108, "Save changes", "primary", 30)
+
+d.note("bill-tab-2", "The \U0001F4B3 tab \u2014 its dot means there is a balance", 36, 56,
+       (36, 66, 36, 162))
+d.note("plan-balance", "Charges minus payments, across every month", 894, 126,
+       (883, 126, 860, 126))
+d.note("plan-pay", "Pay the whole balance, when you choose to", 450, 56, (450, 66, 730, 108))
+d.note("bill-method", "No card is stored here \u2014 the provider keeps it", 894, 264,
+       (883, 264, 860, 264))
+d.note("bill-0-month", "A month opens to show every line in it", 894, 368,
+       (883, 368, 860, 368))
+d.note("bill-1-status", "Paid \u00B7 Partly paid \u00B7 Due", 894, 398, (883, 398, 794, 398))
 d.save()
 
 # ═════════════════════════════════════════════════════════ mail ══

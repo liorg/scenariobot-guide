@@ -21,6 +21,27 @@
         "5": "api-response"
       }
     },
+    "screen-billing": {
+      "title": "The billing tab",
+      "chapter": "25-plans",
+      "url": "/settings/billing",
+      "elements": {
+        "bill-tab-2": "The 💳 tab — its dot means there is a balance",
+        "plan-balance": "Charges minus payments, across every month",
+        "plan-pay": "Pay the whole balance, when you choose to",
+        "bill-method": "No card is stored here — the provider keeps it",
+        "bill-0-month": "A month opens to show every line in it",
+        "bill-1-status": "Paid · Partly paid · Due"
+      },
+      "callouts": {
+        "1": "bill-tab-2",
+        "2": "plan-balance",
+        "3": "plan-pay",
+        "4": "bill-method",
+        "5": "bill-0-month",
+        "6": "bill-1-status"
+      }
+    },
     "screen-call-flow": {
       "title": "The flow chart of a finished call",
       "chapter": "11-reading-a-call",
@@ -321,24 +342,22 @@
       }
     },
     "screen-plan": {
-      "title": "Plan and billing",
+      "title": "The plan tab",
       "chapter": "25-plans",
       "url": "/settings/plan",
       "elements": {
         "plan-tab-1": "The 💎 tab — 💳 Billing is next to it",
         "plan-usage": "What you use against what the plan allows",
-        "plan-cooling": "Slots freeing up — removed bots (agents) hold theirs for 24 hours",
-        "plan-change": "Change plan — nothing is deleted when you go down",
-        "plan-balance": "What the 💳 Billing tab owes — charges minus payments",
-        "plan-pay": "Pay the whole balance, when you choose to"
+        "plan-cooling": "Slots freeing up — removed bots hold theirs for a while",
+        "plan-change": "Change plan — opens the plans, with every tier side by side",
+        "plan-note": "Nothing is charged here — it joins the month's balance"
       },
       "callouts": {
         "1": "plan-tab-1",
         "2": "plan-usage",
         "3": "plan-cooling",
         "4": "plan-change",
-        "5": "plan-balance",
-        "6": "plan-pay"
+        "5": "plan-note"
       }
     },
     "screen-playback": {
