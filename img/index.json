@@ -263,7 +263,7 @@
         "phone-card": "The card itself — click it to open the phone",
         "signal-bars": "Reception: green active, grey busy, outline disconnected",
         "status-badge": "The phone's status, as a coloured bar",
-        "btn-disconnect": "Disconnect — asks first",
+        "btn-disconnect": "On a rental: Remove from rental. On your own phone: Disconnect, or Reconnect",
         "btn-manage": "Manage — opens the phone",
         "btn-details": "Phone details — mail address, SMS number, delete",
         "rent-battery-fill": "Rental battery, beside the bars — drains as the rental runs",
