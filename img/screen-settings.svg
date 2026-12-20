@@ -37,19 +37,26 @@
   <text id="settings-tab-two-step-label" x="46" y="271" font-size="11" class="t" text-anchor="start">🔐  Two-step verification</text>
   <rect id="settings-tab-advanced" x="32" y="286" width="176" height="28" rx="8" class="" style="fill:none;stroke:none"/>
   <text id="settings-tab-advanced-label" x="46" y="305" font-size="11" class="t" text-anchor="start">⚙️  Advanced settings</text>
-  <rect id="settings-tab-two-step-alert" x="194" y="254" width="7" height="7" rx="3.5" class="" style="fill:#E67700;stroke:none"/>
+  <rect id="settings-tab-alert" x="194" y="160" width="7" height="7" rx="3.5" class="" style="fill:#E67700;stroke:none"/>
   <line x1="216" y1="66" x2="216" y2="452" class="line"/>
-  <text id="settings-section" x="244" y="100" font-size="14" class="t b" text-anchor="start">Personal details</text>
-  <circle id="settings-avatar" cx="282" cy="150" r="30" fill="#3B5BDB" fill-opacity="0.15"/>
-  <text id="settings-avatar-i" x="282" y="157" font-size="18" class="t b" text-anchor="middle" style="fill:#3B5BDB">S</text>
-  <text id="settings-avatar-hint" x="328" y="146" font-size="12" class="t b" text-anchor="start">SALEMAN</text>
-  <text id="settings-avatar-hint2" x="328" y="162" font-size="10" class="t-mut" text-anchor="start">Michal@michal-solutions.com</text>
-  <text id="settings-f0-label" x="244" y="206" font-size="9" class="t-mut b" text-anchor="start">FULL NAME</text>
-  <rect id="settings-f0" x="244" y="214" width="580" height="30" rx="8" class="sub"/>
-  <text id="settings-f1-label" x="244" y="268" font-size="9" class="t-mut b" text-anchor="start">EMAIL</text>
-  <rect id="settings-f1" x="244" y="276" width="580" height="30" rx="8" class="sub"/>
-  <text id="settings-f2-label" x="244" y="330" font-size="9" class="t-mut b" text-anchor="start">MOBILE NUMBER</text>
-  <rect id="settings-f2" x="244" y="338" width="580" height="30" rx="8" class="sub"/>
+  <circle id="settings-avatar" cx="534" cy="116" r="28" fill="#3B5BDB" fill-opacity="0.15"/>
+  <text id="settings-avatar-i" x="534" y="123" font-size="18" class="t b" text-anchor="middle" style="fill:#3B5BDB">S</text>
+  <text id="settings-avatar-hint" x="534" y="160" font-size="9.5" class="t-mut" text-anchor="middle">Click to change photo</text>
+  <text id="settings-name-label" x="244" y="186" font-size="9" class="t-mut b" text-anchor="start">FULL NAME</text>
+  <rect id="settings-name" x="244" y="194" width="580" height="30" rx="8" class="sub"/>
+  <text id="settings-name-value" x="258" y="214" font-size="11" class="t" text-anchor="start">SALEMAN</text>
+  <text id="settings-email-label" x="244" y="246" font-size="9" class="t-mut b" text-anchor="start">EMAIL</text>
+  <rect id="settings-email" x="244" y="254" width="580" height="30" rx="8" class="sub"/>
+  <text id="settings-email-value" x="258" y="274" font-size="11" class="t-mut" text-anchor="start">Michal@michal-solutions.com</text>
+  <text id="settings-lang-label" x="244" y="306" font-size="9" class="t-mut b" text-anchor="start">LANGUAGE</text>
+  <rect id="settings-lang" x="244" y="314" width="580" height="30" rx="8" class="sub"/>
+  <text id="settings-lang-value" x="258" y="334" font-size="11" class="t" text-anchor="start">🇺🇸 English</text>
+  <text id="settings-lang-caret" x="806" y="334" font-size="9" class="t-mut" text-anchor="start">▾</text>
+  <text id="settings-package-label" x="244" y="366" font-size="9" class="t-mut b" text-anchor="start">PACKAGE</text>
+  <rect id="settings-package" x="244" y="374" width="466" height="30" rx="8" class="sub"/>
+  <text id="settings-package-value" x="258" y="394" font-size="11" class="t-mut" text-anchor="start">Advanced</text>
+  <rect id="settings-change-plan" x="720" y="374" width="104" height="30" rx="8" class="panel"/>
+  <text id="settings-change-plan-label" x="772.0" y="393.0" font-size="11" class="t b" text-anchor="middle">Change plan</text>
   <line x1="20" y1="452" x2="860" y2="452" class="line"/>
   <rect id="settings-cancel" x="652" y="466" width="76" height="30" rx="8" class="panel"/>
   <text id="settings-cancel-label" x="690.0" y="485.0" font-size="11" class="t b" text-anchor="middle">Cancel</text>
@@ -64,20 +71,25 @@
     <circle cx="124" cy="480" r="11" class="cal"/>
     <text x="124" y="484" class="cal-t" text-anchor="middle">2</text>
   </g>
-  <path class="dash" d="M 124 470 L 124 196"/>
+  <path class="dash" d="M 124 470 L 124 320"/>
   <g id="callout-3">
-    <circle cx="420" cy="300" r="11" class="cal"/>
-    <text x="420" y="304" class="cal-t" text-anchor="middle">3</text>
+    <circle cx="420" cy="118" r="11" class="cal"/>
+    <text x="420" y="122" class="cal-t" text-anchor="middle">3</text>
   </g>
-  <path class="dash" d="M 409 300 L 204 262"/>
+  <path class="dash" d="M 409 118 L 204 162"/>
   <g id="callout-4">
-    <circle cx="420" cy="196" r="11" class="cal"/>
-    <text x="420" y="200" class="cal-t" text-anchor="middle">4</text>
+    <circle cx="700" cy="116" r="11" class="cal"/>
+    <text x="700" y="120" class="cal-t" text-anchor="middle">4</text>
   </g>
-  <path class="dash" d="M 409 196 L 300 172"/>
+  <path class="dash" d="M 689 116 L 568 116"/>
   <g id="callout-5">
-    <circle cx="560" cy="436" r="11" class="cal"/>
-    <text x="560" y="440" class="cal-t" text-anchor="middle">5</text>
+    <circle cx="170" cy="390" r="11" class="cal"/>
+    <text x="170" y="394" class="cal-t" text-anchor="middle">5</text>
   </g>
-  <path class="dash" d="M 571 436 L 790 460"/>
+  <path class="dash" d="M 181 390 L 238 390"/>
+  <g id="callout-6">
+    <circle cx="540" cy="436" r="11" class="cal"/>
+    <text x="540" y="440" class="cal-t" text-anchor="middle">6</text>
+  </g>
+  <path class="dash" d="M 551 436 L 790 460"/>
 </svg>

@@ -221,7 +221,8 @@
         "btn-disconnect": "Disconnect — asks first",
         "btn-manage": "Manage — opens the phone",
         "btn-details": "Phone details — mail address, SMS number, delete",
-        "rent-battery-fill": "Rental battery — drains as the rental runs"
+        "rent-battery-fill": "Rental battery, beside the bars — drains as the rental runs",
+        "rent-frame": "Green-and-white striped frame — the phone is rented"
       },
       "callouts": {
         "1": "phone-card",
@@ -230,7 +231,8 @@
         "4": "btn-disconnect",
         "5": "btn-manage",
         "6": "btn-details",
-        "7": "rent-battery-fill"
+        "7": "rent-battery-fill",
+        "8": "rent-frame"
       }
     },
     "screen-phone-detail": {
@@ -336,7 +338,7 @@
         "rest-detect": "Detect again, after you move",
         "rest-mode-1": "No rest, Shabbat & holidays, or a weekly weekend",
         "rest-location": "Whose candle lighting and havdalah times to use",
-        "rest-calendar": "The next window, from the loaded calendar",
+        "rest-calendar": "The next window only, from the loaded calendar",
         "rest-save": "Save changes — existing bots only if the box is ticked"
       },
       "callouts": {
@@ -422,16 +424,20 @@
       "elements": {
         "settings-dialog": "Settings, over the screen you were on",
         "settings-tab-personal": "The tabs run down the side — seven of them",
-        "settings-tab-two-step-alert": "Orange dot — this tab needs attention",
-        "settings-avatar": "Click to upload a picture",
-        "settings-save": "One Save for the whole dialog"
+        "settings-tab-alert": "Orange dot — this tab needs attention",
+        "settings-avatar": "Click to change the photo",
+        "settings-package": "Read-only — Change plan opens the 💎 Plan tab",
+        "settings-save": "One Save changes for the whole dialog",
+        "settings-tab-two-step": "The 🔐 Two-step verification tab",
+        "settings-tab-advanced": "The ⚙️ Advanced settings tab"
       },
       "callouts": {
         "1": "settings-dialog",
         "2": "settings-tab-personal",
-        "3": "settings-tab-two-step-alert",
+        "3": "settings-tab-alert",
         "4": "settings-avatar",
-        "5": "settings-save"
+        "5": "settings-package",
+        "6": "settings-save"
       }
     },
     "screen-settings-locale": {
@@ -439,18 +445,20 @@
       "chapter": "22-languages",
       "url": "/settings/locale",
       "elements": {
-        "loc-tabs-1": "The 🌍 tab",
+        "loc-side-3": "The 🌍 tab, down the side of the settings dialog",
         "loc-lang-2": "Click a language to add it — or again to remove it",
-        "loc-lang-0": "★ is the interface language — it cannot be removed",
+        "loc-lang-0-mark": "★ is the interface language — it cannot be removed",
         "loc-country-table": "The countries offered in every phone field",
-        "loc-default-1": "The country pre-selected in an empty phone field"
+        "loc-row-3-tick": "Unticked — this country is not offered",
+        "loc-default-0": "The country pre-selected in an empty phone field"
       },
       "callouts": {
-        "1": "loc-tabs-1",
+        "1": "loc-side-3",
         "2": "loc-lang-2",
-        "3": "loc-lang-0",
+        "3": "loc-lang-0-mark",
         "4": "loc-country-table",
-        "5": "loc-default-1"
+        "5": "loc-row-3-tick",
+        "6": "loc-default-0"
       }
     },
     "screen-sms": {

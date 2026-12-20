@@ -32,6 +32,7 @@ class Dia:
         self.name, self.w, self.h, self.title = name, w, h, title
         self.chapter, self.url = chapter, url
         self.el, self.notes, self.n = [], [], 0
+        self.keys = []
     # ── primitives ───────────────────────────────────────────────────────
     def rect(self, id_, x, y, w, h, cls="panel", rx=8, style=None):
         st = f' style="{style}"' if style else ""
@@ -72,6 +73,9 @@ class Dia:
         for key, cx, lbl in cols:
             self.text(f"{prefix}-th-{key}", cx, y + h/2 + 4, lbl.upper(), 9, "t-mut b")
     # ── annotation ───────────────────────────────────────────────────────
+    def key(self, target_id, desc):
+        """Register an element actions may target, without drawing a callout."""
+        self.keys.append((target_id, desc))
     def note(self, target_id, desc, x, y, leader=None):
         self.n += 1
         self.el.append(f'  <g id="callout-{self.n}">\n'
@@ -90,7 +94,8 @@ class Dia:
         (OUT / f"{self.name}.svg").write_text(doc, encoding="utf-8")
         INDEX[self.name] = {
             "title": self.title, "chapter": self.chapter, "url": self.url,
-            "elements": {tid: desc for _, tid, desc in self.notes},
+            "elements": {**{tid: desc for _, tid, desc in self.notes},
+                         **dict(self.keys)},
             "callouts": {str(n): tid for n, tid, _ in self.notes},
         }
         print(f"{self.name}.svg  {len(doc):>6}b  {len(self.notes)} callouts")
@@ -653,51 +658,82 @@ d.note("lang-manage", "Opens Settings → 🌍, where the list is chosen", 318, 
 d.save()
 
 # ══════════════════════════════════════════════ settings · locale ══
-d = Dia("screen-settings-locale", 820, 440, "Language and country settings", "22-languages", "/settings/locale")
-d.rect("loc-dialog", 24, 18, 772, 404, rx=14)
-d.text("loc-title", 48, 48, "Settings", 15, "t b")
-d.tabs("loc-tabs", 48, 66, ["👤 Personal", "🌍 Language & countries", "🔐 Two-step", "⚙ Advanced"], 1)
-d.line(24, 108, 796, 108)
-d.text("loc-langs-label", 48, 136, "MY LANGUAGES · 3 OF 4", 9, "t-mut b")
-d.text("loc-langs-hint", 48, 154, "Up to 4 languages. Only these appear in the language menu.", 10, "t-mut")
-for i, (flag, name, state) in enumerate([("🇺🇸", "English", "ui"), ("🇮🇱", "עברית", "on"), ("🇷🇺", "Русский", "on"),
-                                          ("🇸🇦", "العربية", "off"), ("🇩🇪", "Deutsch", "off"), ("🇵🇱", "Polski", "full")]):
-    cx, cy = 48 + (i % 3) * 172, 166 + (i // 3) * 40
+d = Dia("screen-settings-locale", 1000, 560, "Language and country settings", "22-languages", "/settings/locale")
+d.rect("loc-dialog", 20, 16, 900, 528, rx=14)
+d.text("loc-title", 44, 46, "User settings", 15, "t b")
+d.text("loc-close", 898, 46, "\u00D7", 15, "t-mut", "end")
+d.line(20, 66, 920, 66)
+_lside = [("\U0001F464", "Personal details"), ("\U0001F48E", "Plan"), ("\U0001F4B3", "Billing"),
+          ("\U0001F30D", "Language & countries"), ("\U0001F4A4", "Rest"),
+          ("\U0001F510", "Two-step verification"), ("\u2699\uFE0F", "Advanced settings")]
+for i, (ic, lab) in enumerate(_lside):
+    y = 82 + i * 34
+    on = i == 3
+    d.rect(f"loc-side-{i}", 32, y, 176, 28, cls="", rx=8,
+           style=f"fill:{C['priL']};stroke:{C['pri']}55" if on else "fill:none;stroke:none")
+    d.text(f"loc-side-{i}-label", 46, y + 19, f"{ic}  {lab}", 11, "t b" if on else "t",
+           style=f"fill:{C['pri']}" if on else "")
+d.rect("loc-side-2-dot", 194, 160, 7, 7, cls="", rx=3.5, style=f"fill:{C['warn']};stroke:none")
+d.line(216, 66, 216, 492)
+
+d.text("loc-langs-label", 244, 100, "MY LANGUAGES \u00B7 3 OF 4", 9, "t-mut b")
+for i, (flag, name, state) in enumerate([("\U0001F1FA\U0001F1F8", "English", "ui"),
+                                         ("\U0001F1EE\U0001F1F1", "\u05E2\u05D1\u05E8\u05D9\u05EA", "on"),
+                                         ("\U0001F1F7\U0001F1FA", "\u0420\u0443\u0441\u0441\u043A\u0438\u0439", "off"),
+                                         ("\U0001F1F8\U0001F1E6", "\u0627\u0644\u0639\u0631\u0628\u064A\u0629", "off"),
+                                         ("\U0001F1E9\U0001F1EA", "Deutsch", "off"),
+                                         ("\U0001F1F5\U0001F1F1", "Polski", "on")]):
+    cx, cy = 244 + (i % 3) * 224, 112 + (i // 3) * 42
     on = state in ("ui", "on")
-    style = (f"fill:{C['priL']};stroke:{C['pri']}" if on else
-             "fill:#F1F5F9;stroke:#E4EAF4;opacity:0.5" if state == "full" else None)
-    d.rect(f"loc-lang-{i}", cx, cy, 160, 32, cls="panel" if state == "off" else "", rx=10, style=style)
-    d.text(f"loc-lang-{i}-flag", cx + 14, cy + 21, flag, 13)
-    d.text(f"loc-lang-{i}-name", cx + 38, cy + 21, name, 12, "t b" if on else "t-mut",
+    style = f"fill:{C['priL']};stroke:{C['pri']}" if on else None
+    d.rect(f"loc-lang-{i}", cx, cy, 210, 34, cls="" if on else "panel", rx=10, style=style)
+    d.text(f"loc-lang-{i}-flag", cx + 16, cy + 22, flag, 13)
+    d.text(f"loc-lang-{i}-name", cx + 42, cy + 22, name, 12, "t b" if on else "t",
            style=f"fill:{C['pri']}" if on else None)
-    if state in ("ui", "on"):
-        d.text(f"loc-lang-{i}-mark", cx + 144, cy + 21, "★" if state == "ui" else "✓", 12,
+    if on:
+        d.text(f"loc-lang-{i}-mark", cx + 192, cy + 22, "\u2605" if state == "ui" else "\u2713", 12,
                "t b", "end", f"fill:{C['pri']}")
-d.text("loc-countries-label", 48, 268, "COUNTRIES", 9, "t-mut b")
-d.rect("loc-country-table", 48, 278, 724, 126, rx=10)
-d.head("loc-country", 48, 278, 724, [("c", 112, "Country"), ("d", 330, "Code"),
-                                     ("l", 450, "Languages"), ("def", 640, "Default")])
-for i, (flag, name, dial, langs, dflt) in enumerate([
-        ("🇺🇸", "United States", "+1", "English", False),
-        ("🇮🇱", "Israel", "+972", "Hebrew · Arabic · Russian", True),
-        ("🇩🇪", "Germany", "+49", "German", False)]):
-    ry = 308 + i * 32
-    d.raw(f'<rect id="loc-row-{i}-tick" x="62" y="{ry+4}" width="14" height="14" rx="4" '
-          f'style="fill:{C["pri"]}"/>')
-    d.text(f"loc-row-{i}-tick-mark", 69, ry + 15, "✓", 9, "t b", "middle", style="fill:#FFFFFF")
-    d.text(f"loc-row-{i}-flag", 90, ry + 16, flag, 12)
-    d.text(f"loc-row-{i}-name", 112, ry + 16, name, 11, "t b")
-    d.text(f"loc-row-{i}-dial", 330, ry + 16, dial, 11, "t mono")
-    d.text(f"loc-row-{i}-langs", 450, ry + 16, langs, 10, "t-mut")
-    d.raw(f'<circle id="loc-default-{i}" cx="648" cy="{ry+11}" r="7" '
+d.text("loc-langs-hint", 244, 212, "Up to 4 languages. Only these appear in the language menu.", 9.5, "t-mut")
+
+d.text("loc-countries-label", 244, 240, "COUNTRIES", 9, "t-mut b")
+d.rect("loc-country-table", 244, 250, 658, 222, rx=10)
+d.head("loc-country", 244, 250, 658, [("c", 302, "Country"), ("d", 530, "Code"),
+                                      ("l", 620, "Mother tongue"), ("def", 846, "Default")])
+for i, (flag, name, dial, tongue, dflt, tick) in enumerate([
+        ("\U0001F1FA\U0001F1F8", "United States", "+1", "English", True, True),
+        ("\U0001F1EE\U0001F1F1", "Israel", "+972", "\u05E2\u05D1\u05E8\u05D9\u05EA", False, True),
+        ("\U0001F1E9\U0001F1EA", "Germany", "+49", "Deutsch", False, True),
+        ("\U0001F1EB\U0001F1F7", "France", "+33", "", False, False),
+        ("\U0001F1EC\U0001F1E7", "United Kingdom", "+44", "English", False, True),
+        ("\U0001F1F5\U0001F1F1", "Poland", "+48", "Polski", False, False)]):
+    ry = 280 + i * 32
+    if tick:
+        d.raw(f'<rect id="loc-row-{i}-tick" x="262" y="{ry+4}" width="14" height="14" rx="4" '
+              f'style="fill:{C["pri"]}"/>')
+        d.text(f"loc-row-{i}-tick-mark", 269, ry + 15, "\u2713", 9, "t b", "middle", style="fill:#FFFFFF")
+    else:
+        d.raw(f'<rect id="loc-row-{i}-tick" x="262" y="{ry+4}" width="14" height="14" rx="4" '
+              f'style="fill:#FFFFFF;stroke:#BCC5D3;stroke-width:1.5"/>')
+    d.text(f"loc-row-{i}-flag", 282, ry + 16, flag, 12)
+    d.text(f"loc-row-{i}-name", 302, ry + 16, name, 11, "t b" if tick else "t-mut")
+    d.text(f"loc-row-{i}-dial", 530, ry + 16, dial, 11, "t mono" if tick else "t-mut mono")
+    d.text(f"loc-row-{i}-tongue", 620, ry + 16, tongue, 10, "t-mut")
+    d.raw(f'<circle id="loc-default-{i}" cx="854" cy="{ry+11}" r="7" '
           f'style="fill:{C["pri"] if dflt else "#FFFFFF"};stroke:{C["pri"] if dflt else "#BCC5D3"};stroke-width:1.5"/>')
-    if i < 2:
-        d.line(48, ry + 26, 772, ry + 26)
-d.note("loc-tabs-1", "The 🌍 tab", 196, 128, (196, 118, 196, 96))
-d.note("loc-lang-2", "Click a language to add it — or again to remove it", 790, 182, (779, 182, 556, 182))
-d.note("loc-lang-0", "★ is the interface language — it cannot be removed", 36, 182, (47, 182, 60, 182))
-d.note("loc-country-table", "The countries offered in every phone field", 36, 330, (47, 330, 60, 330))
-d.note("loc-default-1", "The country pre-selected in an empty phone field", 790, 340, (779, 340, 660, 340))
+    if i < 5:
+        d.line(244, ry + 26, 902, ry + 26)
+d.text("loc-countries-hint", 244, 488, "Only the selected countries appear in phone fields.", 9.5, "t-mut")
+
+d.line(20, 492, 920, 492)
+d.btn("loc-cancel", 712, 506, 76, "Cancel", "ghost", 30)
+d.btn("loc-save", 798, 506, 108, "Save changes", "primary", 30)
+
+d.note("loc-side-3", "The \U0001F30D tab, down the side of the settings dialog", 36, 54, (36, 64, 36, 196))
+d.note("loc-lang-2", "Click a language to add it \u2014 or again to remove it", 952, 129, (941, 129, 908, 129))
+d.note("loc-lang-0-mark", "\u2605 is the interface language \u2014 it cannot be removed", 436, 56, (436, 66, 436, 124))
+d.note("loc-country-table", "The countries offered in every phone field", 234, 300, (245, 300, 256, 300))
+d.note("loc-row-3-tick", "Unticked \u2014 this country is not offered", 234, 390, (245, 390, 256, 380))
+d.note("loc-default-0", "The country pre-selected in an empty phone field", 952, 291, (941, 291, 866, 291))
 d.save()
 
 # ══════════════════════════════════════════════ unsubscribe page ══
@@ -730,7 +766,7 @@ d.text("rest-dialog-title", 44, 46, "User settings", 15, "t b")
 d.text("rest-dialog-close", 858, 46, "\u00D7", 15, "t-mut", "end")
 d.line(20, 66, 880, 66)
 
-# ── the tabs run down the start side ──
+# -- the tabs run down the start side --
 _side = [("\U0001F464", "Personal details"), ("\U0001F48E", "Plan"), ("\U0001F4B3", "Billing"),
          ("\U0001F30D", "Language & countries"), ("\U0001F4A4", "Rest"),
          ("\U0001F510", "Two-step verification"), ("\u2699\uFE0F", "Advanced settings")]
@@ -752,48 +788,49 @@ d.text("rest-subtitle2", 236, 133, "New bots copy this setting; each bot can cha
 d.rect("rest-human-notice", 236, 146, 620, 42, cls="", rx=10,
        style=f"fill:{C['warnL']};stroke:{C['warn']}66")
 d.text("rest-human-notice-1", 252, 164,
-       "\U0001F9D1\u200D\U0001F4BC Applies to a human agent only. During rest the bot does not talk to a",
+       "\U0001F9D1\u200D\U0001F4BC Applies to a human agent only. During rest the bot does not talk to a human agent: a",
        10, "t b", style=f"fill:{C['warn']}")
 d.text("rest-human-notice-2", 252, 178,
-       "human agent: a call that reaches a transfer is ended, and a human-only bot gets no calls.",
+       "call that reaches a transfer to a human agent is ended, and a bot that is a human agent only gets no calls.",
        10, "t b", style=f"fill:{C['warn']}")
 
-# ── zone ──
-d.rect("rest-zone", 236, 200, 620, 52, cls="", rx=10, style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
-d.text("rest-zone-label", 254, 226, "\U0001F4CD Zone", 11, "t b")
-d.text("rest-zone-value", 322, 226, "Giv'at Brenner, IL", 11, "t")
-d.chip("rest-zone-israel", 430, 215, 48, "Israel", C["pri"], C["priL"], 9)
-d.btn("rest-detect", 736, 212, 104, "Detect again", "ghost", 26)
-d.text("rest-zone-near", 254, 244, "Nearest calendar location: 3 km", 9.5, "t-mut")
+# -- zone --
+d.rect("rest-zone", 236, 200, 620, 44, cls="", rx=10, style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
+d.text("rest-zone-label", 254, 227, "\U0001F4CD Zone", 11, "t b")
+d.text("rest-zone-value", 322, 227, "Giv'at Brenner, IL", 11, "t")
+d.text("rest-zone-israel", 434, 227, "\u00B7 Israel", 11, "t", style=f"fill:{C['pri']}")
+d.btn("rest-detect", 736, 208, 104, "Detect again", "ghost", 26)
 
-# ── mode and its fields ──
-d.rect("rest-mode-box", 236, 264, 620, 248, cls="", rx=10, style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
-d.text("rest-mode-label", 254, 288, "REST MODE", 9, "t-mut b")
-d.chip("rest-mode-0", 254, 296, 78, "\u2014 No rest", "#8896A7", "#F1F5F9", 10)
-d.chip("rest-mode-1", 340, 296, 136, "\U0001F56F Shabbat & holidays", C["pri"], C["priL"], 10)
-d.chip("rest-mode-2", 484, 296, 88, "\U0001F4A4 Weekend", "#8896A7", "#F1F5F9", 10)
-d.text("rest-mode-hint", 254, 334,
-       "From candle lighting to havdalah, by the times of the city you pick.", 10, "t-mut")
+# -- mode and its fields --
+d.rect("rest-mode-box", 236, 256, 620, 256, cls="", rx=10, style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
+d.text("rest-mode-label", 254, 280, "REST MODE", 9, "t-mut b")
+d.chip("rest-mode-0", 254, 288, 78, "\u2014 No rest", "#8896A7", "#F1F5F9", 10)
+d.chip("rest-mode-1", 340, 288, 136, "\U0001F56F Shabbat & holidays", C["pri"], C["priL"], 10)
+d.chip("rest-mode-2", 484, 288, 88, "\U0001F4A4 Weekend", "#8896A7", "#F1F5F9", 10)
+d.text("rest-mode-hint", 254, 326,
+       "From candle lighting to havdalah, including Yom Tov, by the chosen location.", 10, "t-mut")
 
-d.text("rest-location-label", 254, 356, "LOCATION FOR SHABBAT TIMES", 9, "t-mut b")
-d.rect("rest-location", 254, 364, 440, 28, cls="sub", rx=8)
-d.text("rest-location-value", 268, 383, "Jerusalem \u00B7 candles 40 min before sunset", 10.5, "t")
-d.text("rest-location-caret", 678, 383, "\u25BE", 9, "t-mut")
+d.text("rest-location-label", 254, 348, "LOCATION FOR SHABBAT TIMES", 9, "t-mut b")
+d.rect("rest-location", 254, 356, 440, 28, cls="sub", rx=8)
+d.text("rest-location-value", 268, 375, "Ashdod \u00B7 candles 18 min before sunset", 10.5, "t")
+d.text("rest-location-caret", 678, 375, "\u25BE", 9, "t-mut")
 
-d.text("rest-tz-label", 254, 412, "TIME ZONE", 9, "t-mut b")
-d.rect("rest-tz", 254, 420, 440, 28, cls="sub", rx=8)
-d.text("rest-tz-value", 268, 439, "Asia/Jerusalem", 10.5, "t")
-d.text("rest-tz-caret", 678, 439, "\u25BE", 9, "t-mut")
+d.text("rest-tz-label", 254, 404, "TIME ZONE", 9, "t-mut b")
+d.rect("rest-tz", 254, 412, 440, 28, cls="sub", rx=8)
+d.text("rest-tz-value", 268, 431, "Asia/Jerusalem", 10.5, "t")
+d.text("rest-tz-caret", 678, 431, "\u25BE", 9, "t-mut")
 
-d.rect("rest-calendar", 254, 456, 584, 44, cls="", rx=8, style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
-d.text("rest-calendar-title", 270, 474, "Rest calendar \u2014 Jerusalem", 10, "t b")
-d.text("rest-calendar-loaded", 822, 474, "Loaded until 20/12/2036", 9, "t-mut", "end")
-d.text("rest-calendar-start-l", 270, 491, "Starts", 9, "t-mut")
-d.text("rest-calendar-start", 306, 491, "Fri 19/12, 16:12", 10, "t")
-d.text("rest-calendar-end-l", 430, 491, "Ends", 9, "t-mut")
-d.text("rest-calendar-end", 462, 491, "Sat 20/12, 17:22", 10, "t")
+d.rect("rest-calendar", 254, 448, 584, 56, cls="", rx=8, style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
+d.text("rest-calendar-title", 270, 467, "SHABBAT & HOLIDAYS \u2014 ASHDOD", 9, "t-mut b")
+d.text("rest-calendar-loaded", 822, 467, "Loaded until 12/20/2036", 9, "t-mut", "end")
+d.rect("rest-calendar-row", 268, 476, 556, 22, cls="sub", rx=6)
+d.text("rest-calendar-name", 280, 491, "\U0001F56F Shabbat", 10, "t b")
+d.text("rest-calendar-start-l", 372, 491, "Starts", 9, "t-mut")
+d.text("rest-calendar-start", 406, 491, "Fri, 12/25, 04:25 PM", 10, "t")
+d.text("rest-calendar-end-l", 570, 491, "Ends", 9, "t-mut")
+d.text("rest-calendar-end", 600, 491, "Sat, 12/26, 05:24 PM", 10, "t")
 
-# ── apply to bots ──
+# -- apply to bots --
 d.rect("rest-apply", 236, 524, 14, 14, cls="sub", rx=4)
 d.text("rest-apply-label", 258, 536, "Also apply to all my existing bots", 11, "t")
 d.text("rest-apply-hint", 258, 553, "New bots always get this setting when they are created.", 9.5, "t-mut")
@@ -802,13 +839,13 @@ d.line(20, 576, 880, 576)
 d.btn("rest-cancel", 676, 590, 78, "Cancel", "ghost", 30)
 d.btn("rest-save", 764, 590, 110, "Save changes", "primary", 30)
 
-d.note("rest-side-4", "The \U0001F4A4 Rest tab, down the side of the settings dialog", 36, 60, (60, 70, 60, 86))
+d.note("rest-side-4", "The \U0001F4A4 Rest tab, down the side of the settings dialog", 36, 54, (36, 64, 36, 228))
 d.note("rest-human-notice", "A human agent only \u2014 AI agents and plain bots keep working", 224, 167, (235, 167, 248, 167))
-d.note("rest-zone", "Where you are, from your connection and your browser", 224, 226, (235, 226, 248, 226))
-d.note("rest-detect", "Detect again, after you move", 870, 225, (859, 225, 846, 225))
-d.note("rest-mode-1", "No rest, Shabbat & holidays, or a weekly weekend", 224, 303, (235, 303, 248, 303))
-d.note("rest-location", "Whose candle lighting and havdalah times to use", 224, 378, (235, 378, 248, 378))
-d.note("rest-calendar", "The next window, from the loaded calendar", 224, 474, (235, 474, 248, 474))
+d.note("rest-zone", "Where you are, from your connection and your browser", 224, 222, (235, 222, 248, 222))
+d.note("rest-detect", "Detect again, after you move", 870, 221, (859, 221, 846, 221))
+d.note("rest-mode-1", "No rest, Shabbat & holidays, or a weekly weekend", 224, 295, (235, 295, 248, 295))
+d.note("rest-location", "Whose candle lighting and havdalah times to use", 224, 370, (235, 370, 248, 370))
+d.note("rest-calendar", "The next window only, from the loaded calendar", 224, 467, (235, 467, 248, 467))
 d.note("rest-save", "Save changes \u2014 existing bots only if the box is ticked", 548, 605, (559, 605, 668, 605))
 d.save()
 
@@ -921,8 +958,10 @@ d.note("ss-end", "The last message before the \U0001F3C1 marker", 36, 487, (47, 
 d.note("ss-end-reset", "Puts the default back", 668, 452, (657, 452, 620, 452))
 d.save()
 
-d = Dia("screen-phone-card", 540, 330, "A phone card in the phone list", "03-phones", "/phones")
-d.rect("phone-card", 20, 16, 300, 290, rx=12)
+d = Dia("screen-phone-card", 560, 290, "A phone card in the phone list", "03-phones", "/phones")
+d.rect("rent-frame", 13, 9, 314, 248, cls="", rx=15,
+       style="fill:none;stroke:#2F9E44;stroke-width:4;stroke-dasharray:10 10")
+d.rect("phone-card", 20, 16, 300, 234, rx=12)
 d.raw(f'<circle cx="60" cy="74" r="18" fill="{C["pri"]}" fill-opacity="0.15"/>')
 d.text("pc-initial", 60, 79, "9", 12, "t b", "middle", f"fill:{C['pri']}")
 d.text("phone-name", 90, 66, "972504476645_2", 12, "t b")
@@ -933,17 +972,17 @@ d.rect("status-badge", 44, 110, 252, 3, cls="", rx=2, style=f"fill:{C['pri']}")
 d.btn("btn-disconnect", 44, 126, 252, "\U0001F50C Disconnect", "ghost", 32)
 d.btn("btn-manage", 44, 166, 252, "\u2699\uFE0F Manage", "ghost", 32)
 d.btn("btn-details", 44, 206, 252, "\u2139\uFE0F Phone details", "ghost", 32)
-d.rect("rent-battery", 44, 252, 252, 14, cls="sub", rx=7)
-d.rect("rent-battery-fill", 44, 252, 150, 14, cls="", rx=7, style=f"fill:{C['ok']}")
-d.text("rent-battery-label", 170, 283, "rental time left \u2014 only on a rented phone", 9, "t-mut", "middle")
+d.rect("rent-battery", 250, 62, 42, 13, cls="sub", rx=7)
+d.rect("rent-battery-fill", 250, 62, 26, 13, cls="", rx=7, style=f"fill:{C['ok']}")
 
-d.note("phone-card", "The card itself \u2014 click it to open the phone", 336, 70, (325, 70, 316, 70))
-d.note("signal-bars", "Reception: green active, grey busy, outline disconnected", 336, 46, (325, 46, 292, 52))
-d.note("status-badge", "The phone's status, as a coloured bar", 336, 112, (325, 112, 300, 112))
-d.note("btn-disconnect", "Disconnect \u2014 asks first", 336, 142, (325, 142, 300, 142))
-d.note("btn-manage", "Manage \u2014 opens the phone", 336, 182, (325, 182, 300, 182))
-d.note("btn-details", "Phone details \u2014 mail address, SMS number, delete", 336, 222, (325, 222, 300, 222))
-d.note("rent-battery-fill", "Rental battery \u2014 drains as the rental runs", 336, 259, (325, 259, 300, 259))
+d.note("phone-card", "The card itself \u2014 click it to open the phone", 352, 88, (341, 88, 322, 88))
+d.note("signal-bars", "Reception: green active, grey busy, outline disconnected", 352, 56, (341, 56, 292, 54))
+d.note("status-badge", "The phone's status, as a coloured bar", 352, 112, (341, 112, 300, 112))
+d.note("btn-disconnect", "Disconnect \u2014 asks first", 352, 142, (341, 142, 300, 142))
+d.note("btn-manage", "Manage \u2014 opens the phone", 352, 182, (341, 182, 300, 182))
+d.note("btn-details", "Phone details \u2014 mail address, SMS number, delete", 352, 222, (341, 222, 300, 222))
+d.note("rent-battery-fill", "Rental battery, beside the bars \u2014 drains as the rental runs", 352, 24, (341, 24, 274, 60))
+d.note("rent-frame", "Green-and-white striped frame \u2014 the phone is rented", 352, 262, (341, 262, 322, 258))
 d.save()
 
 d = Dia("screen-settings", 880, 520, "The settings dialog", "14-settings", "/settings")
@@ -965,28 +1004,44 @@ for i2, (eid, ic, lab) in enumerate(_tabs):
            style=f"fill:{C['priL']};stroke:{C['pri']}55" if on else "fill:none;stroke:none")
     d.text(f"{eid}-label", 46, y + 19, f"{ic}  {lab}", 11, "t b" if on else "t",
            style=f"fill:{C['pri']}" if on else "")
-d.rect("settings-tab-two-step-alert", 194, 254, 7, 7, cls="", rx=3.5,
+d.rect("settings-tab-alert", 194, 160, 7, 7, cls="", rx=3.5,
        style=f"fill:{C['warn']};stroke:none")
 d.line(216, 66, 216, 452)
 
-d.text("settings-section", 244, 100, "Personal details", 14, "t b")
-d.raw(f'<circle id="settings-avatar" cx="282" cy="150" r="30" fill="{C["pri"]}" fill-opacity="0.15"/>')
-d.text("settings-avatar-i", 282, 157, "S", 18, "t b", "middle", f"fill:{C['pri']}")
-d.text("settings-avatar-hint", 328, 146, "SALEMAN", 12, "t b")
-d.text("settings-avatar-hint2", 328, 162, "Michal@michal-solutions.com", 10, "t-mut")
-for i2, lab in enumerate(["FULL NAME", "EMAIL", "MOBILE NUMBER"]):
-    y = 206 + i2 * 62
-    d.text(f"settings-f{i2}-label", 244, y, lab, 9, "t-mut b")
-    d.rect(f"settings-f{i2}", 244, y + 8, 580, 30, cls="sub", rx=8)
+d.raw(f'<circle id="settings-avatar" cx="534" cy="116" r="28" fill="{C["pri"]}" fill-opacity="0.15"/>')
+d.text("settings-avatar-i", 534, 123, "S", 18, "t b", "middle", f"fill:{C['pri']}")
+d.text("settings-avatar-hint", 534, 160, "Click to change photo", 9.5, "t-mut", "middle")
+
+d.text("settings-name-label", 244, 186, "FULL NAME", 9, "t-mut b")
+d.rect("settings-name", 244, 194, 580, 30, cls="sub", rx=8)
+d.text("settings-name-value", 258, 214, "SALEMAN", 11, "t")
+
+d.text("settings-email-label", 244, 246, "EMAIL", 9, "t-mut b")
+d.rect("settings-email", 244, 254, 580, 30, cls="sub", rx=8)
+d.text("settings-email-value", 258, 274, "Michal@michal-solutions.com", 11, "t-mut")
+
+d.text("settings-lang-label", 244, 306, "LANGUAGE", 9, "t-mut b")
+d.rect("settings-lang", 244, 314, 580, 30, cls="sub", rx=8)
+d.text("settings-lang-value", 258, 334, "\U0001F1FA\U0001F1F8 English", 11, "t")
+d.text("settings-lang-caret", 806, 334, "\u25BE", 9, "t-mut")
+
+d.text("settings-package-label", 244, 366, "PACKAGE", 9, "t-mut b")
+d.rect("settings-package", 244, 374, 466, 30, cls="sub", rx=8)
+d.text("settings-package-value", 258, 394, "Advanced", 11, "t-mut")
+d.btn("settings-change-plan", 720, 374, 104, "Change plan", "ghost", 30)
+
 d.line(20, 452, 860, 452)
 d.btn("settings-cancel", 652, 466, 76, "Cancel", "ghost", 30)
 d.btn("settings-save", 738, 466, 108, "Save changes", "primary", 30)
 
+d.key("settings-tab-two-step", "The \U0001F510 Two-step verification tab")
+d.key("settings-tab-advanced", "The \u2699\uFE0F Advanced settings tab")
 d.note("settings-dialog", "Settings, over the screen you were on", 300, 8, (300, 14, 300, 24))
-d.note("settings-tab-personal", "The tabs run down the side \u2014 seven of them", 124, 480, (124, 470, 124, 196))
-d.note("settings-tab-two-step-alert", "Orange dot \u2014 this tab needs attention", 420, 300, (409, 300, 204, 262))
-d.note("settings-avatar", "Click to upload a picture", 420, 196, (409, 196, 300, 172))
-d.note("settings-save", "One Save for the whole dialog", 560, 436, (571, 436, 790, 460))
+d.note("settings-tab-personal", "The tabs run down the side \u2014 seven of them", 124, 480, (124, 470, 124, 320))
+d.note("settings-tab-alert", "Orange dot \u2014 this tab needs attention", 420, 118, (409, 118, 204, 162))
+d.note("settings-avatar", "Click to change the photo", 700, 116, (689, 116, 568, 116))
+d.note("settings-package", "Read-only \u2014 Change plan opens the \U0001F48E Plan tab", 170, 390, (181, 390, 238, 390))
+d.note("settings-save", "One Save changes for the whole dialog", 540, 436, (551, 436, 790, 460))
 d.save()
 
 d = Dia("screen-topbar", 1020, 160, "The top bar", "14-settings", "/phones")
