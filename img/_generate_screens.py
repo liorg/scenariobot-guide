@@ -159,32 +159,40 @@ d.note("cl-unwanted-0-badge", "Unwanted — this number asked to stop. No Connec
 d.save()
 
 # ══════════════════════════════════════════════════ contacts ══
-d = Dia("screen-contacts", 760, 300, "The bots (agents) tab", "04-contacts", "/phones/<phone>/contacts")
-d.text("ct-title", 28, 36, "12 Bots (Agents)", 14, "t b")
-d.rect("ct-search", 420, 20, 180, 28, cls="sub", rx=8)
-d.text("ct-search-ph", 436, 39, "Search…", 11, "t-mut")
-d.btn("ct-add", 600, 20, 134, "+ Add Bot (Agent)", "primary")
-d.rect("ct-list", 24, 60, 712, 216, rx=10)
-cols = [("name", 56, "Name"), ("number", 250, "Number"), ("status", 420, "Status"), ("lang", 540, "Lang")]
-d.head("ct", 24, 60, 712, cols)
-for i, (nm, num, st, tone, lang) in enumerate([
-        ("Avi Cohen", "972541234567", "active", C["ok"], "he"),
-        ("Dana", "972501112222", "new", "#F59F00", "en"),
-        ("Old lead", "972500000000", "inactive", "#868E96", "he")]):
-    ry = 90 + i * 56
-    d.line(24, ry, 736, ry)
-    d.raw(f'<circle id="ct-{i}-avatar" cx="40" cy="{ry+28}" r="14" fill="{C["pri"]}" fill-opacity="0.15"/>')
-    d.text(f"ct-{i}-initial", 40, ry + 33, nm[0], 11, "t b", "middle", f"fill:{C['pri']}")
-    d.text(f"ct-{i}-name", 62, ry + 33, nm, 12, "t b")
-    d.text(f"ct-{i}-number", 250, ry + 33, num, 11, "t mono")
-    d.chip(f"ct-{i}-status", 420, ry + 19, 62, st, tone, {"#2F9E44":"#EBFBEE","#F59F00":"#FFF9DB","#868E96":"#F1F3F5"}[tone])
-    d.text(f"ct-{i}-lang", 546, ry + 33, lang, 11, "t-mut mono")
-    d.text(f"ct-{i}-edit", 690, ry + 33, "Edit", 11, "t b", "start", f"fill:{C['pri']}")
-d.note("ct-add", "Add Bot (Agent) — starts the PING handshake", 748, 34, (737, 34, 738, 34))
-d.note("ct-search", "Search by name or number", 410, 34, (399, 34, 416, 34))
-d.note("ct-0-status", "The bot (agent) state — active, new, draft, inactive", 486, 118)
-d.note("ct-0-lang", "Language used for the PING and the bot's messages", 586, 118)
-d.note("ct-0-edit", "Edit — name, email, language", 748, 118, (737, 118, 718, 118))
+d = Dia("screen-contacts", 1020, 390, "The bots (agents) tab", "04-contacts", "/phones/<phone>/contacts")
+d.text("ct-title", 28, 36, "8 Bots (Agents)", 14, "t b")
+d.rect("ct-search", 700, 20, 170, 28, cls="sub", rx=8)
+d.text("ct-search-ph", 716, 39, "Search\u2026", 11, "t-mut")
+d.btn("ct-add", 882, 20, 112, "+ Add", "primary")
+d.rect("ct-list", 24, 60, 972, 236, rx=10)
+d.head("ct", 24, 60, 972, [("bot", 56, "Bot (agent)"), ("wa", 250, "WhatsApp"), ("num", 370, "Number"),
+                           ("lid", 500, "LID"), ("mail", 634, "Email"), ("st", 706, "Status"),
+                           ("last", 800, "Last message")])
+for i2, (nm, wa, num, lid, st, tone, last) in enumerate([
+        ("Lirui", "Lirui", "972544786619", "239444460339309", "ACTIVE", C["ok"], "No chats"),
+        ("Tet3", "Itzik T", "972546268326", "242111618265290", "ACTIVE", C["ok"], "No chats"),
+        ("Test Business", "\u2014", "972504477197", "\u2014", "NEW", "#F59F00", "No chats")]):
+    ry = 90 + i2 * 68
+    d.line(24, ry, 996, ry)
+    d.raw(f'<circle id="ct-{i2}-avatar" cx="40" cy="{ry+34}" r="13" fill="{C["pri"]}" fill-opacity="0.15"/>')
+    d.text(f"ct-{i2}-initial", 40, ry + 39, nm[0], 10, "t b", "middle", f"fill:{C['pri']}")
+    d.text(f"ct-{i2}-name", 60, ry + 39, nm, 11.5, "t b")
+    d.text(f"ct-{i2}-wa", 250, ry + 39, wa, 10.5, "t-mut")
+    d.text(f"ct-{i2}-number", 370, ry + 39, num, 10.5, "t mono")
+    d.rect(f"ct-{i2}-lid", 496, ry + 24, 128, 22, cls="sub", rx=6)
+    d.text(f"ct-{i2}-lid-v", 504, ry + 39, lid, 9, "t-mut mono")
+    d.text(f"ct-{i2}-mail", 634, ry + 39, "\u2014", 10.5, "t-mut")
+    d.chip(f"ct-{i2}-status", 702, ry + 25, 58, st, tone,
+           {"#2F9E44": "#EBFBEE", "#F59F00": "#FFF9DB"}[tone], 9)
+    d.text(f"ct-{i2}-last", 800, ry + 39, last, 10, "t-mut")
+    d.text(f"ct-{i2}-call", 916, ry + 40, "\U0001F4DE", 11, "t-mut")
+    d.text(f"ct-{i2}-edit", 944, ry + 40, "\u270F\uFE0F", 11, "t-mut")
+    d.text(f"ct-{i2}-del", 972, ry + 40, "\U0001F5D1", 11, "t-mut")
+d.note("ct-add", "Add Bot (Agent) \u2014 starts the PING handshake", 1008, 34, (997, 34, 992, 34))
+d.note("ct-search", "Search by name or number", 690, 34, (679, 34, 696, 34))
+d.note("ct-0-status", "The bot (agent) state \u2014 active, new, draft, inactive", 700, 348, (700, 338, 724, 124))
+d.note("ct-0-lid", "The WhatsApp identity, filled in by the handshake", 320, 348, (320, 338, 540, 124))
+d.note("ct-0-edit", "Edit \u2014 name, language, rest, domain & role", 960, 348, (960, 338, 946, 130))
 d.save()
 
 # ══════════════════════════════════════════════════ scenarios ══
@@ -412,37 +420,136 @@ d.note("mail-0-status", "Whether a scenario actually received it", 768, 86, (757
 d.save()
 
 # ══════════════════════════════════════════════════ api explorer ══
-d = Dia("screen-api", 820, 320, "The API console", "18-api-explorer", "/api")
-d.text("api-title", 28, 36, "API Explorer", 15, "t b")
-d.chip("api-token", 150, 22, 120, "token active", C["ok"], C["okL"], 10)
-d.btn("api-copy-token", 286, 20, 108, "Copy token", "ghost", 26)
-d.rect("api-filter", 620, 20, 176, 28, cls="sub", rx=8)
-d.text("api-filter-ph", 636, 39, "Filter endpoints…", 11, "t-mut")
-d.rect("api-sidebar", 24, 60, 230, 236, rx=10)
-d.text("api-sidebar-title", 44, 84, "TAGS", 9, "t-mut b")
-for i, (tag, n) in enumerate([("phones", 9), ("contacts", 7), ("scenarios", 6), ("templates", 11)]):
-    d.rect(f"api-tag-{i}", 38, 96 + i*36, 202, 28, cls="sub" if i else "", rx=7,
-           style=f"fill:{C['priL']};stroke:{C['pri']}" if i == 0 else None)
-    d.text(f"api-tag-{i}-label", 52, 115 + i*36, tag, 11, "t b" if i == 0 else "t-mut",
-           "start", f"fill:{C['pri']}" if i == 0 else None)
-    d.text(f"api-tag-{i}-count", 226, 115 + i*36, str(n), 10, "t-mut", "end")
-d.rect("api-main", 266, 60, 530, 236, rx=10)
-for i, (m, path, col) in enumerate([("GET", "/phones/", C["ok"]), ("POST", "/phones/provision", C["warn"])]):
-    ry = 76 + i*54
-    d.rect(f"api-ep-{i}", 282, ry, 498, 42, cls="sub", rx=8)
-    d.chip(f"api-ep-{i}-method", 296, ry + 12, 46, m, "#FFFFFF", col, 9)
-    d.text(f"api-ep-{i}-path", 352, ry + 26, path, 11, "t mono")
-    d.text(f"api-ep-{i}-summary", 560, ry + 26, "List my phones" if not i else "Provision phone", 10, "t-mut")
-d.rect("api-try", 282, 190, 498, 90, cls="sub", rx=8)
-d.text("api-try-title", 300, 212, "Try it", 11, "t b")
-d.btn("api-send", 690, 198, 76, "Send", "primary", 26)
-d.rect("api-response", 300, 226, 462, 42, cls="", rx=6, style="fill:#1E1E1E")
-d.text("api-response-body", 316, 252, '{ "ok": true, "items": [ … ] }', 10, "mono", "start", "fill:#86EFAC")
-d.note("api-token", "Your session token — the console signs requests as you", 140, 34, (151, 34, 148, 34))
-d.note("api-tag-0", "Endpoints grouped by tag", 262, 110, (251, 110, 244, 110))
-d.note("api-ep-0-method", "The method, colour-coded", 310, 310)
-d.note("api-send", "Send — this is a real request against your own data", 808, 212, (797, 212, 770, 212))
-d.note("api-response", "The real response", 808, 250, (797, 250, 766, 250))
+d = Dia("screen-designer", 1000, 620, "The scenario designer", "05-scenarios",
+        "/phones/scenarios/<phone>/<scenario>/design")
+d.rect("designer-ribbon", 20, 16, 960, 48, rx=10)
+d.text("dr-back", 36, 45, "\u2303 Back", 11, "t b")
+_grp = [("HISTORY", ["Undo", "Redo"]), ("FILE", ["Export", "Import"]),
+        ("VIEW", ["Navigate", "Components"]), ("SCENARIO", ["Save", "Publish", "Settings", "Help"])]
+_x = 104
+for gname, items in _grp:
+    _x0 = _x
+    for it in items:
+        on = it == "Save"
+        d.chip(f"dr-{it.lower()}", _x, 26, 56, it, C["pri"] if on else "#8896A7",
+               C["priL"] if on else "#F1F5F9", 9.5)
+        _x += 62
+    d.text(f"dr-grp-{gname.lower()}", (_x0 + _x - 62) / 2 + 28, 58, gname, 7.5, "t-mut b", "middle")
+    d.line(_x - 2, 24, _x - 2, 56); _x += 10
+d.text("dr-unsaved", 962, 45, "\u25CF Unsaved", 9.5, "t-mut", "end")
+
+# ── EXPECT panel ──
+d.rect("panel-expect", 20, 74, 196, 446, rx=10)
+d.text("pe-title", 36, 98, "EXPECT \u2014 WHAT THE BOT SENDS", 8.5, "t b", style=f"fill:{C['pri']}")
+_expect = [("TEXT", "Text Message", "#3B5BDB"), ("MENU", "Selection Menu", "#0CA678"),
+           ("BUTTONS", "Action Buttons", "#E67700"), ("CARD_EXPECT", "Card Expect", "#C2255C"),
+           ("SMS_EXPECT", "Expected SMS", "#0B7285"), ("MAIL_EXPECT", "Receive mail", "#1971C2"),
+           ("AGENT_TRANSFER", "Agent transfer", "#7048E8")]
+for i2, (code, name, col) in enumerate(_expect):
+    y = 110 + i2 * 56
+    d.rect(f"pe-{i2}", 32, y, 172, 46, cls="sub", rx=8)
+    d.text(f"pe-{i2}-code", 46, y + 20, code, 9, "t b", style=f"fill:{col}")
+    d.text(f"pe-{i2}-name", 46, y + 35, name, 9.5, "t-mut")
+
+# ── canvas ──
+d.rect("panel-canvas", 226, 74, 548, 446, cls="sub", rx=10)
+d.chip("dc-start", 452, 100, 96, "\u25CF Start", "#2B8A3E", "#EBFBEE", 11)
+d.text("dc-arrow", 500, 148, "\u2193", 14, "t-mut", "middle")
+d.text("dc-empty", 500, 300, "Select a component from above", 12, "t-mut", "middle")
+d.text("dc-empty2", 500, 318, "or drag and drop here", 10, "t-mut", "middle")
+
+# ── SEND panel ──
+d.rect("panel-send", 784, 74, 196, 446, rx=10)
+d.text("ps-title", 964, 98, "SEND \u2014 WHAT WE SEND", 8.5, "t b", "end", style=f"fill:{C['warn']}")
+_send = [("BUTTON_SELECT", "Button Select", "#FF6B9D"), ("MENU_SELECT", "Menu Select", "#0CA678"),
+         ("INPUT", "Input Field", "#9B59B6"), ("CARD_SENDER", "Card Sender", "#C2255C"),
+         ("SMS_INPUT", "Send SMS value", "#0B7285"), ("MAIL_INPUT", "Send mail code", "#5F3DC4"),
+         ("AGENT_SEND_BACK", "Reply to agent", "#7048E8")]
+for i2, (code, name, col) in enumerate(_send):
+    y = 110 + i2 * 56
+    d.rect(f"ps-{i2}", 796, y, 172, 46, cls="sub", rx=8)
+    d.text(f"ps-{i2}-code", 810, y + 20, code, 9, "t b", style=f"fill:{col}")
+    d.text(f"ps-{i2}-name", 810, y + 35, name, 9.5, "t-mut")
+
+# ── terminal / validation ──
+d.rect("errors-panel", 20, 530, 960, 52, cls="sub", rx=10)
+d.text("ep-title", 36, 549, "TERMINAL", 8.5, "t-mut b")
+d.chip("ep-valid", 866, 540, 102, "\u2713 components valid", "#2B8A3E", "#EBFBEE", 9)
+d.text("ep-cmd", 36, 566, "$ scenario --validate --check-deno --compile", 9.5, "t-mut")
+d.text("ep-ok", 330, 566, "\u2713 no problems found", 9.5, "t b", style="fill:#2B8A3E")
+
+# ── status bar ──
+d.chip("status-bar", 20, 592, 76, "\u26A1 trigger", C["pri"], C["priL"], 9)
+d.chip("sb-interval", 104, 592, 46, "3m", "#8896A7", "#F1F5F9", 9)
+d.chip("sb-draft", 892, 592, 42, "draft", "#8896A7", "#F1F5F9", 9)
+d.text("sb-unsaved", 980, 602, "\u25CF Unsaved", 9, "t-mut", "end")
+
+d.note("designer-ribbon", "Grouped tools \u2014 History, File, View, Scenario", 500, 8, (500, 14, 500, 22))
+d.note("panel-expect", "EXPECT \u2014 what the bot sends, then waits on", 250, 133, (239, 133, 212, 133))
+d.note("pe-6", "Agent transfer, the newest EXPECT step", 250, 478, (239, 478, 212, 478))
+d.note("panel-send", "SEND \u2014 what the reply side supplies", 750, 133, (761, 133, 788, 133))
+d.note("ps-6", "Reply to agent goes with it", 750, 478, (761, 478, 788, 478))
+d.note("panel-canvas", "The conversation, top to bottom", 500, 392, (500, 382, 500, 332))
+d.note("errors-panel", "What would block publishing", 790, 556, (801, 556, 860, 556))
+d.note("status-bar", "Event type, interval, draft or active, saved or not", 300, 602, (289, 602, 158, 602))
+d.save()
+
+d = Dia("screen-api", 900, 560, "The API console", "18-api-explorer", "/api")
+d.rect("api-page", 20, 16, 860, 528, rx=12)
+d.text("api-title", 44, 52, "ScenarioBot API", 17, "t b")
+d.chip("api-version", 188, 40, 56, "2.0.0.58", "#8896A7", "#F1F5F9", 9)
+d.chip("api-oas", 250, 40, 60, "OAS 3.1.0", "#2B8A3E", "#EBFBEE", 9)
+d.text("api-schema-link", 44, 72, "https://api.grossman.bot/openapi.json", 10, "t-mut")
+
+d.rect("api-bar", 44, 86, 812, 54, cls="sub", rx=10)
+d.text("api-servers-label", 62, 106, "Servers", 9, "t-mut b")
+d.rect("api-server", 62, 112, 150, 24, cls="", rx=6, style="fill:#fff;stroke:#E4EAF4")
+d.text("api-server-v", 74, 128, "https://api.grossman.bot", 8.5, "t")
+d.rect("api-filter", 224, 112, 398, 24, cls="", rx=6, style="fill:#fff;stroke:#E4EAF4")
+d.text("api-filter-v", 236, 128, "Filter by path or description", 9, "t-mut")
+d.btn("api-token", 634, 110, 112, "Token active \U0001F512", "ghost", 28)
+
+d.text("api-tag-0", 60, 174, "phones", 14, "t b")
+d.text("api-tag-0-n", 840, 174, "15  \u2303", 10, "t-mut", "end")
+d.line(44, 186, 856, 186)
+
+_eps = [("GET", "/api/phones/", "List my phones", "#3B5BDB", "#EDF2FF"),
+        ("POST", "/api/phones/provision", "Provision phone", "#2B8A3E", "#EBFBEE")]
+for i2, (meth, path, summ, fg, bg) in enumerate(_eps):
+    y = 198 + i2 * 42
+    d.rect(f"api-ep-{i2}", 44, y, 812, 34, cls="sub", rx=8)
+    d.chip(f"api-ep-{i2}-method", 56, y + 8, 50, meth, fg, bg, 9)
+    d.text(f"api-ep-{i2}-path", 118, y + 22, path, 10.5, "t b")
+    d.text(f"api-ep-{i2}-summary", 260, y + 22, summ, 10, "t-mut")
+
+d.rect("api-ep-2", 44, 282, 812, 230, cls="", rx=8, style=f"fill:none;stroke:{C['pri']}")
+d.chip("api-ep-2-method", 56, 292, 50, "GET", "#3B5BDB", "#EDF2FF", 9)
+d.text("api-ep-2-path", 118, 306, "/api/phones/{phone_id}/qrcode", 10.5, "t b")
+d.text("api-ep-2-summary", 300, 306, "Get QR code", 10, "t-mut")
+d.line(44, 320, 856, 320)
+d.text("api-ep-2-desc", 60, 338,
+       "Returns the current QR code, pairing code and connection status from the agent host.", 9.5, "t-mut")
+d.text("api-params", 60, 364, "Parameters", 11, "t b")
+d.btn("api-send", 742, 352, 100, "Try it out", "ghost", 26)
+d.line(44, 374, 856, 374)
+d.text("api-param-name", 60, 392, "phone_id", 10, "t b")
+d.text("api-param-req", 118, 392, "* required", 8.5, "t", style="fill:#C92A2A")
+d.text("api-param-type", 60, 405, "string (path)", 8.5, "t-mut")
+d.rect("api-param-in", 300, 382, 240, 24, cls="sub", rx=6)
+d.text("api-param-ph", 312, 398, "phone_id", 9, "t-mut")
+d.text("api-responses", 60, 432, "Responses", 11, "t b")
+d.line(44, 442, 856, 442)
+d.text("api-code-200", 60, 462, "200", 10, "t b")
+d.text("api-code-200-d", 118, 462, "Successful Response", 10, "t-mut")
+d.rect("api-response", 118, 470, 540, 34, cls="sub", rx=6)
+d.text("api-response-v", 132, 491,
+       '{ "status": "string", "qr_code": "string", "pairing_code": "string" }', 9, "t-mut")
+
+d.note("api-token", "Your session token \u2014 the console signs requests as you", 870, 124, (859, 124, 750, 124))
+d.note("api-tag-0", "Endpoints grouped by tag, with how many", 36, 174, (47, 174, 56, 174))
+d.note("api-ep-0-method", "The method, colour-coded", 36, 213, (47, 213, 54, 213))
+d.note("api-send", "Try it out \u2014 a real request against your own data", 870, 365, (859, 365, 846, 365))
+d.note("api-response", "The real response", 36, 487, (47, 487, 114, 487))
 d.save()
 
 # ══════════════════════════════════════════════════ playback ══
@@ -617,82 +724,296 @@ d.note("unw-ref", "The reference to quote to support — the only way back", 540
 d.save()
 
 # ══════════════════════════════════════════════════════ rest ══
-d = Dia("screen-rest", 820, 520, "The rest policy tab", "26-rest", "/settings/rest")
-d.rect("rest-dialog", 24, 18, 772, 484, rx=14)
-d.text("rest-dialog-title", 48, 48, "Settings", 15, "t b")
-d.tabs("rest-tab", 48, 66, ["\U0001F464 Personal", "\U0001F48E Plan", "\U0001F4B3 Billing",
-                            "\U0001F30D Language", "\U0001F56F Rest", "\U0001F510 Two-step"], 4)
-d.line(24, 108, 796, 108)
+d = Dia("screen-rest", 900, 660, "The rest policy tab", "26-rest", "/settings/rest")
+d.rect("rest-dialog", 20, 16, 860, 628, rx=14)
+d.text("rest-dialog-title", 44, 46, "User settings", 15, "t b")
+d.text("rest-dialog-close", 858, 46, "\u00D7", 15, "t-mut", "end")
+d.line(20, 66, 880, 66)
 
-d.text("rest-title", 48, 138, "Rest policy", 17, "t b")
-d.text("rest-subtitle", 48, 158, "When the bot must not talk to a human agent.", 11, "t-mut")
+# ── the tabs run down the start side ──
+_side = [("\U0001F464", "Personal details"), ("\U0001F48E", "Plan"), ("\U0001F4B3", "Billing"),
+         ("\U0001F30D", "Language & countries"), ("\U0001F4A4", "Rest"),
+         ("\U0001F510", "Two-step verification"), ("\u2699\uFE0F", "Advanced settings")]
+for i, (ic, lab) in enumerate(_side):
+    y = 80 + i * 34
+    on = lab == "Rest"
+    d.rect(f"rest-side-{i}", 32, y, 170, 28, cls="", rx=8,
+           style=f"fill:{C['priL']};stroke:{C['pri']}55" if on else "fill:none;stroke:none")
+    d.text(f"rest-side-{i}-label", 46, y + 19, f"{ic}  {lab}", 11,
+           "t b" if on else "t", style=f"fill:{C['pri']}" if on else "")
+d.rect("rest-side-2-dot", 188, 160, 7, 7, cls="", rx=3.5, style=f"fill:{C['warn']};stroke:none")
+d.line(212, 66, 212, 576)
 
-d.rect("rest-human-notice", 48, 172, 724, 34, cls="", rx=10,
+d.text("rest-title", 236, 98, "Rest policy", 16, "t b")
+d.text("rest-subtitle", 236, 118,
+       "When the bot must not talk to a human agent: Shabbat and holidays, or a weekly weekend.", 10, "t-mut")
+d.text("rest-subtitle2", 236, 133, "New bots copy this setting; each bot can change it.", 10, "t-mut")
+
+d.rect("rest-human-notice", 236, 146, 620, 42, cls="", rx=10,
        style=f"fill:{C['warnL']};stroke:{C['warn']}66")
-d.text("rest-human-notice-text", 68, 194,
-       "\U0001F9D1\u200D\U0001F4BC  Only a human agent. A call that transfers to one is ended during rest.",
-       11, "t b", style=f"fill:{C['warn']}")
+d.text("rest-human-notice-1", 252, 164,
+       "\U0001F9D1\u200D\U0001F4BC Applies to a human agent only. During rest the bot does not talk to a",
+       10, "t b", style=f"fill:{C['warn']}")
+d.text("rest-human-notice-2", 252, 178,
+       "human agent: a call that reaches a transfer is ended, and a human-only bot gets no calls.",
+       10, "t b", style=f"fill:{C['warn']}")
 
 # ── zone ──
-d.rect("rest-zone", 48, 218, 724, 56, cls="", rx=10, style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
-d.text("rest-zone-label", 68, 243, "\U0001F4CD Zone", 12, "t b")
-d.text("rest-zone-value", 142, 243, "Jerusalem, IL", 12, "t")
-d.chip("rest-zone-israel", 236, 231, 54, "Israel", C["pri"], C["priL"], 9)
-d.btn("rest-detect", 648, 229, 104, "Detect again", "ghost", 26)
-d.text("rest-zone-near", 68, 263, "Nearest calendar location: 3 km", 10, "t-mut")
+d.rect("rest-zone", 236, 200, 620, 52, cls="", rx=10, style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
+d.text("rest-zone-label", 254, 226, "\U0001F4CD Zone", 11, "t b")
+d.text("rest-zone-value", 322, 226, "Giv'at Brenner, IL", 11, "t")
+d.chip("rest-zone-israel", 430, 215, 48, "Israel", C["pri"], C["priL"], 9)
+d.btn("rest-detect", 736, 212, 104, "Detect again", "ghost", 26)
+d.text("rest-zone-near", 254, 244, "Nearest calendar location: 3 km", 9.5, "t-mut")
 
-# ── mode ──
-d.text("rest-mode-label", 48, 300, "REST MODE", 9, "t-mut b")
-d.chip("rest-mode-0", 48, 308, 82, "\u2014 No rest", "#8896A7", "#F1F5F9", 10)
-d.chip("rest-mode-1", 138, 308, 142, "\U0001F56F Shabbat & holidays", C["pri"], C["priL"], 10)
-d.chip("rest-mode-2", 288, 308, 92, "\U0001F4A4 Weekend", "#8896A7", "#F1F5F9", 10)
+# ── mode and its fields ──
+d.rect("rest-mode-box", 236, 264, 620, 248, cls="", rx=10, style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
+d.text("rest-mode-label", 254, 288, "REST MODE", 9, "t-mut b")
+d.chip("rest-mode-0", 254, 296, 78, "\u2014 No rest", "#8896A7", "#F1F5F9", 10)
+d.chip("rest-mode-1", 340, 296, 136, "\U0001F56F Shabbat & holidays", C["pri"], C["priL"], 10)
+d.chip("rest-mode-2", 484, 296, 88, "\U0001F4A4 Weekend", "#8896A7", "#F1F5F9", 10)
+d.text("rest-mode-hint", 254, 334,
+       "From candle lighting to havdalah, by the times of the city you pick.", 10, "t-mut")
 
-# ── location (shabbat mode) ──
-d.text("rest-location-label", 48, 350, "LOCATION FOR SHABBAT TIMES", 9, "t-mut b")
-d.rect("rest-location", 48, 358, 360, 30, cls="sub", rx=8)
-d.text("rest-location-value", 62, 378, "Jerusalem \u00B7 candles 40 min before sunset", 11, "t")
-d.text("rest-location-caret", 392, 378, "\u25BE", 10, "t-mut")
+d.text("rest-location-label", 254, 356, "LOCATION FOR SHABBAT TIMES", 9, "t-mut b")
+d.rect("rest-location", 254, 364, 440, 28, cls="sub", rx=8)
+d.text("rest-location-value", 268, 383, "Jerusalem \u00B7 candles 40 min before sunset", 10.5, "t")
+d.text("rest-location-caret", 678, 383, "\u25BE", 9, "t-mut")
 
-# ── the next window ──
-d.rect("rest-next", 48, 402, 724, 52, cls="", rx=10, style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
-d.text("rest-next-event", 68, 424, "\U0001F56F Shabbat", 12, "t b")
-d.text("rest-next-start-l", 200, 424, "Starts", 10, "t-mut")
-d.text("rest-next-start", 240, 424, "Fri 19/12, 16:12", 12, "t")
-d.text("rest-next-end-l", 380, 424, "Ends", 10, "t-mut")
-d.text("rest-next-end", 414, 424, "Sat 20/12, 17:22", 12, "t")
-d.text("rest-next-loaded", 752, 424, "Loaded until 20/12/2036", 10, "t-mut", "end")
+d.text("rest-tz-label", 254, 412, "TIME ZONE", 9, "t-mut b")
+d.rect("rest-tz", 254, 420, 440, 28, cls="sub", rx=8)
+d.text("rest-tz-value", 268, 439, "Asia/Jerusalem", 10.5, "t")
+d.text("rest-tz-caret", 678, 439, "\u25BE", 9, "t-mut")
+
+d.rect("rest-calendar", 254, 456, 584, 44, cls="", rx=8, style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
+d.text("rest-calendar-title", 270, 474, "Rest calendar \u2014 Jerusalem", 10, "t b")
+d.text("rest-calendar-loaded", 822, 474, "Loaded until 20/12/2036", 9, "t-mut", "end")
+d.text("rest-calendar-start-l", 270, 491, "Starts", 9, "t-mut")
+d.text("rest-calendar-start", 306, 491, "Fri 19/12, 16:12", 10, "t")
+d.text("rest-calendar-end-l", 430, 491, "Ends", 9, "t-mut")
+d.text("rest-calendar-end", 462, 491, "Sat 20/12, 17:22", 10, "t")
 
 # ── apply to bots ──
-d.rect("rest-apply", 48, 470, 14, 14, cls="sub", rx=4)
-d.text("rest-apply-label", 70, 482, "Also apply to all my existing bots", 11, "t")
-d.text("rest-apply-hint", 300, 482, "New bots always get this setting when they are created.", 10, "t-mut")
+d.rect("rest-apply", 236, 524, 14, 14, cls="sub", rx=4)
+d.text("rest-apply-label", 258, 536, "Also apply to all my existing bots", 11, "t")
+d.text("rest-apply-hint", 258, 553, "New bots always get this setting when they are created.", 9.5, "t-mut")
 
-d.note("rest-tab-4", "The \U0001F56F Rest tab", 300, 128, (300, 118, 300, 96))
-d.note("rest-human-notice", "Rest applies to a human agent only \u2014 AI agents and plain bots keep working", 36, 189, (47, 189, 60, 189))
-d.note("rest-zone", "Where you are, from your connection and your browser \u2014 you can change it", 36, 240, (47, 240, 60, 240))
-d.note("rest-detect", "Detect again, after you move or travel", 790, 242, (779, 242, 756, 242))
-d.note("rest-mode-1", "No rest, Shabbat & holidays, or a weekly weekend", 36, 316, (47, 316, 60, 316))
-d.note("rest-location", "Which city's candle lighting and havdalah times to use", 36, 373, (47, 373, 60, 373))
-d.note("rest-next", "The next window, from the loaded calendar", 36, 428, (47, 428, 60, 428))
-d.note("rest-apply", "Existing bots keep their own copy unless you tick this", 36, 477, (47, 477, 60, 477))
+d.line(20, 576, 880, 576)
+d.btn("rest-cancel", 676, 590, 78, "Cancel", "ghost", 30)
+d.btn("rest-save", 764, 590, 110, "Save changes", "primary", 30)
+
+d.note("rest-side-4", "The \U0001F4A4 Rest tab, down the side of the settings dialog", 36, 60, (60, 70, 60, 86))
+d.note("rest-human-notice", "A human agent only \u2014 AI agents and plain bots keep working", 224, 167, (235, 167, 248, 167))
+d.note("rest-zone", "Where you are, from your connection and your browser", 224, 226, (235, 226, 248, 226))
+d.note("rest-detect", "Detect again, after you move", 870, 225, (859, 225, 846, 225))
+d.note("rest-mode-1", "No rest, Shabbat & holidays, or a weekly weekend", 224, 303, (235, 303, 248, 303))
+d.note("rest-location", "Whose candle lighting and havdalah times to use", 224, 378, (235, 378, 248, 378))
+d.note("rest-calendar", "The next window, from the loaded calendar", 224, 474, (235, 474, 248, 474))
+d.note("rest-save", "Save changes \u2014 existing bots only if the box is ticked", 548, 605, (559, 605, 668, 605))
+d.save()
+
+# ═════════════════════════════════════════════ bot edit / rest ══
+d = Dia("screen-contact-edit", 760, 600, "Editing a bot (agent) — the Rest tab",
+        "04-contacts", "/phones/<phone>/contacts/<contact>/edit")
+d.rect("ce-dialog", 20, 16, 720, 568, rx=14)
+d.rect("ce-avatar", 44, 36, 34, 34, cls="", rx=17, style=f"fill:{C['priL']};stroke:{C['pri']}55")
+d.text("ce-avatar-i", 61, 58, "D", 13, "t b", "middle", style=f"fill:{C['pri']}")
+d.text("ce-name", 92, 50, "Dana Levi", 14, "t b")
+d.text("ce-number", 92, 66, "972501234567", 10, "t-mut")
+d.text("ce-close", 716, 52, "\u00D7", 15, "t-mut", "end")
+d.tabs("ce-tab", 44, 82, ["\U0001F464 General", "\U0001F4A4 Rest", "\U0001F3AF Domain & role"], 1)
+d.line(20, 124, 740, 124)
+
+d.rect("ce-rest-box", 44, 144, 672, 336, cls="", rx=10, style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
+
+d.text("ce-type-label", 62, 170, "BOT TYPE", 9, "t-mut b")
+d.chip("ce-type-ai", 62, 178, 92, "\U0001F916 AI agent", "#8896A7", "#F1F5F9", 10)
+d.chip("ce-type-human", 162, 178, 118, "\U0001F9D1\u200D\U0001F4BC Human agent", C["pri"], C["priL"], 10)
+d.chip("ce-type-bot", 288, 178, 68, "\u2699\uFE0F Bot", "#8896A7", "#F1F5F9", 10)
+d.text("ce-type-hint", 62, 214,
+       "One or more. Rest policy applies when a call is transferred to a human agent.", 10, "t-mut")
+
+d.rect("ce-rest-now-dot", 62, 228, 10, 10, cls="", rx=5, style="fill:none;stroke:#B9C3D4;stroke-width:1.5")
+d.text("ce-rest-now", 80, 238, "Not in rest now", 11, "t")
+
+d.rect("ce-follow-dot", 62, 252, 11, 11, cls="", rx=5.5, style="fill:none;stroke:#B9C3D4;stroke-width:1.5")
+d.text("ce-follow", 80, 262, "Follow my default", 11, "t")
+d.rect("ce-own-dot", 212, 252, 11, 11, cls="", rx=5.5, style=f"fill:{C['pri']};stroke:{C['pri']}")
+d.text("ce-own", 230, 262, "Own setting for this bot", 11, "t b")
+
+d.text("ce-mode-label", 62, 290, "REST MODE", 9, "t-mut b")
+d.chip("ce-mode-0", 62, 298, 78, "\u2014 No rest", "#8896A7", "#F1F5F9", 10)
+d.chip("ce-mode-1", 148, 298, 136, "\U0001F56F Shabbat & holidays", C["pri"], C["priL"], 10)
+d.chip("ce-mode-2", 292, 298, 88, "\U0001F4A4 Weekend", "#8896A7", "#F1F5F9", 10)
+
+d.text("ce-loc-label", 62, 342, "LOCATION FOR SHABBAT TIMES", 9, "t-mut b")
+d.rect("ce-loc", 62, 350, 440, 28, cls="sub", rx=8)
+d.text("ce-loc-v", 76, 369, "Ashdod \u00B7 candles 18 min before sunset", 10.5, "t")
+d.text("ce-loc-caret", 486, 369, "\u25BE", 9, "t-mut")
+
+d.text("ce-tz-label", 62, 398, "TIME ZONE", 9, "t-mut b")
+d.rect("ce-tz", 62, 406, 440, 28, cls="sub", rx=8)
+d.text("ce-tz-v", 76, 425, "Asia/Jerusalem", 10.5, "t")
+d.text("ce-tz-caret", 486, 425, "\u25BE", 9, "t-mut")
+
+d.btn("ce-save-rest", 62, 442, 168, "Save bot type & rest", "primary", 30)
+d.line(20, 512, 740, 512)
+d.btn("ce-save", 44, 528, 86, "\U0001F4BE Save", "primary", 30)
+d.btn("ce-cancel", 140, 528, 78, "Cancel", "ghost", 30)
+
+d.note("ce-tab-1", "Three tabs: General, Rest, Domain & role", 300, 68, (300, 78, 300, 94))
+d.note("ce-type-human", "What is on the other end \u2014 one or more", 736, 189, (725, 189, 364, 189))
+d.note("ce-rest-now", "This bot's rest status right now", 736, 238, (725, 238, 180, 238))
+d.note("ce-own", "Follow the account, or set this bot alone", 736, 262, (725, 262, 368, 262))
+d.note("ce-mode-1", "The same modes as the account tab", 736, 309, (725, 309, 388, 309))
+d.note("ce-loc", "Only in Shabbat mode", 736, 364, (725, 364, 510, 364))
+d.note("ce-save-rest", "This box saves itself \u2014 it does not wait for Save", 736, 457, (725, 457, 238, 457))
+d.save()
+
+# ════════════════════════════════════════ scenario settings ══
+d = Dia("screen-scenario-settings", 700, 640, "Scenario settings — General & end of call",
+        "05-scenarios", "/phones/scenarios/<phone>/<scenario>/design")
+d.rect("ss-dialog", 20, 16, 660, 608, rx=14)
+d.text("ss-title", 44, 50, "Scenario Settings \u2699\uFE0F", 15, "t b")
+d.tabs("ss-tab", 44, 72, ["\U0001F4DD General & end of call", "\u23F1 Time Settings"], 0)
+d.line(20, 114, 680, 114)
+
+d.text("ss-name-label", 44, 142, "SCENARIO NAME", 9, "t-mut b")
+d.rect("ss-name", 44, 150, 612, 32, cls="sub", rx=8)
+d.text("ss-name-v", 58, 171, "Welcome flow", 11, "t")
+
+d.text("ss-desc-label", 44, 204, "DESCRIPTION", 9, "t-mut b")
+d.rect("ss-desc", 44, 212, 612, 48, cls="sub", rx=8)
+d.text("ss-desc-v", 58, 233, "Brief description of the scenario\u2026", 11, "t-mut")
+
+d.text("ss-event-label", 44, 284, "EVENT TYPE", 9, "t-mut b")
+d.rect("ss-event-scheduler", 44, 292, 298, 66, cls="", rx=10,
+       style=f"fill:{C['priL']};stroke:{C['pri']}")
+d.text("ss-event-scheduler-i", 193, 318, "\U0001F5D3", 15, "t", "middle")
+d.text("ss-event-scheduler-t", 193, 336, "Scheduler", 12, "t b", "middle", style=f"fill:{C['pri']}")
+d.text("ss-event-scheduler-d", 193, 350, "started by a schedule", 9.5, "t-mut", "middle")
+d.rect("ss-event-trigger", 358, 292, 298, 66, cls="sub", rx=10)
+d.text("ss-event-trigger-i", 507, 318, "\u26A1", 15, "t", "middle")
+d.text("ss-event-trigger-t", 507, 336, "Trigger", 12, "t b", "middle")
+d.text("ss-event-trigger-d", 507, 350, "started by an incoming event / API", 9.5, "t-mut", "middle")
+
+d.text("ss-bot-label", 44, 382, "BOT (AGENT)", 9, "t-mut b")
+d.rect("ss-bot", 44, 390, 612, 30, cls="sub", rx=8)
+d.text("ss-bot-v", 58, 410, "Dana Levi \u00B7 972501234567", 11, "t")
+d.text("ss-bot-caret", 640, 410, "\u25BE", 9, "t-mut")
+
+d.text("ss-end-label", 44, 452, "\U0001F3C1 END OF CALL MESSAGE", 9, "t-mut b")
+d.chip("ss-end-reset", 556, 442, 60, "\u21BA the end", "#8896A7", "#F1F5F9", 9)
+d.rect("ss-end", 44, 460, 612, 54, cls="sub", rx=8)
+d.text("ss-end-v", 58, 482, "Thanks, we are done here.", 11, "t")
+d.text("ss-end-hint", 44, 530,
+       "Sent to the bot before the \U0001F3C1 end marker. Empty = no message.", 10, "t-mut")
+
+d.line(20, 556, 680, 556)
+d.btn("ss-cancel", 460, 572, 78, "Cancel", "ghost", 32)
+d.btn("ss-save", 548, 572, 108, "\U0001F4BE Save", "primary", 32)
+
+d.note("ss-tab-0", "Two tabs \u2014 the other one holds the timings", 320, 58, (320, 68, 320, 84))
+d.note("ss-name", "Where a scenario is renamed", 36, 166, (47, 166, 56, 166))
+d.note("ss-event-scheduler", "Started by a schedule, or by an incoming event", 36, 325, (47, 325, 56, 325))
+d.note("ss-bot", "Which bot (agent) this scenario talks to", 36, 405, (47, 405, 56, 405))
+d.note("ss-end", "The last message before the \U0001F3C1 marker", 36, 487, (47, 487, 56, 487))
+d.note("ss-end-reset", "Puts the default back", 668, 452, (657, 452, 620, 452))
+d.save()
+
+d = Dia("screen-phone-card", 540, 330, "A phone card in the phone list", "03-phones", "/phones")
+d.rect("phone-card", 20, 16, 300, 290, rx=12)
+d.raw(f'<circle cx="60" cy="74" r="18" fill="{C["pri"]}" fill-opacity="0.15"/>')
+d.text("pc-initial", 60, 79, "9", 12, "t b", "middle", f"fill:{C['pri']}")
+d.text("phone-name", 90, 66, "972504476645_2", 12, "t b")
+d.text("pc-number", 90, 82, "+972504476645", 11, "t")
+d.text("pc-id", 90, 96, "972504476645_2", 9, "t-mut")
+d.text("signal-bars", 286, 56, "\u2583\u2585\u2587", 12, "t b", "end", style="fill:#2F9E44")
+d.rect("status-badge", 44, 110, 252, 3, cls="", rx=2, style=f"fill:{C['pri']}")
+d.btn("btn-disconnect", 44, 126, 252, "\U0001F50C Disconnect", "ghost", 32)
+d.btn("btn-manage", 44, 166, 252, "\u2699\uFE0F Manage", "ghost", 32)
+d.btn("btn-details", 44, 206, 252, "\u2139\uFE0F Phone details", "ghost", 32)
+d.rect("rent-battery", 44, 252, 252, 14, cls="sub", rx=7)
+d.rect("rent-battery-fill", 44, 252, 150, 14, cls="", rx=7, style=f"fill:{C['ok']}")
+d.text("rent-battery-label", 170, 283, "rental time left \u2014 only on a rented phone", 9, "t-mut", "middle")
+
+d.note("phone-card", "The card itself \u2014 click it to open the phone", 336, 70, (325, 70, 316, 70))
+d.note("signal-bars", "Reception: green active, grey busy, outline disconnected", 336, 46, (325, 46, 292, 52))
+d.note("status-badge", "The phone's status, as a coloured bar", 336, 112, (325, 112, 300, 112))
+d.note("btn-disconnect", "Disconnect \u2014 asks first", 336, 142, (325, 142, 300, 142))
+d.note("btn-manage", "Manage \u2014 opens the phone", 336, 182, (325, 182, 300, 182))
+d.note("btn-details", "Phone details \u2014 mail address, SMS number, delete", 336, 222, (325, 222, 300, 222))
+d.note("rent-battery-fill", "Rental battery \u2014 drains as the rental runs", 336, 259, (325, 259, 300, 259))
+d.save()
+
+d = Dia("screen-settings", 880, 520, "The settings dialog", "14-settings", "/settings")
+d.rect("settings-dialog", 20, 16, 840, 488, rx=14)
+d.text("settings-title", 44, 46, "User settings", 15, "t b")
+d.text("settings-close", 838, 46, "\u00D7", 15, "t-mut", "end")
+d.line(20, 66, 860, 66)
+_tabs = [("settings-tab-personal", "\U0001F464", "Personal details"),
+         ("settings-tab-plan", "\U0001F48E", "Plan"),
+         ("settings-tab-billing", "\U0001F4B3", "Billing"),
+         ("settings-tab-locale", "\U0001F30D", "Language & countries"),
+         ("settings-tab-rest", "\U0001F4A4", "Rest"),
+         ("settings-tab-two-step", "\U0001F510", "Two-step verification"),
+         ("settings-tab-advanced", "\u2699\uFE0F", "Advanced settings")]
+for i2, (eid, ic, lab) in enumerate(_tabs):
+    y = 82 + i2 * 34
+    on = eid == "settings-tab-personal"
+    d.rect(eid, 32, y, 176, 28, cls="", rx=8,
+           style=f"fill:{C['priL']};stroke:{C['pri']}55" if on else "fill:none;stroke:none")
+    d.text(f"{eid}-label", 46, y + 19, f"{ic}  {lab}", 11, "t b" if on else "t",
+           style=f"fill:{C['pri']}" if on else "")
+d.rect("settings-tab-two-step-alert", 194, 254, 7, 7, cls="", rx=3.5,
+       style=f"fill:{C['warn']};stroke:none")
+d.line(216, 66, 216, 452)
+
+d.text("settings-section", 244, 100, "Personal details", 14, "t b")
+d.raw(f'<circle id="settings-avatar" cx="282" cy="150" r="30" fill="{C["pri"]}" fill-opacity="0.15"/>')
+d.text("settings-avatar-i", 282, 157, "S", 18, "t b", "middle", f"fill:{C['pri']}")
+d.text("settings-avatar-hint", 328, 146, "SALEMAN", 12, "t b")
+d.text("settings-avatar-hint2", 328, 162, "Michal@michal-solutions.com", 10, "t-mut")
+for i2, lab in enumerate(["FULL NAME", "EMAIL", "MOBILE NUMBER"]):
+    y = 206 + i2 * 62
+    d.text(f"settings-f{i2}-label", 244, y, lab, 9, "t-mut b")
+    d.rect(f"settings-f{i2}", 244, y + 8, 580, 30, cls="sub", rx=8)
+d.line(20, 452, 860, 452)
+d.btn("settings-cancel", 652, 466, 76, "Cancel", "ghost", 30)
+d.btn("settings-save", 738, 466, 108, "Save changes", "primary", 30)
+
+d.note("settings-dialog", "Settings, over the screen you were on", 300, 8, (300, 14, 300, 24))
+d.note("settings-tab-personal", "The tabs run down the side \u2014 seven of them", 124, 480, (124, 470, 124, 196))
+d.note("settings-tab-two-step-alert", "Orange dot \u2014 this tab needs attention", 420, 300, (409, 300, 204, 262))
+d.note("settings-avatar", "Click to upload a picture", 420, 196, (409, 196, 300, 172))
+d.note("settings-save", "One Save for the whole dialog", 560, 436, (571, 436, 790, 460))
+d.save()
+
+d = Dia("screen-topbar", 1020, 160, "The top bar", "14-settings", "/phones")
+d.rect("tb-bar", 20, 16, 980, 52, rx=12)
+d.raw(f'<circle cx="52" cy="42" r="15" fill="{C["pri"]}" fill-opacity="0.18"/>')
+d.text("tb-logo-i", 52, 47, "\u25CF\u25CF", 9, "t b", "middle", f"fill:{C['pri']}")
+d.chip("tb-nav-0", 78, 30, 72, "Phones", C["pri"], C["priL"], 10)
+for i2, lab in enumerate(["Schedules", "Parallel Executions", "Rented phones"]):
+    x = 158 + sum(len(l) * 6.4 + 26 for l in ["Schedules", "Parallel Executions"][:i2])
+    d.text(f"tb-nav-{i2+1}", x, 46, lab, 10.5, "t")
+d.text("tb-advanced", 646, 46, "\U0001F48E Advanced", 10, "t b", style=f"fill:{C['pri']}")
+d.chip("tb-ai", 736, 32, 40, "\u25CF AI", "#8896A7", "#F1F5F9", 9)
+d.chip("tb-rest-badge", 782, 32, 34, "\U0001F4A4", "#8896A7", "#F1F5F9", 10)
+d.text("tb-theme", 834, 46, "\u2600", 12, "t-mut")
+d.text("tb-api", 862, 46, "</> API", 10, "t")
+d.text("tb-lang", 916, 46, "\U0001F1FA\U0001F1F8 EN \u25BE", 10, "t")
+d.text("tb-bell", 960, 46, "\U0001F514", 11, "t-mut")
+d.raw(f'<circle id="tb-avatar" cx="984" cy="42" r="13" fill="{C["pri"]}" fill-opacity="0.18"/>')
+
+d.note("tb-nav-0", "The four main screens", 120, 96, (120, 86, 120, 70))
+d.note("tb-advanced", "Advanced \u2014 the plan badge and what it unlocks", 560, 96, (571, 96, 646, 74))
+d.note("tb-ai", "AI and rest status, side by side", 760, 112, (760, 102, 760, 74))
+d.note("tb-api", "API console \u2014 hidden until two-step is done", 880, 112, (880, 102, 876, 74))
+d.note("tb-avatar", "Your avatar \u2014 Settings, Privacy Policy, Help, Logout", 940, 96, (951, 96, 980, 72))
 d.save()
 
 MANUAL = {
- "screen-phone-card": ("A phone card in the phone list", "03-phones", "/phones", {
-   "phone-card": "The card itself — click it to open the phone",
-   "phone-name": "Nickname and number",
-   "rent-battery-fill": "Rental battery — drains as the rental runs",
-   "signal-bars": "Reception: green active, grey busy, outline disconnected",
-   "status-badge": "The phone's status",
-   "btn-disconnect": "Disconnect — asks first",
-   "btn-manage": "Manage — opens the phone"}),
- "screen-designer": ("The scenario designer", "05-scenarios", "/phones/scenarios/<phone>/<scenario>/design", {
-   "designer-ribbon": "Save, Publish, Import, Export, Settings, Help",
-   "panel-expect": "EXPECT step types — wait for a reply",
-   "panel-canvas": "The conversation, top to bottom",
-   "panel-send": "SEND step types — send something",
-   "errors-panel": "What would block publishing",
-   "status-bar": "Event type, interval, steps, draft/active, saved"}),
  "screen-chat-view": ("The chat view", "12-chat-view", "/phones/<phone>/calls/<contact>", {
    "chat-header": "The bot (agent) and how many messages are loaded",
    "chat-window-banner": "Whether the 24-hour window is open",
@@ -700,14 +1021,6 @@ MANUAL = {
    "msg-out-1": "Outgoing messages, on the right",
    "chat-template-btn": "Send a template — works when the window is closed",
    "chat-send-btn": "Send free text — needs the window open"}),
- "screen-settings": ("The settings dialog", "14-settings", "/settings", {
-   "settings-dialog": "Settings, over the screen you were on",
-   "settings-tab-personal": "Personal details",
-   "settings-tab-two-step": "Two-step verification",
-   "settings-tab-advanced": "Trusted domains and email notifications",
-   "settings-tab-two-step-alert": "Orange dot — this tab needs attention",
-   "settings-avatar": "Click to upload a picture",
-   "settings-save": "One Save for all three tabs"}),
  "screen-rent-list": ("The rented phones list", "20-rented-phones", "/rent", {
    "rent-row-1-number": "The number, with a Mine or Available chip",
    "rent-row-1-whatsapp": "WhatsApp, Business, or not installed",

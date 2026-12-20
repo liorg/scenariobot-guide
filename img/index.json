@@ -8,9 +8,9 @@
       "url": "/api",
       "elements": {
         "api-token": "Your session token — the console signs requests as you",
-        "api-tag-0": "Endpoints grouped by tag",
+        "api-tag-0": "Endpoints grouped by tag, with how many",
         "api-ep-0-method": "The method, colour-coded",
-        "api-send": "Send — this is a real request against your own data",
+        "api-send": "Try it out — a real request against your own data",
         "api-response": "The real response"
       },
       "callouts": {
@@ -71,6 +71,29 @@
       },
       "callouts": {}
     },
+    "screen-contact-edit": {
+      "title": "Editing a bot (agent) — the Rest tab",
+      "chapter": "04-contacts",
+      "url": "/phones/<phone>/contacts/<contact>/edit",
+      "elements": {
+        "ce-tab-1": "Three tabs: General, Rest, Domain & role",
+        "ce-type-human": "What is on the other end — one or more",
+        "ce-rest-now": "This bot's rest status right now",
+        "ce-own": "Follow the account, or set this bot alone",
+        "ce-mode-1": "The same modes as the account tab",
+        "ce-loc": "Only in Shabbat mode",
+        "ce-save-rest": "This box saves itself — it does not wait for Save"
+      },
+      "callouts": {
+        "1": "ce-tab-1",
+        "2": "ce-type-human",
+        "3": "ce-rest-now",
+        "4": "ce-own",
+        "5": "ce-mode-1",
+        "6": "ce-loc",
+        "7": "ce-save-rest"
+      }
+    },
     "screen-contacts": {
       "title": "The bots (agents) tab",
       "chapter": "04-contacts",
@@ -79,14 +102,14 @@
         "ct-add": "Add Bot (Agent) — starts the PING handshake",
         "ct-search": "Search by name or number",
         "ct-0-status": "The bot (agent) state — active, new, draft, inactive",
-        "ct-0-lang": "Language used for the PING and the bot's messages",
-        "ct-0-edit": "Edit — name, email, language"
+        "ct-0-lid": "The WhatsApp identity, filled in by the handshake",
+        "ct-0-edit": "Edit — name, language, rest, domain & role"
       },
       "callouts": {
         "1": "ct-add",
         "2": "ct-search",
         "3": "ct-0-status",
-        "4": "ct-0-lang",
+        "4": "ct-0-lid",
         "5": "ct-0-edit"
       }
     },
@@ -95,14 +118,25 @@
       "chapter": "05-scenarios",
       "url": "/phones/scenarios/<phone>/<scenario>/design",
       "elements": {
-        "designer-ribbon": "Save, Publish, Import, Export, Settings, Help",
-        "panel-expect": "EXPECT step types — wait for a reply",
+        "designer-ribbon": "Grouped tools — History, File, View, Scenario",
+        "panel-expect": "EXPECT — what the bot sends, then waits on",
+        "pe-6": "Agent transfer, the newest EXPECT step",
+        "panel-send": "SEND — what the reply side supplies",
+        "ps-6": "Reply to agent goes with it",
         "panel-canvas": "The conversation, top to bottom",
-        "panel-send": "SEND step types — send something",
         "errors-panel": "What would block publishing",
-        "status-bar": "Event type, interval, steps, draft/active, saved"
+        "status-bar": "Event type, interval, draft or active, saved or not"
       },
-      "callouts": {}
+      "callouts": {
+        "1": "designer-ribbon",
+        "2": "panel-expect",
+        "3": "pe-6",
+        "4": "panel-send",
+        "5": "ps-6",
+        "6": "panel-canvas",
+        "7": "errors-panel",
+        "8": "status-bar"
+      }
     },
     "screen-executions": {
       "title": "Parallel executions",
@@ -182,14 +216,22 @@
       "url": "/phones",
       "elements": {
         "phone-card": "The card itself — click it to open the phone",
-        "phone-name": "Nickname and number",
-        "rent-battery-fill": "Rental battery — drains as the rental runs",
         "signal-bars": "Reception: green active, grey busy, outline disconnected",
-        "status-badge": "The phone's status",
+        "status-badge": "The phone's status, as a coloured bar",
         "btn-disconnect": "Disconnect — asks first",
-        "btn-manage": "Manage — opens the phone"
+        "btn-manage": "Manage — opens the phone",
+        "btn-details": "Phone details — mail address, SMS number, delete",
+        "rent-battery-fill": "Rental battery — drains as the rental runs"
       },
-      "callouts": {}
+      "callouts": {
+        "1": "phone-card",
+        "2": "signal-bars",
+        "3": "status-badge",
+        "4": "btn-disconnect",
+        "5": "btn-manage",
+        "6": "btn-details",
+        "7": "rent-battery-fill"
+      }
     },
     "screen-phone-detail": {
       "title": "A phone's own screen",
@@ -271,24 +313,45 @@
       "chapter": "26-rest",
       "url": "/settings/rest",
       "elements": {
-        "rest-tab-4": "The 🕯 Rest tab",
-        "rest-human-notice": "Rest applies to a human agent only — AI agents and plain bots keep working",
-        "rest-zone": "Where you are, from your connection and your browser — you can change it",
-        "rest-detect": "Detect again, after you move or travel",
+        "rest-side-4": "The 💤 Rest tab, down the side of the settings dialog",
+        "rest-human-notice": "A human agent only — AI agents and plain bots keep working",
+        "rest-zone": "Where you are, from your connection and your browser",
+        "rest-detect": "Detect again, after you move",
         "rest-mode-1": "No rest, Shabbat & holidays, or a weekly weekend",
-        "rest-location": "Which city's candle lighting and havdalah times to use",
-        "rest-next": "The next window, from the loaded calendar",
-        "rest-apply": "Existing bots keep their own copy unless you tick this"
+        "rest-location": "Whose candle lighting and havdalah times to use",
+        "rest-calendar": "The next window, from the loaded calendar",
+        "rest-save": "Save changes — existing bots only if the box is ticked"
       },
       "callouts": {
-        "1": "rest-tab-4",
+        "1": "rest-side-4",
         "2": "rest-human-notice",
         "3": "rest-zone",
         "4": "rest-detect",
         "5": "rest-mode-1",
         "6": "rest-location",
-        "7": "rest-next",
-        "8": "rest-apply"
+        "7": "rest-calendar",
+        "8": "rest-save"
+      }
+    },
+    "screen-scenario-settings": {
+      "title": "Scenario settings — General & end of call",
+      "chapter": "05-scenarios",
+      "url": "/phones/scenarios/<phone>/<scenario>/design",
+      "elements": {
+        "ss-tab-0": "Two tabs — the other one holds the timings",
+        "ss-name": "Where a scenario is renamed",
+        "ss-event-scheduler": "Started by a schedule, or by an incoming event",
+        "ss-bot": "Which bot (agent) this scenario talks to",
+        "ss-end": "The last message before the 🏁 marker",
+        "ss-end-reset": "Puts the default back"
+      },
+      "callouts": {
+        "1": "ss-tab-0",
+        "2": "ss-name",
+        "3": "ss-event-scheduler",
+        "4": "ss-bot",
+        "5": "ss-end",
+        "6": "ss-end-reset"
       }
     },
     "screen-scenarios": {
@@ -341,14 +404,18 @@
       "url": "/settings",
       "elements": {
         "settings-dialog": "Settings, over the screen you were on",
-        "settings-tab-personal": "Personal details",
-        "settings-tab-two-step": "Two-step verification",
-        "settings-tab-advanced": "Trusted domains and email notifications",
+        "settings-tab-personal": "The tabs run down the side — seven of them",
         "settings-tab-two-step-alert": "Orange dot — this tab needs attention",
         "settings-avatar": "Click to upload a picture",
-        "settings-save": "One Save for all three tabs"
+        "settings-save": "One Save for the whole dialog"
       },
-      "callouts": {}
+      "callouts": {
+        "1": "settings-dialog",
+        "2": "settings-tab-personal",
+        "3": "settings-tab-two-step-alert",
+        "4": "settings-avatar",
+        "5": "settings-save"
+      }
     },
     "screen-settings-locale": {
       "title": "Language and country settings",
@@ -403,6 +470,25 @@
         "3": "tpl-0-status",
         "4": "tpl-0-published",
         "5": "tpl-1-actions"
+      }
+    },
+    "screen-topbar": {
+      "title": "The top bar",
+      "chapter": "14-settings",
+      "url": "/phones",
+      "elements": {
+        "tb-nav-0": "The four main screens",
+        "tb-advanced": "Advanced — the plan badge and what it unlocks",
+        "tb-ai": "AI and rest status, side by side",
+        "tb-api": "API console — hidden until two-step is done",
+        "tb-avatar": "Your avatar — Settings, Privacy Policy, Help, Logout"
+      },
+      "callouts": {
+        "1": "tb-nav-0",
+        "2": "tb-advanced",
+        "3": "tb-ai",
+        "4": "tb-api",
+        "5": "tb-avatar"
       }
     },
     "screen-unwanted": {

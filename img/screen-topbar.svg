@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 160" width="1020" height="160" role="img" aria-label="The top bar">
+  <title>The top bar</title>
+
+  <style>
+    .bg{fill:#F7F9FC}.panel{fill:#FFFFFF;stroke:#E4EAF4;stroke-width:1.5}
+    .sub{fill:#F1F5F9;stroke:#E4EAF4;stroke-width:1}.line{stroke:#E4EAF4}
+    .t{font-family:'Segoe UI',Tahoma,sans-serif;fill:#1A2332}
+    .t-mut{font-family:'Segoe UI',Tahoma,sans-serif;fill:#8896A7}
+    .t-dis{font-family:'Segoe UI',Tahoma,sans-serif;fill:#BCC5D3}
+    .b{font-weight:700}.mono{font-family:Consolas,'JetBrains Mono',monospace}
+    .cal{fill:#7048E8}
+    .cal-t{font-family:'Segoe UI',Tahoma,sans-serif;fill:#FFF;font-weight:700;font-size:11px}
+    .dash{stroke:#7048E8;stroke-width:1.2;stroke-dasharray:3 3;fill:none}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#0F1420}.panel{fill:#171D2B;stroke:#2A3347}.sub{fill:#1F2738;stroke:#2A3347}
+      .line{stroke:#2A3347}.t{fill:#E6EAF2}.t-mut{fill:#7D8899}.t-dis{fill:#4F5A6B}
+      .cal{fill:#9775FA}.dash{stroke:#9775FA}
+    }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="1020" height="160" rx="10"/>
+  <rect id="tb-bar" x="20" y="16" width="980" height="52" rx="12" class="panel"/>
+  <circle cx="52" cy="42" r="15" fill="#3B5BDB" fill-opacity="0.18"/>
+  <text id="tb-logo-i" x="52" y="47" font-size="9" class="t b" text-anchor="middle" style="fill:#3B5BDB">●●</text>
+  <rect id="tb-nav-0" x="78" y="30" width="72" height="18" rx="9" class="" style="fill:#EEF2FF"/>
+  <text id="tb-nav-0-text" x="114.0" y="43" font-size="10" class="t b" text-anchor="middle" style="fill:#3B5BDB">Phones</text>
+  <text id="tb-nav-1" x="158" y="46" font-size="10.5" class="t" text-anchor="start">Schedules</text>
+  <text id="tb-nav-2" x="241.6" y="46" font-size="10.5" class="t" text-anchor="start">Parallel Executions</text>
+  <text id="tb-nav-3" x="389.20000000000005" y="46" font-size="10.5" class="t" text-anchor="start">Rented phones</text>
+  <text id="tb-advanced" x="646" y="46" font-size="10" class="t b" text-anchor="start" style="fill:#3B5BDB">💎 Advanced</text>
+  <rect id="tb-ai" x="736" y="32" width="40" height="18" rx="9" class="" style="fill:#F1F5F9"/>
+  <text id="tb-ai-text" x="756.0" y="45" font-size="9" class="t b" text-anchor="middle" style="fill:#8896A7">● AI</text>
+  <rect id="tb-rest-badge" x="782" y="32" width="34" height="18" rx="9" class="" style="fill:#F1F5F9"/>
+  <text id="tb-rest-badge-text" x="799.0" y="45" font-size="10" class="t b" text-anchor="middle" style="fill:#8896A7">💤</text>
+  <text id="tb-theme" x="834" y="46" font-size="12" class="t-mut" text-anchor="start">☀</text>
+  <text id="tb-api" x="862" y="46" font-size="10" class="t" text-anchor="start">&lt;/&gt; API</text>
+  <text id="tb-lang" x="916" y="46" font-size="10" class="t" text-anchor="start">🇺🇸 EN ▾</text>
+  <text id="tb-bell" x="960" y="46" font-size="11" class="t-mut" text-anchor="start">🔔</text>
+  <circle id="tb-avatar" cx="984" cy="42" r="13" fill="#3B5BDB" fill-opacity="0.18"/>
+  <g id="callout-1">
+    <circle cx="120" cy="96" r="11" class="cal"/>
+    <text x="120" y="100" class="cal-t" text-anchor="middle">1</text>
+  </g>
+  <path class="dash" d="M 120 86 L 120 70"/>
+  <g id="callout-2">
+    <circle cx="560" cy="96" r="11" class="cal"/>
+    <text x="560" y="100" class="cal-t" text-anchor="middle">2</text>
+  </g>
+  <path class="dash" d="M 571 96 L 646 74"/>
+  <g id="callout-3">
+    <circle cx="760" cy="112" r="11" class="cal"/>
+    <text x="760" y="116" class="cal-t" text-anchor="middle">3</text>
+  </g>
+  <path class="dash" d="M 760 102 L 760 74"/>
+  <g id="callout-4">
+    <circle cx="880" cy="112" r="11" class="cal"/>
+    <text x="880" y="116" class="cal-t" text-anchor="middle">4</text>
+  </g>
+  <path class="dash" d="M 880 102 L 876 74"/>
+  <g id="callout-5">
+    <circle cx="940" cy="96" r="11" class="cal"/>
+    <text x="940" y="100" class="cal-t" text-anchor="middle">5</text>
+  </g>
+  <path class="dash" d="M 951 96 L 980 72"/>
+</svg>
