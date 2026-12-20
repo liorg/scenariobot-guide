@@ -49,8 +49,8 @@
       "elements": {
         "cg-header": "Whose calls these are — reached by 📞 on the bot's row",
         "cg-0-source": "What started it — ⏰ a schedule or ⚡ a trigger",
-        "cg-0-messages": "Sent / received — and mismatches beside it",
-        "cg-0-flow": "🏁 Flow opens the call"
+        "cg-0-messages": "Sent out of expected — and mismatches beside it",
+        "cg-0-flow": "🔀 Flow opens the call"
       },
       "callouts": {
         "1": "cg-header",
@@ -350,6 +350,23 @@
         "2": "pb-opening",
         "3": "pb-expires",
         "4": "pb-start"
+      }
+    },
+    "screen-rent-dialog": {
+      "title": "Renting a phone",
+      "chapter": "20-rented-phones",
+      "url": "/rent",
+      "elements": {
+        "rd-opt-1": "Pick how long — each length has its own price",
+        "rd-balance": "It is not paid now — it joins this month's bill",
+        "rd-terms-1": "What you get, and what is lost at the end",
+        "rd-start": "Start — the phone is yours, and the clock begins"
+      },
+      "callouts": {
+        "1": "rd-opt-1",
+        "2": "rd-balance",
+        "3": "rd-terms-1",
+        "4": "rd-start"
       }
     },
     "screen-rent-list": {

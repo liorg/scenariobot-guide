@@ -52,7 +52,7 @@
   <text id="cg-0-mismatch" x="776" y="238" font-size="10" class="t-mut" text-anchor="start">—</text>
   <text id="cg-0-source" x="848" y="238" font-size="10" class="t-mut" text-anchor="start">⏰ Scheduled</text>
   <rect id="cg-0-flow" x="920" y="224" width="58" height="26" rx="8" class="" style="fill:#E67700"/>
-  <text id="cg-0-flow-label" x="949" y="241" font-size="10" class="t b" text-anchor="middle" style="fill:#FFFFFF">🏁 Flow</text>
+  <text id="cg-0-flow-label" x="949" y="241" font-size="10" class="t b" text-anchor="middle" style="fill:#FFFFFF">🔀 Flow</text>
   <line x1="32" y1="258" x2="988" y2="258" class="line"/>
   <text id="cg-1-scenario" x="48" y="284" font-size="11" class="t b" text-anchor="start">NEW TEST TRANSFER AGENT</text>
   <rect id="cg-1-status" x="330" y="271" width="78" height="18" rx="9" class="" style="fill:#EBFBEE"/>
@@ -63,7 +63,7 @@
   <text id="cg-1-mismatch" x="776" y="284" font-size="10" class="t-mut" text-anchor="start">—</text>
   <text id="cg-1-source" x="848" y="284" font-size="10" class="t-mut" text-anchor="start">⚡ Trigger</text>
   <rect id="cg-1-flow" x="920" y="270" width="58" height="26" rx="8" class="" style="fill:#E67700"/>
-  <text id="cg-1-flow-label" x="949" y="287" font-size="10" class="t b" text-anchor="middle" style="fill:#FFFFFF">🏁 Flow</text>
+  <text id="cg-1-flow-label" x="949" y="287" font-size="10" class="t b" text-anchor="middle" style="fill:#FFFFFF">🔀 Flow</text>
   <g id="callout-1">
     <circle cx="300" cy="46" r="11" class="cal"/>
     <text x="300" y="50" class="cal-t" text-anchor="middle">1</text>

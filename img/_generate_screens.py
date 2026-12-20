@@ -1149,7 +1149,7 @@ for i, (st, started, dur, msg, source) in enumerate(_rows):
     d.text(f"cg-{i}-mismatch", 776, ry + 16, "\u2014", 10, "t-mut")
     d.text(f"cg-{i}-source", 848, ry + 16, source, 10, "t-mut")
     d.rect(f"cg-{i}-flow", 920, ry + 2, 58, 26, cls="", rx=8, style=f"fill:{C['warn']}")
-    d.text(f"cg-{i}-flow-label", 949, ry + 19, "\U0001F3C1 Flow", 10, "t b", "middle",
+    d.text(f"cg-{i}-flow-label", 949, ry + 19, "\U0001F500 Flow", 10, "t b", "middle",
            style="fill:#FFFFFF")
     if i == 0:
         d.line(32, ry + 36, 988, ry + 36)
@@ -1158,9 +1158,9 @@ d.note("cg-header", "Whose calls these are \u2014 reached by \U0001F4DE on the b
        (300, 54, 300, 62))
 d.note("cg-0-source", "What started it \u2014 \u23F0 a schedule or \u26A1 a trigger", 760, 372,
        (760, 362, 860, 250))
-d.note("cg-0-messages", "Sent / received \u2014 and mismatches beside it", 500, 372,
+d.note("cg-0-messages", "Sent out of expected \u2014 and mismatches beside it", 500, 372,
        (500, 362, 700, 250))
-d.note("cg-0-flow", "\U0001F3C1 Flow opens the call", 820, 90, (831, 92, 940, 220))
+d.note("cg-0-flow", "\U0001F500 Flow opens the call", 820, 90, (831, 92, 940, 220))
 d.save()
 
 d = Dia("screen-call-flow", 880, 700, "The flow chart of a finished call", "11-reading-a-call", "/phones/<phone>/contacts/<contact>/calls/<call>")
@@ -1171,10 +1171,10 @@ d.text("cf-snapshot", 132, 66, "Flow chart \u00B7 Snapshot \u00B7 \U0001F552 12/
 
 d.rect("cf-tab-flow", 40, 84, 102, 30, cls="", rx=8,
        style=f"fill:{C['priL']};stroke:{C['pri']}")
-d.text("cf-tab-flow-label", 91, 103, "\U0001F3C1 Flow chart", 10, "t b", "middle",
+d.text("cf-tab-flow-label", 91, 103, "\U0001F500 Flow chart", 10, "t b", "middle",
        style=f"fill:{C['pri']}")
 d.rect("cf-tab-events", 150, 84, 104, 30, cls="sub", rx=8)
-d.text("cf-tab-events-label", 192, 103, "\U0001F52D Events", 10, "t-mut", "middle")
+d.text("cf-tab-events-label", 192, 103, "\U0001F4E1 Events", 10, "t-mut", "middle")
 d.chip("cf-tab-events-count", 228, 90, 24, "21", C["pri"], C["priL"], 9)
 d.line(20, 120, 860, 120)
 
@@ -1186,7 +1186,7 @@ for i, (lab, w) in enumerate([("\u23F0 Scheduled", 92), ("\U0001F3AF Priority 15
 
 d.text("cf-legend-done", 40, 182, "\u2713 Done", 10, "t b", style=f"fill:{C['ok']}")
 d.text("cf-legend-failed", 104, 182, "\u2717 Failed", 10, "t b", style=f"fill:{C['bad']}")
-d.text("cf-legend-notreached", 172, 182, "\u25A1 Not reached", 10, "t-mut")
+d.text("cf-legend-notreached", 172, 182, "\u25A2 Not reached", 10, "t-mut")
 d.rect("cf-legend-attempts", 262, 168, 40, 18, cls="", rx=9, style=f"fill:{C['warn']}")
 d.text("cf-legend-attempts-label", 282, 181, "\U0001F501 \u00D7N", 9, "t b", "middle",
        style="fill:#FFFFFF")
@@ -1214,7 +1214,8 @@ for i, (kind, val, sid, side, col, clock, off) in enumerate(_steps):
     d.text(f"cf-step-{i}-value", cx + 42 + 7.2 * len(kind), cy + 24, val, 11, "t b")
     d.rect(f"cf-step-{i}-id", cx + 16, cy + 34, 62, 17, cls="sub", rx=5)
     d.text(f"cf-step-{i}-id-text", cx + 47, cy + 46, sid, 8.5, "t mono", "middle")
-    d.text(f"cf-step-{i}-side", cx + 86, cy + 46, "\U0001F53A " + side, 9, "t-mut")
+    d.text(f"cf-step-{i}-side", cx + 86, cy + 46,
+           ("\U0001F4E5 " if side == "expect" else "\U0001F4E4 ") + side, 9, "t-mut")
     d.text(f"cf-step-{i}-ok", cx + cw - 20, cy + 24, "\u2713", 12, "t b", "end",
            f"fill:{C['ok']}")
     d.text(f"cf-step-{i}-time", cx + cw - 20, cy + 46, f"\U0001F552 {clock} ({off})", 9.5,
@@ -1296,6 +1297,47 @@ d.note("se-log-preview", "Every run this schedule produced, newest first", 700, 
        (689, 400, 666, 400))
 d.note("se-log-chip", "The schedule\u2019s own word for the firing \u2014 not the call\u2019s status",
        700, 340, (689, 340, 642, 340))
+d.save()
+
+d = Dia("screen-rent-dialog", 620, 520, "Renting a phone", "20-rented-phones", "/rent")
+d.rect("rd-dialog", 20, 16, 580, 488, rx=14)
+d.text("rd-title", 48, 60, "Rent +972504477197", 16, "t b")
+d.text("rd-label", 48, 92, "Rental time", 10.5, "t-mut")
+
+_opts = [("1 hour", "$5", 48, 106, 166), ("3 hours", "$15", 226, 106, 166),
+         ("8 hours", "$40", 404, 106, 166), ("24 hours", "$120", 48, 188, 522)]
+for i, (dur, price, x, y, w) in enumerate(_opts):
+    on = dur == "3 hours"
+    d.rect(f"rd-opt-{i}", x, y, w, 66, cls="" if on else "sub", rx=10,
+           style=f"fill:{C['priL']};stroke:{C['pri']};stroke-width:2" if on else None)
+    d.text(f"rd-opt-{i}-dur", x + w / 2, y + 28, dur, 13, "t b", "middle",
+           f"fill:{C['pri']}" if on else None)
+    d.text(f"rd-opt-{i}-price", x + w / 2, y + 50, price, 11.5, "t-mut", "middle",
+           f"fill:{C['pri']}" if on else None)
+
+d.rect("rd-balance", 48, 278, 522, 40, cls="", rx=10,
+       style=f"fill:{C['priL']};stroke:{C['pri']}33")
+d.text("rd-balance-text", 68, 303,
+       "$15 is added to your balance (Settings \u2192 Billing).", 11.5, "t b",
+       style=f"fill:{C['pri']}")
+
+d.text("rd-terms-1", 48, 346, "The phone is handed over clean (setup templates are kept).",
+       11, "t")
+d.text("rd-terms-2", 48, 366, "When the time is up it returns to the pool and everything",
+       11, "t")
+d.text("rd-terms-3", 48, 386, "created on it is deleted.", 11, "t")
+
+d.btn("rd-cancel", 404, 420, 76, "Cancel", "ghost", 32)
+d.btn("rd-start", 490, 420, 80, "Start", "primary", 32)
+
+d.note("rd-opt-1", "Pick how long \u2014 each length has its own price", 300, 86,
+       (300, 94, 300, 104))
+d.note("rd-balance", "It is not paid now \u2014 it joins this month's bill", 28, 298,
+       (39, 298, 44, 298))
+d.note("rd-terms-1", "What you get, and what is lost at the end", 28, 366,
+       (39, 366, 44, 366))
+d.note("rd-start", "Start \u2014 the phone is yours, and the clock begins", 300, 460,
+       (311, 460, 486, 444))
 d.save()
 
 MANUAL = {
