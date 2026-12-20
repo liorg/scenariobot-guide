@@ -1,454 +1,481 @@
 {
- "chapters": {
-  "01-what-it-does": {
-   "title": "What ScenarioBot does",
-   "label": "Overview",
-   "label_key": "guideChapter01WhatItDoes",
-   "screens": []
-  },
-  "02-signing-in": {
-   "title": "Signing in and creating an account",
-   "label": "Signing in",
-   "label_key": "guideChapter02SigningIn",
-   "screens": [
-    "screen-login"
-   ]
-  },
-  "03-phones": {
-   "title": "Connecting a WhatsApp phone",
-   "label": "Phone",
-   "label_key": "guideChapter03Phones",
-   "screens": [
-    "screen-phone-card",
-    "screen-phone-detail"
-   ]
-  },
-  "04-contacts": {
-   "title": "Adding a bot (agent) and the PING/PONG handshake",
-   "label": "Bot (agent)",
-   "label_key": "guideChapter04Contacts",
-   "screens": [
-    "screen-contacts"
-   ]
-  },
-  "05-scenarios": {
-   "title": "Building a scenario in the designer",
-   "label": "Scenario",
-   "label_key": "guideChapter05Scenarios",
-   "screens": [
-    "screen-scenarios",
-    "screen-designer"
-   ]
-  },
-  "06-components": {
-   "title": "Scenario components — EXPECT, SEND and code steps",
-   "label": "Scenario steps",
-   "label_key": "guideChapter06Components",
-   "screens": []
-  },
-  "07-playback": {
-   "title": "Testing a scenario with playback",
-   "label": "Playback",
-   "label_key": "guideChapter07Playback",
-   "screens": [
-    "screen-playback"
-   ]
-  },
-  "08-templates": {
-   "title": "Message templates and approval",
-   "label": "Template",
-   "label_key": "guideChapter08Templates",
-   "screens": [
-    "screen-templates"
-   ]
-  },
-  "09-schedules": {
-   "title": "Scheduling scenarios",
-   "label": "Schedule",
-   "label_key": "guideChapter09Schedules",
-   "screens": [
-    "screen-schedules"
-   ]
-  },
-  "10-watching-a-call": {
-   "title": "Watching a call run live",
-   "label": "Live call",
-   "label_key": "guideChapter10WatchingACall",
-   "screens": []
-  },
-  "11-reading-a-call": {
-   "title": "Reading a finished call",
-   "label": "Finished call",
-   "label_key": "guideChapter11ReadingACall",
-   "screens": [
-    "screen-call-history"
-   ]
-  },
-  "12-chat-view": {
-   "title": "The chat view — talking to a bot (agent) by hand",
-   "label": "Chat",
-   "label_key": "guideChapter12ChatView",
-   "screens": [
-    "screen-calls-list",
-    "screen-chat-view"
-   ]
-  },
-  "13-executions": {
-   "title": "Parallel executions across many phones",
-   "label": "Load test",
-   "label_key": "guideChapter13Executions",
-   "screens": [
-    "screen-executions"
-   ]
-  },
-  "14-settings": {
-   "title": "Settings, two-step verification and notifications",
-   "label": "Settings",
-   "label_key": "guideChapter14Settings",
-   "screens": [
-    "screen-settings"
-   ]
-  },
-  "15-tips": {
-   "title": "Tips for a reliable setup",
-   "label": "Tips",
-   "label_key": "guideChapter15Tips",
-   "screens": []
-  },
-  "16-troubleshooting": {
-   "title": "Troubleshooting — symptoms and fixes",
-   "label": "Troubleshooting",
-   "label_key": "guideChapter16Troubleshooting",
-   "screens": []
-  },
-  "17-glossary": {
-   "title": "Glossary of terms",
-   "label": "Glossary",
-   "label_key": "guideChapter17Glossary",
-   "screens": []
-  },
-  "18-api-explorer": {
-   "title": "The API Explorer console",
-   "label": "API Explorer",
-   "label_key": "guideChapter18ApiExplorer",
-   "screens": [
-    "screen-api"
-   ]
-  },
-  "19-api-reference": {
-   "title": "API reference — every endpoint",
-   "label": "API reference",
-   "label_key": "guideChapter19ApiReference",
-   "screens": []
-  },
-  "20-rented-phones": {
-   "title": "Renting a physical phone",
-   "label": "Rented phone",
-   "label_key": "guideChapter20RentedPhones",
-   "screens": [
-    "screen-rent-list"
-   ]
-  },
-  "21-sms": {
-   "title": "SMS on a rented phone",
-   "label": "SMS",
-   "label_key": "guideChapter21Sms",
-   "screens": [
-    "screen-sms"
-   ]
-  },
-  "22-languages": {
-   "title": "Languages and countries",
-   "label": "Languages",
-   "label_key": "guideChapter22Languages",
-   "screens": [
-    "screen-lang-menu",
-    "screen-settings-locale"
-   ]
-  },
-  "23-unwanted": {
-   "title": "When someone asks to stop — unwanted",
-   "label": "Opted-out number",
-   "label_key": "guideChapter23Unwanted",
-   "screens": [
-    "screen-unwanted"
-   ]
-  },
-  "24-mail": {
-   "title": "Mail — every phone has an email address",
-   "label": "Mail",
-   "label_key": "guideChapter24Mail",
-   "screens": [
-    "screen-mail"
-   ]
-  },
-  "25-plans": {
-   "title": "Your plan, your limits and the bill",
-   "label": "Plan and billing",
-   "label_key": "guideChapter25Plans",
-   "screens": [
-    "screen-plan"
-   ]
+  "generated_from": "src/screens + src/components (ui repo)",
+  "note": "Element ids match the id attributes in the matching .svg file.",
+  "screens": {
+    "screen-api": {
+      "title": "The API console",
+      "chapter": "18-api-explorer",
+      "url": "/api",
+      "elements": {
+        "api-token": "Your session token — the console signs requests as you",
+        "api-tag-0": "Endpoints grouped by tag, with how many",
+        "api-ep-0-method": "The method, colour-coded",
+        "api-send": "Try it out — a real request against your own data",
+        "api-response": "The real response"
+      },
+      "callouts": {
+        "1": "api-token",
+        "2": "api-tag-0",
+        "3": "api-ep-0-method",
+        "4": "api-send",
+        "5": "api-response"
+      }
+    },
+    "screen-call-history": {
+      "title": "A finished call",
+      "chapter": "11-reading-a-call",
+      "url": "/phones/<phone>/contacts/<contact>/calls/<call>",
+      "elements": {
+        "ch-outcome": "How the call ended",
+        "ch-stat-2-value": "Replies that matched no branch — the number to watch",
+        "ch-stat-3-value": "The last step reached — where it stopped",
+        "ch-ev-2-flag": "The reply that did not match, and what was expected"
+      },
+      "callouts": {
+        "1": "ch-outcome",
+        "2": "ch-stat-2-value",
+        "3": "ch-stat-3-value",
+        "4": "ch-ev-2-flag"
+      }
+    },
+    "screen-calls-list": {
+      "title": "The conversation list",
+      "chapter": "12-chat-view",
+      "url": "/phones/<phone>/calls",
+      "elements": {
+        "cl-unsynced": "Not identified yet — a ~ before the name, dashed ring",
+        "cl-active": "Active — the handshake finished",
+        "cl-inactive": "Inactive — set aside, still listed",
+        "cl-unsynced-0-connect": "Connect — links a bot (agent), or brings an inactive one back",
+        "cl-unwanted-0-badge": "Unwanted — this number asked to stop. No Connect, no sending, ever"
+      },
+      "callouts": {
+        "1": "cl-unsynced",
+        "2": "cl-active",
+        "3": "cl-inactive",
+        "4": "cl-unsynced-0-connect",
+        "5": "cl-unwanted-0-badge"
+      }
+    },
+    "screen-chat-view": {
+      "title": "The chat view",
+      "chapter": "12-chat-view",
+      "url": "/phones/<phone>/calls/<contact>",
+      "elements": {
+        "chat-header": "The bot (agent) and how many messages are loaded",
+        "chat-window-banner": "Whether the 24-hour window is open",
+        "msg-in-1": "Incoming messages, on the left",
+        "msg-out-1": "Outgoing messages, on the right",
+        "chat-template-btn": "Send a template — works when the window is closed",
+        "chat-send-btn": "Send free text — needs the window open"
+      },
+      "callouts": {}
+    },
+    "screen-contact-edit": {
+      "title": "Editing a bot (agent) — the Rest tab",
+      "chapter": "04-contacts",
+      "url": "/phones/<phone>/contacts/<contact>/edit",
+      "elements": {
+        "ce-tab-1": "Three tabs: General, Rest, Domain & role",
+        "ce-type-human": "What is on the other end — one or more",
+        "ce-rest-now": "This bot's rest status right now",
+        "ce-own": "Follow the account, or set this bot alone",
+        "ce-mode-1": "The same modes as the account tab",
+        "ce-loc": "Only in Shabbat mode",
+        "ce-save-rest": "This box saves itself — it does not wait for Save"
+      },
+      "callouts": {
+        "1": "ce-tab-1",
+        "2": "ce-type-human",
+        "3": "ce-rest-now",
+        "4": "ce-own",
+        "5": "ce-mode-1",
+        "6": "ce-loc",
+        "7": "ce-save-rest"
+      }
+    },
+    "screen-contacts": {
+      "title": "The bots (agents) tab",
+      "chapter": "04-contacts",
+      "url": "/phones/<phone>/contacts",
+      "elements": {
+        "ct-add": "Add Bot (Agent) — starts the PING handshake",
+        "ct-search": "Search by name or number",
+        "ct-0-status": "The bot (agent) state — active, new, draft, inactive",
+        "ct-0-lang": "Language used for the PING and the bot's messages",
+        "ct-0-edit": "Edit — name, email, language"
+      },
+      "callouts": {
+        "1": "ct-add",
+        "2": "ct-search",
+        "3": "ct-0-status",
+        "4": "ct-0-lang",
+        "5": "ct-0-edit"
+      }
+    },
+    "screen-designer": {
+      "title": "The scenario designer",
+      "chapter": "05-scenarios",
+      "url": "/phones/scenarios/<phone>/<scenario>/design",
+      "elements": {
+        "designer-ribbon": "Grouped tools — History, File, View, Scenario",
+        "panel-expect": "EXPECT — what the bot sends, then waits on",
+        "pe-6": "Agent transfer, the newest EXPECT step",
+        "panel-send": "SEND — what the reply side supplies",
+        "ps-6": "Reply to agent goes with it",
+        "panel-canvas": "The conversation, top to bottom",
+        "errors-panel": "What would block publishing",
+        "status-bar": "Event type, interval, draft or active, saved or not"
+      },
+      "callouts": {
+        "1": "designer-ribbon",
+        "2": "panel-expect",
+        "3": "pe-6",
+        "4": "panel-send",
+        "5": "ps-6",
+        "6": "panel-canvas",
+        "7": "errors-panel",
+        "8": "status-bar"
+      }
+    },
+    "screen-executions": {
+      "title": "Parallel executions",
+      "chapter": "13-executions",
+      "url": "/executions",
+      "elements": {
+        "ex-new": "New Execution — the four-step wizard",
+        "ex-0-phones": "The target phones — first two, then +n",
+        "ex-0-templates": "How many templates were copied, and their prefix",
+        "ex-0-status": "pending n = the Scheduler has not picked the jobs up yet",
+        "ex-0-run": "Run — disabled while anything is pending"
+      },
+      "callouts": {
+        "1": "ex-new",
+        "2": "ex-0-phones",
+        "3": "ex-0-templates",
+        "4": "ex-0-status",
+        "5": "ex-0-run"
+      }
+    },
+    "screen-lang-menu": {
+      "title": "The language menu",
+      "chapter": "22-languages",
+      "url": "/",
+      "elements": {
+        "lang-btn": "The flag in the top bar — the language you are reading now",
+        "lang-row-0-check": "The tick marks the current language",
+        "lang-list": "Your languages only — the ones chosen in Settings",
+        "lang-manage": "Opens Settings → 🌍, where the list is chosen"
+      },
+      "callouts": {
+        "1": "lang-btn",
+        "2": "lang-row-0-check",
+        "3": "lang-list",
+        "4": "lang-manage"
+      }
+    },
+    "screen-login": {
+      "title": "Signing in",
+      "chapter": "02-signing-in",
+      "url": "/",
+      "elements": {
+        "lg-email": "Email and password, or a provider below",
+        "lg-submit": "Sign in",
+        "lg-google": "Google and GitHub sign-in — same account either way",
+        "lg-github": "First sign-in creates the account"
+      },
+      "callouts": {
+        "1": "lg-email",
+        "2": "lg-submit",
+        "3": "lg-google",
+        "4": "lg-github"
+      }
+    },
+    "screen-mail": {
+      "title": "The mail tab",
+      "chapter": "24-mail",
+      "url": "/phones/<phone>/mail",
+      "elements": {
+        "mail-title": "How many senders have written to this phone",
+        "mail-search": "Search covers the sender, the subject and the body",
+        "mail-0-sender": "One row per sender, not per message",
+        "mail-0-count": "How many mails that sender has sent",
+        "mail-0-status": "Whether a scenario actually received it"
+      },
+      "callouts": {
+        "1": "mail-title",
+        "2": "mail-search",
+        "3": "mail-0-sender",
+        "4": "mail-0-count",
+        "5": "mail-0-status"
+      }
+    },
+    "screen-phone-card": {
+      "title": "A phone card in the phone list",
+      "chapter": "03-phones",
+      "url": "/phones",
+      "elements": {
+        "phone-card": "The card itself — click it to open the phone",
+        "phone-name": "Nickname and number",
+        "rent-battery-fill": "Rental battery — drains as the rental runs",
+        "signal-bars": "Reception: green active, grey busy, outline disconnected",
+        "status-badge": "The phone's status",
+        "btn-disconnect": "Disconnect — asks first",
+        "btn-manage": "Manage — opens the phone"
+      },
+      "callouts": {}
+    },
+    "screen-phone-detail": {
+      "title": "A phone's own screen",
+      "chapter": "03-phones",
+      "url": "/phones/<phone>/calls",
+      "elements": {
+        "pd-back": "Back to the phone list",
+        "pd-header": "The phone itself — name, number, live status",
+        "pd-rent-clock": "Rental countdown — only on a rented phone",
+        "pd-tab-0": "Calls — the WhatsApp conversations",
+        "pd-tab-1": "Bots (Agents) — who this phone can talk to",
+        "pd-tab-2": "SMS — rented phones only",
+        "pd-tab-3": "Mail — every phone has an address"
+      },
+      "callouts": {
+        "1": "pd-back",
+        "2": "pd-header",
+        "3": "pd-rent-clock",
+        "4": "pd-tab-0",
+        "5": "pd-tab-1",
+        "6": "pd-tab-2",
+        "7": "pd-tab-3"
+      }
+    },
+    "screen-plan": {
+      "title": "Plan and billing",
+      "chapter": "25-plans",
+      "url": "/settings/plan",
+      "elements": {
+        "plan-tab-1": "The 💎 tab — 💳 Billing is next to it",
+        "plan-usage": "What you use against what the plan allows",
+        "plan-cooling": "Slots freeing up — removed bots (agents) hold theirs for 24 hours",
+        "plan-change": "Change plan — nothing is deleted when you go down",
+        "plan-balance": "What the 💳 Billing tab owes — charges minus payments",
+        "plan-pay": "Pay the whole balance, when you choose to"
+      },
+      "callouts": {
+        "1": "plan-tab-1",
+        "2": "plan-usage",
+        "3": "plan-cooling",
+        "4": "plan-change",
+        "5": "plan-balance",
+        "6": "plan-pay"
+      }
+    },
+    "screen-playback": {
+      "title": "Playback",
+      "chapter": "07-playback",
+      "url": "/phones/scenarios/<phone>/<scenario>/playback",
+      "elements": {
+        "pb-body": "The conversation as it would happen — nothing is sent",
+        "pb-msg-0-step": "Which step produced this message",
+        "pb-msg-1-expect": "What the scenario was waiting for",
+        "pb-play": "Play, or walk it one step at a time"
+      },
+      "callouts": {
+        "1": "pb-body",
+        "2": "pb-msg-0-step",
+        "3": "pb-msg-1-expect",
+        "4": "pb-play"
+      }
+    },
+    "screen-rent-list": {
+      "title": "The rented phones list",
+      "chapter": "20-rented-phones",
+      "url": "/rent",
+      "elements": {
+        "rent-row-1-number": "The number, with a Mine or Available chip",
+        "rent-row-1-whatsapp": "WhatsApp, Business, or not installed",
+        "rent-row-1-verified": "Whether the link to the handset is live",
+        "rent-row-1-dot": "Green = handset online, red = unplugged",
+        "rent-row-1-left": "Your rental's countdown",
+        "rent-row-1-btn": "Rent on an available row, End on yours"
+      },
+      "callouts": {}
+    },
+    "screen-rest": {
+      "title": "The rest policy tab",
+      "chapter": "26-rest",
+      "url": "/settings/rest",
+      "elements": {
+        "rest-side-4": "The 💤 Rest tab, down the side of the settings dialog",
+        "rest-human-notice": "A human agent only — AI agents and plain bots keep working",
+        "rest-zone": "Where you are, from your connection and your browser",
+        "rest-detect": "Detect again, after you move",
+        "rest-mode-1": "No rest, Shabbat & holidays, or a weekly weekend",
+        "rest-location": "Whose candle lighting and havdalah times to use",
+        "rest-calendar": "The next window, from the loaded calendar",
+        "rest-save": "Save changes — existing bots only if the box is ticked"
+      },
+      "callouts": {
+        "1": "rest-side-4",
+        "2": "rest-human-notice",
+        "3": "rest-zone",
+        "4": "rest-detect",
+        "5": "rest-mode-1",
+        "6": "rest-location",
+        "7": "rest-calendar",
+        "8": "rest-save"
+      }
+    },
+    "screen-scenario-settings": {
+      "title": "Scenario settings — General & end of call",
+      "chapter": "05-scenarios",
+      "url": "/phones/scenarios/<phone>/<scenario>/design",
+      "elements": {
+        "ss-tab-0": "Two tabs — the other one holds the timings",
+        "ss-name": "Where a scenario is renamed",
+        "ss-event-scheduler": "Started by a schedule, or by an incoming event",
+        "ss-bot": "Which bot (agent) this scenario talks to",
+        "ss-end": "The last message before the 🏁 marker",
+        "ss-end-reset": "Puts the default back"
+      },
+      "callouts": {
+        "1": "ss-tab-0",
+        "2": "ss-name",
+        "3": "ss-event-scheduler",
+        "4": "ss-bot",
+        "5": "ss-end",
+        "6": "ss-end-reset"
+      }
+    },
+    "screen-scenarios": {
+      "title": "The scenarios tab",
+      "chapter": "05-scenarios",
+      "url": "/phones/scenarios",
+      "elements": {
+        "sc-tab-1": "Scenarios sits next to My phones — not inside a phone",
+        "sc-filter": "Every phone, or just one — the filter is in the address",
+        "sc-new": "New scenario — on “All phones” you pick the phone first",
+        "sc-0-phone": "Which phone it belongs to — shown only on “All phones”",
+        "sc-0-contact": "The bot (agent) this scenario talks to",
+        "sc-0-status": "draft or active — only an active one runs",
+        "sc-0-design": "Design — opens the canvas",
+        "sc-0-playback": "Playback — replay it without sending"
+      },
+      "callouts": {
+        "1": "sc-tab-1",
+        "2": "sc-filter",
+        "3": "sc-new",
+        "4": "sc-0-phone",
+        "5": "sc-0-contact",
+        "6": "sc-0-status",
+        "7": "sc-0-design",
+        "8": "sc-0-playback"
+      }
+    },
+    "screen-schedules": {
+      "title": "The schedules screen",
+      "chapter": "09-schedules",
+      "url": "/scheduling",
+      "elements": {
+        "sh-new": "New schedule — scenario, phone, when",
+        "sh-phone-filter": "Filter to one phone",
+        "sh-0-type": "cron, once or manual",
+        "sh-0-next": "When it fires next — the clearest sign it is really set up",
+        "sh-0-run": "Run it now, without waiting"
+      },
+      "callouts": {
+        "1": "sh-new",
+        "2": "sh-phone-filter",
+        "3": "sh-0-type",
+        "4": "sh-0-next",
+        "5": "sh-0-run"
+      }
+    },
+    "screen-settings": {
+      "title": "The settings dialog",
+      "chapter": "14-settings",
+      "url": "/settings",
+      "elements": {
+        "settings-dialog": "Settings, over the screen you were on",
+        "settings-tab-personal": "Personal details",
+        "settings-tab-two-step": "Two-step verification",
+        "settings-tab-advanced": "Trusted domains and email notifications",
+        "settings-tab-two-step-alert": "Orange dot — this tab needs attention",
+        "settings-avatar": "Click to upload a picture",
+        "settings-save": "One Save for all three tabs"
+      },
+      "callouts": {}
+    },
+    "screen-settings-locale": {
+      "title": "Language and country settings",
+      "chapter": "22-languages",
+      "url": "/settings/locale",
+      "elements": {
+        "loc-tabs-1": "The 🌍 tab",
+        "loc-lang-2": "Click a language to add it — or again to remove it",
+        "loc-lang-0": "★ is the interface language — it cannot be removed",
+        "loc-country-table": "The countries offered in every phone field",
+        "loc-default-1": "The country pre-selected in an empty phone field"
+      },
+      "callouts": {
+        "1": "loc-tabs-1",
+        "2": "loc-lang-2",
+        "3": "loc-lang-0",
+        "4": "loc-country-table",
+        "5": "loc-default-1"
+      }
+    },
+    "screen-sms": {
+      "title": "SMS on a rented phone",
+      "chapter": "21-sms",
+      "url": "/phones/<phone>/sms",
+      "elements": {
+        "sms-0-sender": "One row per sender — tap to open the conversation",
+        "sms-0-count": "How many messages from that sender",
+        "sms-2-sender": "Messages with no readable sender land here",
+        "sms-search": "Search covers the sender and the text"
+      },
+      "callouts": {
+        "1": "sms-0-sender",
+        "2": "sms-0-count",
+        "3": "sms-2-sender",
+        "4": "sms-search"
+      }
+    },
+    "screen-templates": {
+      "title": "The templates tab",
+      "chapter": "08-templates",
+      "url": "/phones/templates/<phone>",
+      "elements": {
+        "tpl-filter-2": "Filter by status — the counts come from the server",
+        "tpl-new": "New template — saves as a draft, nothing is sent yet",
+        "tpl-0-status": "approved is the provider's answer, not yours",
+        "tpl-0-published": "Published — only a published template can be used in a scenario",
+        "tpl-1-actions": "Editing a published template is blocked — unpublish first"
+      },
+      "callouts": {
+        "1": "tpl-filter-2",
+        "2": "tpl-new",
+        "3": "tpl-0-status",
+        "4": "tpl-0-published",
+        "5": "tpl-1-actions"
+      }
+    },
+    "screen-unwanted": {
+      "title": "The unsubscribe page",
+      "chapter": "23-unwanted",
+      "url": "/unwanted/<token>",
+      "elements": {
+        "unw-number": "The number, partly masked",
+        "unw-body": "One block per language — English plus the number's mother tongue",
+        "unw-btn": "Opening the page does nothing — only this blocks the number",
+        "unw-ref": "The reference to quote to support — the only way back"
+      },
+      "callouts": {
+        "1": "unw-number",
+        "2": "unw-body",
+        "3": "unw-btn",
+        "4": "unw-ref"
+      }
+    }
   }
- },
- "no_clarify": [
-  "15-tips",
-  "16-troubleshooting",
-  "17-glossary"
- ],
- "clarify": {
-  "terms": {
-   "02-signing-in": [
-    "login",
-    "log in",
-    "sign in",
-    "sign up",
-    "account",
-    "register",
-    "password"
-   ],
-   "03-phones": [
-    "phone",
-    "device",
-    "whatsapp",
-    "qr",
-    "number",
-    "pair code"
-   ],
-   "04-contacts": [
-    "bot",
-    "agent",
-    "contact",
-    "customer"
-   ],
-   "05-scenarios": [
-    "scenario",
-    "designer",
-    "canvas",
-    "flow"
-   ],
-   "06-components": [
-    "step",
-    "component",
-    "menu",
-    "button",
-    "variable",
-    "pattern",
-    "regex",
-    "expect",
-    "reply",
-    "match"
-   ],
-   "07-playback": [
-    "playback",
-    "simulation",
-    "dry run"
-   ],
-   "08-templates": [
-    "template"
-   ],
-   "09-schedules": [
-    "schedule",
-    "cron"
-   ],
-   "10-watching-a-call": [
-    "live call",
-    "active call"
-   ],
-   "11-reading-a-call": [
-    "call",
-    "history",
-    "report"
-   ],
-   "12-chat-view": [
-    "chat",
-    "conversation",
-    "inbox"
-   ],
-   "13-executions": [
-    "load test",
-    "performance",
-    "execution",
-    "parallel"
-   ],
-   "14-settings": [
-    "settings",
-    "profile",
-    "avatar",
-    "2fa",
-    "two-step",
-    "verification",
-    "notification"
-   ],
-   "18-api-explorer": [
-    "api",
-    "token",
-    "console",
-    "endpoint"
-   ],
-   "20-rented-phones": [
-    "rent",
-    "rental",
-    "handset"
-   ],
-   "21-sms": [
-    "sms",
-    "text message"
-   ],
-   "22-languages": [
-    "language",
-    "country"
-   ],
-   "23-unwanted": [
-    "unwanted",
-    "opt out",
-    "opt-out",
-    "unsubscribe",
-    "stop"
-   ],
-   "24-mail": [
-    "mail",
-    "email",
-    "e-mail"
-   ],
-   "25-plans": [
-    "plan",
-    "billing",
-    "balance",
-    "price",
-    "invoice",
-    "payment",
-    "subscription",
-    "quota"
-   ]
-  },
-  "verbs": {
-   "new|add": [
-    "add",
-    "new",
-    "create"
-   ],
-   "check": [
-    "status",
-    "check"
-   ],
-   "run": [
-    "run",
-    "start",
-    "activate",
-    "launch",
-    "execute"
-   ],
-   "filter|search|find": [
-    "filter",
-    "search",
-    "find",
-    "look up"
-   ],
-   "edit|change": [
-    "edit",
-    "change",
-    "rename",
-    "modify",
-    "update"
-   ],
-   "publish": [
-    "publish"
-   ],
-   "save": [
-    "save"
-   ],
-   "end|disconnect": [
-    "disconnect",
-    "cancel",
-    "end"
-   ],
-   "delete": [
-    "delete",
-    "remove"
-   ],
-   "grey": [
-    "greyed",
-    "grey",
-    "gray",
-    "disabled"
-   ]
-  },
-  "verb_chapters": {
-   "new|add": [
-    "03-phones",
-    "04-contacts",
-    "05-scenarios",
-    "08-templates",
-    "09-schedules",
-    "13-executions"
-   ],
-   "check": [
-    "03-phones",
-    "04-contacts",
-    "05-scenarios",
-    "08-templates",
-    "09-schedules",
-    "11-reading-a-call",
-    "12-chat-view",
-    "13-executions",
-    "20-rented-phones",
-    "24-mail"
-   ],
-   "run": [
-    "07-playback",
-    "09-schedules",
-    "13-executions"
-   ],
-   "filter|search|find": [
-    "04-contacts",
-    "06-components",
-    "08-templates",
-    "09-schedules",
-    "11-reading-a-call",
-    "18-api-explorer",
-    "21-sms",
-    "24-mail"
-   ],
-   "edit|change": [
-    "04-contacts",
-    "14-settings",
-    "22-languages",
-    "25-plans"
-   ],
-   "publish": [
-    "05-scenarios",
-    "08-templates"
-   ],
-   "save": [
-    "05-scenarios",
-    "14-settings"
-   ],
-   "end|disconnect": [
-    "03-phones",
-    "20-rented-phones"
-   ],
-   "delete": [
-    "03-phones",
-    "04-contacts",
-    "05-scenarios",
-    "13-executions",
-    "20-rented-phones",
-    "23-unwanted",
-    "25-plans"
-   ],
-   "grey": [
-    "03-phones",
-    "12-chat-view",
-    "13-executions"
-   ]
-  },
-  "max_options": 6,
-  "messages": [
-   "guideClarifyQuestion",
-   "guideNoInfo",
-   "guideNotOnPage",
-   "guideVagueOnScreen"
-  ]
- }
 }

@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" role="img" aria-label="The scenario designer">
+  <title>The scenario designer</title>
+
+  <style>
+    .bg{fill:#F7F9FC}.panel{fill:#FFFFFF;stroke:#E4EAF4;stroke-width:1.5}
+    .sub{fill:#F1F5F9;stroke:#E4EAF4;stroke-width:1}.line{stroke:#E4EAF4}
+    .t{font-family:'Segoe UI',Tahoma,sans-serif;fill:#1A2332}
+    .t-mut{font-family:'Segoe UI',Tahoma,sans-serif;fill:#8896A7}
+    .t-dis{font-family:'Segoe UI',Tahoma,sans-serif;fill:#BCC5D3}
+    .b{font-weight:700}.mono{font-family:Consolas,'JetBrains Mono',monospace}
+    .cal{fill:#7048E8}
+    .cal-t{font-family:'Segoe UI',Tahoma,sans-serif;fill:#FFF;font-weight:700;font-size:11px}
+    .dash{stroke:#7048E8;stroke-width:1.2;stroke-dasharray:3 3;fill:none}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#0F1420}.panel{fill:#171D2B;stroke:#2A3347}.sub{fill:#1F2738;stroke:#2A3347}
+      .line{stroke:#2A3347}.t{fill:#E6EAF2}.t-mut{fill:#7D8899}.t-dis{fill:#4F5A6B}
+      .cal{fill:#9775FA}.dash{stroke:#9775FA}
+    }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="1000" height="620" rx="10"/>
+  <rect id="designer-ribbon" x="20" y="16" width="960" height="48" rx="10" class="panel"/>
+  <text id="dr-back" x="36" y="45" font-size="11" class="t b" text-anchor="start">⌃ Back</text>
+  <rect id="dr-undo" x="104" y="26" width="56" height="18" rx="9" class="" style="fill:#F1F5F9"/>
+  <text id="dr-undo-text" x="132.0" y="39" font-size="9.5" class="t b" text-anchor="middle" style="fill:#8896A7">Undo</text>
+  <rect id="dr-redo" x="166" y="26" width="56" height="18" rx="9" class="" style="fill:#F1F5F9"/>
+  <text id="dr-redo-text" x="194.0" y="39" font-size="9.5" class="t b" text-anchor="middle" style="fill:#8896A7">Redo</text>
+  <text id="dr-grp-history" x="163.0" y="58" font-size="7.5" class="t-mut b" text-anchor="middle">HISTORY</text>
+  <line x1="226" y1="24" x2="226" y2="56" class="line"/>
+  <rect id="dr-export" x="238" y="26" width="56" height="18" rx="9" class="" style="fill:#F1F5F9"/>
+  <text id="dr-export-text" x="266.0" y="39" font-size="9.5" class="t b" text-anchor="middle" style="fill:#8896A7">Export</text>
+  <rect id="dr-import" x="300" y="26" width="56" height="18" rx="9" class="" style="fill:#F1F5F9"/>
+  <text id="dr-import-text" x="328.0" y="39" font-size="9.5" class="t b" text-anchor="middle" style="fill:#8896A7">Import</text>
+  <text id="dr-grp-file" x="297.0" y="58" font-size="7.5" class="t-mut b" text-anchor="middle">FILE</text>
+  <line x1="360" y1="24" x2="360" y2="56" class="line"/>
+  <rect id="dr-navigate" x="372" y="26" width="56" height="18" rx="9" class="" style="fill:#F1F5F9"/>
+  <text id="dr-navigate-text" x="400.0" y="39" font-size="9.5" class="t b" text-anchor="middle" style="fill:#8896A7">Navigate</text>
+  <rect id="dr-components" x="434" y="26" width="56" height="18" rx="9" class="" style="fill:#F1F5F9"/>
+  <text id="dr-components-text" x="462.0" y="39" font-size="9.5" class="t b" text-anchor="middle" style="fill:#8896A7">Components</text>
+  <text id="dr-grp-view" x="431.0" y="58" font-size="7.5" class="t-mut b" text-anchor="middle">VIEW</text>
+  <line x1="494" y1="24" x2="494" y2="56" class="line"/>
+  <rect id="dr-save" x="506" y="26" width="56" height="18" rx="9" class="" style="fill:#EEF2FF"/>
+  <text id="dr-save-text" x="534.0" y="39" font-size="9.5" class="t b" text-anchor="middle" style="fill:#3B5BDB">Save</text>
+  <rect id="dr-publish" x="568" y="26" width="56" height="18" rx="9" class="" style="fill:#F1F5F9"/>
+  <text id="dr-publish-text" x="596.0" y="39" font-size="9.5" class="t b" text-anchor="middle" style="fill:#8896A7">Publish</text>
+  <rect id="dr-settings" x="630" y="26" width="56" height="18" rx="9" class="" style="fill:#F1F5F9"/>
+  <text id="dr-settings-text" x="658.0" y="39" font-size="9.5" class="t b" text-anchor="middle" style="fill:#8896A7">Settings</text>
+  <rect id="dr-help" x="692" y="26" width="56" height="18" rx="9" class="" style="fill:#F1F5F9"/>
+  <text id="dr-help-text" x="720.0" y="39" font-size="9.5" class="t b" text-anchor="middle" style="fill:#8896A7">Help</text>
+  <text id="dr-grp-scenario" x="627.0" y="58" font-size="7.5" class="t-mut b" text-anchor="middle">SCENARIO</text>
+  <line x1="752" y1="24" x2="752" y2="56" class="line"/>
+  <text id="dr-unsaved" x="962" y="45" font-size="9.5" class="t-mut" text-anchor="end">● Unsaved</text>
+  <rect id="panel-expect" x="20" y="74" width="196" height="446" rx="10" class="panel"/>
+  <text id="pe-title" x="36" y="98" font-size="8.5" class="t b" text-anchor="start" style="fill:#3B5BDB">EXPECT — WHAT THE BOT SENDS</text>
+  <rect id="pe-0" x="32" y="110" width="172" height="46" rx="8" class="sub"/>
+  <text id="pe-0-code" x="46" y="130" font-size="9" class="t b" text-anchor="start" style="fill:#3B5BDB">TEXT</text>
+  <text id="pe-0-name" x="46" y="145" font-size="9.5" class="t-mut" text-anchor="start">Text Message</text>
+  <rect id="pe-1" x="32" y="166" width="172" height="46" rx="8" class="sub"/>
+  <text id="pe-1-code" x="46" y="186" font-size="9" class="t b" text-anchor="start" style="fill:#0CA678">MENU</text>
+  <text id="pe-1-name" x="46" y="201" font-size="9.5" class="t-mut" text-anchor="start">Selection Menu</text>
+  <rect id="pe-2" x="32" y="222" width="172" height="46" rx="8" class="sub"/>
+  <text id="pe-2-code" x="46" y="242" font-size="9" class="t b" text-anchor="start" style="fill:#E67700">BUTTONS</text>
+  <text id="pe-2-name" x="46" y="257" font-size="9.5" class="t-mut" text-anchor="start">Action Buttons</text>
+  <rect id="pe-3" x="32" y="278" width="172" height="46" rx="8" class="sub"/>
+  <text id="pe-3-code" x="46" y="298" font-size="9" class="t b" text-anchor="start" style="fill:#C2255C">CARD_EXPECT</text>
+  <text id="pe-3-name" x="46" y="313" font-size="9.5" class="t-mut" text-anchor="start">Card Expect</text>
+  <rect id="pe-4" x="32" y="334" width="172" height="46" rx="8" class="sub"/>
+  <text id="pe-4-code" x="46" y="354" font-size="9" class="t b" text-anchor="start" style="fill:#0B7285">SMS_EXPECT</text>
+  <text id="pe-4-name" x="46" y="369" font-size="9.5" class="t-mut" text-anchor="start">Expected SMS</text>
+  <rect id="pe-5" x="32" y="390" width="172" height="46" rx="8" class="sub"/>
+  <text id="pe-5-code" x="46" y="410" font-size="9" class="t b" text-anchor="start" style="fill:#1971C2">MAIL_EXPECT</text>
+  <text id="pe-5-name" x="46" y="425" font-size="9.5" class="t-mut" text-anchor="start">Receive mail</text>
+  <rect id="pe-6" x="32" y="446" width="172" height="46" rx="8" class="sub"/>
+  <text id="pe-6-code" x="46" y="466" font-size="9" class="t b" text-anchor="start" style="fill:#7048E8">AGENT_TRANSFER</text>
+  <text id="pe-6-name" x="46" y="481" font-size="9.5" class="t-mut" text-anchor="start">Agent transfer</text>
+  <rect id="panel-canvas" x="226" y="74" width="548" height="446" rx="10" class="sub"/>
+  <rect id="dc-start" x="452" y="100" width="96" height="18" rx="9" class="" style="fill:#EBFBEE"/>
+  <text id="dc-start-text" x="500.0" y="113" font-size="11" class="t b" text-anchor="middle" style="fill:#2B8A3E">● Start</text>
+  <text id="dc-arrow" x="500" y="148" font-size="14" class="t-mut" text-anchor="middle">↓</text>
+  <text id="dc-empty" x="500" y="300" font-size="12" class="t-mut" text-anchor="middle">Select a component from above</text>
+  <text id="dc-empty2" x="500" y="318" font-size="10" class="t-mut" text-anchor="middle">or drag and drop here</text>
+  <rect id="panel-send" x="784" y="74" width="196" height="446" rx="10" class="panel"/>
+  <text id="ps-title" x="964" y="98" font-size="8.5" class="t b" text-anchor="end" style="fill:#E67700">SEND — WHAT WE SEND</text>
+  <rect id="ps-0" x="796" y="110" width="172" height="46" rx="8" class="sub"/>
+  <text id="ps-0-code" x="810" y="130" font-size="9" class="t b" text-anchor="start" style="fill:#FF6B9D">BUTTON_SELECT</text>
+  <text id="ps-0-name" x="810" y="145" font-size="9.5" class="t-mut" text-anchor="start">Button Select</text>
+  <rect id="ps-1" x="796" y="166" width="172" height="46" rx="8" class="sub"/>
+  <text id="ps-1-code" x="810" y="186" font-size="9" class="t b" text-anchor="start" style="fill:#0CA678">MENU_SELECT</text>
+  <text id="ps-1-name" x="810" y="201" font-size="9.5" class="t-mut" text-anchor="start">Menu Select</text>
+  <rect id="ps-2" x="796" y="222" width="172" height="46" rx="8" class="sub"/>
+  <text id="ps-2-code" x="810" y="242" font-size="9" class="t b" text-anchor="start" style="fill:#9B59B6">INPUT</text>
+  <text id="ps-2-name" x="810" y="257" font-size="9.5" class="t-mut" text-anchor="start">Input Field</text>
+  <rect id="ps-3" x="796" y="278" width="172" height="46" rx="8" class="sub"/>
+  <text id="ps-3-code" x="810" y="298" font-size="9" class="t b" text-anchor="start" style="fill:#C2255C">CARD_SENDER</text>
+  <text id="ps-3-name" x="810" y="313" font-size="9.5" class="t-mut" text-anchor="start">Card Sender</text>
+  <rect id="ps-4" x="796" y="334" width="172" height="46" rx="8" class="sub"/>
+  <text id="ps-4-code" x="810" y="354" font-size="9" class="t b" text-anchor="start" style="fill:#0B7285">SMS_INPUT</text>
+  <text id="ps-4-name" x="810" y="369" font-size="9.5" class="t-mut" text-anchor="start">Send SMS value</text>
+  <rect id="ps-5" x="796" y="390" width="172" height="46" rx="8" class="sub"/>
+  <text id="ps-5-code" x="810" y="410" font-size="9" class="t b" text-anchor="start" style="fill:#5F3DC4">MAIL_INPUT</text>
+  <text id="ps-5-name" x="810" y="425" font-size="9.5" class="t-mut" text-anchor="start">Send mail code</text>
+  <rect id="ps-6" x="796" y="446" width="172" height="46" rx="8" class="sub"/>
+  <text id="ps-6-code" x="810" y="466" font-size="9" class="t b" text-anchor="start" style="fill:#7048E8">AGENT_SEND_BACK</text>
+  <text id="ps-6-name" x="810" y="481" font-size="9.5" class="t-mut" text-anchor="start">Reply to agent</text>
+  <rect id="errors-panel" x="20" y="530" width="960" height="52" rx="10" class="sub"/>
+  <text id="ep-title" x="36" y="549" font-size="8.5" class="t-mut b" text-anchor="start">TERMINAL</text>
+  <rect id="ep-valid" x="866" y="540" width="102" height="18" rx="9" class="" style="fill:#EBFBEE"/>
+  <text id="ep-valid-text" x="917.0" y="553" font-size="9" class="t b" text-anchor="middle" style="fill:#2B8A3E">✓ components valid</text>
+  <text id="ep-cmd" x="36" y="566" font-size="9.5" class="t-mut" text-anchor="start">$ scenario --validate --check-deno --compile</text>
+  <text id="ep-ok" x="330" y="566" font-size="9.5" class="t b" text-anchor="start" style="fill:#2B8A3E">✓ no problems found</text>
+  <rect id="status-bar" x="20" y="592" width="76" height="18" rx="9" class="" style="fill:#EEF2FF"/>
+  <text id="status-bar-text" x="58.0" y="605" font-size="9" class="t b" text-anchor="middle" style="fill:#3B5BDB">⚡ trigger</text>
+  <rect id="sb-interval" x="104" y="592" width="46" height="18" rx="9" class="" style="fill:#F1F5F9"/>
+  <text id="sb-interval-text" x="127.0" y="605" font-size="9" class="t b" text-anchor="middle" style="fill:#8896A7">3m</text>
+  <rect id="sb-draft" x="892" y="592" width="42" height="18" rx="9" class="" style="fill:#F1F5F9"/>
+  <text id="sb-draft-text" x="913.0" y="605" font-size="9" class="t b" text-anchor="middle" style="fill:#8896A7">draft</text>
+  <text id="sb-unsaved" x="980" y="602" font-size="9" class="t-mut" text-anchor="end">● Unsaved</text>
+  <g id="callout-1">
+    <circle cx="500" cy="8" r="11" class="cal"/>
+    <text x="500" y="12" class="cal-t" text-anchor="middle">1</text>
+  </g>
+  <path class="dash" d="M 500 14 L 500 22"/>
+  <g id="callout-2">
+    <circle cx="250" cy="133" r="11" class="cal"/>
+    <text x="250" y="137" class="cal-t" text-anchor="middle">2</text>
+  </g>
+  <path class="dash" d="M 239 133 L 212 133"/>
+  <g id="callout-3">
+    <circle cx="250" cy="478" r="11" class="cal"/>
+    <text x="250" y="482" class="cal-t" text-anchor="middle">3</text>
+  </g>
+  <path class="dash" d="M 239 478 L 212 478"/>
+  <g id="callout-4">
+    <circle cx="750" cy="133" r="11" class="cal"/>
+    <text x="750" y="137" class="cal-t" text-anchor="middle">4</text>
+  </g>
+  <path class="dash" d="M 761 133 L 788 133"/>
+  <g id="callout-5">
+    <circle cx="750" cy="478" r="11" class="cal"/>
+    <text x="750" y="482" class="cal-t" text-anchor="middle">5</text>
+  </g>
+  <path class="dash" d="M 761 478 L 788 478"/>
+  <g id="callout-6">
+    <circle cx="500" cy="392" r="11" class="cal"/>
+    <text x="500" y="396" class="cal-t" text-anchor="middle">6</text>
+  </g>
+  <path class="dash" d="M 500 382 L 500 332"/>
+  <g id="callout-7">
+    <circle cx="790" cy="556" r="11" class="cal"/>
+    <text x="790" y="560" class="cal-t" text-anchor="middle">7</text>
+  </g>
+  <path class="dash" d="M 801 556 L 860 556"/>
+  <g id="callout-8">
+    <circle cx="300" cy="602" r="11" class="cal"/>
+    <text x="300" y="606" class="cal-t" text-anchor="middle">8</text>
+  </g>
+  <path class="dash" d="M 289 602 L 158 602"/>
+</svg>
