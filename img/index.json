@@ -100,14 +100,21 @@
       "chapter": "12-chat-view",
       "url": "/phones/<phone>/calls/<contact>",
       "elements": {
-        "chat-header": "The bot (agent) and how many messages are loaded",
-        "chat-window-banner": "Whether the 24-hour window is open",
-        "msg-in-1": "Incoming messages, on the left",
-        "msg-out-1": "Outgoing messages, on the right",
-        "chat-template-btn": "Send a template — works when the window is closed",
-        "chat-send-btn": "Send free text — needs the window open"
+        "chat-header": "Who you are talking to, and how many messages are loaded",
+        "chat-window-banner": "Whether the 24-hour window is open — four states",
+        "msg-in-0": "The bot (agent) — the side under test",
+        "msg-out-2": "Your phone, playing the customer",
+        "chat-template-btn": "A template — the only way in when the window is shut",
+        "chat-send-btn": "Free text — needs the window open"
       },
-      "callouts": {}
+      "callouts": {
+        "1": "chat-header",
+        "2": "chat-window-banner",
+        "3": "msg-in-0",
+        "4": "msg-out-2",
+        "5": "chat-template-btn",
+        "6": "chat-send-btn"
+      }
     },
     "screen-contact-edit": {
       "title": "Editing a bot (agent) — the Rest tab",
@@ -374,14 +381,27 @@
       "chapter": "20-rented-phones",
       "url": "/rent",
       "elements": {
-        "rent-row-1-number": "The number, with a Mine or Available chip",
+        "rent-row-0-number": "The number, with a Mine or Available chip",
         "rent-row-1-whatsapp": "WhatsApp, Business, or not installed",
-        "rent-row-1-verified": "Whether the link to the handset is live",
-        "rent-row-1-dot": "Green = handset online, red = unplugged",
-        "rent-row-1-left": "Your rental's countdown",
-        "rent-row-1-btn": "Rent on an available row, End on yours"
+        "rent-row-2-verified": "Whether the handset was ever verified",
+        "rent-row-2-dot": "Green = handset online, red = unplugged",
+        "rent-row-0-left": "Your rental's countdown — red under five minutes",
+        "rent-row-0-btn": "End on yours, Rent on an available row",
+        "rent-row-1-btn": "Rent — on a row that is not yours",
+        "rent-row-1-number": "An available number",
+        "rent-row-1-verified": "Verified on an available row",
+        "rent-row-1-left": "No countdown on a row that is not yours",
+        "rent-row-1-dot": "The handset's state on an available row",
+        "rent-row-0-whatsapp": "WhatsApp on your own rental"
       },
-      "callouts": {}
+      "callouts": {
+        "1": "rent-row-0-number",
+        "2": "rent-row-1-whatsapp",
+        "3": "rent-row-2-verified",
+        "4": "rent-row-2-dot",
+        "5": "rent-row-0-left",
+        "6": "rent-row-0-btn"
+      }
     },
     "screen-rest": {
       "title": "The rest policy tab",

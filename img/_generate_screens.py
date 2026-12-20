@@ -1340,22 +1340,127 @@ d.note("rd-start", "Start \u2014 the phone is yours, and the clock begins", 300,
        (311, 460, 486, 444))
 d.save()
 
-MANUAL = {
- "screen-chat-view": ("The chat view", "12-chat-view", "/phones/<phone>/calls/<contact>", {
-   "chat-header": "The bot (agent) and how many messages are loaded",
-   "chat-window-banner": "Whether the 24-hour window is open",
-   "msg-in-1": "Incoming messages, on the left",
-   "msg-out-1": "Outgoing messages, on the right",
-   "chat-template-btn": "Send a template — works when the window is closed",
-   "chat-send-btn": "Send free text — needs the window open"}),
- "screen-rent-list": ("The rented phones list", "20-rented-phones", "/rent", {
-   "rent-row-1-number": "The number, with a Mine or Available chip",
-   "rent-row-1-whatsapp": "WhatsApp, Business, or not installed",
-   "rent-row-1-verified": "Whether the link to the handset is live",
-   "rent-row-1-dot": "Green = handset online, red = unplugged",
-   "rent-row-1-left": "Your rental's countdown",
-   "rent-row-1-btn": "Rent on an available row, End on yours"}),
-}
+d = Dia("screen-chat-view", 560, 660, "The chat view", "12-chat-view", "/phones/<phone>/calls/<contact>")
+# -- WhatsApp-green header --
+d.rect("chat-header", 20, 16, 520, 56, cls="", rx=0, style=f"fill:{C['wa']}")
+d.text("chat-back", 40, 50, "\u2190", 16, "", style="fill:#FFFFFF")
+d.raw(f'<circle cx="80" cy="44" r="19" style="fill:{C["waBtn"]}"/>')
+d.text("chat-avatar-i", 80, 50, "T", 14, "t b", "middle", "fill:#FFFFFF")
+d.text("chat-name", 108, 40, "TEST AGENT", 12.5, "t b", style="fill:#FFFFFF")
+d.text("chat-number", 108, 57, "972546252491", 9.5, "t", style="fill:#FFFFFFBB")
+d.text("chat-count", 452, 49, "13 messages", 10, "t", "end", "fill:#FFFFFFCC")
+d.text("chat-refresh", 516, 50, "\u21BB", 14, "", "end", "fill:#FFFFFF")
+
+# -- the 24-hour window banner --
+d.rect("chat-window-banner", 20, 72, 520, 40, cls="", rx=0,
+       style=f"fill:{C['okL']};stroke:none")
+d.text("chat-window-icon", 38, 92, "\U0001F7E2", 11)
+d.text("chat-window-title", 58, 92, "Conversation window is open", 10.5, "t b",
+       style=f"fill:{C['ok']}")
+d.text("chat-window-sub", 58, 106, "Free-form messages allowed for another 21 h", 9.5, "t",
+       style=f"fill:{C['ok']}CC")
+
+# -- the conversation --
+d.rect("chat-body", 20, 112, 520, 468, cls="", rx=0, style=f"fill:{C['waBg']}")
+d.rect("chat-date", 236, 126, 88, 20, cls="", rx=10, style="fill:#FFFFFFCC")
+d.text("chat-date-label", 280, 140, "12/20/2026", 9, "t-mut", "middle")
+
+_msgs = [("in", "transfer", "15:35:45", 160),
+         ("in", "hello Monica how can", "15:36:23", 220),
+         ("out", "this is your name Monica", "15:36:29", 280),
+         ("out", "\u2705", "15:36:33", 340),
+         ("out", "the end", "15:36:38", 400),
+         ("out", "\U0001F3C1\U0001F3C1", "15:36:40", 460)]
+for i, (side, txt, clock, y) in enumerate(_msgs):
+    w = max(136, 26 + 6.6 * len(txt))
+    x = 38 if side == "in" else 522 - w
+    fill = "#FFFFFF" if side == "in" else C["waOut"]
+    eid = f"msg-in-{i}" if side == "in" else f"msg-out-{i}"
+    d.rect(eid, x, y, w, 52, cls="", rx=9,
+           style=f"fill:{fill};stroke:#00000014")
+    d.text(f"{eid}-who", x + 12, y + 16, "\U0001F916 bot" if side == "in" else "\U0001F464 customer",
+           8.5, "t-mut")
+    d.text(f"{eid}-text", x + 12, y + 34, txt, 11, "t")
+    d.text(f"{eid}-time", x + w - 12, y + 46, clock, 8, "t-mut", "end")
+
+# -- composer --
+d.rect("chat-composer", 20, 580, 520, 64, cls="", rx=0, style="fill:#F0F2F5")
+d.rect("chat-input", 36, 592, 364, 40, cls="", rx=20, style="fill:#FFFFFF;stroke:#00000012")
+d.text("chat-input-ph", 54, 617, "Type a message\u2026", 11, "t-mut")
+d.raw('<circle id="chat-template-btn" cx="432" cy="612" r="21" '
+      'style="fill:#FFFFFF;stroke:#128C7E;stroke-width:1.5"/>')
+d.text("chat-template-btn-i", 432, 618, "\U0001F4CB", 14, "", "middle")
+d.raw(f'<circle id="chat-send-btn" cx="492" cy="612" r="21" style="fill:{C["waBtn"]}"/>')
+d.text("chat-send-btn-i", 492, 618, "\u27A4", 14, "", "middle", "fill:#FFFFFF")
+
+d.note("chat-header", "Who you are talking to, and how many messages are loaded",
+       300, 8, (300, 14, 300, 22))
+d.note("chat-window-banner", "Whether the 24-hour window is open \u2014 four states", 552, 92,
+       (541, 92, 536, 92))
+d.note("msg-in-0", "The bot (agent) \u2014 the side under test", 552, 186, (541, 186, 176, 186))
+d.note("msg-out-2", "Your phone, playing the customer", 552, 306, (541, 306, 528, 306))
+d.note("chat-template-btn", "A template \u2014 the only way in when the window is shut",
+       300, 656, (300, 646, 428, 634))
+d.note("chat-send-btn", "Free text \u2014 needs the window open", 552, 612, (541, 612, 514, 612))
+d.save()
+
+d = Dia("screen-rent-list", 1020, 340, "The rented phones list", "20-rented-phones", "/rent")
+d.text("rent-title", 32, 44, "Rent a phone", 15, "t b")
+d.rect("rent-table", 32, 62, 956, 196, rx=12)
+d.head("rent", 32, 62, 956, [("n", 52, "Number"), ("w", 300, "WhatsApp"), ("v", 440, "Verified"),
+                             ("d", 598, "Device"), ("l", 724, "Time left"), ("a", 900, "Action")])
+_rows = [("+972504477197", "Mine", "WhatsApp", "Verified", True, "02:38:00", "End", True),
+         ("+972504476645", "Available", "Business", "Verified", True, "\u2014", "Rent", False),
+         ("+972504471122", "Available", "not installed", "Not verified", False, "\u2014", "Rent", False)]
+for i, (num, own, wa, ver, online, left, btn, mine) in enumerate(_rows):
+    ry = 92 + i * 55
+    if mine:
+        d.rect(f"rent-row-{i}-bg", 33, ry, 954, 54, cls="", rx=0,
+               style=f"fill:{C['priL']};stroke:none")
+    d.text(f"rent-row-{i}-number", 52, ry + 26, num, 11.5, "t b mono")
+    d.chip(f"rent-row-{i}-own", 170, ry + 14, 70, own, C["pri"] if mine else "#8896A7",
+           C["priL"] if mine else "#F1F5F9", 9)
+    d.chip(f"rent-row-{i}-whatsapp", 300, ry + 14, 92, wa,
+           C["ok"] if wa != "not installed" else "#8896A7",
+           C["okL"] if wa != "not installed" else "#F1F5F9", 9)
+    d.chip(f"rent-row-{i}-verified", 440, ry + 14, 92, ver,
+           C["ok"] if ver == "Verified" else "#8896A7",
+           C["okL"] if ver == "Verified" else "#F1F5F9", 9)
+    d.raw(f'<circle id="rent-row-{i}-dot" cx="602" cy="{ry+23}" r="5" '
+          f'style="fill:{C["ok"] if online else C["bad"]}"/>')
+    d.text(f"rent-row-{i}-device", 616, ry + 27, "Online" if online else "Offline", 10.5, "t")
+    d.text(f"rent-row-{i}-left", 724, ry + 27, left, 11.5,
+           "t b mono" if mine else "t-mut mono")
+    if mine:
+        d.btn(f"rent-row-{i}-btn", 892, ry + 12, 72, "End", "danger", 30)
+    else:
+        d.btn(f"rent-row-{i}-btn", 892, ry + 12, 72, "Rent", "primary", 30)
+    if i < 2:
+        d.line(32, ry + 54, 988, ry + 54)
+
+d.text("rent-paging", 510, 288, "\u2039 Previous    page 1 of 3    Next \u203A", 10, "t-mut", "middle")
+
+d.note("rent-row-0-number", "The number, with a Mine or Available chip", 300, 24,
+       (300, 32, 252, 104))
+d.note("rent-row-1-whatsapp", "WhatsApp, Business, or not installed", 700, 24,
+       (700, 32, 346, 140))
+d.note("rent-row-2-verified", "Whether the handset was ever verified", 1004, 210,
+       (993, 210, 540, 210))
+d.note("rent-row-2-dot", "Green = handset online, red = unplugged", 1004, 170,
+       (993, 170, 612, 196))
+d.note("rent-row-0-left", "Your rental's countdown \u2014 red under five minutes", 752, 300,
+       (752, 290, 752, 128))
+d.note("rent-row-0-btn", "End on yours, Rent on an available row", 1004, 76,
+       (993, 76, 964, 100))
+d.key("rent-row-1-btn", "Rent \u2014 on a row that is not yours")
+d.key("rent-row-1-number", "An available number")
+d.key("rent-row-1-verified", "Verified on an available row")
+d.key("rent-row-1-left", "No countdown on a row that is not yours")
+d.key("rent-row-1-dot", "The handset's state on an available row")
+d.key("rent-row-0-whatsapp", "WhatsApp on your own rental")
+d.save()
+
+MANUAL = {}   # every screen is generated above
 for name, (title, chapter, url, els) in MANUAL.items():
     INDEX[name] = {"title": title, "chapter": chapter, "url": url, "elements": els, "callouts": {}}
 
