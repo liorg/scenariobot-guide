@@ -3151,7 +3151,7 @@
    "target": "status-badge",
    "type": "navigate-highlight",
    "url": "/phones",
-   "element": "The phone's status",
+   "element": "The phone's status, as a coloured bar",
    "api": {
     "operationId": "phone_list"
    },
@@ -3181,7 +3181,7 @@
    "target": "rent-battery-fill",
    "type": "navigate-highlight",
    "url": "/phones",
-   "element": "Rental battery — drains as the rental runs",
+   "element": "Rental battery, beside the bars — drains as the rental runs",
    "api": {
     "operationId": "phone_list"
    },
@@ -3237,7 +3237,7 @@
    "target": "ct-0-edit",
    "type": "highlight",
    "url": "/phones/<phone>/contacts",
-   "element": "Edit — name, email, language",
+   "element": "Edit — name, language, rest, domain & role",
    "api": {
     "operationId": "contact_update"
    },
@@ -3719,7 +3719,7 @@
    "target": "settings-tab-two-step",
    "type": "navigate-highlight",
    "url": "/settings",
-   "element": "Two-step verification",
+   "element": "The 🔐 Two-step verification tab",
    "api": {
     "operationId": "two_factor_status_retrieve"
    },
@@ -3734,7 +3734,7 @@
    "target": "settings-tab-advanced",
    "type": "navigate-highlight",
    "url": "/settings",
-   "element": "Trusted domains and email notifications",
+   "element": "The ⚙️ Advanced settings tab",
    "api": {
     "operationId": "auth_settings_retrieve"
    },
@@ -3749,7 +3749,7 @@
    "target": "settings-tab-personal",
    "type": "navigate-highlight",
    "url": "/settings",
-   "element": "Personal details",
+   "element": "The tabs run down the side — seven of them",
    "api": {
     "operationId": "auth_settings_retrieve"
    },
@@ -3764,7 +3764,7 @@
    "target": "settings-avatar",
    "type": "navigate-highlight",
    "url": "/settings",
-   "element": "Click to upload a picture",
+   "element": "Click to change the photo",
    "api": {
     "operationId": "auth_avatar_upload"
    },
@@ -3779,7 +3779,7 @@
    "target": "settings-save",
    "type": "navigate-highlight",
    "url": "/settings",
-   "element": "One Save for all three tabs",
+   "element": "One Save changes for the whole dialog",
    "api": {
     "operationId": "auth_settings_update"
    },
@@ -3794,7 +3794,7 @@
    "target": "status-badge",
    "type": "navigate-highlight",
    "url": "/phones",
-   "element": "The phone's status",
+   "element": "The phone's status, as a coloured bar",
    "api": {
     "operationId": "phone_list"
    },
@@ -3850,7 +3850,7 @@
    "target": "settings-tab-two-step",
    "type": "navigate-highlight",
    "url": "/settings",
-   "element": "Two-step verification",
+   "element": "The 🔐 Two-step verification tab",
    "api": {
     "operationId": "two_factor_status_retrieve"
    },
@@ -4041,10 +4041,10 @@
    "text": "Open the language and country settings",
    "chapter": "22-languages",
    "screen": "screen-settings-locale",
-   "target": "loc-tabs-1",
+   "target": "loc-side-3",
    "type": "navigate-highlight",
    "url": "/settings/locale",
-   "element": "The 🌍 tab",
+   "element": "The 🌍 tab, down the side of the settings dialog",
    "api": {
     "operationId": "i18n_meta_retrieve"
    },
@@ -4086,7 +4086,7 @@
    "text": "Show where to set the default country for phone numbers",
    "chapter": "22-languages",
    "screen": "screen-settings-locale",
-   "target": "loc-default-1",
+   "target": "loc-default-0",
    "type": "navigate-highlight",
    "url": "/settings/locale",
    "element": "The country pre-selected in an empty phone field",
@@ -4141,11 +4141,11 @@
    "kind": "action",
    "text": "Show where to find the phone's email address",
    "chapter": "24-mail",
-   "screen": "screen-phone-card",
-   "target": "btn-manage",
+   "screen": "screen-phone-info",
+   "target": "pi-mail",
    "type": "navigate-highlight",
    "url": "/phones",
-   "element": "Manage — opens the phone",
+   "element": "The phone's own inbox address, with Copy",
    "api": {
     "operationId": "phone_mail_address_retrieve"
    },
@@ -4265,7 +4265,7 @@
    "target": "rest-calendar",
    "type": "navigate-highlight",
    "url": "/settings/rest",
-   "element": "The next window, from the loaded calendar",
+   "element": "The next window only, from the loaded calendar",
    "api": {
     "operationId": "rest_policy_me_status"
    },

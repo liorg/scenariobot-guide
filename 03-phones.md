@@ -6,6 +6,7 @@ terms: ["phone", "device", "whatsapp", "qr", "number", "pair code"]
 screen:
   - screen-phone-card
   - screen-phone-detail
+  - screen-phone-info
 url: /phones
 two_fa: add-phone-gated
 keywords:
@@ -149,6 +150,10 @@ the screen without reading anything ([Chapter 20](20-rented-phones.md)).
 The red threshold is the same moment you get the "ending soon" notification, so
 a red battery and a bell are the same news twice.
 
+**Disconnect asks first.** The dialog says *"Disconnect this phone? The phone
+will become disconnected and won't receive messages"*, names the phone, and
+offers **Cancel** or **🔌 Disconnect**. Nothing happens until you confirm.
+
 ### A dimmed card means something is happening
 
 Disconnecting is not instant — the card dims, the bars go grey and the status
@@ -189,9 +194,26 @@ any other phone, and it goes back when you're done
 ([Chapter 20](20-rented-phones.md)).
 
 **Phone details**, on the card, shows the two addresses an outside service can
-reach this phone on: its **email address**, which every phone has
-([Chapter 24](24-mail.md)), and its **number for SMS**, which only a rented
-phone has. Both have a Copy button.
+reach this phone on.
+
+![The phone details dialog](img/screen-phone-info.svg)
+
+| # | What it is |
+|---|---|
+| **1** | Rented or not — a rented one shows a live countdown and when it ends |
+| **2** | The phone's own inbox address, with **Copy** |
+| **3** | The SIM's number — live only while the phone is rented |
+| **4** | **Delete phone** — not offered while the phone is rented |
+
+The **email address** every phone has ([Chapter 24](24-mail.md)); the **number
+for SMS** only a rented one does ([Chapter 21](21-sms.md)). The mail address
+always has a **Copy** button beside it; the SMS number gets one once the phone
+is rented, and until then the row reads *SMS is available only on a rented
+phone*.
+
+Both hints name the card that receives what arrives — **Receive mail** and
+**Receive SMS** ([Chapter 06](06-components.md)) — which is the quickest way to
+see that an address is not just for reading by hand.
 
 A rented phone also has an **SMS tab**, which a phone of your own does not
 ([Chapter 21](21-sms.md)). And it cannot be deleted — you end the rental

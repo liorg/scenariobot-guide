@@ -92,8 +92,8 @@ The parts in `<angle brackets>` are ids filled in as you click, so this one cann
 | **1** | Add Bot (Agent) — starts the PING handshake |
 | **2** | Search by name or number |
 | **3** | The bot (agent)'s state — active, new, draft, inactive |
-| **4** | Language used for the PING and the bot's messages |
-| **5** | Edit — name, email, language |
+| **4** | The **LID** — the WhatsApp identity, filled in by the handshake |
+| **5** | Edit — name, language, rest, domain & role |
 
 ## Why this isn't just a form
 

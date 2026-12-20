@@ -41,7 +41,7 @@ actions:
   - id: manage-my-languages
     description: Open the language and country settings
     screen: screen-settings-locale
-    target: loc-tabs-1
+    target: loc-side-3
     type: navigate-highlight
     api: i18n_meta_retrieve
   - id: add-a-language
@@ -59,7 +59,7 @@ actions:
   - id: set-default-country
     description: Show where to set the default country for phone numbers
     screen: screen-settings-locale
-    target: loc-default-1
+    target: loc-default-0
     type: navigate-highlight
     api: i18n_prefs_update
 ---
@@ -112,11 +112,12 @@ your browser, so later switches are instant and work offline.
 
 | # | What it is |
 |---|---|
-| **1** | The 🌍 tab |
+| **1** | The 🌍 tab, down the side of the settings dialog |
 | **2** | Every language the platform offers — click to add or remove |
 | **3** | ★ marks the interface language; it can't be removed |
 | **4** | The countries table |
-| **5** | The default country for a new phone field |
+| **5** | An unticked country — it is not offered in phone fields |
+| **6** | The default country for a new phone field |
 
 The 🌐 menu does not list every language the platform has — it lists **the ones
 you chose**, up to **four**. The idea is that the menu stays short enough to be
@@ -151,7 +152,7 @@ when adding a phone, adding a bot (agent), or anywhere a number is typed.
 | the tick | include this country in phone fields |
 | **Country** | name and flag |
 | **Code** | the dial code, e.g. `+972` |
-| **Languages** | the languages spoken there |
+| **Mother tongue** | the one language, besides English, the platform writes to that number in |
 | **Default** | the one pre-selected in an empty phone field |
 
 **At least one country must stay selected.** Clearing them all is refused and

@@ -68,27 +68,31 @@ closes it.
 | # | Component | What it is |
 |---|---|---|
 | **1** | Title bar | Settings opens over the screen you were on; **✕** closes it |
-| **2** | Tabs | personal details, 💎 plan, 💳 billing, 🌍 language & countries, two-step verification, advanced |
+| **2** | The tabs | they run **down the side**, not across the top — seven of them |
 | **3** | Alert dot | an orange dot marks a tab that needs attention |
-| **4** | Fields | name, email (read-only), language |
-| **5** | Avatar | click it to upload a picture |
-| **6** | Save | one button for all three tabs |
+| **4** | Avatar | click it to change the photo |
+| **5** | Package | read-only — **Change plan** beside it opens the 💎 Plan tab |
+| **6** | Save changes | one button for the whole dialog |
 
-Settings has **six tabs** — 💎 **Plan** and 💳 **Billing** are covered in
-[Chapter 25](25-plans.md) — and each one has its own address, so you can link
-straight to a tab:
+Settings has **seven tabs**, listed down the side of the dialog. Three of them
+have a chapter of their own — 💎 **Plan** and 💳 **Billing** in
+[Chapter 25](25-plans.md), 🌍 **Language & countries** in
+[Chapter 22](22-languages.md), 💤 **Rest** in [Chapter 26](26-rest.md). Each
+tab has its own address, so you can link straight to one:
 
 | Tab | URL | What's in it |
 |---|---|---|
 | 👤 **Personal details** | [/settings/personal](https://grossman.bot/settings/personal) | name, email, avatar, language, package |
+| 💤 **Rest** | [/settings/rest](https://grossman.bot/settings/rest) | when the bot must not talk to a human agent |
 | 🔐 **Two-step verification** | [/settings/2fa](https://grossman.bot/settings/2fa) | your mobile number and the WhatsApp code |
 | ⚙️ **Advanced** | [/settings/advanced](https://grossman.bot/settings/advanced) | trusted domain, email notifications |
 
-A tab with an **orange dot** needs attention — 🔐 while your number is not yet
-verified, ⚙️ while the trusted domain is not a valid domain.
+A tab with an **orange dot** needs attention — 💳 while there is a balance
+due, 🔐 while your number is not yet verified, ⚙️ while the trusted domain
+is not a valid domain.
 
-**One Save button for all three tabs.** Changes on any tab are saved together
-by the **Save** button at the bottom. The one exception is the verification code
+**One Save for the whole dialog.** Changes on any tab are saved together by
+**Save changes** at the bottom. The one exception is the verification code
 itself, which takes effect the moment it is accepted — there is nothing to save.
 
 ---
@@ -101,7 +105,7 @@ itself, which takes effect the moment it is accepted — there is nothing to sav
 | **Email** | **read-only** — it is your sign-in identity, so it cannot be changed here |
 | **Avatar** | click the circle to pick an image; it uploads immediately and the circle shows your initials until it finishes |
 | **Language** | the interface language — the 🌍 tab decides which ones are on offer ([Chapter 22](22-languages.md)) |
-| **Package** | Basic, Pro, Business, Enterprise — **display only** |
+| **Package** | your plan's name — **read-only here**; **Change plan** beside it opens the 💎 Plan tab ([Chapter 25](25-plans.md)) |
 
 **The language preview is live.** Pick a language and the dialog's own labels
 switch at once, before you save, so you can see what you are choosing. The rest
@@ -120,8 +124,10 @@ it is a requirement, not a hint. Pressing **Verify now** on it brings you here.
 
 ### How to verify
 
-1. **Type your mobile number** in the field. Israeli numbers work in the
-   familiar form — `054-123-4567` becomes `+972 54 123 4567` on its own.
+1. **Type your mobile number** in the field. The dial code is a dropdown of
+   its own — the countries you picked in 🌍 ([Chapter 22](22-languages.md))
+   — and you type only the national part beside it. An Israeli number works in
+   the familiar form: `054-123-4567` becomes `+972 54 123 4567` on its own.
 2. Press **Verify**.
 3. **A WhatsApp message arrives** with a six-digit code. It comes from the
    platform's own WhatsApp number, not from one of your phones.
@@ -215,6 +221,9 @@ Things worth knowing:
 
 - Type or paste the **URL** — `https://api.example.com`. It is the address that
   is checked, and only the domain part is stored.
+- A saved domain shows **who issued its certificate and when it expires** —
+  *Sectigo Limited · valid until 1/26/2027*. That is the check's own result,
+  kept where you can see it coming.
 - **Each host is separate.** `api.example.com` does not cover
   `sub.api.example.com`; add both if you call both.
 - **Up to 20 domains** per account.
@@ -228,7 +237,7 @@ Things worth knowing:
 
 | Toggle | Effect |
 |---|---|
-| **Email notifications** | off by default. On, you get notifications by email as well as in the bell |
+| **Send notifications by email** | off by default. On, you get notifications by email as well as in the bell |
 | **Errors only** | appears when the first toggle is on. **On by default** — only failures reach your inbox |
 
 With **Errors only** off you get an email for every notification, including the

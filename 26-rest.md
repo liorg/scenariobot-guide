@@ -87,8 +87,8 @@ opens it too.
 | **4** | **Detect again** |
 | **5** | The mode: no rest, Shabbat & holidays, or a weekly weekend |
 | **6** | Which city's times to use |
-| **7** | The next window, from the loaded calendar |
-| **8** | Also apply to existing bots |
+| **7** | The next window only, from the loaded calendar |
+| **8** | **Save changes** — existing bots change only if the box above is ticked |
 
 ## What it is
 
@@ -124,7 +124,7 @@ Three modes, and the hint under them changes with your choice:
 | Mode | When the bot rests |
 |---|---|
 | **— No rest** | never; the bot talks to human agents at any time |
-| **🕯 Shabbat & holidays** | from candle lighting to havdalah, including Yom Tov, by the times of the city you pick |
+| **🕯 Shabbat & holidays** | from candle lighting to havdalah, including Yom Tov, by the chosen location |
 | **💤 Weekend** | whole days, 00:00–24:00, in the bot's time zone |
 
 **Shabbat and weekend are alternatives, not a pair.** Pick the one that
@@ -135,9 +135,9 @@ Sunday as calendar days wants Weekend.
 ## The zone
 
 The tab opens with your zone already filled in: the country and city are read
-from your connection, and the time zone from your browser. The nearest city
-that has a loaded calendar is matched to it, and the distance to it is shown —
-*Nearest calendar location: 3 km*.
+from your connection, and the time zone from your browser — *Giv'at Brenner,
+IL · Israel*. It is a reading of where you are, not a choice you made, which
+is why the row sits apart from the mode below it.
 
 **You can override all of it.** Use **Detect again** after you move or travel,
 or simply pick a different city and time zone by hand. The detection is a
@@ -148,12 +148,12 @@ Location data is by DB-IP, credited at the foot of the tab.
 ## Shabbat times come from a loaded calendar
 
 In Shabbat mode you pick a **location for Shabbat times**, and every entry in
-that list names its own candle-lighting rule — *Jerusalem · candles 40 min
-before sunset*. The list holds only cities whose calendar has been loaded.
+that list names its own candle-lighting rule — *Ashdod · candles 18 min before
+sunset*. The list holds only cities whose calendar has been loaded.
 
-Under it, the tab shows **the next Shabbat or holiday only**, with its start and
-end in that city's time zone, and how far ahead the calendar reaches —
-*Loaded until 20/12/2036*.
+Under it, a box headed with that location shows **the next Shabbat or holiday
+only** — its name, and its start and end in that location's time zone. Its
+corner says how far ahead the calendar reaches: *Loaded until 12/20/2036*.
 
 **If it says the calendar is not loaded,** the mode is set but there are no
 windows to act on, and the header icon says so too. That is an operations task,

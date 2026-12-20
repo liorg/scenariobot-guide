@@ -34,8 +34,8 @@ actions:
     api: phone_mail_thread_list
   - id: find-mail-address
     description: Show where to find the phone's email address
-    screen: screen-phone-card
-    target: btn-manage
+    screen: screen-phone-info
+    target: pi-mail
     type: navigate-highlight
     api: phone_mail_address_retrieve
   - id: search-mail

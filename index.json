@@ -20,7 +20,8 @@
    "label_key": "guideChapter03Phones",
    "screens": [
     "screen-phone-card",
-    "screen-phone-detail"
+    "screen-phone-detail",
+    "screen-phone-info"
    ]
   },
   "04-contacts": {
