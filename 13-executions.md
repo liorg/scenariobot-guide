@@ -172,6 +172,11 @@ Two choices, in order:
 1. **The source phone** — your phones, each showing how many scenarios it has.
 2. **The scenario** — that phone's scenarios, with their descriptions.
 
+**Only published originals are offered, in both lists.** A scenario that is
+itself a copy made by an earlier execution is not a source, and a phone whose
+only published scenarios are copies does not appear in the first list at
+all.
+
 Picking a scenario lists the **templates it uses**. That list is what the prefix
 in the next step will be applied to, so if it is empty, no templates will be
 copied — which is fine for a scenario that only sends free text.
@@ -185,8 +190,15 @@ copied — which is fine for a scenario that only sends free text.
 
 The prefix follows the run name as you type it, **until you edit the prefix
 yourself**; after that it is yours and stops being overwritten. It must start
-with a letter and may hold only `a-z`, `0-9` and `_`. An invalid prefix outlines
-the field in red and blocks the finish button.
+with a letter, may hold only `a-z`, `0-9` and `_`, and is **at most 40
+characters**. An invalid prefix outlines the field in red and blocks the finish
+button — and so does clearing the run name, which is filled in for you when you
+arrive at this step but may not be left blank.
+
+**A name that starts with a digit still works.** The prefix is derived by
+lowercasing, turning anything else into `_`, and — if the result does not start
+with a letter — putting `run_` in front. *2026 campaign* becomes
+`run_2026_campaign`.
 
 The summary beneath lists the bot (agent), the source, every target phone, and the
 exact names of every scenario, template and job that is about to be created.
@@ -196,6 +208,10 @@ notice.
 **✔ Create** builds everything. It does not run anything.
 
 ## The list
+
+**Ten rows a page**, and the size is a platform setting rather than something
+you choose. Delete the last execution on a page and you are put on the new
+last page rather than on an empty one.
 
 One row per execution:
 
@@ -207,14 +223,36 @@ One row per execution:
 | **Source** | the scenario that was copied, and the phone it came from |
 | **Templates** | how many were copied, and the prefix as `prefix_*` |
 | **Last run** | when it last fired |
-| **Status** | the run's state, or **pending n** |
+| **Status** | the run's state, **pending n**, or **empty** |
+
+### Empty — the execution outlived its phones
+
+An execution keeps pointing at the phones you picked, and those phones can go
+away: deleted, or a rental that ended. When **none of them is left** the row
+changes rather than failing later:
+
+- the row is **dimmed**
+- the Phones column says there are none left
+- the status is **empty**, with a tooltip explaining it
+- **▶ Run is disabled** — there is nothing to run it against
+
+**The row is left in place on purpose.** It still tells you what was built and
+under which prefix, which is what you need to find the scenarios and templates
+that were copied onto those phones before they went
+([Worth knowing](#worth-knowing)).
+
+A second, narrower version of the same thing: if the **source scenario** was
+deleted, a red *source deleted* chip appears beside its name. The execution
+still runs — it copied what it needed when it was created — but you can no
+longer trace it back.
 
 ### Pending
 
 **Pending** means the jobs are queued and the Scheduler has not picked them up
 yet. While anything is pending, the screen **refreshes itself every five
 seconds** and the ▶ button is disabled — you cannot start a run that is already
-starting.
+starting. The refresh stops on its own once nothing is pending, so a quiet
+screen is not polling.
 
 This is the normal state for the first few seconds after ▶. If it stays pending
 for much longer, the Scheduler is the thing to check.
@@ -231,24 +269,78 @@ longer exists.
 
 | Button | Does |
 |---|---|
-| ▶ **Run** | fires every target phone's job, in parallel |
-| ⏸ | stops a run in progress |
-| 🗑 | deletes the execution — asks first |
+| ▶ **Run** | sets every target phone's job to fire **now**, so the Scheduler picks them all up on its next pass |
+| ⏸ | pauses the jobs that **have not fired yet** |
+| 🗑 | deletes the execution and its copies — asks first |
 
-## Worth knowing
+**▶ is all-or-nothing.** If even one of the jobs is already firing, the whole
+run is refused rather than half-started — which is what the disabled button
+during *pending* is protecting you from.
+
+**⏸ cannot recall a job that has already gone.** It pauses everything still
+waiting and clears its next run; a phone whose job is mid-flight finishes its
+call. Stopping a five-phone run a second after ▶ will usually stop five; a
+minute after ▶, none.
 
 **The one-call-per-bot (agent) rule still applies.** Many phones calling one bot (agent)
 at once is exactly what this feature is for and is allowed. The same *phone*
 calling the same bot (agent) twice at once is not, and the second attempt is
 refused.
 
-**Deleting an execution** removes the execution, not the scenarios, templates and
-schedules it created. Those were made on the target phones and stay there — which
-is why the naming matters: `run_<name> …` is how you find them later.
+## Deleting — it takes the copies with it
 
-**Templates still need approval.** The copies are created as drafts like any
-other template, and a copy that has not been approved yet will not send
+**🗑 removes the scenarios, templates and schedules it created**, not just the
+row in the list. That is the opposite of what a "delete the execution" button
+usually means, and it is the right behaviour: those copies exist only because
+this execution made them, and nothing else refers to them.
+
+The order is schedules, then scenarios, then templates — and **anything still
+referenced survives**. A copied scenario that already has calls against it
+cannot be deleted without destroying its history, so it is kept; a schedule
+that cannot be deleted is **paused** instead. Each survivor is reported back
+as *kept*, so nothing disappears silently and nothing is orphaned quietly.
+
+**A delete is refused outright while any of its jobs is firing.** Finish or
+stop the run first.
+
+## Deleting one of the copied scenarios
+
+You can also delete a single copy, from its own phone, without touching the
+execution. The platform notices and tidies up around it — **on every route,
+because it hangs off the delete itself rather than off the button**:
+
+| What you deleted | What happens to the execution |
+|---|---|
+| **a copied scenario** | **that phone drops out** — its `{run} JOB` schedule and its `{prefix}_*` templates go with it, and the other phones carry on untouched |
+| **the source scenario** | **nothing is removed.** The copies are independent, with templates of their own, so they keep running; only the link back is cleared |
+
+The second case is the one behind the red **source deleted** chip in the list
+— it is a deliberate detachment, not a broken pointer.
+
+## Worth knowing
+
+**Templates are created approved and published.** This is the one place the
+platform does not wait for the provider: a copy is inserted as **approved** and
+**published** on the target phone, so the run can start at once. It is the
+whole point of the per-phone copy — and the reason target phones must be
+linked (Baileys) ones, where approval is the platform's to give
 ([Chapter 08](08-templates.md)).
+
+**A prefix collision aborts the whole creation.** If `{prefix}_{template}`
+already exists on any target phone in that language, nothing is created at all
+and the error names the clash. Change the prefix and try again — it is the one
+field worth making distinctive.
+
+**What gets built, and under what name:**
+
+| | Name |
+|---|---|
+| the scenario, on each target phone | `{run name} {source scenario name}` |
+| each template | `{prefix}_{template name}` |
+| the schedule | `{run name} JOB` — type **manual**, with no next run until you press ▶ |
+
+**Every copy is a `scheduler` scenario**, whatever the source was. It is fired
+by its own schedule, so that is the event type it needs.
 
 ---
 
