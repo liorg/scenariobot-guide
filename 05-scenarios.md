@@ -208,10 +208,12 @@ there. From code, the same thing is the API operation `scenario_delete`
 |---|---|---|
 | **1** | Ribbon | grouped tools — History, File, **View**, Scenario — and the scenario's name |
 | **2** | EXPECT panel | the step types that **wait for a reply** — drag one onto the canvas |
-| **3** | Canvas | the conversation itself, top to bottom. A blue edge is an EXPECT step, an amber one a SEND step |
+| **3** | 🧑‍💼 Agent transfer | the newest EXPECT step — it matches the moment a human takes over ([Chapter 06](06-components.md#agent-transfer-and-reply-to-agent)) |
 | **4** | SEND panel | the step types that **send something** |
-| **5** | Errors panel | what is wrong, and what publishing would reject |
-| **6** | Status bar | event type, interval, step count, draft or active, saved or not |
+| **5** | ↩️ Reply to agent | its partner on the SEND side — the two are almost always used together |
+| **6** | Canvas | the conversation itself, top to bottom. A blue edge is an EXPECT step, an amber one a SEND step |
+| **7** | Errors panel | what is wrong, and what publishing would reject |
+| **8** | Status bar | event type, interval, step count, draft or active, saved or not |
 
 The two panels can be pinned open or left to slide out on hover, and the
 preference is remembered between sessions. **📌 pins one open**; unpinned, it
@@ -447,7 +449,8 @@ again, unpublish first.
 
 ## Testing before it goes out
 
-- **Playback** reads the scenario back as a chat window →
+- **Playback** holds a real conversation with the bot (agent) — and is also
+  how a scenario is written in the first place →
   [Chapter 07](07-playback.md)
 - **Check code** validates a custom-code step against a sandbox →
   [Chapter 06](06-components.md#custom-code-steps)

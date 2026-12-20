@@ -117,11 +117,17 @@ rather than to one phone, which is why they live out here beside the list.
 
 | # | Component | What it tells you |
 |---|---|---|
-| **1** | Rented frame | the green-and-white stripes mean this phone is **rented**, not yours ([Chapter 20](20-rented-phones.md)) |
-| **2** | Name and number | the nickname you gave it, then the number itself |
-| **3** | Rental battery | how much of the rental is left — rented phones only |
-| **4** | Signal and status | reception bars plus the status badge |
-| **5** | Actions | Disconnect / Reconnect, and Manage to open the phone |
+| **1** | The card itself | the nickname you gave it and the number, and a click anywhere but a button opens the phone |
+| **2** | Signal bars | reception — **green** active, **grey** busy, **outline** disconnected |
+| **3** | Status badge | the same thing in words, as a coloured bar |
+| **4** | **Disconnect** | drops the link to WhatsApp — it asks first. On a disconnected phone it reads **Reconnect** |
+| **5** | **Manage** | opens the phone — its calls, bots (agents), SMS and mail |
+| **6** | **ℹ Phone details** | the mail address, the SMS number, and where a phone is deleted |
+| **7** | Rental battery | beside the bars, and only on a rented phone — it drains as the rental runs ([Chapter 20](20-rented-phones.md)) |
+| **8** | Rented frame | the green-and-white striped border, the other sign that a phone is **rented** and not yours |
+
+**The last two only ever appear together.** A phone of your own has neither, so
+a card with a striped frame is a card with a clock running on it.
 
 Clicking anywhere on the card except a button opens the phone.
 
@@ -359,8 +365,9 @@ That has four practical consequences, and they are worth reading once before
 your first real campaign rather than after it:
 
 **You are responsible for what goes out.** Every message a scenario sends is
-your message. Before putting a scenario on a schedule, run it in
-[playback](07-playback.md) and read what it will actually say.
+your message. Before putting a scenario on a schedule, read what it will
+actually say — a playback recording is the quickest way, and it is itself a
+real conversation ([Chapter 07](07-playback.md)).
 
 **Look in from time to time.** Open the phone and read the recent conversations
 ([Chapter 12](12-chat-view.md)) and the last few calls

@@ -50,7 +50,7 @@
    "screens": []
   },
   "07-playback": {
-   "title": "Testing a scenario with playback",
+   "title": "Recording a scenario with playback",
    "label": "Playback",
    "label_key": "guideChapter07Playback",
    "screens": [
@@ -256,7 +256,8 @@
    "07-playback": [
     "playback",
     "recording",
-    "record a call"
+    "record a call",
+    "build a scenario by talking"
    ],
    "08-templates": [
     "template"

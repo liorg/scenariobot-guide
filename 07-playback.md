@@ -1,18 +1,19 @@
 ---
 id: 07-playback
-title: Testing a scenario with playback
+title: Recording a scenario with playback
 label: Playback
-terms: ["playback", "recording", "record a call"]
+terms: ["playback", "recording", "record a call", "build a scenario by talking"]
 screen: screen-playback
 url: /phones/scenarios/<phone>/<scenario>/playback
 keywords:
   - playback
-  - test a scenario
   - record a call
   - recording duration
   - opening message
-  - try a scenario by hand
-  - preview
+  - build a scenario without dragging
+  - write a scenario by talking
+  - turn a conversation into a scenario
+  - fine tuning after a recording
 related:
   - 05-scenarios
   - 10-watching-a-call
@@ -53,17 +54,57 @@ The parts in `<angle brackets>` are ids filled in as you click, so this one cann
 
 ## What it is
 
-A scenario as a **chat window** — one side's messages against the other's —
-instead of as a diagram, **for a length of time you set**.
+**A way to write a scenario by having the conversation instead of drawing it.**
 
-Reading a flow chart tells you the structure. Reading a chat tells you how it
-will actually feel to the person on the other end. Playback is the fastest way
-to catch an awkward sentence, a missing greeting, or two messages that read
-oddly back-to-back.
+You open a real conversation with the bot (agent) you mean to test, talk to it
+for a length of time you set, and what was said becomes the steps. The
+designer is still where a scenario is finished — but it is not where it has to
+be started, and starting there is the slow way.
 
 > **This opens a real call.** The screen shows a call id and an **Active**
 > chip, the opening message goes out over WhatsApp, and the window counts
-> down. Use a bot (agent) you are happy to message.
+> down. You are talking to the real bot, not to a preview.
+
+**The aim is to type as little as possible in the designer.** A recording
+gets the shape of the conversation down — what you send, what comes back, in
+what order — which is the part that is tedious to drag card by card and easy
+to get wrong from memory. What is left afterwards is tuning, not building.
+
+## You can type from either end
+
+The phone is **shared**, so there are two keyboards into the same
+conversation and it makes no difference which you use:
+
+| Where | When it suits |
+|---|---|
+| **The recording screen** | you are at the computer with the designer one click away |
+| **The phone itself** | the wording matters — you are writing as the person would, in WhatsApp, with their keyboard |
+
+The same messages arrive either way and land in the same recording. Swap
+between them mid-conversation if you like.
+
+## Then tune it in the designer
+
+A recording is a first draft, and it is faithful rather than clever: it writes
+down exactly what happened, including the parts you only said once and the
+exact words you happened to use. Open the canvas and fix that
+([Chapter 05](05-scenarios.md#the-designer)):
+
+- **Remove the steps you don't want.** Small talk, a message you sent twice,
+  anything that was part of the conversation but not part of the test.
+- **Loosen the matching.** This is the big one. A recorded reply is stored as
+  what arrived, so an EXPECT step matches **equal** — and the next real reply
+  will be worded differently and fail. Switch it to **contain** and match on
+  the word that actually matters
+  ([Chapter 06](06-components.md#match-mode)).
+- **Add what a conversation cannot express** — a Deno script step for a check
+  no wording can make, a retry count, a longer wait
+  ([Chapter 06](06-components.md)).
+
+**Recording gets you the order; the designer gets you the tolerance.** A
+scenario that was recorded and never tuned usually passes once — against the
+very conversation it was recorded from — and fails the next day. That is not a
+fault in the recording; it is the step that was skipped.
 
 ## Starting one
 
@@ -120,6 +161,10 @@ Four buttons at the top right:
 It is not a performance or load test — it says nothing about how the bot holds
 up when it is busy. For that, see
 [Chapter 13](13-executions.md#this-is-how-you-test-performance).
+
+It is also not a dry run. Everything you type goes to a real number over
+WhatsApp and is counted like any other call, so record against a bot (agent)
+you are happy to message.
 
 ---
 

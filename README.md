@@ -25,7 +25,7 @@ phone or bot (agent), the URL is a live link you can follow from here.
 | 04 | [Adding a bot (agent)](04-contacts.md) | the PING/PONG handshake and why it exists |
 | 05 | [Building a scenario](05-scenarios.md) | the scenarios tab beside the phone list, the designer, saving and publishing |
 | 06 | [Scenario components](06-components.md) | every step type, matching, failure handling, custom code, `{{ }}` |
-| 07 | [Playback](07-playback.md) | reading a scenario as a chat before it runs |
+| 07 | [Playback](07-playback.md) | recording a real conversation and turning it into a scenario |
 | 08 | [Templates](08-templates.md) | WhatsApp approved templates |
 | 09 | [Schedules](09-schedules.md) | running a scenario on a timer |
 | 10 | [Watching a call run](10-watching-a-call.md) | the live panel |
