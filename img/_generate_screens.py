@@ -616,6 +616,67 @@ d.note("unw-btn", "Opening the page does nothing — only this blocks the number
 d.note("unw-ref", "The reference to quote to support — the only way back", 540, 311, (529, 311, 384, 311))
 d.save()
 
+# ══════════════════════════════════════════════════════ rest ══
+d = Dia("screen-rest", 820, 520, "The rest policy tab", "26-rest", "/settings/rest")
+d.rect("rest-dialog", 24, 18, 772, 484, rx=14)
+d.text("rest-dialog-title", 48, 48, "Settings", 15, "t b")
+d.tabs("rest-tab", 48, 66, ["\U0001F464 Personal", "\U0001F48E Plan", "\U0001F4B3 Billing",
+                            "\U0001F30D Language", "\U0001F56F Rest", "\U0001F510 Two-step"], 4)
+d.line(24, 108, 796, 108)
+
+d.text("rest-title", 48, 138, "Rest policy", 17, "t b")
+d.text("rest-subtitle", 48, 158, "When the bot must not talk to a human agent.", 11, "t-mut")
+
+d.rect("rest-human-notice", 48, 172, 724, 34, cls="", rx=10,
+       style=f"fill:{C['warnL']};stroke:{C['warn']}66")
+d.text("rest-human-notice-text", 68, 194,
+       "\U0001F9D1\u200D\U0001F4BC  Only a human agent. A call that transfers to one is ended during rest.",
+       11, "t b", style=f"fill:{C['warn']}")
+
+# ── zone ──
+d.rect("rest-zone", 48, 218, 724, 56, cls="", rx=10, style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
+d.text("rest-zone-label", 68, 243, "\U0001F4CD Zone", 12, "t b")
+d.text("rest-zone-value", 142, 243, "Jerusalem, IL", 12, "t")
+d.chip("rest-zone-israel", 236, 231, 54, "Israel", C["pri"], C["priL"], 9)
+d.btn("rest-detect", 648, 229, 104, "Detect again", "ghost", 26)
+d.text("rest-zone-near", 68, 263, "Nearest calendar location: 3 km", 10, "t-mut")
+
+# ── mode ──
+d.text("rest-mode-label", 48, 300, "REST MODE", 9, "t-mut b")
+d.chip("rest-mode-0", 48, 308, 82, "\u2014 No rest", "#8896A7", "#F1F5F9", 10)
+d.chip("rest-mode-1", 138, 308, 142, "\U0001F56F Shabbat & holidays", C["pri"], C["priL"], 10)
+d.chip("rest-mode-2", 288, 308, 92, "\U0001F4A4 Weekend", "#8896A7", "#F1F5F9", 10)
+
+# ── location (shabbat mode) ──
+d.text("rest-location-label", 48, 350, "LOCATION FOR SHABBAT TIMES", 9, "t-mut b")
+d.rect("rest-location", 48, 358, 360, 30, cls="sub", rx=8)
+d.text("rest-location-value", 62, 378, "Jerusalem \u00B7 candles 40 min before sunset", 11, "t")
+d.text("rest-location-caret", 392, 378, "\u25BE", 10, "t-mut")
+
+# ── the next window ──
+d.rect("rest-next", 48, 402, 724, 52, cls="", rx=10, style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
+d.text("rest-next-event", 68, 424, "\U0001F56F Shabbat", 12, "t b")
+d.text("rest-next-start-l", 200, 424, "Starts", 10, "t-mut")
+d.text("rest-next-start", 240, 424, "Fri 19/12, 16:12", 12, "t")
+d.text("rest-next-end-l", 380, 424, "Ends", 10, "t-mut")
+d.text("rest-next-end", 414, 424, "Sat 20/12, 17:22", 12, "t")
+d.text("rest-next-loaded", 752, 424, "Loaded until 20/12/2036", 10, "t-mut", "end")
+
+# ── apply to bots ──
+d.rect("rest-apply", 48, 470, 14, 14, cls="sub", rx=4)
+d.text("rest-apply-label", 70, 482, "Also apply to all my existing bots", 11, "t")
+d.text("rest-apply-hint", 300, 482, "New bots always get this setting when they are created.", 10, "t-mut")
+
+d.note("rest-tab-4", "The \U0001F56F Rest tab", 300, 128, (300, 118, 300, 96))
+d.note("rest-human-notice", "Rest applies to a human agent only \u2014 AI agents and plain bots keep working", 36, 189, (47, 189, 60, 189))
+d.note("rest-zone", "Where you are, from your connection and your browser \u2014 you can change it", 36, 240, (47, 240, 60, 240))
+d.note("rest-detect", "Detect again, after you move or travel", 790, 242, (779, 242, 756, 242))
+d.note("rest-mode-1", "No rest, Shabbat & holidays, or a weekly weekend", 36, 316, (47, 316, 60, 316))
+d.note("rest-location", "Which city's candle lighting and havdalah times to use", 36, 373, (47, 373, 60, 373))
+d.note("rest-next", "The next window, from the loaded calendar", 36, 428, (47, 428, 60, 428))
+d.note("rest-apply", "Existing bots keep their own copy unless you tick this", 36, 477, (47, 477, 60, 477))
+d.save()
+
 MANUAL = {
  "screen-phone-card": ("A phone card in the phone list", "03-phones", "/phones", {
    "phone-card": "The card itself — click it to open the phone",

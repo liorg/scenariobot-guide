@@ -266,6 +266,31 @@
       },
       "callouts": {}
     },
+    "screen-rest": {
+      "title": "The rest policy tab",
+      "chapter": "26-rest",
+      "url": "/settings/rest",
+      "elements": {
+        "rest-tab-4": "The 🕯 Rest tab",
+        "rest-human-notice": "Rest applies to a human agent only — AI agents and plain bots keep working",
+        "rest-zone": "Where you are, from your connection and your browser — you can change it",
+        "rest-detect": "Detect again, after you move or travel",
+        "rest-mode-1": "No rest, Shabbat & holidays, or a weekly weekend",
+        "rest-location": "Which city's candle lighting and havdalah times to use",
+        "rest-next": "The next window, from the loaded calendar",
+        "rest-apply": "Existing bots keep their own copy unless you tick this"
+      },
+      "callouts": {
+        "1": "rest-tab-4",
+        "2": "rest-human-notice",
+        "3": "rest-zone",
+        "4": "rest-detect",
+        "5": "rest-mode-1",
+        "6": "rest-location",
+        "7": "rest-next",
+        "8": "rest-apply"
+      }
+    },
     "screen-scenarios": {
       "title": "The scenarios tab",
       "chapter": "05-scenarios",
