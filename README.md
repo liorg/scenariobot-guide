@@ -44,6 +44,7 @@ phone or bot (agent), the URL is a live link you can follow from here.
 | 23 | [When someone asks to stop](23-unwanted.md) | STOP, the unsubscribe link, and what ⛔ Unwanted means |
 | 24 | [Mail](24-mail.md) | every phone's email address, the Mail tab, pulling a code out of an email |
 | 25 | [Your plan and the bill](25-plans.md) | what a plan limits, the 24-hour bot wait, changing plan, the balance and paying |
+| 26 | [Rest policy](26-rest.md) | Shabbat, holidays and weekends — when the bot must not hand a conversation to a human agent |
 
 ## Every screen has an address
 

@@ -40,6 +40,17 @@ A call someone stopped by hand. Distinct from failed.
 
 A phone whose WhatsApp session is connected and working.
 
+## Agent kind
+
+What is on the other end of a hand-off: **AI agent**, **human agent** or
+unknown. Declared on the Agent transfer step, and separately per bot as its
+**bot type**. The rest policy acts on *human* only.
+
+## Agent transfer
+
+The EXPECT step that recognises the bot handing the conversation to an agent
+and catches the agent's name into `{{AgentName}}`.
+
 ## Balance
 
 What you have been charged minus what you have paid. Charges accrue as you go;
@@ -115,6 +126,12 @@ about.
 ## Draft
 
 A saved but unpublished scenario. Editable, not runnable.
+
+## End-of-call message
+
+The last message a call sends before the 🏁 marker. Set in scenario settings;
+"the end" when left alone, nothing but the 🏁 when cleared. Copied onto the
+call when it starts, so editing the scenario never changes a call in flight.
 
 ## Events tab
 
@@ -205,6 +222,17 @@ anything.
 ## Published
 
 A scenario cleared to run. Read-only until unpublished.
+
+## Rest policy
+
+A standing instruction that the bot must not talk to a **human agent** at
+certain times: Shabbat and Yom Tov, or whole days of a weekly weekend. Set per
+account and copied onto each new bot.
+
+## Rest window
+
+One stretch of rest with a start and an end — a Shabbat from candle lighting
+to havdalah, a festival, or a ticked weekend day from 00:00 to 24:00.
 
 ## Risk level
 

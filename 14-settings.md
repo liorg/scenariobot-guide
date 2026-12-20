@@ -244,6 +244,22 @@ or there is no email address on the account.
 
 ---
 
+## 💤 Rest
+
+**When the bot must not talk to a human agent** — Shabbat and holidays, or a
+weekly weekend. The whole tab is [Chapter 26](26-rest.md); what matters here is
+that it lives in this dialog and is saved by this dialog's **Save**, like the
+other tabs.
+
+Two things people miss:
+
+- **It does nothing until a mode is chosen.** The default is *No rest*.
+- **It only ever affects a hand-off to a human agent.** AI agents and plain
+  bots are untouched.
+
+The 🕯 or 💤 icon in the top bar, next to the AI badge, is this tab's status and
+opens it.
+
 ## Light and dark mode
 
 The **🌙 / ☀️** button in the top bar, beside the language switcher, switches

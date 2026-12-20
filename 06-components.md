@@ -7,6 +7,12 @@ url: /phones/scenarios/<phone>/<scenario>/design
 keywords:
   - EXPECT
   - SEND
+  - sms step
+  - expected sms
+  - send sms value
+  - sms code
+  - card expect
+  - card sender
   - step
   - component
   - pattern
@@ -96,8 +102,10 @@ row means the bot sends twice and only waits once.**
 | **Text** | sends free text, waits for a text reply | the message, match mode |
 | **Menu** | sends a WhatsApp list, waits for a selection | the message, the list items, match mode |
 | **Buttons** | sends up to 3 buttons, waits for a tap | header, the buttons, match mode |
-| **Code card** | runs your own code against the reply | the code, sample input, failure action, timeout |
+| **Code card** (*Card Expect* in the palette) | runs your own code against the reply | the code, sample input, failure action, timeout |
+| **🔢 Expected SMS** | waits for a text message to the phone's SIM and captures a value from it | senders, what to capture |
 | **📧 Receive mail** | waits for an email to the phone's address and captures a value from it | senders, subject, what to capture, timeout |
+| **🧑‍💼 Agent transfer** | recognises the bot handing the conversation to an agent, and catches the agent's name | who takes over, how to recognise it |
 
 ## Receive mail
 
@@ -126,6 +134,28 @@ send the code before the scenario gets that far.
 
 [Chapter 24](24-mail.md) covers the address, the Mail tab and what the
 statuses mean.
+
+## Expected SMS and Send SMS value
+
+The SMS pair works exactly like the mail pair, against **text messages to the
+phone's SIM instead of email**. They are only useful on a **rented** phone,
+because that is the only kind with a SIM the platform can read
+([Chapter 21](21-sms.md)).
+
+**🔢 Expected SMS** waits for a message and pulls a value out of it.
+
+- **Senders** — *Any sender*, or a list you add to (`Google`, `972501234567`).
+- **Capture** — **Format**, where you write the message and mark the value, or
+  a **regex** with a capture group, or one of the ready ones: *4 digits*,
+  *6 digits*, *3-3 digits*. **Match case** is off unless you turn it on.
+- **Only one captured value**, and it becomes the step's output. In Format
+  mode, *Anything* marks a part that varies and is kept as `SmsParam01`,
+  `SmsParam02` and so on.
+- **Test against an SMS** — paste a real sender and text, and the card says
+  whether the sender matched and whether a value was found.
+
+**🔢 Send SMS value** is the SEND card that follows, and it defaults to the
+value the last SMS card captured.
 
 ## Match mode
 
@@ -193,6 +223,49 @@ Two things worth knowing:
   A ✅ means the pattern fits that kind of message, not that this exact text
   will match at run time.
 
+## Agent transfer and Reply to agent
+
+Many bots do not answer everything themselves — at some point they say *"I'm
+transferring you to Danny"* and a person, or another bot, takes over. These two
+cards are how a scenario notices that and carries on talking.
+
+**🧑‍💼 Agent transfer** is an EXPECT card. It watches for the hand-off message and
+pulls the agent's name out of it, into `{{AgentName}}`.
+
+**Who takes over** is the part that matters, and you declare it yourself:
+**🤖 AI agent**, **🧑‍💼 Human agent** or **❔ Unknown**. Choosing *Human agent*
+raises a warning on the card, because the rest policy applies to that case
+only: during Shabbat, a holiday or the weekend of that bot's zone, the call
+ends at this step instead of carrying on
+([Chapter 26](26-rest.md#what-happens-to-a-call-during-rest)). The card also
+tells you which policy you currently have, or that you have none yet.
+
+**Recognise the transfer** — three ways, and the editor has a Test box for all
+of them:
+
+| Mode | You write | The name comes from |
+|---|---|---|
+| **Template** | the message with `<?>` where the name goes and `<_>` for parts that change | the `<?>` |
+| **Regex** | your own pattern | the group named `name`, else group 1 |
+| **Any message** | nothing | nowhere — the next message counts as the transfer, with no name |
+
+**Dropped on the canvas it already works.** A new Agent transfer card starts on
+*Any message* with *Unknown* as who takes over, which is a valid card — so it
+passes publishing before you have written anything in it. That also means a
+card you forgot to fill in silently treats the very next message as the
+hand-off.
+
+So *`Transferring you to agent <?>`* catches **Danny** out of "Transferring you
+to agent Danny". Only **one `<?>`** is allowed; clicking the button a second
+time moves it rather than adding another. Leave it out entirely and the
+transfer is still recognised — the name just stays empty. Matching ignores
+upper and lower case.
+
+**↩️ Reply to agent** is the SEND card that goes with it, and it is an ordinary
+message with the caught value in it. It starts as `{{AgentName}}`, and the
+buttons above the box insert `{{AgentName}}`, `{{AgentKind}}` and
+`{{payload.lastMessage.Value}}`.
+
 ## Per-step timeout
 
 **Every EXPECT step can have its own wait**, set from the **⏳ button** beside
@@ -213,8 +286,10 @@ for the whole scenario.
 | **Button select** | supplies a button tap | button id, display text |
 | **Menu select** | supplies a list-row selection | row id, display text |
 | **Input** | supplies free text, or a template | the text, or a template + its values |
-| **Code card** | generates the reply with your own code | the code, failure action |
+| **Code card** (*Card Sender* in the palette) | generates the reply with your own code | the code, failure action |
+| **🔢 Send SMS value** | sends on the value the SMS card captured | the value, by default the last capture |
 | **✉️ Send mail code** | sends on the value the mail card captured | the value, by default the last capture |
+| **↩️ Reply to agent** | writes back to the agent the bot just transferred to | the message, with `{{AgentName}}` |
 
 **Button select and menu select carry both an id and a text** because WhatsApp
 actually receives the text, while the scenario matches on the id.

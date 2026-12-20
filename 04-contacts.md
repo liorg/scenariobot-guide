@@ -3,7 +3,9 @@ id: 04-contacts
 title: Adding a bot (agent) and the PING/PONG handshake
 label: Bot (agent)
 terms: ["bot", "agent", "contact", "customer"]
-screen: screen-contacts
+screen:
+  - screen-contacts
+  - screen-contact-edit
 url: /phones/<phone>/contacts
 keywords:
   - add bot
@@ -57,6 +59,12 @@ actions:
     target: ct-0-edit
     type: highlight
     api: contact_update
+  - id: edit-bot-type
+    description: Show where a bot is marked a human agent, and its rest policy
+    screen: screen-contact-edit
+    target: ce-type-human
+    type: highlight
+    api: contact_agent_settings_update
   - id: find-contact
     description: Show the bot (agent) search
     screen: screen-contacts
@@ -177,11 +185,63 @@ a bot (agent), and open its calls.
 > room for another does not work until that time is up, and the banner names
 > the hour. It is what stops a one-bot plan being used to message everyone.
 
+## Bot type and its rest policy
+
+**Edit** on a bot (agent) opens a dialog with three tabs: **👤 General**,
+**💤 Rest** and **🎯 Domain & role**.
+
+![Editing a bot (agent) — the Rest tab](img/screen-contact-edit.svg)
+
+| # | What it is |
+|---|---|
+| **1** | Three tabs: General, Rest, Domain & role |
+| **2** | What is on the other end — one or more |
+| **3** | This bot's rest status right now |
+| **4** | Follow the account, or set this bot alone |
+| **5** | The same modes as the account tab |
+| **6** | Only in Shabbat mode |
+| **7** | This box saves itself |
+
+**👤 General** is the bot's identity. Only three fields can be typed in — the
+**full name**, which is required, the **email**, and the **messaging
+language**, picked from 🇮🇱 עברית, 🇬🇧 English, 🇷🇺 Русский or 🇸🇦 العربية.
+That language is the one the platform writes to *this number* in, for test
+messages and for what scenarios send it — not your interface language.
+
+The rest of the tab is read-only, because it comes from WhatsApp rather than
+from you: the **WhatsApp name**, the **phone number**, and the **UID / LID**,
+which stays empty until the handshake links the bot.
+
+**💤 Rest** answers two questions about this bot.
+
+**Bot type** — what is on the other end. Three chips, and you may tick more
+than one: **🤖 AI agent**, **🧑‍💼 Human agent**, **⚙️ Bot**. A number that is
+sometimes answered by a person and sometimes by an automated system is both.
+
+The type matters for one reason: **the rest policy applies to a human agent
+only** ([Chapter 26](26-rest.md)). Tick *Human agent* and the warning appears;
+leave it unticked and nothing on this tab changes how the bot behaves.
+
+**Its rest policy** — below the type, the bot's rest status right now, and a
+choice of two:
+
+| | |
+|---|---|
+| **Follow my default** | the bot uses your account policy, and follows it when you change it |
+| **Own setting for this bot** | the same mode, location, days and time zone, set for this bot alone |
+
+**A new bot is created with a copy of your account policy**, so a bot you never
+open already rests like the rest of them. Switching back to *Follow my default*
+drops the copy.
+
+**This tab saves itself.** It has its own **Save bot type & rest** button and
+does not wait for the dialog's Save, so a change here is stored even if you
+close the dialog without saving the General tab.
+
 ## What the bot (agent) is for
 
-**Edit** on a bot (agent) opens more than its name and language. Below those is
-**🎯 Bot profile** — what this bot is supposed to do. It describes the bot you
-are testing, not the test.
+The **Domain & role** tab is **🎯 Bot profile** — what this bot is supposed to
+do. It describes the bot you are testing, not the test.
 
 Three parts, and the first two are the whole idea: **what the bot does**, and
 **what it does it about**.

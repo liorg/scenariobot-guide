@@ -1,6 +1,6 @@
 {
  "note": "One flat record per retrievable thing: a chapter, a section of a chapter, or an action. kind says which. An action's api block names the backend operation behind it; operations.json has them all.",
- "count": 372,
+ "count": 403,
  "records": [
   {
    "id": "01-what-it-does",
@@ -306,6 +306,14 @@
    "html": "04-contacts.html#the-bot-agent-table"
   },
   {
+   "id": "04-contacts#bot-type-and-its-rest-policy",
+   "kind": "section",
+   "text": "Bot type and its rest policy",
+   "chapter": "04-contacts",
+   "url": "/phones/<phone>/contacts",
+   "html": "04-contacts.html#bot-type-and-its-rest-policy"
+  },
+  {
    "id": "04-contacts#what-the-bot-agent-is-for",
    "kind": "section",
    "text": "What the bot (agent) is for",
@@ -461,6 +469,12 @@
    "keywords": [
     "EXPECT",
     "SEND",
+    "sms step",
+    "expected sms",
+    "send sms value",
+    "sms code",
+    "card expect",
+    "card sender",
     "step",
     "component",
     "pattern",
@@ -530,6 +544,14 @@
    "html": "06-components.html#receive-mail"
   },
   {
+   "id": "06-components#expected-sms-and-send-sms-value",
+   "kind": "section",
+   "text": "Expected SMS and Send SMS value",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#expected-sms-and-send-sms-value"
+  },
+  {
    "id": "06-components#match-mode",
    "kind": "section",
    "text": "Match mode",
@@ -544,6 +566,14 @@
    "chapter": "06-components",
    "url": "/phones/scenarios/<phone>/<scenario>/design",
    "html": "06-components.html#pattern-mode-writes-the-pattern-for-you"
+  },
+  {
+   "id": "06-components#agent-transfer-and-reply-to-agent",
+   "kind": "section",
+   "text": "Agent transfer and Reply to agent",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#agent-transfer-and-reply-to-agent"
   },
   {
    "id": "06-components#per-step-timeout",
@@ -1096,6 +1126,14 @@
    "html": "14-settings.html#advanced"
   },
   {
+   "id": "14-settings#rest",
+   "kind": "section",
+   "text": "💤 Rest",
+   "chapter": "14-settings",
+   "url": "/settings",
+   "html": "14-settings.html#rest"
+  },
+  {
    "id": "14-settings#light-and-dark-mode",
    "kind": "section",
    "text": "Light and dark mode",
@@ -1239,6 +1277,38 @@
    "chapter": "16-troubleshooting",
    "url": null,
    "html": "16-troubleshooting.html#a-call-won-t-start-for-a-bot-agent"
+  },
+  {
+   "id": "16-troubleshooting#a-call-ended-as-soon-as-the-bot-transferred-to-a-person",
+   "kind": "section",
+   "text": "A call ended as soon as the bot transferred to a person",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#a-call-ended-as-soon-as-the-bot-transferred-to-a-person"
+  },
+  {
+   "id": "16-troubleshooting#a-bot-gets-no-calls-at-all-on-certain-days",
+   "kind": "section",
+   "text": "A bot gets no calls at all on certain days",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#a-bot-gets-no-calls-at-all-on-certain-days"
+  },
+  {
+   "id": "16-troubleshooting#the-rest-icon-says-the-calendar-is-not-loaded",
+   "kind": "section",
+   "text": "The rest icon says the calendar is not loaded",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#the-rest-icon-says-the-calendar-is-not-loaded"
+  },
+  {
+   "id": "16-troubleshooting#i-changed-my-rest-policy-and-my-bots-did-not-follow",
+   "kind": "section",
+   "text": "I changed my rest policy and my bots did not follow",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#i-changed-my-rest-policy-and-my-bots-did-not-follow"
   },
   {
    "id": "16-troubleshooting#the-phone-shows-disconnected",
@@ -1812,6 +1882,22 @@
    "html": "17-glossary.html#active"
   },
   {
+   "id": "17-glossary#agent-kind",
+   "kind": "section",
+   "text": "Agent kind",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#agent-kind"
+  },
+  {
+   "id": "17-glossary#agent-transfer",
+   "kind": "section",
+   "text": "Agent transfer",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#agent-transfer"
+  },
+  {
    "id": "17-glossary#balance",
    "kind": "section",
    "text": "Balance",
@@ -1922,6 +2008,14 @@
    "chapter": "17-glossary",
    "url": null,
    "html": "17-glossary.html#draft"
+  },
+  {
+   "id": "17-glossary#end-of-call-message",
+   "kind": "section",
+   "text": "End-of-call message",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#end-of-call-message"
   },
   {
    "id": "17-glossary#events-tab",
@@ -2074,6 +2168,22 @@
    "chapter": "17-glossary",
    "url": null,
    "html": "17-glossary.html#published"
+  },
+  {
+   "id": "17-glossary#rest-policy",
+   "kind": "section",
+   "text": "Rest policy",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#rest-policy"
+  },
+  {
+   "id": "17-glossary#rest-window",
+   "kind": "section",
+   "text": "Rest window",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#rest-window"
   },
   {
    "id": "17-glossary#risk-level",
@@ -2321,6 +2431,14 @@
    "chapter": "19-api-reference",
    "url": null,
    "html": "19-api-reference.html#notifications"
+  },
+  {
+   "id": "19-api-reference#rest-policy",
+   "kind": "section",
+   "text": "Rest policy",
+   "chapter": "19-api-reference",
+   "url": null,
+   "html": "19-api-reference.html#rest-policy"
   },
   {
    "id": "19-api-reference#regex-ai",
@@ -2846,6 +2964,122 @@
    "html": "25-plans.html#common-questions"
   },
   {
+   "id": "26-rest",
+   "kind": "chapter",
+   "text": "Rest policy — Shabbat, holidays and weekends",
+   "chapter": "26-rest",
+   "url": "/settings/rest",
+   "keywords": [
+    "rest policy",
+    "rest days",
+    "day of rest",
+    "shabbat",
+    "shabbos",
+    "sabbath",
+    "holidays",
+    "yom tov",
+    "candle lighting",
+    "havdalah",
+    "weekend",
+    "weekend days",
+    "does not work on shabbat",
+    "closed on shabbat",
+    "human agent",
+    "transfer to a human",
+    "agent kind",
+    "rest window",
+    "rest calendar",
+    "zone",
+    "time zone",
+    "location for shabbat times",
+    "next shabbat",
+    "call ended during rest",
+    "why did the call end",
+    "24/7"
+   ],
+   "html": "26-rest.html"
+  },
+  {
+   "id": "26-rest#what-it-is",
+   "kind": "section",
+   "text": "What it is",
+   "chapter": "26-rest",
+   "url": "/settings/rest",
+   "html": "26-rest.html#what-it-is"
+  },
+  {
+   "id": "26-rest#it-applies-to-a-human-agent-only",
+   "kind": "section",
+   "text": "It applies to a human agent only",
+   "chapter": "26-rest",
+   "url": "/settings/rest",
+   "html": "26-rest.html#it-applies-to-a-human-agent-only"
+  },
+  {
+   "id": "26-rest#choosing-the-mode",
+   "kind": "section",
+   "text": "Choosing the mode",
+   "chapter": "26-rest",
+   "url": "/settings/rest",
+   "html": "26-rest.html#choosing-the-mode"
+  },
+  {
+   "id": "26-rest#the-zone",
+   "kind": "section",
+   "text": "The zone",
+   "chapter": "26-rest",
+   "url": "/settings/rest",
+   "html": "26-rest.html#the-zone"
+  },
+  {
+   "id": "26-rest#shabbat-times-come-from-a-loaded-calendar",
+   "kind": "section",
+   "text": "Shabbat times come from a loaded calendar",
+   "chapter": "26-rest",
+   "url": "/settings/rest",
+   "html": "26-rest.html#shabbat-times-come-from-a-loaded-calendar"
+  },
+  {
+   "id": "26-rest#weekend-days",
+   "kind": "section",
+   "text": "Weekend days",
+   "chapter": "26-rest",
+   "url": "/settings/rest",
+   "html": "26-rest.html#weekend-days"
+  },
+  {
+   "id": "26-rest#saving-and-what-your-bots-get",
+   "kind": "section",
+   "text": "Saving, and what your bots get",
+   "chapter": "26-rest",
+   "url": "/settings/rest",
+   "html": "26-rest.html#saving-and-what-your-bots-get"
+  },
+  {
+   "id": "26-rest#the-icon-in-the-top-bar",
+   "kind": "section",
+   "text": "The icon in the top bar",
+   "chapter": "26-rest",
+   "url": "/settings/rest",
+   "html": "26-rest.html#the-icon-in-the-top-bar"
+  },
+  {
+   "id": "26-rest#what-happens-to-a-call-during-rest",
+   "kind": "section",
+   "text": "What happens to a call during rest",
+   "chapter": "26-rest",
+   "url": "/settings/rest",
+   "html": "26-rest.html#what-happens-to-a-call-during-rest"
+  },
+  {
+   "id": "26-rest#per-bot-when-one-bot-is-different",
+   "kind": "section",
+   "text": "Per bot, when one bot is different",
+   "chapter": "26-rest",
+   "url": "/settings/rest",
+   "html": "26-rest.html#per-bot-when-one-bot-is-different"
+  },
+  {
    "id": "sign-in",
    "kind": "action",
    "text": "Show where to sign in",
@@ -3010,6 +3244,21 @@
    "mcp": true
   },
   {
+   "id": "edit-bot-type",
+   "kind": "action",
+   "text": "Show where a bot is marked a human agent, and its rest policy",
+   "chapter": "04-contacts",
+   "screen": "screen-contact-edit",
+   "target": "ce-type-human",
+   "type": "highlight",
+   "url": "/phones/<phone>/contacts/<contact>/edit",
+   "element": "What is on the other end — one or more",
+   "api": {
+    "operationId": "contact_agent_settings_update"
+   },
+   "mcp": true
+  },
+  {
    "id": "find-contact",
    "kind": "action",
    "text": "Show the bot (agent) search",
@@ -3078,7 +3327,7 @@
    "target": "designer-ribbon",
    "type": "highlight",
    "url": "/phones/scenarios/<phone>/<scenario>/design",
-   "element": "Save, Publish, Import, Export, Settings, Help",
+   "element": "Grouped tools — History, File, View, Scenario",
    "api": {
     "operationId": "scenario_update"
    },
@@ -3093,9 +3342,24 @@
    "target": "designer-ribbon",
    "type": "highlight",
    "url": "/phones/scenarios/<phone>/<scenario>/design",
-   "element": "Save, Publish, Import, Export, Settings, Help",
+   "element": "Grouped tools — History, File, View, Scenario",
    "api": {
     "operationId": "scenario_publish"
+   },
+   "mcp": true
+  },
+  {
+   "id": "edit-end-message",
+   "kind": "action",
+   "text": "Show where the end-of-call message is set",
+   "chapter": "05-scenarios",
+   "screen": "screen-scenario-settings",
+   "target": "ss-end",
+   "type": "highlight",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "element": "The last message before the 🏁 marker",
+   "api": {
+    "operationId": "scenario_update"
    },
    "mcp": true
   },
@@ -3119,7 +3383,7 @@
    "target": "panel-expect",
    "type": "highlight",
    "url": "/phones/scenarios/<phone>/<scenario>/design",
-   "element": "EXPECT step types — wait for a reply"
+   "element": "EXPECT — what the bot sends, then waits on"
   },
   {
    "id": "find-send-steps",
@@ -3130,7 +3394,7 @@
    "target": "panel-send",
    "type": "highlight",
    "url": "/phones/scenarios/<phone>/<scenario>/design",
-   "element": "SEND step types — send something"
+   "element": "SEND — what the reply side supplies"
   },
   {
    "id": "read-scenario-canvas",
@@ -3601,7 +3865,7 @@
    "target": "api-send",
    "type": "navigate-highlight",
    "url": "/api",
-   "element": "Send — this is a real request against your own data"
+   "element": "Try it out — a real request against your own data"
   },
   {
    "id": "find-api-token",
@@ -3634,7 +3898,7 @@
    "target": "api-send",
    "type": "navigate-highlight",
    "url": "/api",
-   "element": "Send — this is a real request against your own data"
+   "element": "Try it out — a real request against your own data"
   },
   {
    "id": "rent-phone",
@@ -3976,6 +4240,66 @@
     "operationId": "billing_checkout_create"
    },
    "mcp": false
+  },
+  {
+   "id": "edit-rest-policy",
+   "kind": "action",
+   "text": "Open the rest policy and choose a mode",
+   "chapter": "26-rest",
+   "screen": "screen-rest",
+   "target": "rest-mode-1",
+   "type": "navigate-highlight",
+   "url": "/settings/rest",
+   "element": "No rest, Shabbat & holidays, or a weekly weekend",
+   "api": {
+    "operationId": "rest_policy_me_update"
+   },
+   "mcp": true
+  },
+  {
+   "id": "check-rest-status",
+   "kind": "action",
+   "text": "Show the next rest window and when it ends",
+   "chapter": "26-rest",
+   "screen": "screen-rest",
+   "target": "rest-calendar",
+   "type": "navigate-highlight",
+   "url": "/settings/rest",
+   "element": "The next window, from the loaded calendar",
+   "api": {
+    "operationId": "rest_policy_me_status"
+   },
+   "mcp": true
+  },
+  {
+   "id": "find-rest-zone",
+   "kind": "action",
+   "text": "Show the detected zone and where to redetect it",
+   "chapter": "26-rest",
+   "screen": "screen-rest",
+   "target": "rest-zone",
+   "type": "navigate-highlight",
+   "url": "/settings/rest",
+   "element": "Where you are, from your connection and your browser",
+   "api": {
+    "operationId": "rest_policy_detect"
+   },
+   "mcp": true
+  },
+  {
+   "id": "edit-rest-location",
+   "kind": "action",
+   "text": "Show where to pick the city for Shabbat times",
+   "chapter": "26-rest",
+   "screen": "screen-rest",
+   "target": "rest-location",
+   "type": "navigate-highlight",
+   "url": "/settings/rest",
+   "element": "Whose candle lighting and havdalah times to use",
+   "api": {
+    "operationId": "rest_policy_location_list"
+   },
+   "mcp": true
   }
  ]
 }

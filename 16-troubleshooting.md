@@ -82,6 +82,54 @@ shows a running call, end it with **⏹ End call**.
 
 → [Chapter 10](10-watching-a-call.md)
 
+## A call ended as soon as the bot transferred to a person
+
+**Cause:** a rest policy. The Agent transfer step is marked **Human agent**,
+and the bot is inside a rest window — Shabbat, a holiday, or a ticked weekend
+day. The call ends there by design, with the end-of-call message and 🏁.
+
+**Check:** the 🕯 / 💤 icon in the top bar says whether you are in rest and when
+it ends. The bot's own **Rest** tab says it for that bot, which can differ when
+the bot has its own policy.
+
+**Fix:** nothing is broken. If this call should not have rested, either the
+agent is not really a human agent — change *Who takes over* on the step — or
+the bot's type and policy need correcting.
+
+→ [Chapter 26](26-rest.md#what-happens-to-a-call-during-rest)
+
+## A bot gets no calls at all on certain days
+
+**Cause:** its **bot type** is *Human agent* and nothing else, and it is in
+rest. A bot that is only a human agent is not called during a rest window at
+all, so there is no call row to look at.
+
+**Fix:** if it is also automated, tick *AI agent* or *Bot* as well on its
+**Rest** tab — then only the hand-off is held back, not the whole call.
+
+→ [Chapter 26](26-rest.md), [Chapter 04](04-contacts.md#bot-type-and-its-rest-policy)
+
+## The rest icon says the calendar is not loaded
+
+**Cause:** Shabbat mode is set, but the city you picked has no windows loaded —
+or no city is picked at all.
+
+**Fix:** pick a location that has a calendar; the list on the Rest tab offers
+only those. If the one you need is missing, that is an operations task —
+report it.
+
+→ [Chapter 26](26-rest.md#shabbat-times-come-from-a-loaded-calendar)
+
+## I changed my rest policy and my bots did not follow
+
+**Cause:** saving the Rest tab changes **your default** and what **new** bots
+copy. Bots that already exist keep what they have.
+
+**Fix:** tick **Also apply to all my existing bots** before saving, which
+overwrites every one of them. Or set the one bot from its own **Rest** tab.
+
+→ [Chapter 26](26-rest.md#saving-and-what-your-bots-get)
+
 ## The phone shows disconnected
 
 **Cause:** the WhatsApp session dropped.

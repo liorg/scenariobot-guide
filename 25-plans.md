@@ -258,4 +258,4 @@ invoice, write to **contact@grossman.bot**.
 
 ---
 
-**Next:** [Settings](14-settings.md) · [Renting a phone](20-rented-phones.md)
+**Next:** [Rest policy](26-rest.md) · [Settings](14-settings.md)

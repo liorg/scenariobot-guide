@@ -771,6 +771,31 @@ The empty-`ids` behaviour on `mark-read` is the "mark all as read" button.
 
 ---
 
+## Rest policy
+
+Shabbat, holidays and weekends, for a hand-off to a human agent — the screen
+side is [Chapter 26](26-rest.md).
+
+| Endpoint | Does |
+|---|---|
+| `GET /api/rest-policy/me` | your default policy; new bots copy it |
+| `PUT /api/rest-policy/me` | save it; `apply_to_bots` overwrites every existing bot |
+| `GET /api/rest-policy/me/status` | are you in rest now, when it ends, when the next window starts |
+| `GET /api/rest-policy/detect` | zone from the caller's IP plus `tz`, with a suggested mode and the nearest location |
+| `GET /api/rest-policy/locations` | the cities that have a loaded calendar, with each one's candle-lighting minutes |
+| `GET /api/rest-policy/calendar` | windows for one `location_key`, `days` ahead |
+| `GET /api/contacts/{id}/agent-settings` | one bot's type, its own policy, the effective one, and its status |
+| `PUT /api/contacts/{id}/agent-settings` | set the type; `reset_rest_policy` drops the bot's own copy |
+
+**`detect` suggests, it does not save.** It is what fills the tab on a first
+visit; nothing is stored until the `PUT`.
+
+**`me/status` answers for the user, `agent-settings` for one bot.** They differ
+whenever that bot has its own policy. A `reason` of `CALENDAR_EMPTY` or
+`NO_LOCATION` means the mode is set but there is nothing to act on.
+
+---
+
 ## Regex AI
 
 Used by the designer's pattern mode — **how to use it from the screen is

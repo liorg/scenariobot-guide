@@ -6,6 +6,7 @@ terms: ["scenario", "designer", "canvas", "flow"]
 screen:
   - screen-scenarios
   - screen-designer
+  - screen-scenario-settings
 url: /phones/scenarios
 keywords:
   - scenario
@@ -84,6 +85,12 @@ actions:
     target: designer-ribbon
     type: highlight
     api: scenario_publish
+  - id: edit-end-message
+    description: Show where the end-of-call message is set
+    screen: screen-scenario-settings
+    target: ss-end
+    type: highlight
+    api: scenario_update
   - id: why-publish-blocked
     description: Show what is blocking publishing
     screen: screen-designer
@@ -308,17 +315,54 @@ file on disk changes nothing about the import.
 ## Scenario settings
 
 The **⚙️ settings** button on the ribbon holds everything that applies to the
-whole scenario rather than one step:
+whole scenario rather than one step, on two tabs.
 
-- **the name** — this is where you rename a scenario; the
-  ribbon shows the name, the settings dialog is where it is changed
+![Scenario settings — General & end of call](img/screen-scenario-settings.svg)
+
+| # | What it is |
+|---|---|
+| **1** | Two tabs — the other one holds the timings |
+| **2** | Where a scenario is renamed |
+| **3** | Started by a schedule, or by an incoming event |
+| **4** | Which bot (agent) this scenario talks to |
+| **5** | The last message before the 🏁 marker |
+| **6** | Puts the default back |
+
+**📝 General & end of call**
+
+- **the name** — this is where you rename a scenario; the ribbon shows the
+  name, the settings dialog is where it is changed
 - description
+- **event type** — **Trigger** (starts on an incoming event) or **Scheduler**
+  (started by a schedule)
 - **bot (agent)** — which bot (agent) identity the bot presents as
-- interval between messages
-- estimated duration — set by hand, or calculated automatically
-- event type — **scheduler** (started by a schedule) or **trigger** (starts on
-  an incoming message)
-- priority (default 15) — which scenario wins when several could match
+- **🏁 end of call message** — see below
+
+**⏱ Time Settings**
+
+- **Wait between steps**, with presets — 1s, 5s, 10s, 30s, 1m, 3m, 5m
+  — beside the minutes and seconds boxes, and a **↺ Default** button that puts
+  the standard interval back. **Zero is not saved**: leave it at 0 and the
+  default is stored instead, and the tab warns you while it is there.
+- **⚡ priority** (default 15) — which scenario wins when several could match
+- **⏳ estimated duration** — calculated automatically, or switch to ✏️ manual
+  and give hours, minutes and seconds
+
+### The end-of-call message
+
+The last thing a call sends before the 🏁 marker that closes it.
+
+**Left alone it is "the end".** Write your own and that is sent instead — up
+to 1,000 characters — and the **↺** button beside the label puts the default
+back. Clear the field and nothing is sent but the 🏁.
+
+**The message is fixed when the call starts, not when it ends.** Each call
+takes a copy at the moment it is created, so editing the scenario changes the
+next call and never one already running — the same snapshot rule as the flow
+diagram ([Chapter 11](11-reading-a-call.md)).
+
+It is sent however the call ends, including when a rest policy ends it at a
+transfer to a human agent ([Chapter 26](26-rest.md)).
 
 ## Saving vs publishing
 

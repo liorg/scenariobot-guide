@@ -1,0 +1,230 @@
+---
+id: 26-rest
+title: Rest policy — Shabbat, holidays and weekends
+label: Rest
+screen: screen-rest
+url: /settings/rest
+terms:
+  - rest
+  - shabbat
+  - holiday
+  - yom tov
+  - weekend
+  - havdalah
+  - candle lighting
+keywords:
+  - rest policy
+  - rest days
+  - day of rest
+  - shabbat
+  - shabbos
+  - sabbath
+  - holidays
+  - yom tov
+  - candle lighting
+  - havdalah
+  - weekend
+  - weekend days
+  - does not work on shabbat
+  - closed on shabbat
+  - human agent
+  - transfer to a human
+  - agent kind
+  - rest window
+  - rest calendar
+  - zone
+  - time zone
+  - location for shabbat times
+  - next shabbat
+  - call ended during rest
+  - why did the call end
+  - 24/7
+related:
+  - 14-settings
+  - 04-contacts
+  - 06-components
+actions:
+  - id: edit-rest-policy
+    description: Open the rest policy and choose a mode
+    screen: screen-rest
+    target: rest-mode-1
+    type: navigate-highlight
+    api: rest_policy_me_update
+  - id: check-rest-status
+    description: Show the next rest window and when it ends
+    screen: screen-rest
+    target: rest-calendar
+    type: navigate-highlight
+    api: rest_policy_me_status
+  - id: find-rest-zone
+    description: Show the detected zone and where to redetect it
+    screen: screen-rest
+    target: rest-zone
+    type: navigate-highlight
+    api: rest_policy_detect
+  - id: edit-rest-location
+    description: Show where to pick the city for Shabbat times
+    screen: screen-rest
+    target: rest-location
+    type: navigate-highlight
+    api: rest_policy_location_list
+---
+# 26. Rest policy
+
+**How to get there:** **Settings → 💤 Rest** — the tabs run down the side of
+the settings dialog. The 🕯 or 💤 icon in the top bar, next to the AI badge,
+opens it too.
+
+**URL:** [`grossman.bot/settings/rest`](https://grossman.bot/settings/rest)
+
+![The rest policy tab](img/screen-rest.svg)
+
+| # | What it is |
+|---|---|
+| **1** | The 💤 Rest tab, down the side of the dialog |
+| **2** | Rest applies to a human agent only |
+| **3** | Where you are, from your connection and your browser |
+| **4** | **Detect again** |
+| **5** | The mode: no rest, Shabbat & holidays, or a weekly weekend |
+| **6** | Which city's times to use |
+| **7** | The next window, from the loaded calendar |
+| **8** | Also apply to existing bots |
+
+## What it is
+
+A **rest policy** is a standing instruction that the bot **must not talk to a
+human agent** at certain times: Shabbat and Yom Tov, or whole days of a weekly
+weekend.
+
+It is a business rule, not a technical limit. A company that does not answer
+customers on Shabbat does not want its automated conversation handing someone
+to a human who isn't there — and the person on the other end should not be left
+waiting for a reply that is not coming until Sunday.
+
+## It applies to a human agent only
+
+This is the single most important thing about the feature, and the banner on
+the tab says it too:
+
+- **AI agents and plain bots are not affected.** They keep working through
+  Shabbat, Yom Tov and the weekend exactly as before.
+- **Nothing happens unless a rest mode is set.** The default is **No rest** —
+  the account runs 24/7 and this chapter changes nothing for you.
+- **Rest is about the hand-off.** It is checked when a scenario transfers the
+  conversation to an agent marked **human**, and when a bot whose only type is
+  human would start a call.
+
+What a bot *is* — AI agent, human agent, or plain bot — is set per bot in its
+**Edit** dialog ([Chapter 04](04-contacts.md#bot-type-and-its-rest-policy)).
+
+## Choosing the mode
+
+Three modes, and the hint under them changes with your choice:
+
+| Mode | When the bot rests |
+|---|---|
+| **— No rest** | never; the bot talks to human agents at any time |
+| **🕯 Shabbat & holidays** | from candle lighting to havdalah, including Yom Tov, by the times of the city you pick |
+| **💤 Weekend** | whole days, 00:00–24:00, in the bot's time zone |
+
+**Shabbat and weekend are alternatives, not a pair.** Pick the one that
+describes how your business actually closes. A company that is shut Friday
+evening to Saturday night wants Shabbat; one that is shut every Saturday and
+Sunday as calendar days wants Weekend.
+
+## The zone
+
+The tab opens with your zone already filled in: the country and city are read
+from your connection, and the time zone from your browser. The nearest city
+that has a loaded calendar is matched to it, and the distance to it is shown —
+*Nearest calendar location: 3 km*.
+
+**You can override all of it.** Use **Detect again** after you move or travel,
+or simply pick a different city and time zone by hand. The detection is a
+starting point and is never saved on its own: nothing is stored until you save.
+
+Location data is by DB-IP, credited at the foot of the tab.
+
+## Shabbat times come from a loaded calendar
+
+In Shabbat mode you pick a **location for Shabbat times**, and every entry in
+that list names its own candle-lighting rule — *Jerusalem · candles 40 min
+before sunset*. The list holds only cities whose calendar has been loaded.
+
+Under it, the tab shows **the next Shabbat or holiday only**, with its start and
+end in that city's time zone, and how far ahead the calendar reaches —
+*Loaded until 20/12/2036*.
+
+**If it says the calendar is not loaded,** the mode is set but there are no
+windows to act on, and the header icon says so too. That is an operations task,
+not something the screen can fix — report it.
+
+Windows are the real thing, not an approximation: candle lighting is the city's
+own number of minutes before sunset, havdalah is tzeit at 8.5°, and outside
+Israel the second day of a festival is included.
+
+## Weekend days
+
+In Weekend mode you tick the days, Sunday first. Each ticked day is a **full 24
+hours** in the time zone shown below the days — there is no candle lighting and
+no calendar, so nothing has to be loaded for this mode to work.
+
+## Saving, and what your bots get
+
+**Save changes** at the foot of the dialog saves this tab, like every other
+tab in it.
+
+**Every new bot copies this policy when it is created.** That is what makes the
+tab worth filling in before you add bots rather than after.
+
+**Existing bots are left alone** — unless you tick **Also apply to all my
+existing bots**, which overwrites each of them with what you just saved.
+Without the tick, a bot you already configured keeps what it has.
+
+## The icon in the top bar
+
+Beside the AI badge, one icon shows **your own** policy — not any one bot's:
+
+| What you see | What it means |
+|---|---|
+| 🕯 or 💤, amber | in rest now; the tooltip gives the time it ends |
+| 🕯 or 💤, grey | a policy is set, not in rest; the tooltip gives the next window |
+| a green dot | no policy — active 24/7 |
+
+It refreshes every minute, and flips exactly on the edge of a window rather
+than up to a minute late. Clicking it opens this tab.
+
+## What happens to a call during rest
+
+Two different moments, and they are enforced in different places:
+
+**A call that reaches a transfer to a human agent ends there.** The scenario's
+**Agent transfer** step reports who took over
+([Chapter 06](06-components.md#agent-transfer-and-reply-to-agent)); if that
+agent is marked **human** and the bot is in rest, the call ends the normal way
+— the end-of-call message, then 🏁. It is not recorded as a failure, because
+nothing failed.
+
+**A window that opens mid-call also ends it.** After a hand-off to a human the
+call is re-checked before every step, so a conversation running into candle
+lighting stops before the bot sends anything else.
+
+**A bot that is a human agent and nothing else gets no call at all** while it
+is in rest. The attempt is refused and no call row is created.
+
+A bot that is **also** an AI agent or a plain bot is not blocked from starting
+calls — only the transfer to the human is.
+
+## Per bot, when one bot is different
+
+Most accounts set this once and never touch it again. When one bot needs its
+own hours, its **Edit** dialog has a **Rest** tab with the same fields plus a
+choice: **Follow my default**, or **Own setting for this bot**
+([Chapter 04](04-contacts.md#bot-type-and-its-rest-policy)).
+
+Switching back to **Follow my default** drops the bot's own copy, and it
+follows the account again from then on.
+
+---
+
+**Next:** [Settings](14-settings.md) · [Adding a bot (agent)](04-contacts.md)
