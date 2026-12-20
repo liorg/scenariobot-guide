@@ -166,6 +166,23 @@ run**, **Status**.
 
 If the schedule is already firing, Run Now is refused until it finishes.
 
+### Pausing one, from the list
+
+**The status chip on a row is a control, not a label.** Click it and a short
+menu opens with the only two states that are yours to set:
+
+| | |
+|---|---|
+| **Active** | the schedule fires on its times |
+| **Paused** | it stays set up and fires nothing |
+
+Nothing else about the schedule changes, so a paused one keeps its times, its
+scenario and its log, and starting it again is one more click. It is the right
+tool for a schedule you want back next week — 🗑 Delete is for one you don't.
+
+**The filter above the table takes four states** — Active, Paused, Completed
+and Error — plus *All*. The last two are the Scheduler's to set, not yours.
+
 ### 📋 Event Log
 
 Every run this schedule produced, newest first, each one a block you can fold
@@ -189,11 +206,19 @@ It is the same material as a call's own Events tab
 instead of by call. Use this one to answer *did last night's run happen*, and
 that one to answer *what went wrong in this call*.
 
-**A schedule's status chip and a call's status are not the same word.** The
-schedule says **Ready**, **Stuck** or **Error** about the firing; the call says
-**Completed** or **Failed** about the conversation. A run can be Stuck in the
-log and Completed in the calls list — the call ran, the schedule did not get a
-clean finish back.
+**Three different vocabularies describe the same night's work**, and knowing
+which one you are reading saves an argument with yourself:
+
+| Where | The words |
+|---|---|
+| the **schedule's chip** in the list | *Running* while a job is in flight, otherwise *Ready* — and *Disabled* |
+| a **run** in this Event Log | *Success*, *Failed*, *Stuck* |
+| the **call** in the calls list ([Chapter 11](11-reading-a-call.md#the-list)) | *Completed*, *Failed*, *Error*, *Cancelled*, *Expired*, *Timed out*, *Active*, *Pending* |
+
+They are about different things — the schedule's firing, the run, and the
+conversation — so a run can be **Stuck** here and its call **Completed** over
+there. That is not a contradiction: the call ran to the end, and the schedule
+never got a clean finish back.
 
 ## What can stop a scheduled call
 
