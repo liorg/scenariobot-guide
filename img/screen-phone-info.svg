@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 470" width="600" height="470" role="img" aria-label="The phone details dialog">
+  <title>The phone details dialog</title>
+
+  <style>
+    .bg{fill:#F7F9FC}.panel{fill:#FFFFFF;stroke:#E4EAF4;stroke-width:1.5}
+    .sub{fill:#F1F5F9;stroke:#E4EAF4;stroke-width:1}.line{stroke:#E4EAF4}
+    .t{font-family:'Segoe UI',Tahoma,sans-serif;fill:#1A2332}
+    .t-mut{font-family:'Segoe UI',Tahoma,sans-serif;fill:#8896A7}
+    .t-dis{font-family:'Segoe UI',Tahoma,sans-serif;fill:#BCC5D3}
+    .b{font-weight:700}.mono{font-family:Consolas,'JetBrains Mono',monospace}
+    .cal{fill:#7048E8}
+    .cal-t{font-family:'Segoe UI',Tahoma,sans-serif;fill:#FFF;font-weight:700;font-size:11px}
+    .dash{stroke:#7048E8;stroke-width:1.2;stroke-dasharray:3 3;fill:none}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#0F1420}.panel{fill:#171D2B;stroke:#2A3347}.sub{fill:#1F2738;stroke:#2A3347}
+      .line{stroke:#2A3347}.t{fill:#E6EAF2}.t-mut{fill:#7D8899}.t-dis{fill:#4F5A6B}
+      .cal{fill:#9775FA}.dash{stroke:#9775FA}
+    }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="600" height="470" rx="10"/>
+  <rect id="pi-dialog" x="20" y="16" width="560" height="438" rx="14" class="panel"/>
+  <circle cx="60" cy="58" r="18" fill="#3B5BDB" fill-opacity="0.15"/>
+  <text id="pi-initial" x="60" y="63" font-size="12" class="t b" text-anchor="middle" style="fill:#3B5BDB">9</text>
+  <text id="pi-name" x="92" y="52" font-size="13" class="t b" text-anchor="start">972504476645_2</text>
+  <text id="pi-number" x="92" y="70" font-size="11" class="t-mut" text-anchor="start">+972504476645</text>
+  <rect id="pi-rented" x="466" y="44" width="92" height="18" rx="9" class="" style="fill:#F1F5F9"/>
+  <text id="pi-rented-text" x="512.0" y="57" font-size="10" class="t b" text-anchor="middle" style="fill:#8896A7">Not rented</text>
+  <rect id="pi-mail" x="44" y="100" width="512" height="86" rx="10" class="" style="fill:none;stroke:#E4EAF4;stroke-width:1.5"/>
+  <text id="pi-mail-label" x="64" y="126" font-size="11" class="t b" text-anchor="start">📧  Mail address</text>
+  <text id="pi-mail-value" x="64" y="152" font-size="12" class="t b mono" text-anchor="start">972504476645@grossmanbot.download</text>
+  <text id="pi-mail-copy" x="536" y="152" font-size="11" class="t b" text-anchor="end" style="fill:#3B5BDB">Copy</text>
+  <text id="pi-mail-hint" x="64" y="172" font-size="9.5" class="t-mut" text-anchor="start">Mail sent here reaches this phone&#x27;s scenarios (Receive mail card).</text>
+  <rect id="pi-sms" x="44" y="200" width="512" height="86" rx="10" class="" style="fill:none;stroke:#E4EAF4;stroke-width:1.5"/>
+  <text id="pi-sms-label" x="64" y="226" font-size="11" class="t b" text-anchor="start">✉️  Number for SMS</text>
+  <text id="pi-sms-value" x="64" y="252" font-size="12" class="t-mut b mono" text-anchor="start">+972504476645</text>
+  <text id="pi-sms-hint" x="64" y="272" font-size="9.5" class="t-mut" text-anchor="start">SMS is available only on a rented phone.</text>
+  <rect id="pi-delete" x="44" y="390" width="136" height="32" rx="8" class="panel"/>
+  <text id="pi-delete-label" x="112.0" y="410.0" font-size="11" class="t b" text-anchor="middle">🗑 Delete phone</text>
+  <text id="pi-close" x="536" y="411" font-size="12" class="t b" text-anchor="end" style="fill:#3B5BDB">Close</text>
+  <g id="callout-1">
+    <circle cx="590" cy="58" r="11" class="cal"/>
+    <text x="590" y="62" class="cal-t" text-anchor="middle">1</text>
+  </g>
+  <path class="dash" d="M 579 58 L 562 58"/>
+  <g id="callout-2">
+    <circle cx="36" cy="143" r="11" class="cal"/>
+    <text x="36" y="147" class="cal-t" text-anchor="middle">2</text>
+  </g>
+  <path class="dash" d="M 47 143 L 56 143"/>
+  <g id="callout-3">
+    <circle cx="36" cy="250" r="11" class="cal"/>
+    <text x="36" y="254" class="cal-t" text-anchor="middle">3</text>
+  </g>
+  <path class="dash" d="M 47 250 L 56 250"/>
+  <g id="callout-4">
+    <circle cx="36" cy="406" r="11" class="cal"/>
+    <text x="36" y="410" class="cal-t" text-anchor="middle">4</text>
+  </g>
+  <path class="dash" d="M 47 406 L 56 406"/>
+</svg>

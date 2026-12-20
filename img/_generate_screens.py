@@ -1013,6 +1013,35 @@ d.note("tb-api", "API console \u2014 hidden until two-step is done", 880, 112, (
 d.note("tb-avatar", "Your avatar \u2014 Settings, Privacy Policy, Help, Logout", 940, 96, (951, 96, 980, 72))
 d.save()
 
+d = Dia("screen-phone-info", 600, 470, "The phone details dialog", "03-phones", "/phones")
+d.rect("pi-dialog", 20, 16, 560, 438, rx=14)
+d.raw(f'<circle cx="60" cy="58" r="18" fill="{C["pri"]}" fill-opacity="0.15"/>')
+d.text("pi-initial", 60, 63, "9", 12, "t b", "middle", f"fill:{C['pri']}")
+d.text("pi-name", 92, 52, "972504476645_2", 13, "t b")
+d.text("pi-number", 92, 70, "+972504476645", 11, "t-mut")
+d.chip("pi-rented", 466, 44, 92, "Not rented", "#8896A7", "#F1F5F9", 10)
+
+d.rect("pi-mail", 44, 100, 512, 86, cls="", rx=10, style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
+d.text("pi-mail-label", 64, 126, "\U0001F4E7  Mail address", 11, "t b")
+d.text("pi-mail-value", 64, 152, "972504476645@grossmanbot.download", 12, "t b mono")
+d.text("pi-mail-copy", 536, 152, "Copy", 11, "t b", "end", style=f"fill:{C['pri']}")
+d.text("pi-mail-hint", 64, 172,
+       "Mail sent here reaches this phone's scenarios (Receive mail card).", 9.5, "t-mut")
+
+d.rect("pi-sms", 44, 200, 512, 86, cls="", rx=10, style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
+d.text("pi-sms-label", 64, 226, "\u2709\uFE0F  Number for SMS", 11, "t b")
+d.text("pi-sms-value", 64, 252, "+972504476645", 12, "t-mut b mono")
+d.text("pi-sms-hint", 64, 272, "SMS is available only on a rented phone.", 9.5, "t-mut")
+
+d.btn("pi-delete", 44, 390, 136, "\U0001F5D1 Delete phone", "ghost", 32)
+d.text("pi-close", 536, 411, "Close", 12, "t b", "end", style=f"fill:{C['pri']}")
+
+d.note("pi-rented", "Rented or not \u2014 a rented one shows a live countdown and when it ends", 590, 58, (579, 58, 562, 58))
+d.note("pi-mail", "The phone's own inbox address, with Copy", 36, 143, (47, 143, 56, 143))
+d.note("pi-sms", "The SIM's number \u2014 live only while the phone is rented", 36, 250, (47, 250, 56, 250))
+d.note("pi-delete", "Delete phone \u2014 not offered while the phone is rented", 36, 406, (47, 406, 56, 406))
+d.save()
+
 MANUAL = {
  "screen-chat-view": ("The chat view", "12-chat-view", "/phones/<phone>/calls/<contact>", {
    "chat-header": "The bot (agent) and how many messages are loaded",

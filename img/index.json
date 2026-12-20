@@ -256,6 +256,23 @@
         "7": "pd-tab-3"
       }
     },
+    "screen-phone-info": {
+      "title": "The phone details dialog",
+      "chapter": "03-phones",
+      "url": "/phones",
+      "elements": {
+        "pi-rented": "Rented or not — a rented one shows a live countdown and when it ends",
+        "pi-mail": "The phone's own inbox address, with Copy",
+        "pi-sms": "The SIM's number — live only while the phone is rented",
+        "pi-delete": "Delete phone — not offered while the phone is rented"
+      },
+      "callouts": {
+        "1": "pi-rented",
+        "2": "pi-mail",
+        "3": "pi-sms",
+        "4": "pi-delete"
+      }
+    },
     "screen-plan": {
       "title": "Plan and billing",
       "chapter": "25-plans",
