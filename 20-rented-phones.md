@@ -173,35 +173,18 @@ for you to guess:
 hour or twenty-four. There is no discount for the long blocks, so the length
 is a question about the work, not about the money.
 
-**What the long block buys is certainty.** The dialog offers no way to add an
-hour to a rental already running, and the terms say that when the time is up
-the phone returns to the pool and **everything created on it is deleted**. So
-a one-hour rental that runs out is not a rental you can top up — renting
-again gives you a phone handed over clean, and the bots, scenarios and calls
-from the first hour are gone. Pick the length by how long the work will
-really take.
+**What the long block buys is room to finish.** The rental dialog asks for the
+length once and has no *add an hour* in it, and the terms are plain about what
+happens when the time is up: the phone returns to the pool and **everything
+created on it is deleted**. A one-hour rental that runs out is not one you can
+pick up again — renting the same number afterwards gives you a phone handed
+over clean, with the bots, scenarios and calls from the first hour gone.
+
+So pick the length by how long the work will really take, and round up. The
+hour costs the same either way, and the hour you did not buy is the one that
+costs you the setup.
 
 ## While it is yours
-
-## What a rented phone may not be used for
-
-Two limits, and neither is about capacity:
-
-**It cannot be the number for your own two-step verification.** The account's
-security may not rest on a SIM that changes hands: the number was somebody
-else's last week and will be somebody else's next week, and whoever holds it
-next would receive your codes. Use a number of your own in
-[Settings → 🔐](https://grossman.bot/settings/2fa)
-([Chapter 14](14-settings.md#-two-step-verification)).
-
-This is not the same as reading a verification code **sent to the rented
-number by an outside service** — that is exactly what the 📬 SMS tab is for,
-and it is the main reason to rent a phone at all ([Chapter 21](21-sms.md)).
-
-**It belongs to one account at a time.** A phone out on rental is not
-*Available* to anybody else until the rental ends, however idle it looks. The
-list shows it as taken, and there is no sharing of a rented number between two
-accounts.
 
 **A rented phone and one of your own are the same phone.** The card, the
 buttons, the tabs, the bots, the scenarios, the schedules — all identical.
@@ -239,6 +222,26 @@ screen shows the same countdown next to its name.
 
 A draining battery is a better signal than a number: you read it without
 thinking, which is the point when the thing it measures is destructive.
+
+## What a rented phone may not be used for
+
+Two limits, and neither is about capacity:
+
+**It cannot be the number for your own two-step verification.** The account's
+security may not rest on a SIM that changes hands: the number was somebody
+else's last week and will be somebody else's next week, and whoever holds it
+next would receive your codes. Use a number of your own in
+[Settings → 🔐](https://grossman.bot/settings/2fa)
+([Chapter 14](14-settings.md#-two-step-verification)).
+
+This is not the same as reading a verification code **sent to the rented
+number by an outside service** — that is exactly what the 📬 SMS tab is for,
+and it is the main reason to rent a phone at all ([Chapter 21](21-sms.md)).
+
+**It belongs to one account at a time.** A phone out on rental is not
+*Available* to anybody else until the rental ends, however idle it looks. The
+list shows it as taken, and there is no sharing of a rented number between two
+accounts.
 
 ## You get told three times
 
