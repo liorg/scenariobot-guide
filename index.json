@@ -194,7 +194,8 @@
    "label": "Plan and billing",
    "label_key": "guideChapter25Plans",
    "screens": [
-    "screen-plan"
+    "screen-plan",
+    "screen-billing"
    ]
   },
   "26-rest": {

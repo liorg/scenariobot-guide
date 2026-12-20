@@ -3,7 +3,9 @@ id: 25-plans
 title: Your plan, your limits and the bill
 label: Plan and billing
 terms: ["plan", "billing", "balance", "price", "invoice", "payment", "subscription", "quota"]
-screen: screen-plan
+screen:
+  - screen-plan
+  - screen-billing
 url: /settings/plan
 keywords:
   - plan
@@ -52,13 +54,13 @@ actions:
     api: plan_change
   - id: open-billing
     description: Show what is owed, on the billing tab
-    screen: screen-plan
+    screen: screen-billing
     target: plan-balance
     type: navigate-highlight
     api: billing_summary_retrieve
   - id: pay-balance
     description: Show where to pay the balance
-    screen: screen-plan
+    screen: screen-billing
     target: plan-pay
     type: navigate-highlight
     api: billing_checkout_create
@@ -79,9 +81,23 @@ full versions.
 | **1** | The 💎 tab — 💳 Billing is next to it |
 | **2** | What you are using against what the plan allows |
 | **3** | Slots freeing up — not free yet |
-| **4** | **Change plan** |
-| **5** | What you owe: charges minus payments |
-| **6** | **Pay now** — the whole balance |
+| **4** | **Change plan** — opens the plans, with every tier side by side |
+| **5** | Nothing is charged here — it joins the month's balance |
+
+**The two Change plan buttons are not the same button.** The one here opens
+the plans themselves; the one on 👤 Personal details only brings you to this
+tab.
+
+![The billing tab](img/screen-billing.svg)
+
+| # | What it is |
+|---|---|
+| **1** | The 💳 tab — its dot means there is a balance |
+| **2** | What you owe: charges minus payments, across every month |
+| **3** | **Pay now** — the whole balance |
+| **4** | No card is stored here — the provider keeps it |
+| **5** | A month opens to show every line in it |
+| **6** | **Paid** · **Partly paid** · **Due** |
 
 ## What a plan limits
 

@@ -4296,7 +4296,7 @@
    "target": "plan-change",
    "type": "navigate-highlight",
    "url": "/settings/plan",
-   "element": "Change plan — nothing is deleted when you go down",
+   "element": "Change plan — opens the plans, with every tier side by side",
    "api": {
     "operationId": "plan_change"
    },
@@ -4307,11 +4307,11 @@
    "kind": "action",
    "text": "Show what is owed, on the billing tab",
    "chapter": "25-plans",
-   "screen": "screen-plan",
+   "screen": "screen-billing",
    "target": "plan-balance",
    "type": "navigate-highlight",
-   "url": "/settings/plan",
-   "element": "What the 💳 Billing tab owes — charges minus payments",
+   "url": "/settings/billing",
+   "element": "Charges minus payments, across every month",
    "api": {
     "operationId": "billing_summary_retrieve"
    },
@@ -4322,10 +4322,10 @@
    "kind": "action",
    "text": "Show where to pay the balance",
    "chapter": "25-plans",
-   "screen": "screen-plan",
+   "screen": "screen-billing",
    "target": "plan-pay",
    "type": "navigate-highlight",
-   "url": "/settings/plan",
+   "url": "/settings/billing",
    "element": "Pay the whole balance, when you choose to",
    "api": {
     "operationId": "billing_checkout_create"
