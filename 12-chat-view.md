@@ -91,19 +91,36 @@ the handset.
 | **2** | Active — the handshake finished |
 | **3** | Inactive — set aside, still listed |
 | **4** | Connect — links a bot (agent), or brings an inactive one back |
+| **5** | Unwanted — this number asked to stop. No Connect, no sending, ever ([Chapter 23](23-unwanted.md)) |
 
 
-The 📞 Calls tab groups bots (agents) into three sections, each with a count, most
-recent conversation first:
+The 📞 Calls tab groups bots (agents) into three sections, each with a count:
 
-| Section | Who's in it | The row |
-|---|---|---|
-| **Not identified — waiting to connect** | created by a PING, or replied without being linked | dashed amber avatar, name in italics with a `~` in front |
-| **Active** | finished the handshake | normal |
-| **⏸ Inactive** | set aside | greyed out, dotted avatar, **⏸** badge and chip |
+| Section | Who's in it |
+|---|---|
+| **Chats** | the working list — **active and not-yet-identified bots together** |
+| **⏸ Inactive** | set aside |
+| **⛔ Unwanted** | numbers that asked to stop ([Chapter 23](23-unwanted.md)) |
+
+**Active and unidentified share one list on purpose**, ordered by the most
+recent message, exactly as WhatsApp orders a chat list. What you are looking
+for is the conversation, and whether its bot finished the handshake is a
+property of the row rather than a reason to look somewhere else.
+
+**A section only exists when it has something in it**, and the counts along the
+top say which: *3 active · 1 not identified · 2 inactive*.
 
 **Ignored bots (agents) are in none of them** — they are off the list by design
 ([Chapter 04](04-contacts.md#ignored)).
+
+You tell the states apart by the row itself:
+
+| Row | How it looks |
+|---|---|
+| **Active** | solid avatar in the phone's colour |
+| **Not identified** | **dashed** amber avatar, name in italics with a `~` in front |
+| **⏸ Inactive** | **dotted** grey avatar, faded row, ⏸ badge on the avatar and a chip by the name |
+| **⛔ Unwanted** | red avatar, faded row, ⛔ badge and chip |
 
 The `~` means *not synced yet*: the name came from WhatsApp or from the number,
 and the bot (agent) has not been linked.
@@ -116,6 +133,9 @@ It appears on a row in two cases, and opens the same dialog in both:
 |---|---|
 | not identified | links it |
 | inactive | brings it back to Active |
+
+**It is never on an unwanted row**, in either section — there is nothing to
+press, which is the point.
 
 That dialog is also where **⏸ Cancel** (make inactive) and **🚫 Ignore** live. It
 has its own address — `…/calls/<contact>/connect` — so it survives a refresh.

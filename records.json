@@ -3685,7 +3685,7 @@
    "target": "chat-window-banner",
    "type": "highlight",
    "url": "/phones/<phone>/calls/<contact>",
-   "element": "Whether the 24-hour window is open",
+   "element": "Whether the 24-hour window is open — four states",
    "api": {
     "operationId": "contact_conversation_retrieve"
    },
@@ -3700,7 +3700,7 @@
    "target": "chat-template-btn",
    "type": "highlight",
    "url": "/phones/<phone>/calls/<contact>",
-   "element": "Send a template — works when the window is closed"
+   "element": "A template — the only way in when the window is shut"
   },
   {
    "id": "send-free-text",
@@ -3711,7 +3711,7 @@
    "target": "chat-send-btn",
    "type": "highlight",
    "url": "/phones/<phone>/calls/<contact>",
-   "element": "Send free text — needs the window open",
+   "element": "Free text — needs the window open",
    "api": {
     "operationId": "phone_send_text"
    },
@@ -3961,7 +3961,7 @@
    "target": "rent-row-1-btn",
    "type": "navigate-highlight",
    "url": "/rent",
-   "element": "Rent on an available row, End on yours",
+   "element": "Rent — on a row that is not yours",
    "api": {
     "operationId": "rent_start"
    },
@@ -3991,7 +3991,7 @@
    "target": "rent-row-1-btn",
    "type": "navigate-highlight",
    "url": "/rent",
-   "element": "Rent on an available row, End on yours",
+   "element": "Rent — on a row that is not yours",
    "api": {
     "operationId": "rent_end"
    },
@@ -4006,7 +4006,7 @@
    "target": "rent-row-1-left",
    "type": "navigate-highlight",
    "url": "/rent",
-   "element": "Your rental's countdown",
+   "element": "No countdown on a row that is not yours",
    "api": {
     "operationId": "rent_phone_list"
    },
@@ -4021,7 +4021,7 @@
    "target": "rent-row-1-dot",
    "type": "navigate-highlight",
    "url": "/rent",
-   "element": "Green = handset online, red = unplugged",
+   "element": "The handset's state on an available row",
    "api": {
     "operationId": "rent_phone_list"
    },

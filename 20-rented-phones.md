@@ -158,7 +158,10 @@ And under that, the terms, in the dialog's own words:
 Press **Start** and the phone is yours. It appears in your phone list straight
 away, and the clock starts at once — not when you first use it.
 
-**Rent is disabled when:**
+**Rent is never greyed out into silence.** When a row cannot be rented the
+button is dimmed but still live, and pressing it tells you which of three
+reasons it is — shown as an error at the top of the screen rather than left
+for you to guess:
 
 | Reason | What to do |
 |---|---|
