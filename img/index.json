@@ -21,6 +21,44 @@
         "5": "api-response"
       }
     },
+    "screen-call-flow": {
+      "title": "The flow chart of a finished call",
+      "chapter": "11-reading-a-call",
+      "url": "/phones/<phone>/contacts/<contact>/calls/<call>",
+      "elements": {
+        "cf-snapshot": "Snapshot — the scenario as it was when this call ran",
+        "cf-chip-0": "What the call ran under — not what happened",
+        "cf-legend-done": "How to read a card",
+        "cf-step-0": "Send steps on the left, expect steps on the right",
+        "cf-step-4": "The step id — the same one in the export and in every event",
+        "cf-tab-events": "The raw timeline, with a count"
+      },
+      "callouts": {
+        "1": "cf-snapshot",
+        "2": "cf-chip-0",
+        "3": "cf-legend-done",
+        "4": "cf-step-0",
+        "5": "cf-step-4",
+        "6": "cf-tab-events"
+      }
+    },
+    "screen-call-grid": {
+      "title": "One bot's scenario calls",
+      "chapter": "11-reading-a-call",
+      "url": "/phones/<phone>/contacts/<contact>/calls",
+      "elements": {
+        "cg-header": "Whose calls these are — reached by 📞 on the bot's row",
+        "cg-0-source": "What started it — ⏰ a schedule or ⚡ a trigger",
+        "cg-0-messages": "Sent / received — and mismatches beside it",
+        "cg-0-flow": "🏁 Flow opens the call"
+      },
+      "callouts": {
+        "1": "cg-header",
+        "2": "cg-0-source",
+        "3": "cg-0-messages",
+        "4": "cg-0-flow"
+      }
+    },
     "screen-call-history": {
       "title": "A finished call",
       "chapter": "11-reading-a-call",
@@ -297,20 +335,21 @@
       }
     },
     "screen-playback": {
-      "title": "Playback",
+      "title": "Starting a playback recording",
       "chapter": "07-playback",
       "url": "/phones/scenarios/<phone>/<scenario>/playback",
       "elements": {
-        "pb-body": "The conversation as it would happen — nothing is sent",
-        "pb-msg-0-step": "Which step produced this message",
-        "pb-msg-1-expect": "What the scenario was waiting for",
-        "pb-play": "Play, or walk it one step at a time"
+        "pb-duration": "How long the call stays open — a budget for the whole conversation",
+        "pb-opening": "A template, or free text if the window is already open",
+        "pb-expires": "The duration as a clock time, before you commit",
+        "pb-start": "Start recording — this opens a real call",
+        "pb-freetext": "The free-text opening message, for an open window"
       },
       "callouts": {
-        "1": "pb-body",
-        "2": "pb-msg-0-step",
-        "3": "pb-msg-1-expect",
-        "4": "pb-play"
+        "1": "pb-duration",
+        "2": "pb-opening",
+        "3": "pb-expires",
+        "4": "pb-start"
       }
     },
     "screen-rent-list": {
@@ -396,6 +435,26 @@
         "6": "sc-0-status",
         "7": "sc-0-design",
         "8": "sc-0-playback"
+      }
+    },
+    "screen-schedule-edit": {
+      "title": "A schedule and its three tabs",
+      "chapter": "09-schedules",
+      "url": "/scheduling",
+      "elements": {
+        "se-next": "The clearest sign a schedule is really set up",
+        "se-cron": "Your type and time, turned into one line — read-only",
+        "se-run-now": "Run it now, without waiting for the clock",
+        "se-log-preview": "Every run this schedule produced, newest first",
+        "se-log-chip": "The schedule’s own word for the firing — not the call’s status",
+        "se-tab-schedule": "The ⏰ Schedule tab — the form, with the phone fixed"
+      },
+      "callouts": {
+        "1": "se-next",
+        "2": "se-cron",
+        "3": "se-run-now",
+        "4": "se-log-preview",
+        "5": "se-log-chip"
       }
     },
     "screen-schedules": {

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 700" width="880" height="700" role="img" aria-label="The flow chart of a finished call">
+  <title>The flow chart of a finished call</title>
+
+  <style>
+    .bg{fill:#F7F9FC}.panel{fill:#FFFFFF;stroke:#E4EAF4;stroke-width:1.5}
+    .sub{fill:#F1F5F9;stroke:#E4EAF4;stroke-width:1}.line{stroke:#E4EAF4}
+    .t{font-family:'Segoe UI',Tahoma,sans-serif;fill:#1A2332}
+    .t-mut{font-family:'Segoe UI',Tahoma,sans-serif;fill:#8896A7}
+    .t-dis{font-family:'Segoe UI',Tahoma,sans-serif;fill:#BCC5D3}
+    .b{font-weight:700}.mono{font-family:Consolas,'JetBrains Mono',monospace}
+    .cal{fill:#7048E8}
+    .cal-t{font-family:'Segoe UI',Tahoma,sans-serif;fill:#FFF;font-weight:700;font-size:11px}
+    .dash{stroke:#7048E8;stroke-width:1.2;stroke-dasharray:3 3;fill:none}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#0F1420}.panel{fill:#171D2B;stroke:#2A3347}.sub{fill:#1F2738;stroke:#2A3347}
+      .line{stroke:#2A3347}.t{fill:#E6EAF2}.t-mut{fill:#7D8899}.t-dis{fill:#4F5A6B}
+      .cal{fill:#9775FA}.dash{stroke:#9775FA}
+    }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="880" height="700" rx="10"/>
+  <rect id="cf-dialog" x="20" y="16" width="840" height="668" rx="14" class="panel"/>
+  <rect id="cf-close" x="40" y="32" width="74" height="28" rx="8" class="panel"/>
+  <text id="cf-close-label" x="77.0" y="50.0" font-size="11" class="t b" text-anchor="middle">✕ Close</text>
+  <text id="cf-title" x="132" y="46" font-size="14" class="t b" text-anchor="start">NEW TEST TRANSFER AGENT</text>
+  <text id="cf-snapshot" x="132" y="66" font-size="10" class="t-mut" text-anchor="start">Flow chart · Snapshot · 🕒 12/20, 03:34 PM</text>
+  <rect id="cf-tab-flow" x="40" y="84" width="102" height="30" rx="8" class="" style="fill:#EEF2FF;stroke:#3B5BDB"/>
+  <text id="cf-tab-flow-label" x="91" y="103" font-size="10" class="t b" text-anchor="middle" style="fill:#3B5BDB">🏁 Flow chart</text>
+  <rect id="cf-tab-events" x="150" y="84" width="104" height="30" rx="8" class="sub"/>
+  <text id="cf-tab-events-label" x="192" y="103" font-size="10" class="t-mut" text-anchor="middle">🔭 Events</text>
+  <rect id="cf-tab-events-count" x="228" y="90" width="24" height="18" rx="9" class="" style="fill:#EEF2FF"/>
+  <text id="cf-tab-events-count-text" x="240.0" y="103" font-size="9" class="t b" text-anchor="middle" style="fill:#3B5BDB">21</text>
+  <line x1="20" y1="120" x2="860" y2="120" class="line"/>
+  <rect id="cf-chip-0" x="40" y="134" width="92" height="24" rx="12" class="sub"/>
+  <text id="cf-chip-0-label" x="86.0" y="150" font-size="9.5" class="t" text-anchor="middle">⏰ Scheduled</text>
+  <rect id="cf-chip-1" x="140" y="134" width="96" height="24" rx="12" class="sub"/>
+  <text id="cf-chip-1-label" x="188.0" y="150" font-size="9.5" class="t" text-anchor="middle">🎯 Priority 15</text>
+  <rect id="cf-chip-2" x="244" y="134" width="92" height="24" rx="12" class="sub"/>
+  <text id="cf-chip-2-label" x="290.0" y="150" font-size="9.5" class="t" text-anchor="middle">💬 Delay 3:00</text>
+  <rect id="cf-chip-3" x="344" y="134" width="110" height="24" rx="12" class="sub"/>
+  <text id="cf-chip-3-label" x="399.0" y="150" font-size="9.5" class="t" text-anchor="middle">🕒 Estimated 18:00</text>
+  <text id="cf-legend-done" x="40" y="182" font-size="10" class="t b" text-anchor="start" style="fill:#2F9E44">✓ Done</text>
+  <text id="cf-legend-failed" x="104" y="182" font-size="10" class="t b" text-anchor="start" style="fill:#C92A2A">✗ Failed</text>
+  <text id="cf-legend-notreached" x="172" y="182" font-size="10" class="t-mut" text-anchor="start">□ Not reached</text>
+  <rect id="cf-legend-attempts" x="262" y="168" width="40" height="18" rx="9" class="" style="fill:#E67700"/>
+  <text id="cf-legend-attempts-label" x="282" y="181" font-size="9" class="t b" text-anchor="middle" style="fill:#FFFFFF">🔁 ×N</text>
+  <text id="cf-legend-attempts-text" x="310" y="182" font-size="10" class="t-mut" text-anchor="start">Attempts</text>
+  <text id="cf-hint" x="40" y="204" font-size="9.5" class="t-mut" text-anchor="start">💡 Click a leaf for full details</text>
+  <line x1="440" y1="216" x2="440" y2="664" class="line"/>
+  <rect id="cf-step-0" x="40" y="226" width="560" height="60" rx="10" class="" style="fill:#EBFBEE;stroke:#2F9E44;stroke-width:1.5"/>
+  <text id="cf-step-0-icon" x="56" y="250" font-size="12" class="t" text-anchor="start">✏️</text>
+  <text id="cf-step-0-kind" x="78" y="250" font-size="9.5" class="t b" text-anchor="start" style="fill:#3B5BDB">INPUT</text>
+  <text id="cf-step-0-value" x="118.0" y="250" font-size="11" class="t b" text-anchor="start">input</text>
+  <rect id="cf-step-0-id" x="56" y="260" width="62" height="17" rx="5" class="sub"/>
+  <text id="cf-step-0-id-text" x="87" y="272" font-size="8.5" class="t mono" text-anchor="middle">46471b55</text>
+  <text id="cf-step-0-side" x="126" y="272" font-size="9" class="t-mut" text-anchor="start">🔺 send</text>
+  <text id="cf-step-0-ok" x="580" y="250" font-size="12" class="t b" text-anchor="end" style="fill:#2F9E44">✓</text>
+  <text id="cf-step-0-time" x="580" y="272" font-size="9.5" class="t-mut" text-anchor="end">🕒 05:34:42 PM (+120:00)</text>
+  <rect id="cf-step-1" x="240" y="298" width="580" height="60" rx="10" class="" style="fill:#EBFBEE;stroke:#2F9E44;stroke-width:1.5"/>
+  <text id="cf-step-1-icon" x="256" y="322" font-size="12" class="t" text-anchor="start">💬</text>
+  <text id="cf-step-1-kind" x="278" y="322" font-size="9.5" class="t b" text-anchor="start" style="fill:#3B5BDB">TEXT</text>
+  <text id="cf-step-1-value" x="310.8" y="322" font-size="11" class="t b" text-anchor="start">yes</text>
+  <rect id="cf-step-1-id" x="256" y="332" width="62" height="17" rx="5" class="sub"/>
+  <text id="cf-step-1-id-text" x="287" y="344" font-size="8.5" class="t mono" text-anchor="middle">4dcf7880</text>
+  <text id="cf-step-1-side" x="326" y="344" font-size="9" class="t-mut" text-anchor="start">🔺 expect</text>
+  <text id="cf-step-1-ok" x="800" y="322" font-size="12" class="t b" text-anchor="end" style="fill:#2F9E44">✓</text>
+  <text id="cf-step-1-time" x="800" y="344" font-size="9.5" class="t-mut" text-anchor="end">🕒 05:35:01 PM (+120:19)</text>
+  <rect id="cf-step-2" x="40" y="370" width="560" height="60" rx="10" class="" style="fill:#EBFBEE;stroke:#2F9E44;stroke-width:1.5"/>
+  <text id="cf-step-2-icon" x="56" y="394" font-size="12" class="t" text-anchor="start">✏️</text>
+  <text id="cf-step-2-kind" x="78" y="394" font-size="9.5" class="t b" text-anchor="start" style="fill:#3B5BDB">INPUT</text>
+  <text id="cf-step-2-value" x="118.0" y="394" font-size="11" class="t b" text-anchor="start">i want agent please</text>
+  <rect id="cf-step-2-id" x="56" y="404" width="62" height="17" rx="5" class="sub"/>
+  <text id="cf-step-2-id-text" x="87" y="416" font-size="8.5" class="t mono" text-anchor="middle">b1206ede</text>
+  <text id="cf-step-2-side" x="126" y="416" font-size="9" class="t-mut" text-anchor="start">🔺 send</text>
+  <text id="cf-step-2-ok" x="580" y="394" font-size="12" class="t b" text-anchor="end" style="fill:#2F9E44">✓</text>
+  <text id="cf-step-2-time" x="580" y="416" font-size="9.5" class="t-mut" text-anchor="end">🕒 05:35:04 PM (+120:22)</text>
+  <rect id="cf-step-3" x="240" y="442" width="580" height="60" rx="10" class="" style="fill:#EBFBEE;stroke:#2F9E44;stroke-width:1.5"/>
+  <text id="cf-step-3-icon" x="256" y="466" font-size="12" class="t" text-anchor="start">💬</text>
+  <text id="cf-step-3-kind" x="278" y="466" font-size="9.5" class="t b" text-anchor="start" style="fill:#3B5BDB">TEXT</text>
+  <text id="cf-step-3-value" x="310.8" y="466" font-size="11" class="t b" text-anchor="start">transfer</text>
+  <rect id="cf-step-3-id" x="256" y="476" width="62" height="17" rx="5" class="sub"/>
+  <text id="cf-step-3-id-text" x="287" y="488" font-size="8.5" class="t mono" text-anchor="middle">5fd00a31</text>
+  <text id="cf-step-3-side" x="326" y="488" font-size="9" class="t-mut" text-anchor="start">🔺 expect</text>
+  <text id="cf-step-3-ok" x="800" y="466" font-size="12" class="t b" text-anchor="end" style="fill:#2F9E44">✓</text>
+  <text id="cf-step-3-time" x="800" y="488" font-size="9.5" class="t-mut" text-anchor="end">🕒 05:35:47 PM (+121:05)</text>
+  <rect id="cf-step-4" x="240" y="514" width="580" height="60" rx="10" class="" style="fill:#EBFBEE;stroke:#2F9E44;stroke-width:1.5"/>
+  <text id="cf-step-4-icon" x="256" y="538" font-size="12" class="t" text-anchor="start">🧑‍💼</text>
+  <text id="cf-step-4-kind" x="278" y="538" font-size="9.5" class="t b" text-anchor="start" style="fill:#3B5BDB">AGENT_TRANSFER</text>
+  <text id="cf-step-4-value" x="382.8" y="538" font-size="11" class="t b" text-anchor="start">agent_transfer</text>
+  <rect id="cf-step-4-id" x="256" y="548" width="62" height="17" rx="5" class="sub"/>
+  <text id="cf-step-4-id-text" x="287" y="560" font-size="8.5" class="t mono" text-anchor="middle">ff56397c</text>
+  <text id="cf-step-4-side" x="326" y="560" font-size="9" class="t-mut" text-anchor="start">🔺 expect</text>
+  <text id="cf-step-4-ok" x="800" y="538" font-size="12" class="t b" text-anchor="end" style="fill:#2F9E44">✓</text>
+  <text id="cf-step-4-time" x="800" y="560" font-size="9.5" class="t-mut" text-anchor="end">🕒 05:36:25 PM (+121:43)</text>
+  <rect id="cf-step-5" x="40" y="586" width="560" height="60" rx="10" class="" style="fill:#EBFBEE;stroke:#2F9E44;stroke-width:1.5"/>
+  <text id="cf-step-5-icon" x="56" y="610" font-size="12" class="t" text-anchor="start">🔁</text>
+  <text id="cf-step-5-kind" x="78" y="610" font-size="9.5" class="t b" text-anchor="start" style="fill:#3B5BDB">AGENT_SEND_BACK</text>
+  <text id="cf-step-5-value" x="190.0" y="610" font-size="11" class="t b" text-anchor="start">this is your name {{AgentName}}</text>
+  <rect id="cf-step-5-id" x="56" y="620" width="62" height="17" rx="5" class="sub"/>
+  <text id="cf-step-5-id-text" x="87" y="632" font-size="8.5" class="t mono" text-anchor="middle">30700c01</text>
+  <text id="cf-step-5-side" x="126" y="632" font-size="9" class="t-mut" text-anchor="start">🔺 send</text>
+  <text id="cf-step-5-ok" x="580" y="610" font-size="12" class="t b" text-anchor="end" style="fill:#2F9E44">✓</text>
+  <text id="cf-step-5-time" x="580" y="632" font-size="9.5" class="t-mut" text-anchor="end">🕒 05:36:28 PM (+121:46)</text>
+  <g id="callout-1">
+    <circle cx="700" cy="66" r="11" class="cal"/>
+    <text x="700" y="70" class="cal-t" text-anchor="middle">1</text>
+  </g>
+  <path class="dash" d="M 689 66 L 404 66"/>
+  <g id="callout-2">
+    <circle cx="700" cy="148" r="11" class="cal"/>
+    <text x="700" y="152" class="cal-t" text-anchor="middle">2</text>
+  </g>
+  <path class="dash" d="M 689 148 L 500 148"/>
+  <g id="callout-3">
+    <circle cx="700" cy="182" r="11" class="cal"/>
+    <text x="700" y="186" class="cal-t" text-anchor="middle">3</text>
+  </g>
+  <path class="dash" d="M 689 182 L 356 182"/>
+  <g id="callout-4">
+    <circle cx="700" cy="256" r="11" class="cal"/>
+    <text x="700" y="260" class="cal-t" text-anchor="middle">4</text>
+  </g>
+  <path class="dash" d="M 689 256 L 606 256"/>
+  <g id="callout-5">
+    <circle cx="130" cy="557" r="11" class="cal"/>
+    <text x="130" y="561" class="cal-t" text-anchor="middle">5</text>
+  </g>
+  <path class="dash" d="M 141 557 L 250 557"/>
+  <g id="callout-6">
+    <circle cx="350" cy="100" r="11" class="cal"/>
+    <text x="350" y="104" class="cal-t" text-anchor="middle">6</text>
+  </g>
+  <path class="dash" d="M 339 100 L 262 100"/>
+</svg>

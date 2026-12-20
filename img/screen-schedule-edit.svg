@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 560" width="780" height="560" role="img" aria-label="A schedule and its three tabs">
+  <title>A schedule and its three tabs</title>
+
+  <style>
+    .bg{fill:#F7F9FC}.panel{fill:#FFFFFF;stroke:#E4EAF4;stroke-width:1.5}
+    .sub{fill:#F1F5F9;stroke:#E4EAF4;stroke-width:1}.line{stroke:#E4EAF4}
+    .t{font-family:'Segoe UI',Tahoma,sans-serif;fill:#1A2332}
+    .t-mut{font-family:'Segoe UI',Tahoma,sans-serif;fill:#8896A7}
+    .t-dis{font-family:'Segoe UI',Tahoma,sans-serif;fill:#BCC5D3}
+    .b{font-weight:700}.mono{font-family:Consolas,'JetBrains Mono',monospace}
+    .cal{fill:#7048E8}
+    .cal-t{font-family:'Segoe UI',Tahoma,sans-serif;fill:#FFF;font-weight:700;font-size:11px}
+    .dash{stroke:#7048E8;stroke-width:1.2;stroke-dasharray:3 3;fill:none}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#0F1420}.panel{fill:#171D2B;stroke:#2A3347}.sub{fill:#1F2738;stroke:#2A3347}
+      .line{stroke:#2A3347}.t{fill:#E6EAF2}.t-mut{fill:#7D8899}.t-dis{fill:#4F5A6B}
+      .cal{fill:#9775FA}.dash{stroke:#9775FA}
+    }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="780" height="560" rx="10"/>
+  <rect id="se-dialog" x="20" y="16" width="740" height="528" rx="14" class="panel"/>
+  <text id="se-name" x="44" y="50" font-size="15" class="t b" text-anchor="start">transfer agent</text>
+  <rect id="se-status" x="622" y="36" width="76" height="18" rx="9" class="" style="fill:#EEF2FF"/>
+  <text id="se-status-text" x="660.0" y="49" font-size="10" class="t b" text-anchor="middle" style="fill:#3B5BDB">● Ready</text>
+  <text id="se-close" x="738" y="50" font-size="14" class="t-mut" text-anchor="end">×</text>
+  <text id="se-last-label" x="44" y="72" font-size="10" class="t-mut" text-anchor="start">Last Run:</text>
+  <text id="se-last" x="96" y="72" font-size="10" class="t" text-anchor="start">—</text>
+  <text id="se-next-label" x="118" y="72" font-size="10" class="t-mut" text-anchor="start">· Next Run:</text>
+  <text id="se-next" x="182" y="72" font-size="10" class="t b" text-anchor="start" style="fill:#3B5BDB">12/21/26, 07:00 AM</text>
+  <text id="se-cron" x="44" y="90" font-size="10" class="t-mut mono" text-anchor="start">cron: 0 9 * * *</text>
+  <rect id="se-tab-schedule" x="44" y="106" width="98" height="30" rx="8" class="sub"/>
+  <text id="se-tab-schedule-label" x="93" y="125" font-size="10" class="t-mut" text-anchor="middle">⏰ Schedule</text>
+  <rect id="se-tab-run" x="150" y="106" width="70" height="30" rx="8" class="" style="fill:#EEF2FF;stroke:#3B5BDB"/>
+  <text id="se-tab-run-label" x="185" y="125" font-size="10" class="t b" text-anchor="middle" style="fill:#3B5BDB">▶ Run</text>
+  <rect id="se-tab-log" x="228" y="106" width="104" height="30" rx="8" class="sub"/>
+  <text id="se-tab-log-label" x="280" y="125" font-size="10" class="t-mut" text-anchor="middle">📋 Event Log</text>
+  <line x1="20" y1="142" x2="760" y2="142" class="line"/>
+  <rect id="se-run-now" x="44" y="168" width="112" height="34" rx="8" class="" style="fill:#3B5BDB"/>
+  <text id="se-run-now-label" x="100.0" y="189.0" font-size="11" class="t b" text-anchor="middle" style="fill:#FFFFFF">▶ Run Now</text>
+  <text id="se-run-hint" x="172" y="190" font-size="10.5" class="t-mut" text-anchor="start">The scheduler fires on its next pass after you click</text>
+  <rect id="se-facts" x="44" y="224" width="616" height="78" rx="10" class="panel"/>
+  <text id="se-facts-next-label" x="68" y="252" font-size="9" class="t-mut b" text-anchor="start">NEXT RUN</text>
+  <text id="se-facts-next" x="68" y="276" font-size="11" class="t b" text-anchor="start" style="fill:#3B5BDB">12/21/26, 07:00 AM</text>
+  <text id="se-facts-last-label" x="268" y="252" font-size="9" class="t-mut b" text-anchor="start">LAST RUN</text>
+  <text id="se-facts-last" x="268" y="276" font-size="11" class="t" text-anchor="start">—</text>
+  <text id="se-facts-status-label" x="388" y="252" font-size="9" class="t-mut b" text-anchor="start">STATUS</text>
+  <rect id="se-facts-status" x="388" y="264" width="76" height="18" rx="9" class="" style="fill:#EEF2FF"/>
+  <text id="se-facts-status-text" x="426.0" y="277" font-size="10" class="t b" text-anchor="middle" style="fill:#3B5BDB">● Ready</text>
+  <rect id="se-log-preview" x="44" y="326" width="616" height="158" rx="10" class="" style="fill:none;stroke:#E4EAF4;stroke-width:1.5;stroke-dasharray:5 5"/>
+  <text id="se-log-title" x="64" y="352" font-size="11" class="t b" text-anchor="start">▼ TEST AGENT</text>
+  <text id="se-log-scenario" x="170" y="352" font-size="10" class="t-mut" text-anchor="start">NEW TEST TRANSFER AGENT</text>
+  <rect id="se-log-chip" x="580" y="340" width="56" height="18" rx="9" class="" style="fill:#FFF9DB"/>
+  <text id="se-log-chip-text" x="608.0" y="353" font-size="9" class="t b" text-anchor="middle" style="fill:#E67700">Stuck</text>
+  <text id="se-log-meta" x="64" y="374" font-size="9.5" class="t-mut" text-anchor="start">🕒 12/20/26, 03:34 PM   🏁 12/20/26, 03:36 PM   scheduler   ⏱ 110s</text>
+  <text id="se-log-msgs" x="636" y="374" font-size="9.5" class="t b" text-anchor="end" style="fill:#3B5BDB">0/7 messages</text>
+  <circle id="se-log-ev-0-dot" cx="76" cy="402" r="4" style="fill:#3B5BDB"/>
+  <text id="se-log-ev-0" x="92" y="406" font-size="10" class="t b mono" text-anchor="start">step_started</text>
+  <text id="se-log-ev-0-id" x="220" y="406" font-size="10" class="t mono" text-anchor="start">pewu7o4</text>
+  <text id="se-log-ev-0-kind" x="300" y="406" font-size="9.5" class="t-mut" text-anchor="start">(send_message)</text>
+  <text id="se-log-ev-0-time" x="636" y="406" font-size="9.5" class="t-mut" text-anchor="end">05:34:42 PM</text>
+  <circle id="se-log-ev-1-dot" cx="76" cy="430" r="4" style="fill:#3B5BDB"/>
+  <text id="se-log-ev-1" x="92" y="434" font-size="10" class="t b mono" text-anchor="start">message_sent</text>
+  <text id="se-log-ev-1-id" x="220" y="434" font-size="10" class="t mono" text-anchor="start">pewu7o4</text>
+  <text id="se-log-ev-1-kind" x="300" y="434" font-size="9.5" class="t-mut" text-anchor="start">(send_message)</text>
+  <text id="se-log-ev-1-time" x="636" y="434" font-size="9.5" class="t-mut" text-anchor="end">05:34:48 PM</text>
+  <circle id="se-log-ev-2-dot" cx="76" cy="458" r="4" style="fill:#3B5BDB"/>
+  <text id="se-log-ev-2" x="92" y="462" font-size="10" class="t b mono" text-anchor="start">reply_received</text>
+  <text id="se-log-ev-2-id" x="220" y="462" font-size="10" class="t mono" text-anchor="start">—</text>
+  <text id="se-log-ev-2-kind" x="300" y="462" font-size="9.5" class="t-mut" text-anchor="start"></text>
+  <text id="se-log-ev-2-time" x="636" y="462" font-size="9.5" class="t-mut" text-anchor="end">05:35:02 PM</text>
+  <line x1="20" y1="500" x2="760" y2="500" class="line"/>
+  <text id="se-tab-note" x="44" y="524" font-size="10" class="t-mut" text-anchor="start">The ⏰ Schedule tab holds the same form you filled in — with the phone fixed.</text>
+  <g id="callout-1">
+    <circle cx="420" cy="8" r="11" class="cal"/>
+    <text x="420" y="12" class="cal-t" text-anchor="middle">1</text>
+  </g>
+  <path class="dash" d="M 420 14 L 260 66"/>
+  <g id="callout-2">
+    <circle cx="480" cy="92" r="11" class="cal"/>
+    <text x="480" y="96" class="cal-t" text-anchor="middle">2</text>
+  </g>
+  <path class="dash" d="M 469 92 L 150 92"/>
+  <g id="callout-3">
+    <circle cx="110" cy="155" r="11" class="cal"/>
+    <text x="110" y="159" class="cal-t" text-anchor="middle">3</text>
+  </g>
+  <path class="dash" d="M 110 166 L 110 168"/>
+  <g id="callout-4">
+    <circle cx="700" cy="400" r="11" class="cal"/>
+    <text x="700" y="404" class="cal-t" text-anchor="middle">4</text>
+  </g>
+  <path class="dash" d="M 689 400 L 666 400"/>
+  <g id="callout-5">
+    <circle cx="700" cy="340" r="11" class="cal"/>
+    <text x="700" y="344" class="cal-t" text-anchor="middle">5</text>
+  </g>
+  <path class="dash" d="M 689 340 L 642 340"/>
+</svg>

@@ -558,31 +558,50 @@ d.note("api-response", "The real response", 36, 487, (47, 487, 114, 487))
 d.save()
 
 # ══════════════════════════════════════════════════ playback ══
-d = Dia("screen-playback", 700, 320, "Playback", "07-playback", "/phones/scenarios/<phone>/<scenario>/playback")
-d.rect("pb-frame", 24, 20, 440, 280, rx=10)
-d.raw('<path id="pb-header" d="M 24 30 a10 10 0 0 1 10 -10 h 420 a10 10 0 0 1 10 10 v 36 h -440 z" '
-      f'fill="{C["wa"]}"/>')
-d.text("pb-title", 44, 50, "welcome_flow · playback", 12, "t b", "start", "fill:#FFFFFF")
-d.rect("pb-body", 24, 66, 440, 184, cls="", rx=0, style=f"fill:{C['waBg']}")
-for i, (side, txt) in enumerate([("out", "Hi! Are you interested?"), ("in", "Yes"), ("out", "Great — when?")]):
-    ry = 80 + i*56
-    if side == "out":
-        d.rect(f"pb-msg-{i}", 220, ry, 224, 40, cls="", rx=8, style=f"fill:{C['waOut']}")
-        d.text(f"pb-msg-{i}-text", 236, ry + 24, txt, 10, "t", "start", "fill:#1A2332")
-        d.chip(f"pb-msg-{i}-step", 150, ry + 10, 56, "step " + str(i+1), C["pri"], C["priL"], 8)
-    else:
-        d.rect(f"pb-msg-{i}", 44, ry, 180, 40, cls="", rx=8, style="fill:#FFFFFF")
-        d.text(f"pb-msg-{i}-text", 60, ry + 24, txt, 10, "t", "start", "fill:#1A2332")
-        d.chip(f"pb-msg-{i}-expect", 238, ry + 10, 70, "expected", C["ok"], C["okL"], 8)
-d.rect("pb-controls", 24, 250, 440, 50, cls="", rx=0, style="fill:#F0F2F5")
-d.btn("pb-play", 44, 262, 70, "▶ Play", "primary", 26)
-d.btn("pb-step", 124, 262, 70, "Step", "ghost", 26)
-d.btn("pb-reset", 204, 262, 70, "Reset", "ghost", 26)
-d.text("pb-speed", 420, 281, "1×", 11, "t-mut", "end")
-d.note("pb-body", "The conversation as it would happen — nothing is sent", 512, 100, (501, 100, 468, 100))
-d.note("pb-msg-0-step", "Which step produced this message", 512, 148, (501, 148, 210, 148))
-d.note("pb-msg-1-expect", "What the scenario was waiting for", 512, 196, (501, 196, 312, 196))
-d.note("pb-play", "Play, or walk it one step at a time", 512, 275, (501, 275, 280, 275))
+d = Dia("screen-playback", 660, 520, "Starting a playback recording", "07-playback", "/phones/scenarios/<phone>/<scenario>/playback")
+d.rect("pb-dialog", 20, 16, 620, 488, rx=14)
+d.text("pb-title", 48, 54, "\u23F1 Set Recording Duration", 15, "t b")
+d.text("pb-subtitle", 48, 76, "NEW TEST TRANSFER AGENT \u00B7 TEST AGENT", 10, "t-mut")
+
+d.text("pb-duration-label", 48, 120, "Duration:", 11, "t b")
+d.rect("pb-duration", 120, 102, 150, 30, cls="sub", rx=8)
+d.text("pb-duration-minus", 136, 122, "\u2212", 14, "t-mut")
+d.text("pb-duration-value", 195, 124, "05", 17, "t b", "middle")
+d.text("pb-duration-plus", 250, 122, "+", 14, "t-mut")
+d.text("pb-duration-unit", 282, 122, "minutes", 11, "t-mut")
+for i, lab in enumerate(["2\u2032", "5\u2032", "10\u2032", "15\u2032", "30\u2032"]):
+    on = lab == "5\u2032"
+    d.rect(f"pb-preset-{i}", 48 + i * 54, 146, 44, 24, cls="" if on else "sub", rx=12,
+           style=f"fill:{C['priL']};stroke:{C['pri']}" if on else None)
+    d.text(f"pb-preset-{i}-label", 70 + i * 54, 162, lab, 10, "t b" if on else "t-mut",
+           "middle", f"fill:{C['pri']}" if on else None)
+d.line(48, 190, 612, 190)
+
+d.text("pb-opening-label", 48, 216, "\U0001F4E4 Opening message", 12, "t b")
+d.text("pb-opening-hint", 48, 234, "Sent automatically when the call opens, as in the Cloud API",
+       9.5, "t-mut")
+d.rect("pb-opening", 48, 246, 564, 32, cls="sub", rx=8)
+d.text("pb-opening-value", 64, 267, "check_contact (en_US) \u00B7 0 params", 11, "t")
+d.text("pb-opening-caret", 594, 267, "\u25BE", 9, "t-mut")
+d.rect("pb-freetext", 48, 290, 564, 36, cls="sub", rx=8)
+d.text("pb-freetext-value", 64, 313, "Are you a bot?", 11, "t")
+
+d.rect("pb-expires", 48, 340, 564, 32, cls="", rx=8,
+       style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
+d.text("pb-expires-label", 64, 361, "\u23F0 Expires at:", 10.5, "t-mut")
+d.text("pb-expires-value", 146, 361, "05:32 PM", 10.5, "t b")
+
+d.btn("pb-cancel", 404, 400, 86, "Cancel", "ghost", 32)
+d.btn("pb-start", 502, 400, 110, "\u25B6 Start Recording", "primary", 32)
+
+d.key("pb-freetext", "The free-text opening message, for an open window")
+d.note("pb-duration", "How long the call stays open \u2014 a budget for the whole conversation",
+       300, 86, (290, 94, 200, 100))
+d.note("pb-opening", "A template, or free text if the window is already open",
+       28, 262, (39, 262, 44, 262))
+d.note("pb-expires", "The duration as a clock time, before you commit", 28, 356,
+       (39, 356, 44, 356))
+d.note("pb-start", "Start recording \u2014 this opens a real call", 300, 440, (311, 440, 498, 420))
 d.save()
 
 # ══════════════════════════════════════════════════ call history ══
@@ -1095,6 +1114,188 @@ d.note("pi-rented", "Rented or not \u2014 a rented one shows a live countdown an
 d.note("pi-mail", "The phone's own inbox address, with Copy", 36, 143, (47, 143, 56, 143))
 d.note("pi-sms", "The SIM's number \u2014 live only while the phone is rented", 36, 250, (47, 250, 56, 250))
 d.note("pi-delete", "Delete phone \u2014 not offered while the phone is rented", 36, 406, (47, 406, 56, 406))
+d.save()
+
+d = Dia("screen-call-grid", 1020, 400, "One bot's scenario calls", "11-reading-a-call", "/phones/<phone>/contacts/<contact>/calls")
+d.btn("cg-back", 32, 24, 80, "\u2190 \u2303 Back", "ghost", 28)
+
+d.rect("cg-header", 32, 66, 956, 62, rx=12)
+d.raw(f'<circle id="cg-avatar" cx="70" cy="97" r="18" fill="{C["pri"]}" fill-opacity="0.15"/>')
+d.text("cg-avatar-i", 70, 103, "T", 13, "t b", "middle", f"fill:{C['pri']}")
+d.text("cg-name", 100, 93, "TEST AGENT", 14, "t b")
+d.text("cg-number", 100, 112, "972546252491", 10.5, "t-mut")
+d.chip("cg-status", 898, 88, 62, "ACTIVE", C["ok"], C["okL"], 9)
+
+d.text("cg-heading", 32, 160, "\U0001F4DE Scenario calls", 13, "t b")
+d.text("cg-count", 146, 160, "2 calls \u00B7 page 1/1", 10.5, "t-mut")
+d.rect("cg-filter-all", 848, 146, 44, 24, cls="", rx=8, style=f"fill:{C['pri']}")
+d.text("cg-filter-all-label", 870, 162, "All", 10, "t b", "middle", style="fill:#FFFFFF")
+d.rect("cg-filter-done", 898, 146, 72, 24, cls="sub", rx=8)
+d.text("cg-filter-done-label", 934, 162, "Completed", 9.5, "t-mut", "middle")
+
+d.rect("cg-table", 32, 180, 956, 136, rx=10)
+d.head("cg", 32, 180, 956, [("sc", 48, "Scenario"), ("st", 330, "Status"), ("sd", 450, "Started"),
+                            ("du", 596, "Duration"), ("ms", 686, "Messages"),
+                            ("mm", 776, "Mismatches"), ("so", 876, "Source")])
+_rows = [("Completed", "12/20, 03:34 PM", "1:50", "4/3", "\u23F0 Scheduled"),
+         ("Completed", "12/20, 03:27 PM", "\u2014", "0", "\u26A1 Trigger")]
+for i, (st, started, dur, msg, source) in enumerate(_rows):
+    ry = 222 + i * 46
+    d.text(f"cg-{i}-scenario", 48, ry + 16, "NEW TEST TRANSFER AGENT", 11, "t b")
+    d.chip(f"cg-{i}-status", 330, ry + 3, 78, st, C["ok"], C["okL"], 9)
+    d.text(f"cg-{i}-started", 450, ry + 16, "\U0001F552 " + started, 10, "t")
+    d.text(f"cg-{i}-duration", 596, ry + 16, "\u23F1 " + dur, 10, "t")
+    d.text(f"cg-{i}-messages", 686, ry + 16, "\U0001F4AC " + msg, 10, "t")
+    d.text(f"cg-{i}-mismatch", 776, ry + 16, "\u2014", 10, "t-mut")
+    d.text(f"cg-{i}-source", 848, ry + 16, source, 10, "t-mut")
+    d.rect(f"cg-{i}-flow", 920, ry + 2, 58, 26, cls="", rx=8, style=f"fill:{C['warn']}")
+    d.text(f"cg-{i}-flow-label", 949, ry + 19, "\U0001F3C1 Flow", 10, "t b", "middle",
+           style="fill:#FFFFFF")
+    if i == 0:
+        d.line(32, ry + 36, 988, ry + 36)
+
+d.note("cg-header", "Whose calls these are \u2014 reached by \U0001F4DE on the bot's row", 300, 46,
+       (300, 54, 300, 62))
+d.note("cg-0-source", "What started it \u2014 \u23F0 a schedule or \u26A1 a trigger", 760, 372,
+       (760, 362, 860, 250))
+d.note("cg-0-messages", "Sent / received \u2014 and mismatches beside it", 500, 372,
+       (500, 362, 700, 250))
+d.note("cg-0-flow", "\U0001F3C1 Flow opens the call", 820, 90, (831, 92, 940, 220))
+d.save()
+
+d = Dia("screen-call-flow", 880, 700, "The flow chart of a finished call", "11-reading-a-call", "/phones/<phone>/contacts/<contact>/calls/<call>")
+d.rect("cf-dialog", 20, 16, 840, 668, rx=14)
+d.btn("cf-close", 40, 32, 74, "\u2715 Close", "ghost", 28)
+d.text("cf-title", 132, 46, "NEW TEST TRANSFER AGENT", 14, "t b")
+d.text("cf-snapshot", 132, 66, "Flow chart \u00B7 Snapshot \u00B7 \U0001F552 12/20, 03:34 PM", 10, "t-mut")
+
+d.rect("cf-tab-flow", 40, 84, 102, 30, cls="", rx=8,
+       style=f"fill:{C['priL']};stroke:{C['pri']}")
+d.text("cf-tab-flow-label", 91, 103, "\U0001F3C1 Flow chart", 10, "t b", "middle",
+       style=f"fill:{C['pri']}")
+d.rect("cf-tab-events", 150, 84, 104, 30, cls="sub", rx=8)
+d.text("cf-tab-events-label", 192, 103, "\U0001F52D Events", 10, "t-mut", "middle")
+d.chip("cf-tab-events-count", 228, 90, 24, "21", C["pri"], C["priL"], 9)
+d.line(20, 120, 860, 120)
+
+for i, (lab, w) in enumerate([("\u23F0 Scheduled", 92), ("\U0001F3AF Priority 15", 96),
+                              ("\U0001F4AC Delay 3:00", 92), ("\U0001F552 Estimated 18:00", 110)]):
+    cx = 40 + sum([92, 96, 92][:i]) + i * 8
+    d.rect(f"cf-chip-{i}", cx, 134, w, 24, cls="sub", rx=12)
+    d.text(f"cf-chip-{i}-label", cx + w / 2, 150, lab, 9.5, "t", "middle")
+
+d.text("cf-legend-done", 40, 182, "\u2713 Done", 10, "t b", style=f"fill:{C['ok']}")
+d.text("cf-legend-failed", 104, 182, "\u2717 Failed", 10, "t b", style=f"fill:{C['bad']}")
+d.text("cf-legend-notreached", 172, 182, "\u25A1 Not reached", 10, "t-mut")
+d.rect("cf-legend-attempts", 262, 168, 40, 18, cls="", rx=9, style=f"fill:{C['warn']}")
+d.text("cf-legend-attempts-label", 282, 181, "\U0001F501 \u00D7N", 9, "t b", "middle",
+       style="fill:#FFFFFF")
+d.text("cf-legend-attempts-text", 310, 182, "Attempts", 10, "t-mut")
+d.text("cf-hint", 40, 204, "\U0001F4A1 Click a leaf for full details", 9.5, "t-mut")
+
+d.raw('<line x1="440" y1="216" x2="440" y2="664" class="line"/>')
+_steps = [("INPUT", "input", "46471b55", "send", 0, "05:34:42 PM", "+120:00"),
+          ("TEXT", "yes", "4dcf7880", "expect", 1, "05:35:01 PM", "+120:19"),
+          ("INPUT", "i want agent please", "b1206ede", "send", 0, "05:35:04 PM", "+120:22"),
+          ("TEXT", "transfer", "5fd00a31", "expect", 1, "05:35:47 PM", "+121:05"),
+          ("AGENT_TRANSFER", "agent_transfer", "ff56397c", "expect", 1, "05:36:25 PM", "+121:43"),
+          ("AGENT_SEND_BACK", "this is your name {{AgentName}}", "30700c01", "send", 0,
+           "05:36:28 PM", "+121:46")]
+_ic = {"INPUT": "\u270F\uFE0F", "TEXT": "\U0001F4AC", "AGENT_TRANSFER": "\U0001F9D1\u200D\U0001F4BC",
+       "AGENT_SEND_BACK": "\U0001F501"}
+for i, (kind, val, sid, side, col, clock, off) in enumerate(_steps):
+    cx = 40 if col == 0 else 240
+    cw = 560 if col == 0 else 580
+    cy = 226 + i * 72
+    d.rect(f"cf-step-{i}", cx, cy, cw, 60, cls="", rx=10,
+           style=f"fill:{C['okL']};stroke:{C['ok']};stroke-width:1.5")
+    d.text(f"cf-step-{i}-icon", cx + 16, cy + 24, _ic[kind], 12)
+    d.text(f"cf-step-{i}-kind", cx + 38, cy + 24, kind, 9.5, "t b", style=f"fill:{C['pri']}")
+    d.text(f"cf-step-{i}-value", cx + 42 + 7.2 * len(kind), cy + 24, val, 11, "t b")
+    d.rect(f"cf-step-{i}-id", cx + 16, cy + 34, 62, 17, cls="sub", rx=5)
+    d.text(f"cf-step-{i}-id-text", cx + 47, cy + 46, sid, 8.5, "t mono", "middle")
+    d.text(f"cf-step-{i}-side", cx + 86, cy + 46, "\U0001F53A " + side, 9, "t-mut")
+    d.text(f"cf-step-{i}-ok", cx + cw - 20, cy + 24, "\u2713", 12, "t b", "end",
+           f"fill:{C['ok']}")
+    d.text(f"cf-step-{i}-time", cx + cw - 20, cy + 46, f"\U0001F552 {clock} ({off})", 9.5,
+           "t-mut", "end")
+
+d.note("cf-snapshot", "Snapshot \u2014 the scenario as it was when this call ran", 700, 66,
+       (689, 66, 404, 66))
+d.note("cf-chip-0", "What the call ran under \u2014 not what happened", 700, 148,
+       (689, 148, 500, 148))
+d.note("cf-legend-done", "How to read a card", 700, 182, (689, 182, 356, 182))
+d.note("cf-step-0", "Send steps on the left, expect steps on the right", 700, 256,
+       (689, 256, 606, 256))
+d.note("cf-step-4", "The step id \u2014 the same one in the export and in every event",
+       130, 557, (141, 557, 250, 557))
+d.note("cf-tab-events", "The raw timeline, with a count", 350, 100, (339, 100, 262, 100))
+d.save()
+
+d = Dia("screen-schedule-edit", 780, 560, "A schedule and its three tabs", "09-schedules", "/scheduling")
+d.rect("se-dialog", 20, 16, 740, 528, rx=14)
+d.text("se-name", 44, 50, "transfer agent", 15, "t b")
+d.chip("se-status", 622, 36, 76, "\u25CF Ready", C["pri"], C["priL"], 10)
+d.text("se-close", 738, 50, "\u00D7", 14, "t-mut", "end")
+d.text("se-last-label", 44, 72, "Last Run:", 10, "t-mut")
+d.text("se-last", 96, 72, "\u2014", 10, "t")
+d.text("se-next-label", 118, 72, "\u00B7 Next Run:", 10, "t-mut")
+d.text("se-next", 182, 72, "12/21/26, 07:00 AM", 10, "t b", style=f"fill:{C['pri']}")
+d.text("se-cron", 44, 90, "cron: 0 9 * * *", 10, "t-mut mono")
+
+d.rect("se-tab-schedule", 44, 106, 98, 30, cls="sub", rx=8)
+d.text("se-tab-schedule-label", 93, 125, "\u23F0 Schedule", 10, "t-mut", "middle")
+d.rect("se-tab-run", 150, 106, 70, 30, cls="", rx=8, style=f"fill:{C['priL']};stroke:{C['pri']}")
+d.text("se-tab-run-label", 185, 125, "\u25B6 Run", 10, "t b", "middle", f"fill:{C['pri']}")
+d.rect("se-tab-log", 228, 106, 104, 30, cls="sub", rx=8)
+d.text("se-tab-log-label", 280, 125, "\U0001F4CB Event Log", 10, "t-mut", "middle")
+d.line(20, 142, 760, 142)
+
+d.btn("se-run-now", 44, 168, 112, "\u25B6 Run Now", "primary", 34)
+d.text("se-run-hint", 172, 190, "The scheduler fires on its next pass after you click",
+       10.5, "t-mut")
+
+d.rect("se-facts", 44, 224, 616, 78, rx=10)
+d.text("se-facts-next-label", 68, 252, "NEXT RUN", 9, "t-mut b")
+d.text("se-facts-next", 68, 276, "12/21/26, 07:00 AM", 11, "t b", style=f"fill:{C['pri']}")
+d.text("se-facts-last-label", 268, 252, "LAST RUN", 9, "t-mut b")
+d.text("se-facts-last", 268, 276, "\u2014", 11, "t")
+d.text("se-facts-status-label", 388, 252, "STATUS", 9, "t-mut b")
+d.chip("se-facts-status", 388, 264, 76, "\u25CF Ready", C["pri"], C["priL"], 10)
+
+d.rect("se-log-preview", 44, 326, 616, 158, cls="", rx=10,
+       style="fill:none;stroke:#E4EAF4;stroke-width:1.5;stroke-dasharray:5 5")
+d.text("se-log-title", 64, 352, "\u25BC TEST AGENT", 11, "t b")
+d.text("se-log-scenario", 170, 352, "NEW TEST TRANSFER AGENT", 10, "t-mut")
+d.chip("se-log-chip", 580, 340, 56, "Stuck", C["warn"], C["warnL"], 9)
+d.text("se-log-meta", 64, 374,
+       "\U0001F552 12/20/26, 03:34 PM   \U0001F3C1 12/20/26, 03:36 PM   scheduler   \u23F1 110s",
+       9.5, "t-mut")
+d.text("se-log-msgs", 636, 374, "0/7 messages", 9.5, "t b", "end", f"fill:{C['pri']}")
+for i, (ev, sid, kind, clock) in enumerate(
+        [("step_started", "pewu7o4", "(send_message)", "05:34:42 PM"),
+         ("message_sent", "pewu7o4", "(send_message)", "05:34:48 PM"),
+         ("reply_received", "\u2014", "", "05:35:02 PM")]):
+    ey = 396 + i * 28
+    d.raw(f'<circle id="se-log-ev-{i}-dot" cx="76" cy="{ey+6}" r="4" style="fill:{C["pri"]}"/>')
+    d.text(f"se-log-ev-{i}", 92, ey + 10, ev, 10, "t b mono")
+    d.text(f"se-log-ev-{i}-id", 220, ey + 10, sid, 10, "t mono")
+    d.text(f"se-log-ev-{i}-kind", 300, ey + 10, kind, 9.5, "t-mut")
+    d.text(f"se-log-ev-{i}-time", 636, ey + 10, clock, 9.5, "t-mut", "end")
+
+d.line(20, 500, 760, 500)
+d.text("se-tab-note", 44, 524, "The \u23F0 Schedule tab holds the same form you filled in \u2014 with the phone fixed.",
+       10, "t-mut")
+
+d.key("se-tab-schedule", "The \u23F0 Schedule tab \u2014 the form, with the phone fixed")
+d.note("se-next", "The clearest sign a schedule is really set up", 420, 8, (420, 14, 260, 66))
+d.note("se-cron", "Your type and time, turned into one line \u2014 read-only", 480, 92,
+       (469, 92, 150, 92))
+d.note("se-run-now", "Run it now, without waiting for the clock", 110, 155, (110, 166, 110, 168))
+d.note("se-log-preview", "Every run this schedule produced, newest first", 700, 400,
+       (689, 400, 666, 400))
+d.note("se-log-chip", "The schedule\u2019s own word for the firing \u2014 not the call\u2019s status",
+       700, 340, (689, 340, 642, 340))
 d.save()
 
 MANUAL = {
