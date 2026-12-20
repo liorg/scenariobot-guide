@@ -95,9 +95,18 @@ interface in.
 
 ## Changing the language
 
-Click the **🌐 flag**, pick a language. It applies immediately — no save, no
-reload — and it is remembered for your account, so the next sign-in on another
-machine comes back in the same language.
+**There are two ways, and they behave differently.**
+
+| Where | When it takes effect |
+|---|---|
+| The **🌐 flag** in the top bar | **immediately** — no save, no reload |
+| Settings → 👤 **Personal details** → *Language* | **when you press Save changes** |
+
+Both set the same thing, and either is remembered for your account, so the next
+sign-in on another machine comes back in the same language. The dropdown in
+Settings fetches the language as you pick it — that is the brief *Loading
+language…* — but the interface only turns over once the dialog is saved. Pick
+one there, change your mind, press Cancel, and nothing happened.
 
 **Hebrew and Arabic flip the whole layout** right-to-left: the menu moves, the
 tabs reverse, text aligns to the right. That is intended. Switching back to

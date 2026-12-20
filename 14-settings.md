@@ -87,13 +87,38 @@ tab has its own address, so you can link straight to one:
 | 🔐 **Two-step verification** | [/settings/2fa](https://grossman.bot/settings/2fa) | your mobile number and the WhatsApp code |
 | ⚙️ **Advanced** | [/settings/advanced](https://grossman.bot/settings/advanced) | trusted domain, email notifications |
 
-A tab with an **orange dot** needs attention — 💳 while there is a balance
-due, 🔐 while your number is not yet verified, ⚙️ while the trusted domain
-is not a valid domain.
+**Four of the seven tabs can show an orange dot**, and each has its own
+reason:
 
-**One Save for the whole dialog.** Changes on any tab are saved together by
-**Save changes** at the bottom. The one exception is the verification code
-itself, which takes effect the moment it is accepted — there is nothing to save.
+| Tab | The dot is on while… |
+|---|---|
+| 💳 **Billing** | there is a balance due |
+| 🌍 **Language & countries** | no country is selected — the list may not be empty |
+| 🔐 **Two-step verification** | your number is not verified |
+| ⚙️ **Advanced** | a trusted domain is not valid |
+
+**🔐 lights up the moment you change the number, before you save.** The tab
+counts you as verified only while the number in the field is the one that was
+verified — edit a digit and the dot is back, because that number has not been
+confirmed by anybody.
+
+**One Save for the whole dialog — with one exception.** **Save changes** at the
+bottom saves every tab together, so you can set your name, add a domain and
+change your languages in one go. The exception is **💤 Rest**: standing on
+that tab, Save saves **the rest policy only** and nothing else on the dialog.
+Finish your other edits from another tab.
+
+**Save refuses rather than guesses, and takes you to the problem.** A domain
+that does not parse sends you to ⚙️ with the reason; an empty country list
+sends you to 🌍 with *Select at least one country*. Nothing is written until
+both are right.
+
+**A domain you typed but never pressed + on is still saved.** Leaving it in the
+box is treated as meaning it, not as abandoning it — so it will not quietly
+disappear when you press Save.
+
+The verification code is the other thing that does not wait for Save: it takes
+effect the moment it is accepted.
 
 ---
 
@@ -221,6 +246,11 @@ Things worth knowing:
 
 - Type or paste the **URL** — `https://api.example.com`. It is the address that
   is checked, and only the domain part is stored.
+- **Up to twenty** domains.
+- **It is all or nothing.** If any domain in the list fails its check, the save
+  is rejected whole — *Some domains failed verification; nothing was saved* —
+  and each failing domain is marked with its own reason. Fix or remove them and
+  save again.
 - A saved domain shows **who issued its certificate and when it expires** —
   *Sectigo Limited · valid until 1/26/2027*. That is the check's own result,
   kept where you can see it coming.
