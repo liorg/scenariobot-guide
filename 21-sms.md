@@ -86,7 +86,9 @@ in a code works as well as looking for the number it came from.
 Messages with no identifiable sender are grouped under **Unknown sender** rather
 than dropped.
 
-The list refreshes itself every 15 seconds.
+The list refreshes itself every 15 seconds, and **an open conversation polls
+faster — every 8 seconds** — because that is where you sit waiting for a code.
+Search waits about a third of a second after you stop typing before it runs.
 
 ## Reading a conversation
 

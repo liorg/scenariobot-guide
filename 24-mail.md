@@ -102,9 +102,17 @@ Two cards in the designer do it ([Chapter 06](06-components.md)):
 | **4** | How many mails that sender has sent |
 | **5** | Whether the scenario got it |
 
-The list groups by sender, newest first, and refreshes by itself every few
-seconds. Click a row to read that sender's mail, newest at the bottom; scroll
-up to load older ones.
+The list groups by sender, newest first, and **refreshes itself every 15
+seconds**. Click a row to read that sender's mail, newest at the bottom; scroll
+up to load older ones — and while a conversation is open it polls faster,
+**every 8 seconds**, because that is where you sit waiting for a code.
+
+**New mail only scrolls into view if you are already at the bottom.** Scroll up
+to read something older and the view stays where you put it.
+
+The 📬 Mail tab and the 📬 SMS tab ([Chapter 21](21-sms.md)) are the same
+screen with a different source, down to the search and the scrolling, so
+anything you learn about one applies to the other.
 
 ### The status on each mail
 
