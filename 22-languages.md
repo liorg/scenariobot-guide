@@ -181,14 +181,39 @@ messages to an outside number — **the first PING message** and the
 If the prefix belongs to no enabled country, or its mother tongue is English,
 the message is English only.
 
+## One guess, three defaults
+
+**The platform looks your location up once, from your IP address, and uses
+that one answer in three places.** It is a city-level lookup against a
+geolocation database — country and city, nothing you typed, no permission
+prompt, no GPS.
+
+| What it seeds | Where it lands |
+|---|---|
+| **Your interface language** | the mother tongue of that country, before you have chosen one |
+| **Your default country** | the dial code a phone field opens on, and how a local number is read |
+| **Your rest zone** | the city and time zone the Shabbat and holiday calendar is taken from ([Chapter 26](26-rest.md)) |
+
+**All three are a starting point, not a setting.** The moment you choose for
+yourself — a language from the 🌐 menu, a default country in the table above,
+a city in 💤 Rest — your choice is stored and the guess stops applying. That is
+why the rest tab has a **Detect again** button at all: the guess is only ever
+made for you once.
+
+**The lookup is cached**, so it does not happen on every page.
+
 ## When you are not signed in
 
 The sign-in and landing pages also have the 🌐 menu, with two entries: English,
-and the mother tongue of **the country you appear to be in** — worked out from
-your connection, not from anything you typed.
+and the mother tongue of **the country you appear to be in** — the same lookup
+as above.
 
-If that cannot be determined, English. Nothing breaks either way, and your own
-choice replaces the guess as soon as you sign in.
+**Signed out, the guess is not saved anywhere.** It changes what you are
+reading and nothing else: no account, no `localStorage` entry. A language you
+pick by hand *is* remembered, and from then on the guess is skipped entirely.
+
+If the country cannot be determined, English. Nothing breaks either way, and
+your own choice replaces the guess as soon as you sign in.
 
 ## Common questions
 

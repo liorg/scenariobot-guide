@@ -194,7 +194,7 @@ Exactly two things are added, and both only while the rental runs:
 
 **The SMS tab is not just for reading.** It is what a scenario reaches for
 when a step needs a code or a message that arrived by text rather than by
-WhatsApp — the 🔢 Expected SMS and 🔢 Send SMS value steps in the designer
+WhatsApp — the 📩 Expected SMS and 🔢 Send SMS value steps in the designer
 ([Chapter 06](06-components.md#expected-sms-and-send-sms-value)). A scenario
 that needs those needs a rented phone to run on.
 

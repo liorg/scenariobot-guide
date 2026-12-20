@@ -99,11 +99,11 @@ row means the bot sends twice and only waits once.**
 
 | Step | What it does | Its settings |
 |---|---|---|
-| **Text** | sends free text, waits for a text reply | the message, match mode |
-| **Menu** | sends a WhatsApp list, waits for a selection | the message, the list items, match mode |
-| **Buttons** | sends up to 3 buttons, waits for a tap | header, the buttons, match mode |
-| **Code card** (*Card Expect* in the palette) | runs your own code against the reply | the code, sample input, failure action, timeout |
-| **🔢 Expected SMS** | waits for a text message to the phone's SIM and captures a value from it | senders, what to capture |
+| **💬 Text** | sends free text, waits for a text reply | the message, match mode |
+| **📋 Menu** | sends a WhatsApp list, waits for a selection | the message, the list items, match mode |
+| **🔘 Buttons** | sends up to 3 buttons, waits for a tap | header, the buttons, match mode |
+| **🎴 Code card** (*Card Expect* in the palette) | runs your own code against the reply | the code, sample input, failure action, timeout |
+| **📩 Expected SMS** | waits for a text message to the phone's SIM and captures a value from it | senders, what to capture |
 | **📧 Receive mail** | waits for an email to the phone's address and captures a value from it | senders, subject, what to capture, timeout |
 | **🧑‍💼 Agent transfer** | recognises the bot handing the conversation to an agent, and catches the agent's name | who takes over, how to recognise it |
 
@@ -142,7 +142,7 @@ phone's SIM instead of email**. They are only useful on a **rented** phone,
 because that is the only kind with a SIM the platform can read
 ([Chapter 21](21-sms.md)).
 
-**🔢 Expected SMS** waits for a message and pulls a value out of it.
+**📩 Expected SMS** waits for a message and pulls a value out of it.
 
 - **Senders** — *Any sender*, or a list you add to (`Google`, `972501234567`).
 - **Capture** — **Format**, where you write the message and mark the value, or
@@ -283,10 +283,10 @@ for the whole scenario.
 
 | Step | What it does | Its settings |
 |---|---|---|
-| **Button select** | supplies a button tap | button id, display text |
-| **Menu select** | supplies a list-row selection | row id, display text |
-| **Input** | supplies free text, or a template | the text, or a template + its values |
-| **Code card** (*Card Sender* in the palette) | generates the reply with your own code | the code, failure action |
+| **👆 Button select** | supplies a button tap | button id, display text |
+| **☑️ Menu select** | supplies a list-row selection | row id, display text |
+| **✏️ Input** | supplies free text, or a template | the text, or a template + its values |
+| **🃏 Code card** (*Card Sender* in the palette) | generates the reply with your own code | the code, failure action |
 | **🔢 Send SMS value** | sends on the value the SMS card captured | the value, by default the last capture |
 | **✉️ Send mail code** | sends on the value the mail card captured | the value, by default the last capture |
 | **↩️ Reply to agent** | writes back to the agent the bot just transferred to | the message, with `{{AgentName}}` |

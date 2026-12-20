@@ -1,6 +1,6 @@
 {
  "note": "One flat record per retrievable thing: a chapter, a section of a chapter, or an action. kind says which. An action's api block names the backend operation behind it; operations.json has them all.",
- "count": 409,
+ "count": 410,
  "records": [
   {
    "id": "01-what-it-does",
@@ -2709,6 +2709,14 @@
    "chapter": "22-languages",
    "url": "/settings/locale",
    "html": "22-languages.html#mother-tongue-what-the-recipient-gets"
+  },
+  {
+   "id": "22-languages#one-guess-three-defaults",
+   "kind": "section",
+   "text": "One guess, three defaults",
+   "chapter": "22-languages",
+   "url": "/settings/locale",
+   "html": "22-languages.html#one-guess-three-defaults"
   },
   {
    "id": "22-languages#when-you-are-not-signed-in",
