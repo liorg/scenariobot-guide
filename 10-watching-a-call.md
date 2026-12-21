@@ -3,62 +3,80 @@ id: 10-watching-a-call
 title: Watching a call run live
 label: Live call
 terms: ["live call", "active call"]
-url: /phones/<phone>/contacts/<contact>/calls
+url: /phones/scenarios/<phone>/<scenario>/playback
 keywords:
   - live call
   - running call
   - active call
-  - current step
+  - watch a call
   - stop call
-  - restart call
-  - multiple active calls
-  - live panel
+  - end call
+  - countdown
+  - type on the test phone
 related:
+  - 07-playback
   - 11-reading-a-call
   - 04-contacts
 ---
 # 10. Watching a call run
 
-**How to get there:** **Top bar → Phones → a phone → 👥 Bots (Agents) → click a
-bot (agent).** If a call is running, a live panel sits at the top of that screen.
+**A call you can watch while it happens is a call you started yourself.**
+There is one screen for it, and it is the live side of
+[playback](07-playback.md): you open a recording against a bot (agent), and
+what you are watching is that call.
 
-**URL:** `grossman.bot/phones/<phone>/contacts/<contact>/calls`
+**How to get there:** a scenario that has a bot → **▶ Playback** → set the
+length → **▶ Start Recording**.
 
-The parts in `<angle brackets>` are ids filled in as you click, so this one cannot be opened by typing it.
+## Two keyboards, one conversation
 
-## What the live panel shows
+The test phone is shared, so you can hold the conversation from either end and
+it makes no difference which:
 
-- the **scenario name**, and whether the call is running or still pending
-- **elapsed time**, counting up
-- **time remaining** before the call expires — turns red under 30 seconds
-- **steps done out of total**, as a progress bar
-- **messages sent** against messages expected
-- **mismatches** so far, if any
-- **the last thing that happened** — message sent, reply received, reply timed
-  out, reply didn't match, step finished
+| | |
+|---|---|
+| **The recording screen** | type in the box at the foot of the chat |
+| **The test phone itself** | type in WhatsApp, as the person would |
 
-It refreshes itself every few seconds, and **stops refreshing while the browser
-tab is in the background** so it isn't polling when nobody's looking.
+The same messages land in the same call either way, and you can swap between
+them mid-conversation. Typing on the handset is the better choice when the
+wording matters, because you are writing in the app the real person uses.
 
-## The two buttons
+## What the screen tells you
 
-**🔀 Flow** — opens the diagram for the call that's running right now, so you can
-see which step it's sitting on. → [Chapter 11](11-reading-a-call.md)
+| | |
+|---|---|
+| the **call id**, shortened | the same id the call is filed under afterwards |
+| the **status** | Starting · **Active** · Completed · Failed, with a pulsing dot while it is live |
+| the **opening template** | `… name` while it is going out, `✓ name` once it has |
+| the **countdown** | how long the call has left — **it turns red under 30 seconds** |
+| **💬 Chat**, with a count | every message so far, newest at the bottom |
+| **⏳ Waiting for reply…** | the call is sitting on an expect step |
 
-**⏹ End call** — stops it. You're asked to confirm first. An ended call is
-recorded as **aborted**, not failed, so it's distinguishable from a real failure
-later.
+The countdown runs **down**, not up: a recording is a window you bought, and
+when it closes the call ends by itself.
 
-## If it warns about multiple active calls
+## Ending it early
 
-A bot (agent) is only supposed to have **one** call running. If the panel says more
-than one is active, tell whoever runs the system — that's a fault, not something
-you can fix from the interface.
+**⏹ End** closes the call there and then, without waiting for the clock. The
+conversation stays — it is a call like any other and you can read it
+afterwards ([Chapter 11](11-reading-a-call.md)).
 
-## If there's no panel
+**↻** beside it re-reads the conversation, for when you have been typing on
+the handset and want the screen to catch up.
 
-No call is running for that bot (agent). The screen below is the history →
+## A call you did not start
+
+**Most calls have no live view.** A schedule firing at 09:00, or a trigger
+going off while you are elsewhere, runs without a screen attached to it —
+there is nothing to watch, by design: the run does not wait for anyone.
+
+What you get instead is the whole of it afterwards, in more detail than a live
+panel could show: every step, every event, every mismatch, with timings →
 [Chapter 11](11-reading-a-call.md).
+
+So **if you want to see a scenario happen, start it yourself** as a recording.
+If you want to know what happened, read the call.
 
 ---
 

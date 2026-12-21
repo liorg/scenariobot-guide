@@ -214,9 +214,10 @@ Four lines, and the last two are the prize:
 Once linked, bots (agents) appear in a table on the same tab. From there you can edit
 a bot (agent), and open its calls.
 
-**Clicking a bot (agent) opens that bot (agent)'s calls** →
-[Chapter 10](10-watching-a-call.md) for a running call,
-[Chapter 11](11-reading-a-call.md) for finished ones.
+**Clicking a bot (agent) opens that bot (agent)'s calls** — the whole
+history, newest first → [Chapter 11](11-reading-a-call.md). A call you want to
+watch while it happens is one you start yourself →
+[Chapter 10](10-watching-a-call.md).
 
 > **Two plan rules apply here** ([Chapter 25](25-plans.md)). Only **active**
 > bots (agents) count against your plan — and **a bot (agent) you remove

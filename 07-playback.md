@@ -2,7 +2,7 @@
 id: 07-playback
 title: Recording a scenario with playback
 label: Playback
-terms: ["playback", "recording", "record a call", "build a scenario by talking"]
+terms: ["playback", "recording", "record a call", "simulation", "build a scenario by talking"]
 screen: screen-playback
 url: /phones/scenarios/<phone>/<scenario>/playback
 keywords:
@@ -14,6 +14,10 @@ keywords:
   - write a scenario by talking
   - turn a conversation into a scenario
   - fine tuning after a recording
+  - simulate a scenario
+  - dry run
+  - preview without sending
+  - play pause reset
 related:
   - 05-scenarios
   - 10-watching-a-call
@@ -56,16 +60,61 @@ The parts in `<angle brackets>` are ids filled in as you click, so this one cann
 | **3** | When the window closes if you do nothing |
 | **4** | Start recording |
 
-## What it is
+## Two things wear the same name
 
-**A way to write a scenario by having the conversation instead of drawing it.**
+Playback is one screen with **two modes**, and which one you get is decided
+for you, by one question:
+
+> Does this scenario have **both a phone and a bot (agent)**?
+
+| | |
+|---|---|
+| **Yes** | **Recording** — a real call, really sent |
+| **No** | **Simulation** — the scenario drawn out as a chat, nothing sent |
+
+There is no switch and no warning. A scenario with a bot assigned in
+⚙ settings always opens the recording dialog; one without always opens the
+player. That is also why **▶ Playback only appears on a scenario that has a
+bot** in the 🤖 Scenarios list — from there, you can only ever reach the live
+mode.
+
+## Simulation — reading a scenario as a chat
+
+The scenario's canvas is turned into a conversation and played against a
+clock. **Nothing is sent, no call is created, and no bot is involved.**
+
+Placeholders stay placeholders: a step whose text you never filled in shows as
+*the step's default text*, not as something a person would receive. A menu
+becomes a menu, buttons become buttons, and a selection shows as
+**✓ the option chosen**.
+
+Across the top:
+
+| | |
+|---|---|
+| **Time** | where the clock is, against the length of the whole conversation |
+| **Messages** | how many are showing, against how many there are |
+| **Duration** | hours, minutes and seconds — how long the replay should take |
+| **▶ Play** / **⏸ Pause** / **⟲ Reset** | the clock |
+
+**It is a clock, not a conversation.** Messages appear as their moment
+arrives, which is the point: it shows you the *pacing* a real person would
+experience, including the waits, which a flow chart cannot.
+
+You can still type in the box at the bottom, and what you type is echoed back
+as **Received: "…" ✅**. That is the simulation acknowledging you, not a bot
+answering.
+
+## Recording — writing a scenario by having the conversation
+
+**The other mode is a way to write a scenario instead of drawing it.**
 
 You open a real conversation with the bot (agent) you mean to test, talk to it
 for a length of time you set, and what was said becomes the steps. The
 designer is still where a scenario is finished — but it is not where it has to
 be started, and starting there is the slow way.
 
-> **This opens a real call.** The screen shows a call id and an **Active**
+> **This one really sends.** The screen shows a call id and an **Active**
 > chip, the opening message goes out over WhatsApp, and the window counts
 > down. You are talking to the real bot, not to a preview.
 
@@ -116,26 +165,32 @@ fault in the recording; it is the step that was skipped.
 **⏱ Set Recording Duration** with the scenario and the bot (agent) named under
 it — *NEW TEST TRANSFER AGENT · TEST AGENT*.
 
-**Duration** — how long the call stays open, in minutes. A **− 05 +** stepper,
-with **2′ 5′ 10′ 15′ 30′** beside it for the common ones. This is the budget
-for the whole conversation, not per step.
+**Duration** — how long the call stays open, in minutes. A **− 05 +** stepper
+that runs from **1 to 120**, with **2′ 5′ 10′ 15′ 30′** beside it for the
+common ones, and five minutes to begin with. This is the budget for the whole
+conversation, not per step.
 
 **📤 Opening message** — *Sent automatically when the call opens, as in the
-Cloud API.* Two ways to fill it:
+Cloud API.* It is a dropdown, and **only published templates are in it**, each
+shown as `name (lang) · N params`. The first entry is **None — start empty**,
+and it is a real choice: pick it and the call opens with nothing sent, which
+is what you want for a number that has already written to you.
 
-| | |
-|---|---|
-| **A template** | a dropdown of this phone's approved templates, each with its language and how many parameters it takes — `check_contact (en_US) · 0 params` |
-| **Free text** | a box under it, for a number that has already written to you |
+The reason a template is the default at all is the one WhatsApp imposes
+everywhere else: outside an open conversation window, only a template may
+start a conversation ([Chapter 08](08-templates.md)).
 
-The choice is the same one WhatsApp imposes everywhere else: outside an open
-conversation window only a template may start a conversation
-([Chapter 08](08-templates.md)).
+**A template with parameters asks for them here**, one field per slot, each
+labelled with where it belongs — `body.{{1}}`. They arrive **pre-filled with
+the examples saved on the template**, so a well-written template needs no
+typing at all.
 
-Under both, in plain words, **⏰ Expires at: 05:32 PM** — the duration turned
+Under them sits the rendered message, as it will arrive. And **▶ Start
+Recording is disabled while any parameter is empty**, with *N parameter values
+missing* in red — you cannot open a call with a half-filled template.
+
+At the foot, in plain words, **⏰ Expires at: 05:32 PM** — the duration turned
 into a clock time, so you can see when the window shuts before you commit.
-
-Then **▶ Start Recording**.
 
 ## While it runs
 
@@ -151,13 +206,32 @@ Under it, **💬 Chat** with a message count, the conversation so far, and
 **‹•••› ⏳ Waiting for reply…** whenever the scenario is sitting on an expect
 step. A compose box and **Send** run along the bottom.
 
+**The box is locked until the opening message has gone.** While it is on its
+way the screen says *Sending the opening message…*, and the box says *Waiting
+for the opening message to be sent…* — so you cannot get a word in ahead of
+the template and break the order of the conversation you are recording.
+
+The status beside the call id is one of **Active**, **Starting**,
+**Completed**, **Failed** or **Idle**, and the chat closes with the matching
+line: ✅ *Call ended*, ❌ *Call failed*, or ⛔ *Call cancelled*.
+
+**🧩 Design is the button the whole feature exists for.** It takes the
+conversation on the screen, turns it into canvas steps, **saves them onto the
+scenario**, and opens the designer there. That is the moment a recording
+becomes a scenario.
+
+> **It replaces the scenario's canvas with what was just recorded.** Anything
+> that was on the canvas before is gone. On a new, empty scenario that is
+> exactly what you want; on one you have already built, press it only if you
+> mean to start again from this conversation.
+
 Four buttons at the top right:
 
 | Button | What it does |
 |---|---|
 | **■ End** | closes the call now, without waiting for the clock |
 | **↻** | refreshes the conversation |
-| **🧩 Design** | jumps straight into the designer for this scenario |
+| **🧩 Design** | turns the recording into the scenario, and opens the designer on it |
 | **⌃ Back** | leaves the screen; the call keeps its own clock |
 
 ## What it is not
@@ -166,9 +240,11 @@ It is not a performance or load test — it says nothing about how the bot holds
 up when it is busy. For that, see
 [Chapter 13](13-executions.md#this-is-how-you-test-performance).
 
-It is also not a dry run. Everything you type goes to a real number over
-WhatsApp and is counted like any other call, so record against a bot (agent)
-you are happy to message.
+**And in recording mode it is not a dry run.** Everything you type goes to a
+real number over WhatsApp and is counted like any other call, so record
+against a bot (agent) you are happy to message. If you wanted the dry run, you
+wanted the other mode — and the way to get it is a scenario with no bot
+assigned.
 
 ---
 

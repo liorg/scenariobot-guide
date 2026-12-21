@@ -77,8 +77,11 @@ You'll get the **Override** answer; complete step 3 by picking the reply.
 **Cause:** a bot (agent) can only run **one call at a time**, and one is probably
 still open.
 
-**Fix:** **Phones → a phone → 👥 Bots (Agents) → the bot (agent).** If the live panel
-shows a running call, end it with **⏹ End call**.
+**Fix:** if the call is a **recording you started**, the screen it is on has
+**⏹ End** — use that ([Chapter 10](10-watching-a-call.md)). A call started by
+a schedule or a trigger has no screen and no stop button: it ends on its own
+when its steps run out or its time expires, and the next attempt will go
+through once it has.
 
 → [Chapter 10](10-watching-a-call.md)
 

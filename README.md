@@ -28,7 +28,7 @@ phone or bot (agent), the URL is a live link you can follow from here.
 | 07 | [Playback](07-playback.md) | recording a real conversation and turning it into a scenario |
 | 08 | [Templates](08-templates.md) | WhatsApp approved templates |
 | 09 | [Schedules](09-schedules.md) | running a scenario on a timer |
-| 10 | [Watching a call run](10-watching-a-call.md) | the live panel |
+| 10 | [Watching a call run](10-watching-a-call.md) | the live side of a recording |
 | 11 | [Reading a finished call](11-reading-a-call.md) | history, flow chart, events |
 | 12 | [The chat view](12-chat-view.md) | plain WhatsApp conversation with a bot (agent) |
 | 13 | [Parallel executions](13-executions.md) | copying one scenario onto many phones, the wizard, running them |
