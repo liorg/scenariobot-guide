@@ -59,12 +59,26 @@ the sign-in form.
 
 ## Signing in
 
-Three ways, all on the same screen:
+**The form has three tabs** — **Log in**, **Sign up** and **Reset password** —
+and they share the same email box, so switching tabs doesn't make you retype
+it.
+
+On the Log in tab there are three ways in:
 
 - **Email and password.**
 - **A magic link** — leave the password box empty and you get a sign-in link by
-  email, valid for 60 minutes.
+  email, valid for 60 minutes. **The button tells you which you're about to
+  do**: it reads *Send magic link* while the password box is empty and changes
+  to *Log in* as soon as you type into it.
 - **Google or GitHub** — the two buttons below the divider.
+
+**Passwords are at least six characters**, checked before anything is sent.
+
+**The email arrives in your interface language.** Magic links, confirmations
+and reset links are all sent in the language the site is showing you, which on
+a signed-out browser is the one guessed from your location
+([Chapter 22](22-languages.md)). Switch the language before you ask for the
+link if you want it in another one.
 
 ### Signing in with GitHub
 
@@ -82,13 +96,27 @@ they carry the same address.
 
 ## New accounts
 
-A new account confirms by email before first use. Check the inbox for the
-confirmation link — until it's clicked, the password won't work.
+The **Sign up** tab asks for the password twice, and tells you if the two
+don't match before it sends anything.
+
+A new account confirms by email before first use. Signing up doesn't take you
+into the app — it leaves you on a *check your email* screen. Until the
+confirmation link is clicked, the password won't work, and trying it gives
+*Please verify your email before logging in — check your inbox*. That message
+is the signal that the account exists and the link is still sitting unopened.
+
+Signing up with an address that already has an account says so plainly rather
+than creating a second one.
 
 ## Forgotten password
 
-**Reset password** is on the login screen. You'll get an email with a link; the
-link opens a screen where you set a new one and are then signed in.
+**Reset password** is the third tab. Enter the address and you get an email
+with a link; the link opens a screen where you set a new one and are then
+signed in.
+
+A wrong password on the Log in tab says *Invalid login credentials* without
+saying which of the two was wrong — that is deliberate, and it means a typo in
+the address looks the same as a wrong password.
 
 ## Signing out
 

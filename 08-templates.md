@@ -56,6 +56,15 @@ actions:
 
 One phone: `grossman.bot/phones/templates/<phone>` · create: `…/new` · edit: `…/<template>/edit` · test: `…/<template>/test`.
 
+**It opens on every phone at once.** The phone selector starts at `--ALL--`,
+which lists the templates of all your phones together and adds a **Phone**
+column so you can tell them apart. Every row action still works there — each
+one goes to its own template's phone.
+
+**Except creating.** A template belongs to one phone, so **+ New template** is
+greyed out until you pick a phone from the selector. That is the one thing
+`--ALL--` cannot do.
+
 ![The templates tab](img/screen-templates.svg)
 
 | # | What it is |
@@ -93,10 +102,38 @@ template. A reply inside an active conversation does not.
 | **Validate** | check it and get back a list of issues, changing nothing |
 | **Publish** | make it available to scenarios |
 | **Unpublish** | take it back out of use |
-| **Send test** | send it to a number, even before it's published |
+| **Send test** | send it to a number — **approved only**, but publishing is not needed |
 
 A template moves through **pending → approved → published**, and can also be
 **rejected** or **paused**.
+
+### The status column is a control
+
+The status in each row is a dropdown, and you can set it by hand to `pending`,
+`approved`, `rejected` or `pause`. It is how you **pause** a template without
+deleting it.
+
+Setting it to anything other than `approved` also unpublishes the template, so
+pausing one takes it out of every scenario picker until you set it back.
+
+This does not ask the provider for anything, and it cannot grant an approval
+the provider hasn't given — on a Cloud API phone the next status check
+overwrites whatever you typed. Treat it as a local switch, not an approval.
+
+### The publish button says different things
+
+The same button carries three labels, and on a linked phone it does two jobs at
+once:
+
+| Phone | Not published yet | Pressing it |
+|---|---|---|
+| **Linked (Baileys)** | **Approve & publish** | approves and publishes in one step — nothing external to wait for |
+| **Cloud API** | **Draft** | publishes only; approval is Meta's and already happened or hasn't |
+| either | **✓ Published** | unpublishes it |
+
+With a single phone selected, a line above the table names its provider, and on
+a linked phone it adds the reason: *Templates are approved automatically — no
+external review*.
 
 ### Writing one
 
@@ -216,9 +253,37 @@ approval is immediate.
 
 ### Test sending
 
-The test send works before publishing, and **any slot you leave empty is filled
-from the template's own examples** — so you can fire one off without typing
-anything but the recipient.
+**It needs approved status, not published.** The 🧪 button is dead on a
+template that is pending or rejected, with *Requires approved status* as its
+tooltip — there is nothing WhatsApp would accept yet. Approved but unpublished
+is fine, which is the point: you test before you expose it to scenarios.
+
+The dialog asks for a number and shows **one field per slot**, each labelled
+with where it belongs — `header.{{1}}`, `body.{{1}}`, and so on, since the
+numbering restarts per part. **Every field is pre-filled from the template's
+own examples**, so a test can be sent by typing nothing but the recipient.
+
+Rejections come back itemised: the dialog lists what the provider objected to
+rather than just failing.
+
+### The rest of the table
+
+| Column | What it holds |
+|---|---|
+| **Phone** | only in `--ALL--` |
+| **Name**, **Lang**, **Category** | as they went to the provider |
+| **Params** | `H2 · B1` — how many slots in the header and in the body |
+| **Status** | the dropdown above |
+| **Published** | the button above |
+| **Preview** | the finished message, cut to one line; hover for all of it |
+| | 🧪 test · ✏️ edit · 🗑 delete — the last two greyed on a published template |
+
+The status filter carries the server's own counts, so `approved (14)` tells you
+how many there are before you filter. Search waits for you to stop typing and
+matches the name and the text. Both reset you to page one.
+
+**Ten rows a page**, with the page numbers condensed to `1 … 4 5 6 … 20` once
+there are more than seven pages.
 
 ## Sending one by hand
 

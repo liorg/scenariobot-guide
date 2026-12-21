@@ -120,6 +120,23 @@ Afterwards the page shows a **reference number** like `UNW-000123`, and the
 same reference is sent back as a WhatsApp message. That reference is what
 support needs if it ever has to be undone.
 
+**Opening it twice is safe.** A link that has already been used doesn't repeat
+the question — the page comes up saying *This number is already
+unsubscribed*, with the original reference number, and there is no button to
+press. People do re-open these links, and nothing goes wrong when they do.
+
+**The paragraphs stack; the button doesn't.** Each language gets its own block
+with its own text direction, separated by a rule. The button and the support
+line can't be stacked, so they carry both languages on one line, separated by a
+slash.
+
+A link with a damaged or unknown token shows *This link is invalid or broken*
+in the interface language, because nothing could be loaded to know the
+recipient's. That is a mistyped or truncated link, not an expired one —
+these links don't expire.
+
+Support is reachable from the page itself, at `contact@grossman.bot`.
+
 ## What you see
 
 In the conversation list the bot (agent) keeps its row and turns red:

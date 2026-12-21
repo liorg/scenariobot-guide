@@ -481,6 +481,26 @@ Clicking a phone card opens **Phone Detail**, which has up to four tabs:
 | **📱 SMS** | text messages on the SIM — **rented phones only** | [21](21-sms.md) |
 | **📧 Mail** | the mail this phone received — **every phone has one** | [24](24-mail.md) |
 
+**A tab that doesn't apply falls back to Calls.** The SMS tab only exists on a
+rented phone, so a bookmark pointing at the SMS tab of a phone of your own
+opens on **Calls** instead of erroring. The old scenarios address does the
+same.
+
+### The header above the tabs
+
+Three things sit beside the phone's name and number:
+
+| | |
+|---|---|
+| **⏱ countdown** | rented phones only. It ticks every second, and turns **red under five minutes**. At zero it reads **Ended** |
+| **ℹ️ Phone details** | the mail address, the number for SMS, and the only route to deleting the phone |
+| **Remove from rental** | rented phones only — the same thing as **End** on the rental list |
+
+**Remove from rental** asks first, and the confirmation is blunt about what
+goes: *Everything on the phone (bots, calls, scenarios, SMS) will be deleted.*
+Confirm it and you are returned to the phone list, because the phone is no
+longer yours ([Chapter 20](20-rented-phones.md#ending-it)).
+
 **Scenarios are not in here.** They moved out to a tab beside the phone list,
 because a scenario is yours rather than one phone's —
 [Chapter 05](05-scenarios.md).

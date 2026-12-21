@@ -311,10 +311,14 @@ bell.
 
 ## Ending it
 
-**End** on your row, or let the clock run out. Either way the same thing
-happens, and the confirmation says it plainly:
+**End** on your row, **Remove from rental** on the phone's own screen, or let
+the clock run out. All three do the same thing, and the confirmation says it
+plainly:
 
 > Everything on the phone (bots (agents), calls, scenarios, SMS) will be deleted.
+
+Ending it from the phone's own screen sends you back to the phone list, since
+the phone stops being yours the moment it goes through.
 
 **Take anything you want to keep before the time runs out.** A scenario you
 built on a rented phone is gone when the rental ends — export it first
@@ -323,6 +327,11 @@ your own.
 
 What survives the wipe is only the **setup templates** — the ones every phone
 starts with — so the next renter gets a working phone rather than an empty one.
+
+**The handset stays linked to WhatsApp.** Ending a rental clears your data off
+the phone and returns it to the pool; it does not unregister the number from
+WhatsApp. That is why the next renter gets a phone that works straight away,
+and also why its SMS tab can show messages meant for whoever had it before.
 
 Expiry is swept on the server every half a minute or so, so a phone may show
 *Ended* for a few seconds before it reappears as available. The sweep is also
