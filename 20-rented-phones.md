@@ -186,14 +186,31 @@ costs you the setup.
 
 ## While it is yours
 
-**A rented phone and one of your own are the same phone.** The card, the
-buttons, the tabs, the bots, the scenarios, the schedules — all identical.
-Exactly two things are added, and both only while the rental runs:
+**A rented phone and one of your own are the same phone.** The tabs, the bots,
+the scenarios, the schedules — all identical. **Three things differ**, and only
+while the rental runs. Two are added:
 
 | | |
 |---|---|
 | **An 📬 SMS tab** | the fourth tab on the phone, beside Calls, Bots (Agents) and Mail ([Chapter 21](21-sms.md)) |
 | **The striped frame** | green and white, around the card in the phone list, with the rental battery beside the signal bars ([Chapter 03](03-phones.md#reading-a-card-at-a-glance)) |
+
+And one is taken away:
+
+| | |
+|---|---|
+| **No 🔌 Disconnect, no 🔗 Reconnect** | the card's first button is **⏏ Remove from rental** instead, and that is the only one of the three you get |
+
+**You cannot disconnect a rented phone, and there is nothing to reconnect.**
+The handset stays linked to WhatsApp throughout — the rental is over the
+number, not over the link — so the pair of buttons that would connect and
+disconnect a phone of your own has nothing to act on. Ending the rental is the
+whole of it ([Ending it](#ending-it)).
+
+That also means the usual first move for a phone behaving oddly — disconnect
+and reconnect ([Chapter 16](16-troubleshooting.md)) — is not available here. On
+a rented phone a dead link is the rack operator's to fix, which is what the
+*Verified* column is telling you.
 
 **The SMS tab is not just for reading.** It is what a scenario reaches for
 when a step needs a code or a message that arrived by text rather than by
