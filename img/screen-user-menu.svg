@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 330" width="460" height="330" role="img" aria-label="The account menu">
+  <title>The account menu</title>
+
+  <style>
+    .bg{fill:#F7F9FC}.panel{fill:#FFFFFF;stroke:#E4EAF4;stroke-width:1.5}
+    .sub{fill:#F1F5F9;stroke:#E4EAF4;stroke-width:1}.line{stroke:#E4EAF4}
+    .t{font-family:'Segoe UI',Tahoma,sans-serif;fill:#1A2332}
+    .t-mut{font-family:'Segoe UI',Tahoma,sans-serif;fill:#8896A7}
+    .t-dis{font-family:'Segoe UI',Tahoma,sans-serif;fill:#BCC5D3}
+    .b{font-weight:700}.mono{font-family:Consolas,'JetBrains Mono',monospace}
+    .cal{fill:#7048E8}
+    .cal-t{font-family:'Segoe UI',Tahoma,sans-serif;fill:#FFF;font-weight:700;font-size:11px}
+    .dash{stroke:#7048E8;stroke-width:1.2;stroke-dasharray:3 3;fill:none}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#0F1420}.panel{fill:#171D2B;stroke:#2A3347}.sub{fill:#1F2738;stroke:#2A3347}
+      .line{stroke:#2A3347}.t{fill:#E6EAF2}.t-mut{fill:#7D8899}.t-dis{fill:#4F5A6B}
+      .cal{fill:#9775FA}.dash{stroke:#9775FA}
+    }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="460" height="330" rx="10"/>
+  <rect id="um-panel" x="20" y="56" width="300" height="258" rx="14" class="panel"/>
+  <circle id="um-avatar" cx="408" cy="32" r="20" fill="#3B5BDB" fill-opacity="0.15"/>
+  <text id="um-avatar-i" x="408" y="39" font-size="14" class="t b" text-anchor="middle" style="fill:#3B5BDB">S</text>
+  <circle cx="60" cy="96" r="18" fill="#3B5BDB" fill-opacity="0.15"/>
+  <text id="um-head-i" x="60" y="102" font-size="13" class="t b" text-anchor="middle" style="fill:#3B5BDB">S</text>
+  <text id="um-name" x="88" y="92" font-size="12.5" class="t b" text-anchor="start">SALEMAN</text>
+  <text id="um-email" x="88" y="110" font-size="9.5" class="t-mut" text-anchor="start">Michal@michal-solutions.com</text>
+  <line x1="20" y1="130" x2="320" y2="130" class="line"/>
+  <rect id="um-settings" x="32" y="142" width="276" height="34" rx="8" class="sub"/>
+  <text id="um-settings-icon" x="50" y="164" font-size="12" class="t" text-anchor="start">⚙️</text>
+  <text id="um-settings-label" x="76" y="164" font-size="11.5" class="t" text-anchor="start">Settings</text>
+  <rect id="um-privacy" x="32" y="182" width="276" height="34" rx="8" class="sub"/>
+  <text id="um-privacy-icon" x="50" y="204" font-size="12" class="t" text-anchor="start">🔒</text>
+  <text id="um-privacy-label" x="76" y="204" font-size="11.5" class="t" text-anchor="start">Privacy Policy</text>
+  <rect id="um-help" x="32" y="222" width="276" height="34" rx="8" class="sub"/>
+  <text id="um-help-icon" x="50" y="244" font-size="12" class="t" text-anchor="start">❓</text>
+  <text id="um-help-label" x="76" y="244" font-size="11.5" class="t" text-anchor="start">Help</text>
+  <line x1="20" y1="266" x2="320" y2="266" class="line"/>
+  <rect id="um-logout" x="32" y="274" width="276" height="32" rx="8" class="" style="fill:#FFF5F5;stroke:none"/>
+  <text id="um-logout-icon" x="50" y="295" font-size="12" class="t" text-anchor="start">⏏</text>
+  <text id="um-logout-label" x="76" y="295" font-size="11.5" class="t b" text-anchor="start" style="fill:#C92A2A">Logout</text>
+  <g id="callout-1">
+    <circle cx="300" cy="24" r="11" class="cal"/>
+    <text x="300" y="28" class="cal-t" text-anchor="middle">1</text>
+  </g>
+  <path class="dash" d="M 311 26 L 384 30"/>
+  <g id="callout-2">
+    <circle cx="452" cy="100" r="11" class="cal"/>
+    <text x="452" y="104" class="cal-t" text-anchor="middle">2</text>
+  </g>
+  <path class="dash" d="M 441 100 L 324 100"/>
+  <g id="callout-3">
+    <circle cx="452" cy="158" r="11" class="cal"/>
+    <text x="452" y="162" class="cal-t" text-anchor="middle">3</text>
+  </g>
+  <path class="dash" d="M 441 158 L 312 158"/>
+  <g id="callout-4">
+    <circle cx="452" cy="290" r="11" class="cal"/>
+    <text x="452" y="294" class="cal-t" text-anchor="middle">4</text>
+  </g>
+  <path class="dash" d="M 441 290 L 312 290"/>
+</svg>

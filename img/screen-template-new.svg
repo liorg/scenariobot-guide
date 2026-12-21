@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 640" width="700" height="640" role="img" aria-label="The new template dialog">
+  <title>The new template dialog</title>
+
+  <style>
+    .bg{fill:#F7F9FC}.panel{fill:#FFFFFF;stroke:#E4EAF4;stroke-width:1.5}
+    .sub{fill:#F1F5F9;stroke:#E4EAF4;stroke-width:1}.line{stroke:#E4EAF4}
+    .t{font-family:'Segoe UI',Tahoma,sans-serif;fill:#1A2332}
+    .t-mut{font-family:'Segoe UI',Tahoma,sans-serif;fill:#8896A7}
+    .t-dis{font-family:'Segoe UI',Tahoma,sans-serif;fill:#BCC5D3}
+    .b{font-weight:700}.mono{font-family:Consolas,'JetBrains Mono',monospace}
+    .cal{fill:#7048E8}
+    .cal-t{font-family:'Segoe UI',Tahoma,sans-serif;fill:#FFF;font-weight:700;font-size:11px}
+    .dash{stroke:#7048E8;stroke-width:1.2;stroke-dasharray:3 3;fill:none}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#0F1420}.panel{fill:#171D2B;stroke:#2A3347}.sub{fill:#1F2738;stroke:#2A3347}
+      .line{stroke:#2A3347}.t{fill:#E6EAF2}.t-mut{fill:#7D8899}.t-dis{fill:#4F5A6B}
+      .cal{fill:#9775FA}.dash{stroke:#9775FA}
+    }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="700" height="640" rx="10"/>
+  <rect id="tn-dialog" x="20" y="16" width="660" height="608" rx="14" class="panel"/>
+  <text id="tn-title" x="44" y="48" font-size="15" class="t b" text-anchor="start">New template</text>
+  <text id="tn-close" x="658" y="48" font-size="15" class="t-mut" text-anchor="end">×</text>
+  <line x1="20" y1="68" x2="680" y2="68" class="line"/>
+  <text id="tn-f0-label" x="44" y="94" font-size="9" class="t-mut b" text-anchor="start">Name</text>
+  <rect id="tn-f0" x="44" y="102" width="240" height="30" rx="8" class="sub"/>
+  <text id="tn-f0-value" x="58" y="122" font-size="11" class="t" text-anchor="start">order_update</text>
+  <text id="tn-f1-label" x="300" y="94" font-size="9" class="t-mut b" text-anchor="start">Language</text>
+  <rect id="tn-f1" x="300" y="102" width="140" height="30" rx="8" class="sub"/>
+  <text id="tn-f1-value" x="314" y="122" font-size="11" class="t" text-anchor="start">en</text>
+  <text id="tn-f1-caret" x="424" y="122" font-size="9" class="t-mut" text-anchor="start">▾</text>
+  <text id="tn-f2-label" x="456" y="94" font-size="9" class="t-mut b" text-anchor="start">Category</text>
+  <rect id="tn-f2" x="456" y="102" width="180" height="30" rx="8" class="sub"/>
+  <text id="tn-f2-value" x="470" y="122" font-size="11" class="t" text-anchor="start">UTILITY</text>
+  <text id="tn-f2-caret" x="620" y="122" font-size="9" class="t-mut" text-anchor="start">▾</text>
+  <rect id="tn-header" x="44" y="148" width="612" height="56" rx="10" class="" style="fill:none;stroke:#E4EAF4;stroke-width:1.5"/>
+  <text id="tn-header-label" x="62" y="170" font-size="11" class="t b" text-anchor="start">HEADER</text>
+  <rect id="tn-header-kind" x="580" y="158" width="60" height="22" rx="8" class="sub"/>
+  <text id="tn-header-kind-v" x="610" y="173" font-size="9.5" class="t-mut" text-anchor="middle">none ▾</text>
+  <text id="tn-header-hint" x="62" y="192" font-size="9.5" class="t-mut" text-anchor="start">Optional — text, image, document or video. 60 characters.</text>
+  <rect id="tn-body" x="44" y="214" width="612" height="118" rx="10" class="" style="fill:none;stroke:#3B5BDB;stroke-width:1.5"/>
+  <text id="tn-body-label" x="62" y="238" font-size="11" class="t b" text-anchor="start">BODY *</text>
+  <rect id="tn-add-param" x="560" y="226" width="80" height="22" rx="11" class="" style="fill:#EEF2FF;stroke:#3B5BDB"/>
+  <text id="tn-add-param-v" x="600" y="241" font-size="9.5" class="t b" text-anchor="middle" style="fill:#3B5BDB">+ {{n}}</text>
+  <rect id="tn-body-box" x="62" y="250" width="578" height="54" rx="8" class="sub"/>
+  <text id="tn-body-text" x="76" y="272" font-size="11" class="t" text-anchor="start">Hi {{1}}, your order {{2}} is on its way.</text>
+  <text id="tn-body-count" x="640" y="320" font-size="9.5" class="t-mut" text-anchor="end">41/1024</text>
+  <rect id="tn-footer" x="44" y="342" width="612" height="40" rx="10" class="" style="fill:none;stroke:#E4EAF4;stroke-width:1.5"/>
+  <text id="tn-footer-label" x="62" y="366" font-size="11" class="t b" text-anchor="start">FOOTER</text>
+  <text id="tn-footer-hint" x="130" y="366" font-size="9.5" class="t-mut" text-anchor="start">Optional, 60 characters</text>
+  <text id="tn-buttons-label" x="44" y="408" font-size="9" class="t-mut b" text-anchor="start">Buttons</text>
+  <rect id="tn-buttons" x="44" y="416" width="612" height="36" rx="10" class="" style="fill:none;stroke:#E4EAF4;stroke-width:1.5"/>
+  <text id="tn-buttons-hint" x="62" y="439" font-size="10" class="t-mut" text-anchor="start">Up to three. Quick reply, or a link.</text>
+  <text id="tn-preview-label" x="44" y="478" font-size="9" class="t-mut b" text-anchor="start">Preview</text>
+  <rect id="tn-preview" x="44" y="486" width="300" height="54" rx="10" class="" style="fill:#DCF8C6;stroke:#00000014"/>
+  <text id="tn-preview-text" x="60" y="508" font-size="10.5" class="t" text-anchor="start">Hi Dana, your order 4471 is</text>
+  <text id="tn-preview-text2" x="60" y="524" font-size="10.5" class="t" text-anchor="start">on its way.</text>
+  <text id="tn-params-label" x="364" y="478" font-size="9" class="t-mut b" text-anchor="start">Parameters</text>
+  <rect id="tn-params" x="364" y="486" width="292" height="54" rx="10" class="sub"/>
+  <text id="tn-params-v" x="382" y="508" font-size="10.5" class="t" text-anchor="start">HEADER: 0  ·  BODY: 2</text>
+  <text id="tn-params-total" x="382" y="526" font-size="10.5" class="t b" text-anchor="start">Total: 2</text>
+  <rect id="tn-issues" x="44" y="552" width="612" height="28" rx="8" class="" style="fill:#FFF9DB;stroke:#E6770066"/>
+  <text id="tn-issues-text" x="62" y="571" font-size="10.5" class="t b" text-anchor="start" style="fill:#E67700">⚠ 2 issues to fix</text>
+  <rect id="tn-cancel" x="476" y="590" width="76" height="28" rx="8" class="panel"/>
+  <text id="tn-cancel-label" x="514.0" y="608.0" font-size="11" class="t b" text-anchor="middle">Cancel</text>
+  <rect id="tn-save" x="562" y="590" width="94" height="28" rx="8" class="" style="fill:#3B5BDB"/>
+  <text id="tn-save-label" x="609.0" y="608.0" font-size="11" class="t b" text-anchor="middle" style="fill:#FFFFFF">Save</text>
+  <g id="callout-1">
+    <circle cx="300" cy="8" r="11" class="cal"/>
+    <text x="300" y="12" class="cal-t" text-anchor="middle">1</text>
+  </g>
+  <path class="dash" d="M 300 14 L 160 98"/>
+  <g id="callout-2">
+    <circle cx="692" cy="237" r="11" class="cal"/>
+    <text x="692" y="241" class="cal-t" text-anchor="middle">2</text>
+  </g>
+  <path class="dash" d="M 681 237 L 644 237"/>
+  <g id="callout-3">
+    <circle cx="692" cy="320" r="11" class="cal"/>
+    <text x="692" y="324" class="cal-t" text-anchor="middle">3</text>
+  </g>
+  <path class="dash" d="M 681 320 L 648 320"/>
+  <g id="callout-4">
+    <circle cx="692" cy="462" r="11" class="cal"/>
+    <text x="692" y="466" class="cal-t" text-anchor="middle">4</text>
+  </g>
+  <path class="dash" d="M 681 462 L 352 480"/>
+  <g id="callout-5">
+    <circle cx="692" cy="566" r="11" class="cal"/>
+    <text x="692" y="570" class="cal-t" text-anchor="middle">5</text>
+  </g>
+  <path class="dash" d="M 681 566 L 660 566"/>
+</svg>

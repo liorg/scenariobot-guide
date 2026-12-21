@@ -276,6 +276,25 @@
         "5": "mail-0-status"
       }
     },
+    "screen-notifications": {
+      "title": "The notifications panel",
+      "chapter": "14-settings",
+      "url": "/",
+      "elements": {
+        "nb-count": "How many are unread",
+        "nb-0-row": "Unread — tinted, and a click marks it read",
+        "nb-0-level": "The level · whether it was emailed · unread · who raised it",
+        "nb-1-icon": "ℹ️ info · ✅ success · ⚠️ warning · 🔴 error",
+        "nb-clear-all": "Clear all — it asks first, and cannot be undone"
+      },
+      "callouts": {
+        "1": "nb-count",
+        "2": "nb-0-row",
+        "3": "nb-0-level",
+        "4": "nb-1-icon",
+        "5": "nb-clear-all"
+      }
+    },
     "screen-phone-card": {
       "title": "A phone card in the phone list",
       "chapter": "03-phones",
@@ -593,6 +612,25 @@
         "4": "sms-search"
       }
     },
+    "screen-template-new": {
+      "title": "The new template dialog",
+      "chapter": "08-templates",
+      "url": "/phones/<phone>/templates",
+      "elements": {
+        "tn-f0": "Name, language and category — all three go to Meta",
+        "tn-add-param": "Adds the next {{n}} where the cursor is",
+        "tn-body-count": "1,024 characters in the body; 60 in the header and footer",
+        "tn-preview": "What the message will look like, with your examples filled in",
+        "tn-issues": "Everything Meta would reject, counted before you send it"
+      },
+      "callouts": {
+        "1": "tn-f0",
+        "2": "tn-add-param",
+        "3": "tn-body-count",
+        "4": "tn-preview",
+        "5": "tn-issues"
+      }
+    },
     "screen-templates": {
       "title": "The templates tab",
       "chapter": "08-templates",
@@ -646,6 +684,23 @@
         "2": "unw-body",
         "3": "unw-btn",
         "4": "unw-ref"
+      }
+    },
+    "screen-user-menu": {
+      "title": "The account menu",
+      "chapter": "14-settings",
+      "url": "/",
+      "elements": {
+        "um-avatar": "Your initial, at the end of the top bar",
+        "um-name": "Who you are signed in as",
+        "um-settings": "The same dialog as ⚙️ — seven tabs",
+        "um-logout": "Signs you out on this device"
+      },
+      "callouts": {
+        "1": "um-avatar",
+        "2": "um-name",
+        "3": "um-settings",
+        "4": "um-logout"
       }
     }
   }
