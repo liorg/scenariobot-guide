@@ -78,9 +78,26 @@ interface, this is where you check what the server actually returns.
 
 ## The screen
 
-**Left** — every endpoint, grouped by area, with a search box at the top. The
-current groups are **phones**, **bots (agents)**, **messages**, and a small untagged
-group with `/`, `/health` and `/whoami`.
+**One column, not two.** The whole API is a list of collapsible groups, and an
+endpoint opens **in place** inside its group rather than in a panel beside it.
+Each group heading carries the area's name, its description, and **how many
+endpoints are in it**, so you can see the shape of the API before opening
+anything.
+
+The groups come from the specification itself, so the list grows as the API
+does. At the time of writing there are fifteen, and they map onto the chapters
+you already know:
+
+| Group | What is in it |
+|---|---|
+| `phones` · `phone-contacts` | the phones and what is attached to them |
+| `contacts` · `bot-profile` | bots (agents), and the role and domain of each |
+| `scenarios` · `templates` | what a call is made of |
+| `schedules` · `executions` | what makes calls happen |
+| `messages` · `notifications` | what came out of them |
+| `rest-policy` · `i18n` | the settings behind the 💤 and 🌍 tabs |
+| `regex-ai` · `ai` | the model-backed helpers |
+| *(untagged)* | `/`, `/health`, `/whoami` |
 
 Each entry shows its method as a coloured pill:
 
@@ -88,22 +105,27 @@ Each entry shows its method as a coloured pill:
 |---|---|
 | **GET** (blue) | read something |
 | **POST** (green) | create or perform an action |
-| **PATCH** (purple) | change part of something |
+| **PUT** (orange) | replace something whole |
+| **PATCH** (turquoise) | change part of something |
 | **DELETE** (red) | remove something |
 
-**Right** — the endpoint you picked, with up to four sections: path parameters,
-query parameters, request body, and the response.
+Open one and you get up to four sections: path parameters, query parameters,
+request body, and the response.
 
 **Everything is documented in place.** Each endpoint shows what it does, each
 parameter shows what it's for, and the fields of a request body are listed
 underneath the editor with their type, whether they're required, and their
 default. A red **\*** marks a required field.
 
-The search box searches those descriptions too — typing `cron` finds the
-schedule endpoints even though the word isn't in their paths.
+**The filter is wider than it looks.** It matches the method, the path, the
+summary, the description and the group — all five. So `cron` finds the
+schedule endpoints though the word is in none of their paths, and `delete`
+finds every destructive endpoint at once, which is a useful thing to look at
+before you start.
 
-**Top right** — a badge showing whether you're signed in. Green with a token
-fragment means requests will be authorised; red means they won't.
+**Top right** — **Authorized** in green with a padlock, or **Not authorized**
+in red. The token itself is not shown; beside the badge is a button that
+copies it.
 
 ## Sending a request
 
@@ -117,7 +139,11 @@ fragment means requests will be authorised; red means they won't.
 5. **Send.**
 
 The response shows the **status code**, whether it succeeded, **how long it
-took**, and the body — pretty-printed when it's JSON, raw otherwise.
+took in milliseconds**, the **response headers**, and the body —
+pretty-printed when it's JSON, raw otherwise.
+
+The timing is measured in your browser, so it is the round trip as you
+experienced it, not the server's own processing time.
 
 ## Reading the result
 
@@ -134,14 +160,22 @@ took**, and the body — pretty-printed when it's JSON, raw otherwise.
 couldn't make the call — usually a network problem or a CORS restriction. The
 panel adds a hint when this happens.
 
-## Copy as curl
+## The curl command
 
-The **copy curl** button puts the equivalent command-line request on your
-clipboard, ready to paste into a terminal.
+**It is shown on the screen, not only copied.** Every open endpoint displays
+the exact `curl` for what you have filled in, and a button copies it.
 
-⚠️ **The command contains your login token in full.** It has to, or it wouldn't
-work — but that means a curl pasted into a ticket, an email or a group chat
-hands over your session. Strip the `Authorization` line before sharing one.
+⚠️ **It contains your login token in full, in both places.** It has to, or it
+wouldn't work — but that means two different accidents:
+
+- a curl **pasted** into a ticket, an email or a group chat hands over your
+  session
+- a **screenshot** of this screen does the same, and is easier to do without
+  noticing
+
+Strip the `Authorization` line before sharing either. The same applies to the
+**copy token** button at the top: what it puts on your clipboard is the bearer
+token itself, with nothing around it to make it look dangerous.
 
 ## Careful
 

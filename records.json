@@ -2388,12 +2388,12 @@
    "html": "18-api-explorer.html#reading-the-result"
   },
   {
-   "id": "18-api-explorer#copy-as-curl",
+   "id": "18-api-explorer#the-curl-command",
    "kind": "section",
-   "text": "Copy as curl",
+   "text": "The curl command",
    "chapter": "18-api-explorer",
    "url": "/api",
-   "html": "18-api-explorer.html#copy-as-curl"
+   "html": "18-api-explorer.html#the-curl-command"
   },
   {
    "id": "18-api-explorer#careful",
