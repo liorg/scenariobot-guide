@@ -784,6 +784,25 @@ rather than one per phone.
 
 → [Chapter 14](14-settings.md)
 
+### A strange number messaged my phone about a "CHECK ID"
+
+That is the daily health check, and it is us. The sender is the Business
+account **grossman.bot** — open its profile and you will see the name, the
+logo and `https://grossman.bot/`. The message says *No action is needed*, and
+it means it: the phone answers by itself. See
+[Chapter 03](03-phones.md#the-daily-health-check).
+
+### I got "the health check failed" — what do I do
+
+Open the phone. If it shows as **disconnected**, reconnect it. If it shows as
+active but still failed, the handset has WhatsApp but is not answering — that
+is the container or the app, not the link, and it is worth disconnecting and
+reconnecting once.
+
+**You will not be told again tomorrow if it stays broken.** The notification
+comes once when it breaks and once when it recovers, so silence after a
+failure is not good news — check the phone itself.
+
 ## Save is blocked and the ⚙️ tab has a dot
 
 **Cause:** the **trusted domain** on the Advanced tab is not a valid domain.

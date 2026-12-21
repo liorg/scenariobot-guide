@@ -307,6 +307,56 @@ something ends it. See [Chapter 15](15-tips.md) for what keeps it alive.
 > is blocked and a banner says so. **Rented phones are not counted** — they
 > are billed by the hour instead ([Chapter 25](25-plans.md)).
 
+## The daily health check
+
+**Once a day the platform tests every active phone, by messaging it.** You do
+not start it, you cannot schedule it, and in the normal case you never hear
+about it.
+
+A dedicated number sends each phone a short WhatsApp template:
+
+> Automated service health check. CHECK ID: `4821` . No action is needed.
+
+The phone answers it by itself, with the same code, and the check passes. The
+whole exchange is between two machines; nothing reaches your bots and nothing
+is recorded as a call.
+
+**The sender is a Business account you can check.** It shows as
+**grossman.bot** with our logo, `contact@grossman.bot` and
+`https://grossman.bot/` on its profile. If you have ever wondered whether a
+message like that is real, open the sender's profile — that is what it is
+there for. And the message means what it says: **no action is needed**, from
+you or from whoever holds the handset.
+
+**You hear about it only when something changes.** Two notifications exist,
+and both are about a change of state:
+
+| | |
+|---|---|
+| **the check failed** | the phone did not answer today, and did answer before |
+| **the phone is back** | it answered again after having failed |
+
+**A phone that stays broken does not notify you every day.** You are told
+once, when it breaks, and once when it comes back. That is deliberate: a
+notification that arrives daily stops being read.
+
+**Cloud API phones are not checked.** The test is about a linked handset still
+being reachable through WhatsApp, which is a question that only applies to
+Baileys phones ([Chapter 03](03-phones.md#two-kinds-of-phone)).
+
+### What a failure actually means
+
+There are two ways to fail, and they point at different things:
+
+| What happened | What it means |
+|---|---|
+| the message **reached** the phone, no answer came back | the handset has WhatsApp but is not responding — its container, or the app on it |
+| the message **never arrived** | the phone is disconnected from WhatsApp — reconnect it ([Chapter 03](03-phones.md#reconnecting)) |
+
+A third case is not your problem and does not notify you: if WhatsApp itself
+rejected the test message, the fault is on our side and the check is thrown
+away rather than blamed on your phone.
+
 ## Deleting a phone
 
 **🗑️ Delete phone** is in the **ℹ️ phone details** dialog, and only there —
