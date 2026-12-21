@@ -3,7 +3,9 @@ id: 08-templates
 title: Message templates and approval
 label: Template
 terms: ["template"]
-screen: screen-templates
+screen:
+  - screen-templates
+  - screen-template-new
 url: /phones/templates
 keywords:
   - template
@@ -95,6 +97,35 @@ template. A reply inside an active conversation does not.
 
 A template moves through **pending → approved → published**, and can also be
 **rejected** or **paused**.
+
+### Writing one
+
+![The new template dialog](img/screen-template-new.svg)
+
+| # | What it is |
+|---|---|
+| **1** | Name, language and category — all three go to Meta |
+| **2** | **+ {{n}}** adds the next slot where the cursor is |
+| **3** | 1,024 characters in the body; 60 in the header and footer |
+| **4** | What the message will look like, with your examples filled in |
+| **5** | Everything Meta would reject, counted before you send it |
+
+**Only the body is required.** Header, footer and buttons are all optional,
+and a template that is nothing but a body is perfectly normal. The header is
+one of text, image, document or video — not several.
+
+**Three categories, and the choice is not cosmetic**: `UTILITY`,
+`MARKETING`, `AUTHENTICATION`. Meta reads it as a promise about what the
+message is for, and judges the wording against it — a marketing sentence in a
+utility template is one of the commonest rejections.
+
+**Up to three buttons**, each a quick reply or a link.
+
+**The issues box is the whole point of writing it here.** It counts what Meta
+would reject — a missing example for a `{{n}}`, a body over the limit, a
+parameter at the very start or end of the text — and it counts while you type,
+so you fix it in seconds instead of waiting for a rejection
+([Approval happens by itself](#approval-happens-by-itself)).
 
 ## The templates you start with
 

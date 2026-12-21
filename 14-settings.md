@@ -3,7 +3,10 @@ id: 14-settings
 title: Settings, two-step verification and notifications
 label: Settings
 terms: ["settings", "profile", "avatar", "2fa", "two-step", "verification", "notification"]
-screen: screen-settings
+screen:
+  - screen-settings
+  - screen-notifications
+  - screen-user-menu
 url: /settings
 keywords:
   - settings
@@ -358,6 +361,25 @@ are not.
 
 ## Notifications
 
+![The notifications panel](img/screen-notifications.svg)
+
+| # | What it is |
+|---|---|
+| **1** | How many are unread |
+| **2** | An unread one is tinted, and a click marks it read |
+| **3** | The level · whether it was emailed · unread · who raised it |
+| **4** | ℹ️ info · ✅ success · ⚠️ warning · 🔴 error |
+| **5** | **Clear all** — it asks first, and cannot be undone |
+
+**The last chip on a row says who raised it**, and it is the quickest way to
+read the list: `canary` is the daily health check
+([Chapter 03](03-phones.md#the-daily-health-check)), `billing` is money, and a
+call writes its own.
+
+**📤 Sent / 📭 Not sent is about email, not WhatsApp.** It tells you whether
+that notification also went to your inbox, which depends on the toggles in
+⚙️ Advanced — so a row marked *Not sent* is one only you, here, have seen.
+
 The bell collects things worth knowing about, and **every scenario that
 finishes writes one** — whether it succeeded or not.
 
@@ -393,6 +415,22 @@ last one has nothing to click through to — the phone isn't yours by then.
 That is worth knowing for rentals: the *ending soon* warning is a ⚠️, so with
 **Errors only** on you get the mail saying the rental **ended** but not the one
 warning you it was about to. Turn **Errors only** off if you want that one.
+
+## The account menu
+
+Your initial at the end of the top bar opens it.
+
+![The account menu](img/screen-user-menu.svg)
+
+| # | What it is |
+|---|---|
+| **1** | Your initial, at the end of the top bar |
+| **2** | Who you are signed in as — name and email |
+| **3** | **Settings** — the same dialog as ⚙️, seven tabs |
+| **4** | **Logout** — signs you out on this device |
+
+Between them sit **Privacy Policy** and **Help**. There is nothing else in the
+menu: it is four items, and the one you will use is Settings.
 
 ## Privacy policy
 

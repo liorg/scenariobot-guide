@@ -62,7 +62,8 @@
    "label": "Template",
    "label_key": "guideChapter08Templates",
    "screens": [
-    "screen-templates"
+    "screen-templates",
+    "screen-template-new"
    ]
   },
   "09-schedules": {
@@ -112,7 +113,9 @@
    "label": "Settings",
    "label_key": "guideChapter14Settings",
    "screens": [
-    "screen-settings"
+    "screen-settings",
+    "screen-notifications",
+    "screen-user-menu"
    ]
   },
   "15-tips": {

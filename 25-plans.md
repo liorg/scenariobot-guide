@@ -254,11 +254,18 @@ directions:
 way.** A rise waits for the next month to begin; a drop does not wait at all.
 Between them, the month you are in can only ever get cheaper.
 
-**You are told before a rise takes effect**, not after it appears on the bill.
-The notice says the price now, the price from the next month, and the date it
-changes — which is the information you need to decide whether to stay on that
-plan. A drop is simply applied; there is nothing to decide and nothing to warn
+**You are told twice before a rise takes effect**, not once it appears on the
+bill: **30 days ahead and again 7 days ahead**, and a banner sits on
+💳 Billing for the whole window in between. Each notice says the price now,
+the price from the next month, and the date it changes — which is what you
+need in order to decide whether to stay on that plan, and enough time to free
+up phones and bots if you decide to move down
+([the 24-hour wait](#common-questions) is part of that arithmetic).
+
+A drop is simply applied; there is nothing to decide and nothing to warn
 about.
+
+**None of this applies to rentals** — see [Renting a phone](#renting-a-phone).
 
 ## Renting a phone
 
@@ -271,8 +278,17 @@ The rental dialog shows the price next to each duration, and:
 - **{price} is added to your balance** — it joins the current month's bill
 - **not available right now** — no durations are on offer at the moment
 
-**The price is fixed when you book.** If the rate goes up during your rental,
-you keep the price you booked at; if it goes down, you get the lower one.
+**A rental is priced by the hour, so a change reaches it by the hour.** If the
+rate moves while your rental is running, the hours you have already used keep
+the price they were charged at and **the new rate applies from the hour the
+change takes effect** — up or down alike.
+
+**That is the one place a rise does not wait**, and it is a consequence of the
+unit rather than an exception to the rule: a plan is billed by the month, so a
+rise waits for the next month; a rental is billed by the hour, so it waits for
+the next hour. There is no 30-day notice for something that turns over sixty
+times a day — what protects you here is that the price is on the screen when
+you press Start, and a rental is hours long, not months.
 
 ## Common questions
 
