@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 340" width="1020" height="340" role="img" aria-label="The rented phones list">
-  <title>The rented phones list</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 600" width="1020" height="600" role="img" aria-label="Choosing a phone to rent">
+  <title>Choosing a phone to rent</title>
 
   <style>
     .bg{fill:#F7F9FC}.panel{fill:#FFFFFF;stroke:#E4EAF4;stroke-width:1.5}
@@ -18,84 +18,111 @@
     }
   </style>
 
-  <rect class="bg" x="0" y="0" width="1020" height="340" rx="10"/>
-  <text id="rent-title" x="32" y="44" font-size="15" class="t b" text-anchor="start">Rent a phone</text>
-  <rect id="rent-table" x="32" y="62" width="956" height="196" rx="12" class="panel"/>
-  <rect id="rent-head" x="32" y="62" width="956" height="30" rx="0" class="sub"/>
-  <text id="rent-th-n" x="52" y="81.0" font-size="9" class="t-mut b" text-anchor="start">NUMBER</text>
-  <text id="rent-th-w" x="300" y="81.0" font-size="9" class="t-mut b" text-anchor="start">WHATSAPP</text>
-  <text id="rent-th-v" x="440" y="81.0" font-size="9" class="t-mut b" text-anchor="start">VERIFIED</text>
-  <text id="rent-th-d" x="598" y="81.0" font-size="9" class="t-mut b" text-anchor="start">DEVICE</text>
-  <text id="rent-th-l" x="724" y="81.0" font-size="9" class="t-mut b" text-anchor="start">TIME LEFT</text>
-  <text id="rent-th-a" x="900" y="81.0" font-size="9" class="t-mut b" text-anchor="start">ACTION</text>
-  <rect id="rent-row-0-bg" x="33" y="92" width="954" height="54" rx="0" class="" style="fill:#EEF2FF;stroke:none"/>
-  <text id="rent-row-0-number" x="52" y="118" font-size="11.5" class="t b mono" text-anchor="start">+972504477197</text>
-  <rect id="rent-row-0-own" x="170" y="106" width="70" height="18" rx="9" class="" style="fill:#EEF2FF"/>
-  <text id="rent-row-0-own-text" x="205.0" y="119" font-size="9" class="t b" text-anchor="middle" style="fill:#3B5BDB">Mine</text>
-  <rect id="rent-row-0-whatsapp" x="300" y="106" width="92" height="18" rx="9" class="" style="fill:#EBFBEE"/>
-  <text id="rent-row-0-whatsapp-text" x="346.0" y="119" font-size="9" class="t b" text-anchor="middle" style="fill:#2F9E44">WhatsApp</text>
-  <rect id="rent-row-0-verified" x="440" y="106" width="92" height="18" rx="9" class="" style="fill:#EBFBEE"/>
-  <text id="rent-row-0-verified-text" x="486.0" y="119" font-size="9" class="t b" text-anchor="middle" style="fill:#2F9E44">Verified</text>
-  <circle id="rent-row-0-dot" cx="602" cy="115" r="5" style="fill:#2F9E44"/>
-  <text id="rent-row-0-device" x="616" y="119" font-size="10.5" class="t" text-anchor="start">Online</text>
-  <text id="rent-row-0-left" x="724" y="119" font-size="11.5" class="t b mono" text-anchor="start">02:38:00</text>
-  <rect id="rent-row-0-btn" x="892" y="104" width="72" height="30" rx="8" class="" style="fill:#FFF5F5;stroke:#C92A2A33"/>
-  <text id="rent-row-0-btn-label" x="928.0" y="123.0" font-size="11" class="t b" text-anchor="middle" style="fill:#C92A2A">End</text>
-  <line x1="32" y1="146" x2="988" y2="146" class="line"/>
-  <text id="rent-row-1-number" x="52" y="173" font-size="11.5" class="t b mono" text-anchor="start">+972504476645</text>
-  <rect id="rent-row-1-own" x="170" y="161" width="70" height="18" rx="9" class="" style="fill:#F1F5F9"/>
-  <text id="rent-row-1-own-text" x="205.0" y="174" font-size="9" class="t b" text-anchor="middle" style="fill:#8896A7">Available</text>
-  <rect id="rent-row-1-whatsapp" x="300" y="161" width="92" height="18" rx="9" class="" style="fill:#EBFBEE"/>
-  <text id="rent-row-1-whatsapp-text" x="346.0" y="174" font-size="9" class="t b" text-anchor="middle" style="fill:#2F9E44">Business</text>
-  <rect id="rent-row-1-verified" x="440" y="161" width="92" height="18" rx="9" class="" style="fill:#EBFBEE"/>
-  <text id="rent-row-1-verified-text" x="486.0" y="174" font-size="9" class="t b" text-anchor="middle" style="fill:#2F9E44">Verified</text>
-  <circle id="rent-row-1-dot" cx="602" cy="170" r="5" style="fill:#2F9E44"/>
-  <text id="rent-row-1-device" x="616" y="174" font-size="10.5" class="t" text-anchor="start">Online</text>
-  <text id="rent-row-1-left" x="724" y="174" font-size="11.5" class="t-mut mono" text-anchor="start">—</text>
-  <rect id="rent-row-1-btn" x="892" y="159" width="72" height="30" rx="8" class="" style="fill:#3B5BDB"/>
-  <text id="rent-row-1-btn-label" x="928.0" y="178.0" font-size="11" class="t b" text-anchor="middle" style="fill:#FFFFFF">Rent</text>
-  <line x1="32" y1="201" x2="988" y2="201" class="line"/>
-  <text id="rent-row-2-number" x="52" y="228" font-size="11.5" class="t b mono" text-anchor="start">+972504471122</text>
-  <rect id="rent-row-2-own" x="170" y="216" width="70" height="18" rx="9" class="" style="fill:#F1F5F9"/>
-  <text id="rent-row-2-own-text" x="205.0" y="229" font-size="9" class="t b" text-anchor="middle" style="fill:#8896A7">Available</text>
-  <rect id="rent-row-2-whatsapp" x="300" y="216" width="92" height="18" rx="9" class="" style="fill:#F1F5F9"/>
-  <text id="rent-row-2-whatsapp-text" x="346.0" y="229" font-size="9" class="t b" text-anchor="middle" style="fill:#8896A7">not installed</text>
-  <rect id="rent-row-2-verified" x="440" y="216" width="92" height="18" rx="9" class="" style="fill:#F1F5F9"/>
-  <text id="rent-row-2-verified-text" x="486.0" y="229" font-size="9" class="t b" text-anchor="middle" style="fill:#8896A7">Not verified</text>
-  <circle id="rent-row-2-dot" cx="602" cy="225" r="5" style="fill:#C92A2A"/>
-  <text id="rent-row-2-device" x="616" y="229" font-size="10.5" class="t" text-anchor="start">Offline</text>
-  <text id="rent-row-2-left" x="724" y="229" font-size="11.5" class="t-mut mono" text-anchor="start">—</text>
-  <rect id="rent-row-2-btn" x="892" y="214" width="72" height="30" rx="8" class="" style="fill:#3B5BDB"/>
-  <text id="rent-row-2-btn-label" x="928.0" y="233.0" font-size="11" class="t b" text-anchor="middle" style="fill:#FFFFFF">Rent</text>
-  <text id="rent-paging" x="510" y="288" font-size="10" class="t-mut" text-anchor="middle">‹ Previous    page 1 of 3    Next ›</text>
+  <rect class="bg" x="0" y="0" width="1020" height="600" rx="10"/>
+  <text id="rent-title" x="32" y="44" font-size="15" class="t b" text-anchor="start">Choose your phone</text>
+  <text id="rent-count" x="186" y="44" font-size="15" class="t b" text-anchor="start" style="fill:#3B5BDB">(3)</text>
+  <text id="rent-price-line" x="32" y="66" font-size="10.5" class="t-mut" text-anchor="start">$5.00 / hour · billed per minute · until you stop · </text>
+  <text id="rent-price-bonus" x="290" y="66" font-size="10.5" class="t b" text-anchor="start" style="fill:#E67700">No charge on Shabbat and Yom Tov</text>
+  <text id="rent-prefix-label" x="32" y="92" font-size="9.5" class="t-mut" text-anchor="start">Number starts with…</text>
+  <rect id="rent-prefix" x="32" y="100" width="200" height="34" rx="9" class="sub"/>
+  <text id="rent-prefix-val" x="50" y="122" font-size="11.5" class="t mono" text-anchor="start">+972 50</text>
+  <rect id="rent-filter-0" x="252" y="100" width="94" height="34" rx="17" class="" style="fill:#3B5BDB;stroke:none"/>
+  <text id="rent-filter-0-l" x="299" y="122" font-size="10.5" class="t b" text-anchor="middle" style="fill:#FFFFFF">All  3</text>
+  <rect id="rent-filter-1" x="356" y="100" width="94" height="34" rx="17" class="sub"/>
+  <text id="rent-filter-1-l" x="403" y="122" font-size="10.5" class="t" text-anchor="middle">Available  2</text>
+  <rect id="rent-filter-2" x="460" y="100" width="94" height="34" rx="17" class="sub"/>
+  <text id="rent-filter-2-l" x="507" y="122" font-size="10.5" class="t" text-anchor="middle">Rented  1</text>
+  <rect id="rent-filter-3" x="564" y="100" width="94" height="34" rx="17" class="sub"/>
+  <text id="rent-filter-3-l" x="611" y="122" font-size="10.5" class="t" text-anchor="middle">Mine  1</text>
+  <rect id="rent-banner" x="32" y="148" width="956" height="36" rx="9" class="" style="fill:#EBFBEE;stroke:#2F9E4433"/>
+  <text id="rent-banner-text" x="52" y="171" font-size="11.5" class="t b" text-anchor="start" style="fill:#2F9E44">✓  Rental of +972504477197 ended. Total: $0.25</text>
+  <rect id="rent-card-0" x="32" y="204" width="222" height="336" rx="26" class="" style="fill:#FFFFFF;stroke:#E67700;stroke-width:4"/>
+  <rect x="110" y="214" width="66" height="13" rx="6.5" style="fill:#1F2733"/>
+  <rect id="rent-card-0-screen" x="44" y="236" width="198" height="292" rx="16" class="" style="fill:#FFF9DB;stroke:none"/>
+  <circle id="rent-card-0-dot" cx="64" cy="258" r="5" style="fill:#2F9E44"/>
+  <rect id="rent-card-0-state" x="150" y="248" width="84" height="18" rx="9" class="" style="fill:#FFFFFF"/>
+  <text id="rent-card-0-state-text" x="192.0" y="261" font-size="9" class="t b" text-anchor="middle" style="fill:#E67700">Mine</text>
+  <text id="rent-card-0-number" x="143" y="290" font-size="12.5" class="t b mono" text-anchor="middle">+972504477197</text>
+  <text id="rent-card-0-model" x="143" y="308" font-size="9" class="t-mut" text-anchor="middle">SM-A065F · Android 16</text>
+  <text id="rent-card-0-timer" x="143" y="362" font-size="20" class="t b mono" text-anchor="middle" style="fill:#E67700">01:23:45</text>
+  <text id="rent-card-0-amount" x="143" y="386" font-size="11.5" class="t b" text-anchor="middle">$6.98 so far</text>
+  <rect id="rent-card-0-rest" x="84" y="402" width="118" height="18" rx="9" class="" style="fill:#FFFFFF"/>
+  <text id="rent-card-0-rest-text" x="143.0" y="415" font-size="9" class="t b" text-anchor="middle" style="fill:#E67700">🕯  not charging</text>
+  <rect id="rent-card-0-verified" x="54" y="442" width="76" height="18" rx="9" class="" style="fill:#FFFFFF"/>
+  <text id="rent-card-0-verified-text" x="92.0" y="455" font-size="9" class="t b" text-anchor="middle" style="fill:#2F9E44">Verified</text>
+  <rect id="rent-card-0-wa" x="138" y="442" width="88" height="18" rx="9" class="" style="fill:#FFFFFF"/>
+  <text id="rent-card-0-wa-text" x="182.0" y="455" font-size="9" class="t b" text-anchor="middle" style="fill:#2F9E44">WhatsApp</text>
+  <rect id="rent-card-0-btn" x="54" y="476" width="178" height="34" rx="8" class="" style="fill:#FFF5F5;stroke:#C92A2A33"/>
+  <text id="rent-card-0-btn-label" x="143.0" y="497.0" font-size="11" class="t b" text-anchor="middle" style="fill:#C92A2A">Stop rental</text>
+  <rect id="rent-card-1" x="282" y="204" width="222" height="336" rx="26" class="" style="fill:#FFFFFF;stroke:#1F2733;stroke-width:3"/>
+  <rect x="360" y="214" width="66" height="13" rx="6.5" style="fill:#1F2733"/>
+  <rect id="rent-card-1-screen" x="294" y="236" width="198" height="292" rx="16" class="" style="fill:#EBFBEE;stroke:none"/>
+  <circle id="rent-card-1-dot" cx="314" cy="258" r="5" style="fill:#2F9E44"/>
+  <rect id="rent-card-1-state" x="400" y="248" width="84" height="18" rx="9" class="" style="fill:#FFFFFF"/>
+  <text id="rent-card-1-state-text" x="442.0" y="261" font-size="9" class="t b" text-anchor="middle" style="fill:#2F9E44">Available</text>
+  <text id="rent-card-1-number" x="393" y="290" font-size="12.5" class="t b mono" text-anchor="middle">+972508375877</text>
+  <text id="rent-card-1-model" x="393" y="308" font-size="9" class="t-mut" text-anchor="middle">SM-A065F · Android 16</text>
+  <text id="rent-card-1-icon" x="393" y="374" font-size="26" class="" text-anchor="middle">💼</text>
+  <rect id="rent-card-1-verified" x="304" y="442" width="76" height="18" rx="9" class="" style="fill:#FFFFFF"/>
+  <text id="rent-card-1-verified-text" x="342.0" y="455" font-size="9" class="t b" text-anchor="middle" style="fill:#2F9E44">Verified</text>
+  <rect id="rent-card-1-wa" x="388" y="442" width="88" height="18" rx="9" class="" style="fill:#FFFFFF"/>
+  <text id="rent-card-1-wa-text" x="432.0" y="455" font-size="9" class="t b" text-anchor="middle" style="fill:#3B5BDB">Business</text>
+  <rect id="rent-card-1-btn" x="304" y="476" width="178" height="34" rx="8" class="" style="fill:#3B5BDB"/>
+  <text id="rent-card-1-btn-label" x="393.0" y="497.0" font-size="11" class="t b" text-anchor="middle" style="fill:#FFFFFF">Rent · $5.00</text>
+  <rect id="rent-card-2" x="532" y="204" width="222" height="336" rx="26" class="" style="fill:#FFFFFF;stroke:#1F2733;stroke-width:3"/>
+  <rect x="610" y="214" width="66" height="13" rx="6.5" style="fill:#1F2733"/>
+  <rect id="rent-card-2-screen" x="544" y="236" width="198" height="292" rx="16" class="" style="fill:#F1F5F9;stroke:none"/>
+  <circle id="rent-card-2-dot" cx="564" cy="258" r="5" style="fill:#C92A2A"/>
+  <rect id="rent-card-2-state" x="650" y="248" width="84" height="18" rx="9" class="" style="fill:#FFFFFF"/>
+  <text id="rent-card-2-state-text" x="692.0" y="261" font-size="9" class="t b" text-anchor="middle" style="fill:#8896A7">Taken right now</text>
+  <text id="rent-card-2-number" x="643" y="290" font-size="12.5" class="t b mono" text-anchor="middle">+972504471122</text>
+  <text id="rent-card-2-model" x="643" y="308" font-size="9" class="t-mut" text-anchor="middle">SM-A065F · Android 16</text>
+  <text id="rent-card-2-icon" x="643" y="374" font-size="26" class="" text-anchor="middle">💬</text>
+  <rect id="rent-card-2-verified" x="554" y="442" width="76" height="18" rx="9" class="" style="fill:#FFFFFF"/>
+  <text id="rent-card-2-verified-text" x="592.0" y="455" font-size="9" class="t b" text-anchor="middle" style="fill:#2F9E44">Verified</text>
+  <rect id="rent-card-2-wa" x="638" y="442" width="88" height="18" rx="9" class="" style="fill:#FFFFFF"/>
+  <text id="rent-card-2-wa-text" x="682.0" y="455" font-size="9" class="t b" text-anchor="middle" style="fill:#2F9E44">WhatsApp</text>
+  <rect id="rent-card-2-btn" x="554" y="476" width="178" height="34" rx="9" class="sub"/>
+  <text id="rent-card-2-btn-l" x="643" y="498" font-size="10.5" class="t-mut" text-anchor="middle">🔒  Rented</text>
+  <text id="rent-paging" x="510" y="588" font-size="10" class="t-mut" text-anchor="middle">‹ Previous    page 1 of 2    Next ›</text>
   <g id="callout-1">
-    <circle cx="300" cy="24" r="11" class="cal"/>
-    <text x="300" y="28" class="cal-t" text-anchor="middle">1</text>
+    <circle cx="1004" cy="62" r="11" class="cal"/>
+    <text x="1004" y="66" class="cal-t" text-anchor="middle">1</text>
   </g>
-  <path class="dash" d="M 300 32 L 252 104"/>
+  <path class="dash" d="M 993 62 L 478 62"/>
   <g id="callout-2">
-    <circle cx="700" cy="24" r="11" class="cal"/>
-    <text x="700" y="28" class="cal-t" text-anchor="middle">2</text>
+    <circle cx="28" cy="118" r="11" class="cal"/>
+    <text x="28" y="122" class="cal-t" text-anchor="middle">2</text>
   </g>
-  <path class="dash" d="M 700 32 L 346 140"/>
+  <path class="dash" d="M 39 118 L 28 118"/>
   <g id="callout-3">
-    <circle cx="1004" cy="210" r="11" class="cal"/>
-    <text x="1004" y="214" class="cal-t" text-anchor="middle">3</text>
+    <circle cx="760" cy="117" r="11" class="cal"/>
+    <text x="760" y="121" class="cal-t" text-anchor="middle">3</text>
   </g>
-  <path class="dash" d="M 993 210 L 540 210"/>
+  <path class="dash" d="M 749 117 L 662 117"/>
   <g id="callout-4">
-    <circle cx="1004" cy="170" r="11" class="cal"/>
-    <text x="1004" y="174" class="cal-t" text-anchor="middle">4</text>
+    <circle cx="1004" cy="166" r="11" class="cal"/>
+    <text x="1004" y="170" class="cal-t" text-anchor="middle">4</text>
   </g>
-  <path class="dash" d="M 993 170 L 612 196"/>
+  <path class="dash" d="M 993 166 L 988 166"/>
   <g id="callout-5">
-    <circle cx="752" cy="300" r="11" class="cal"/>
-    <text x="752" y="304" class="cal-t" text-anchor="middle">5</text>
+    <circle cx="28" cy="362" r="11" class="cal"/>
+    <text x="28" y="366" class="cal-t" text-anchor="middle">5</text>
   </g>
-  <path class="dash" d="M 752 290 L 752 128"/>
+  <path class="dash" d="M 39 362 L 60 362"/>
   <g id="callout-6">
-    <circle cx="1004" cy="76" r="11" class="cal"/>
-    <text x="1004" y="80" class="cal-t" text-anchor="middle">6</text>
+    <circle cx="28" cy="406" r="11" class="cal"/>
+    <text x="28" y="410" class="cal-t" text-anchor="middle">6</text>
   </g>
-  <path class="dash" d="M 993 76 L 964 100"/>
+  <path class="dash" d="M 39 406 L 72 406"/>
+  <g id="callout-7">
+    <circle cx="393" cy="556" r="11" class="cal"/>
+    <text x="393" y="560" class="cal-t" text-anchor="middle">7</text>
+  </g>
+  <path class="dash" d="M 393 545 L 393 512"/>
+  <g id="callout-8">
+    <circle cx="1004" cy="250" r="11" class="cal"/>
+    <text x="1004" y="254" class="cal-t" text-anchor="middle">8</text>
+  </g>
+  <path class="dash" d="M 993 250 L 686 250"/>
 </svg>

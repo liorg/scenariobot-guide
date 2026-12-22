@@ -284,7 +284,7 @@
         "nb-count": "How many are unread",
         "nb-0-row": "Unread — tinted, and a click marks it read",
         "nb-0-level": "The level · whether it was emailed · unread · who raised it",
-        "nb-1-icon": "ℹ️ info · ✅ success · ⚠️ warning · 🔴 error",
+        "nb-1-icon": "ℹ️ info · ✅ success · ⚠️ warning · 🔴 error · 📢 system",
         "nb-clear-all": "Clear all — it asks first, and cannot be undone"
       },
       "callouts": {
@@ -402,43 +402,49 @@
       "chapter": "20-rented-phones",
       "url": "/rent",
       "elements": {
-        "rd-opt-1": "Pick how long — each length has its own price",
-        "rd-balance": "It is not paid now — it joins this month's bill",
-        "rd-terms-1": "What you get, and what is lost at the end",
-        "rd-start": "Start — the phone is yours, and the clock begins"
+        "rd-price": "The hour price, and the minute it is billed in",
+        "rd-bonus": "Shown only if your rest policy earns it",
+        "rd-balance": "Not paid now — it joins this month's bill",
+        "rd-start": "Rent — the meter starts at once",
+        "rd-cancel": "Close without renting",
+        "rd-title": "The number you are about to rent"
       },
       "callouts": {
-        "1": "rd-opt-1",
-        "2": "rd-balance",
-        "3": "rd-terms-1",
+        "1": "rd-price",
+        "2": "rd-bonus",
+        "3": "rd-balance",
         "4": "rd-start"
       }
     },
     "screen-rent-list": {
-      "title": "The rented phones list",
+      "title": "Choosing a phone to rent",
       "chapter": "20-rented-phones",
       "url": "/rent",
       "elements": {
-        "rent-row-0-number": "The number, with a Mine or Available chip",
-        "rent-row-1-whatsapp": "WhatsApp, Business, or not installed",
-        "rent-row-2-verified": "Whether the handset was ever verified",
-        "rent-row-2-dot": "Green = handset online, red = unplugged",
-        "rent-row-0-left": "Your rental's countdown — red under five minutes",
-        "rent-row-0-btn": "End on yours, Rent on an available row",
-        "rent-row-1-btn": "Rent — on a row that is not yours",
-        "rent-row-1-number": "An available number",
-        "rent-row-1-verified": "Verified on an available row",
-        "rent-row-1-left": "No countdown on a row that is not yours",
-        "rent-row-1-dot": "The handset's state on an available row",
-        "rent-row-0-whatsapp": "WhatsApp on your own rental"
+        "rent-price-line": "What it costs, and that it runs until you stop",
+        "rent-prefix": "Find a number by how it starts",
+        "rent-filter-1": "All · Available · Rented · Mine, each with a count",
+        "rent-banner": "What the last rental came to",
+        "rent-card-0-timer": "Your rental: how long, and how much so far",
+        "rent-card-0-rest": "🕯 while Shabbat or Yom Tov is in — the meter is paused",
+        "rent-card-1-btn": "Rent — the hour price is on the button",
+        "rent-card-2-state": "Somebody else has it",
+        "rent-card-0-btn": "Stop rental — on yours",
+        "rent-card-1-wa": "WhatsApp or Business on an available handset",
+        "rent-card-1-verified": "Whether the handset was ever verified",
+        "rent-card-1-dot": "Green = handset online, red = unplugged",
+        "rent-card-1-number": "An available number",
+        "rent-card-0-amount": "What your rental has cost so far"
       },
       "callouts": {
-        "1": "rent-row-0-number",
-        "2": "rent-row-1-whatsapp",
-        "3": "rent-row-2-verified",
-        "4": "rent-row-2-dot",
-        "5": "rent-row-0-left",
-        "6": "rent-row-0-btn"
+        "1": "rent-price-line",
+        "2": "rent-prefix",
+        "3": "rent-filter-1",
+        "4": "rent-banner",
+        "5": "rent-card-0-timer",
+        "6": "rent-card-0-rest",
+        "7": "rent-card-1-btn",
+        "8": "rent-card-2-state"
       }
     },
     "screen-rest": {

@@ -25,6 +25,7 @@ STYLE = """
 """
 C = dict(pri="#3B5BDB", priL="#EEF2FF", ok="#2F9E44", okL="#EBFBEE",
          warn="#E67700", warnL="#FFF9DB", bad="#C92A2A", badL="#FFF5F5",
+         sys="#6741D9", sysL="#F3F0FF",
          wa="#075E54", waBtn="#128C7E", waBg="#ECE5DD", waOut="#DCF8C6")
 
 class Dia:
@@ -1381,45 +1382,51 @@ d.note("se-log-chip", "The schedule\u2019s own word for the firing \u2014 not th
        700, 340, (689, 340, 642, 340))
 d.save()
 
-d = Dia("screen-rent-dialog", 620, 520, "Renting a phone", "20-rented-phones", "/rent")
-d.rect("rd-dialog", 20, 16, 580, 488, rx=14)
-d.text("rd-title", 48, 60, "Rent +972504477197", 16, "t b")
-d.text("rd-label", 48, 92, "Rental time", 10.5, "t-mut")
+d = Dia("screen-rent-dialog", 620, 470, "Renting a phone", "20-rented-phones", "/rent")
+d.rect("rd-dialog", 20, 16, 580, 438, rx=14)
+d.text("rd-title", 48, 58, "Rent +972504477197", 16, "t b")
+d.text("rd-sub", 48, 78, "SM-A065F \u00B7 Android 16 \u00B7 WhatsApp verified", 10, "t-mut")
 
-_opts = [("1 hour", "$5", 48, 106, 166), ("3 hours", "$15", 226, 106, 166),
-         ("8 hours", "$40", 404, 106, 166), ("24 hours", "$120", 48, 188, 522)]
-for i, (dur, price, x, y, w) in enumerate(_opts):
-    on = dur == "3 hours"
-    d.rect(f"rd-opt-{i}", x, y, w, 66, cls="" if on else "sub", rx=10,
-           style=f"fill:{C['priL']};stroke:{C['pri']};stroke-width:2" if on else None)
-    d.text(f"rd-opt-{i}-dur", x + w / 2, y + 28, dur, 13, "t b", "middle",
-           f"fill:{C['pri']}" if on else None)
-    d.text(f"rd-opt-{i}-price", x + w / 2, y + 50, price, 11.5, "t-mut", "middle",
-           f"fill:{C['pri']}" if on else None)
-
-d.rect("rd-balance", 48, 278, 522, 40, cls="", rx=10,
+# -- the price block --
+d.rect("rd-price", 48, 96, 522, 86, cls="", rx=10,
        style=f"fill:{C['priL']};stroke:{C['pri']}33")
-d.text("rd-balance-text", 68, 303,
-       "$15 is added to your balance (Settings \u2192 Billing).", 11.5, "t b",
-       style=f"fill:{C['pri']}")
+d.text("rd-price-hour", 70, 134, "$5.00", 24, "t b", style=f"fill:{C['pri']}")
+d.text("rd-price-unit", 142, 134, "/ hour", 12, "t", style=f"fill:{C['pri']}")
+d.text("rd-price-min", 70, 158, "= $0.0833 a minute \u00B7 every minute that starts is charged",
+       10.5, "t-mut")
+d.chip("rd-price-open", 404, 112, 146, "until you stop", C["pri"], "#FFFFFF", 9.5)
 
-d.text("rd-terms-1", 48, 346, "The phone is handed over clean (setup templates are kept).",
+# -- the Shabbat bonus, when the rest policy earns it --
+d.rect("rd-bonus", 48, 194, 522, 44, cls="", rx=10,
+       style=f"fill:{C['okL']};stroke:{C['ok']}33")
+d.text("rd-bonus-icon", 70, 222, "\U0001F56F", 13)
+d.text("rd-bonus-text", 94, 221,
+       "No charge on Shabbat and Yom Tov \u2014 Ashdod", 11.5, "t b",
+       style=f"fill:{C['ok']}")
+
+d.rect("rd-balance", 48, 252, 522, 36, cls="sub", rx=10)
+d.text("rd-balance-text", 70, 275,
+       "The amount is added to your balance (Settings \u2192 Billing).", 11, "t")
+
+d.text("rd-terms-1", 48, 318, "The phone is handed over clean (setup templates are kept).",
        11, "t")
-d.text("rd-terms-2", 48, 366, "When the time is up it returns to the pool and everything",
+d.text("rd-terms-2", 48, 338, "When you stop, it returns to the pool and everything",
        11, "t")
-d.text("rd-terms-3", 48, 386, "created on it is deleted.", 11, "t")
+d.text("rd-terms-3", 48, 358, "created on it is deleted.", 11, "t")
 
-d.btn("rd-cancel", 404, 420, 76, "Cancel", "ghost", 32)
-d.btn("rd-start", 490, 420, 80, "Start", "primary", 32)
+d.btn("rd-cancel", 404, 392, 76, "Cancel", "ghost", 32)
+d.btn("rd-start", 490, 392, 80, "Rent", "primary", 32)
 
-d.note("rd-opt-1", "Pick how long \u2014 each length has its own price", 300, 86,
-       (300, 94, 300, 104))
-d.note("rd-balance", "It is not paid now \u2014 it joins this month's bill", 28, 298,
-       (39, 298, 44, 298))
-d.note("rd-terms-1", "What you get, and what is lost at the end", 28, 366,
-       (39, 366, 44, 366))
-d.note("rd-start", "Start \u2014 the phone is yours, and the clock begins", 300, 460,
-       (311, 460, 486, 444))
+d.note("rd-price", "The hour price, and the minute it is billed in", 28, 128,
+       (39, 128, 44, 128))
+d.note("rd-bonus", "Shown only if your rest policy earns it", 28, 216,
+       (39, 216, 44, 216))
+d.note("rd-balance", "Not paid now \u2014 it joins this month's bill", 28, 272,
+       (39, 272, 44, 272))
+d.note("rd-start", "Rent \u2014 the meter starts at once", 530, 448,
+       (530, 437, 530, 426))
+d.key("rd-cancel", "Close without renting")
+d.key("rd-title", "The number you are about to rent")
 d.save()
 
 d = Dia("screen-chat-view", 560, 660, "The chat view", "12-chat-view", "/phones/<phone>/calls/<contact>")
@@ -1486,60 +1493,250 @@ d.note("chat-template-btn", "A template \u2014 the only way in when the window i
 d.note("chat-send-btn", "Free text \u2014 needs the window open", 552, 612, (541, 612, 514, 612))
 d.save()
 
-d = Dia("screen-rent-list", 1020, 340, "The rented phones list", "20-rented-phones", "/rent")
-d.text("rent-title", 32, 44, "Rent a phone", 15, "t b")
-d.rect("rent-table", 32, 62, 956, 196, rx=12)
-d.head("rent", 32, 62, 956, [("n", 52, "Number"), ("w", 300, "WhatsApp"), ("v", 440, "Verified"),
-                             ("d", 598, "Device"), ("l", 724, "Time left"), ("a", 900, "Action")])
-_rows = [("+972504477197", "Mine", "WhatsApp", "Verified", True, "02:38:00", "End", True),
-         ("+972504476645", "Available", "Business", "Verified", True, "\u2014", "Rent", False),
-         ("+972504471122", "Available", "not installed", "Not verified", False, "\u2014", "Rent", False)]
-for i, (num, own, wa, ver, online, left, btn, mine) in enumerate(_rows):
-    ry = 92 + i * 55
+d = Dia("screen-rent-list", 1020, 600, "Choosing a phone to rent", "20-rented-phones", "/rent")
+d.text("rent-title", 32, 44, "Choose your phone", 15, "t b")
+d.text("rent-count", 186, 44, "(3)", 15, "t b", style=f"fill:{C['pri']}")
+d.text("rent-price-line", 32, 66,
+       "$5.00 / hour \u00B7 billed per minute \u00B7 until you stop \u00B7 ", 10.5, "t-mut")
+d.text("rent-price-bonus", 290, 66, "No charge on Shabbat and Yom Tov", 10.5, "t b",
+       style=f"fill:{C['warn']}")
+
+# -- the prefix filter and the four chips --
+d.text("rent-prefix-label", 32, 92, "Number starts with\u2026", 9.5, "t-mut")
+d.rect("rent-prefix", 32, 100, 200, 34, cls="sub", rx=9)
+d.text("rent-prefix-val", 50, 122, "+972 50", 11.5, "t mono")
+for i, (lab, n, on) in enumerate([("All", "3", True), ("Available", "2", False),
+                                  ("Rented", "1", False), ("Mine", "1", False)]):
+    x = 252 + i * 104
+    d.rect(f"rent-filter-{i}", x, 100, 94, 34, cls="" if on else "sub", rx=17,
+           style=f"fill:{C['pri']};stroke:none" if on else None)
+    d.text(f"rent-filter-{i}-l", x + 47, 122, f"{lab}  {n}", 10.5,
+           "t b" if on else "t", "middle", "fill:#FFFFFF" if on else None)
+
+# -- the banner a finished rental leaves behind --
+d.rect("rent-banner", 32, 148, 956, 36, cls="", rx=9,
+       style=f"fill:{C['okL']};stroke:{C['ok']}33")
+d.text("rent-banner-text", 52, 171,
+       "\u2713  Rental of +972504477197 ended. Total: $0.25", 11.5, "t b",
+       style=f"fill:{C['ok']}")
+
+# -- three handsets --
+_cards = [("+972504477197", "Mine", True, "WhatsApp", C["ok"]),
+          ("+972508375877", "Available", False, "Business", C["pri"]),
+          ("+972504471122", "Taken right now", False, "WhatsApp", C["ok"])]
+for i, (num, state, mine, wa, waCol) in enumerate(_cards):
+    x = 32 + i * 250
+    y = 204
+    frame = C["warn"] if mine else "#1F2733"
+    d.rect(f"rent-card-{i}", x, y, 222, 336, cls="", rx=26,
+           style=f"fill:#FFFFFF;stroke:{frame};stroke-width:{4 if mine else 3}")
+    d.raw(f'<rect x="{x+78}" y="{y+10}" width="66" height="13" rx="6.5" style="fill:#1F2733"/>')
+    scr = C["warnL"] if mine else (C["okL"] if state == "Available" else "#F1F5F9")
+    d.rect(f"rent-card-{i}-screen", x + 12, y + 32, 198, 292, cls="", rx=16,
+           style=f"fill:{scr};stroke:none")
+    d.raw(f'<circle id="rent-card-{i}-dot" cx="{x+32}" cy="{y+54}" r="5" '
+          f'style="fill:{C["ok"] if state != "Taken right now" else C["bad"]}"/>')
+    d.chip(f"rent-card-{i}-state", x + 118, y + 44, 84, state,
+           C["warn"] if mine else (C["ok"] if state == "Available" else "#8896A7"),
+           "#FFFFFF", 9)
+    d.text(f"rent-card-{i}-number", x + 111, y + 86, num, 12.5, "t b mono", "middle")
+    d.text(f"rent-card-{i}-model", x + 111, y + 104, "SM-A065F \u00B7 Android 16", 9,
+           "t-mut", "middle")
+
     if mine:
-        d.rect(f"rent-row-{i}-bg", 33, ry, 954, 54, cls="", rx=0,
-               style=f"fill:{C['priL']};stroke:none")
-    d.text(f"rent-row-{i}-number", 52, ry + 26, num, 11.5, "t b mono")
-    d.chip(f"rent-row-{i}-own", 170, ry + 14, 70, own, C["pri"] if mine else "#8896A7",
-           C["priL"] if mine else "#F1F5F9", 9)
-    d.chip(f"rent-row-{i}-whatsapp", 300, ry + 14, 92, wa,
-           C["ok"] if wa != "not installed" else "#8896A7",
-           C["okL"] if wa != "not installed" else "#F1F5F9", 9)
-    d.chip(f"rent-row-{i}-verified", 440, ry + 14, 92, ver,
-           C["ok"] if ver == "Verified" else "#8896A7",
-           C["okL"] if ver == "Verified" else "#F1F5F9", 9)
-    d.raw(f'<circle id="rent-row-{i}-dot" cx="602" cy="{ry+23}" r="5" '
-          f'style="fill:{C["ok"] if online else C["bad"]}"/>')
-    d.text(f"rent-row-{i}-device", 616, ry + 27, "Online" if online else "Offline", 10.5, "t")
-    d.text(f"rent-row-{i}-left", 724, ry + 27, left, 11.5,
-           "t b mono" if mine else "t-mut mono")
-    if mine:
-        d.btn(f"rent-row-{i}-btn", 892, ry + 12, 72, "End", "danger", 30)
+        d.text(f"rent-card-{i}-timer", x + 111, y + 158, "01:23:45", 20, "t b mono",
+               "middle", f"fill:{C['warn']}")
+        d.text(f"rent-card-{i}-amount", x + 111, y + 182, "$6.98 so far", 11.5, "t b",
+               "middle")
+        d.chip(f"rent-card-{i}-rest", x + 52, y + 198, 118, "\U0001F56F  not charging",
+               C["warn"], "#FFFFFF", 9)
     else:
-        d.btn(f"rent-row-{i}-btn", 892, ry + 12, 72, "Rent", "primary", 30)
+        d.text(f"rent-card-{i}-icon", x + 111, y + 170,
+               "\U0001F4BC" if wa == "Business" else "\U0001F4AC", 26, "", "middle")
+
+    d.chip(f"rent-card-{i}-verified", x + 22, y + 238, 76, "Verified", C["ok"], "#FFFFFF", 9)
+    d.chip(f"rent-card-{i}-wa", x + 106, y + 238, 88, wa, waCol, "#FFFFFF", 9)
+
+    if mine:
+        d.btn(f"rent-card-{i}-btn", x + 22, y + 272, 178, "Stop rental", "danger", 34)
+    elif state == "Available":
+        d.btn(f"rent-card-{i}-btn", x + 22, y + 272, 178, "Rent \u00B7 $5.00", "primary", 34)
+    else:
+        d.rect(f"rent-card-{i}-btn", x + 22, y + 272, 178, 34, cls="sub", rx=9)
+        d.text(f"rent-card-{i}-btn-l", x + 111, y + 294, "\U0001F512  Rented", 10.5,
+               "t-mut", "middle")
+
+d.text("rent-paging", 510, 588, "\u2039 Previous    page 1 of 2    Next \u203A", 10,
+       "t-mut", "middle")
+
+d.note("rent-price-line", "What it costs, and that it runs until you stop", 1004, 62,
+       (993, 62, 478, 62))
+d.note("rent-prefix", "Find a number by how it starts", 28, 118, (39, 118, 28, 118))
+d.note("rent-filter-1", "All \u00B7 Available \u00B7 Rented \u00B7 Mine, each with a count",
+       760, 117, (749, 117, 662, 117))
+d.note("rent-banner", "What the last rental came to", 1004, 166, (993, 166, 988, 166))
+d.note("rent-card-0-timer", "Your rental: how long, and how much so far", 28, 362,
+       (39, 362, 60, 362))
+d.note("rent-card-0-rest", "\U0001F56F while Shabbat or Yom Tov is in \u2014 the meter is paused",
+       28, 406, (39, 406, 72, 406))
+d.note("rent-card-1-btn", "Rent \u2014 the hour price is on the button", 393, 556,
+       (393, 545, 393, 512))
+d.note("rent-card-2-state", "Somebody else has it", 1004, 250, (993, 250, 686, 250))
+d.key("rent-card-0-btn", "Stop rental \u2014 on yours")
+d.key("rent-card-1-wa", "WhatsApp or Business on an available handset")
+d.key("rent-card-1-verified", "Whether the handset was ever verified")
+d.key("rent-card-1-dot", "Green = handset online, red = unplugged")
+d.key("rent-card-1-number", "An available number")
+d.key("rent-card-0-amount", "What your rental has cost so far")
+d.save()
+
+d = Dia("screen-notifications", 620, 470, "The notifications panel", "14-settings", "/")
+d.rect("nb-panel", 20, 16, 580, 438, rx=14)
+d.text("nb-title", 44, 48, "Notifications", 14, "t b")
+d.text("nb-count", 150, 48, "(1)", 14, "t b", style=f"fill:{C['pri']}")
+d.btn("nb-mark-all", 330, 32, 130, "Mark all as read \u2713", "ghost", 26)
+d.btn("nb-clear-all", 468, 32, 110, "\U0001F5D1 Clear all", "ghost", 26)
+d.line(20, 70, 600, 70)
+
+_items = [("system", "\U0001F4E2", C["sys"], C["sysL"], "Rental ended",
+           "+972504477197 went back to the pool. Total: $0.25.", "rent", True, 78),
+          ("success", "\u2705", C["ok"], C["okL"], "The phone is back",
+           "972546252491 answered the health check again.", "canary", False, 188),
+          ("error", "\U0001F534", C["bad"], C["badL"], "Health check failed",
+           "972546252491 did not answer today's check.", "canary", False, 298)]
+for i, (lvl, ic, col, bg, title, msg, src, unread, y) in enumerate(_items):
+    if unread:
+        d.rect(f"nb-{i}-row", 21, y, 578, 104, cls="", rx=0,
+               style=f"fill:{C['sysL'] if lvl == 'system' else C['priL']};stroke:none")
+    d.rect(f"nb-{i}-icon", 40, y + 14, 30, 30, cls="", rx=8, style=f"fill:{bg};stroke:none")
+    d.text(f"nb-{i}-icon-g", 55, y + 34, ic, 13, "", "middle")
+    d.text(f"nb-{i}-title", 82, y + 30, title, 12.5, "t b" if unread else "t")
+    d.text(f"nb-{i}-time", 580, y + 30, "2 h ago", 9.5, "t-mut", "end")
+    d.text(f"nb-{i}-msg", 82, y + 50, msg, 11, "t-mut")
+    d.chip(f"nb-{i}-level", 82, y + 62, 56, lvl, col, bg, 9)
+    _mailed = unread or lvl == "system"
+    d.chip(f"nb-{i}-sent", 146, y + 62, 72,
+           "\U0001F4E4 Sent" if _mailed else "\U0001F4ED Not sent",
+           C["ok"] if _mailed else "#8896A7", C["okL"] if _mailed else "#F1F5F9", 9)
+    if unread:
+        d.chip(f"nb-{i}-new", 226, y + 62, 44, "New", C["pri"], C["priL"], 9)
+    d.text(f"nb-{i}-source", 280 if unread else 226, y + 75, src, 9.5, "t-mut")
+    d.text(f"nb-{i}-del", 584, y + 52, "\u2715", 11, "t-mut", "end")
     if i < 2:
-        d.line(32, ry + 54, 988, ry + 54)
+        d.line(20, y + 104, 600, y + 104)
 
-d.text("rent-paging", 510, 288, "\u2039 Previous    page 1 of 3    Next \u203A", 10, "t-mut", "middle")
+d.note("nb-count", "How many are unread", 300, 8, (300, 14, 152, 40))
+d.note("nb-0-row", "Unread \u2014 tinted, and a click marks it read", 612, 104,
+       (601, 104, 596, 104))
+d.note("nb-0-level", "The level \u00B7 whether it was emailed \u00B7 unread \u00B7 who raised it",
+       612, 150, (601, 150, 430, 150))
+d.note("nb-1-icon", "\u2139\uFE0F info \u00B7 \u2705 success \u00B7 \u26A0\uFE0F warning \u00B7 \U0001F534 error \u00B7 \U0001F4E2 system",
+       32, 462, (32, 452, 32, 222))
+d.note("nb-clear-all", "Clear all \u2014 it asks first, and cannot be undone", 520, 8,
+       (520, 14, 520, 30))
+d.save()
 
-d.note("rent-row-0-number", "The number, with a Mine or Available chip", 300, 24,
-       (300, 32, 252, 104))
-d.note("rent-row-1-whatsapp", "WhatsApp, Business, or not installed", 700, 24,
-       (700, 32, 346, 140))
-d.note("rent-row-2-verified", "Whether the handset was ever verified", 1004, 210,
-       (993, 210, 540, 210))
-d.note("rent-row-2-dot", "Green = handset online, red = unplugged", 1004, 170,
-       (993, 170, 612, 196))
-d.note("rent-row-0-left", "Your rental's countdown \u2014 red under five minutes", 752, 300,
-       (752, 290, 752, 128))
-d.note("rent-row-0-btn", "End on yours, Rent on an available row", 1004, 76,
-       (993, 76, 964, 100))
-d.key("rent-row-1-btn", "Rent \u2014 on a row that is not yours")
-d.key("rent-row-1-number", "An available number")
-d.key("rent-row-1-verified", "Verified on an available row")
-d.key("rent-row-1-left", "No countdown on a row that is not yours")
-d.key("rent-row-1-dot", "The handset's state on an available row")
-d.key("rent-row-0-whatsapp", "WhatsApp on your own rental")
+d = Dia("screen-user-menu", 460, 330, "The account menu", "14-settings", "/")
+d.rect("um-panel", 20, 56, 300, 258, rx=14)
+d.raw(f'<circle id="um-avatar" cx="408" cy="32" r="20" fill="{C["pri"]}" fill-opacity="0.15"/>')
+d.text("um-avatar-i", 408, 39, "S", 14, "t b", "middle", f"fill:{C['pri']}")
+
+d.raw(f'<circle cx="60" cy="96" r="18" fill="{C["pri"]}" fill-opacity="0.15"/>')
+d.text("um-head-i", 60, 102, "S", 13, "t b", "middle", f"fill:{C['pri']}")
+d.text("um-name", 88, 92, "SALEMAN", 12.5, "t b")
+d.text("um-email", 88, 110, "Michal@michal-solutions.com", 9.5, "t-mut")
+d.line(20, 130, 320, 130)
+
+for i, (ic, lab, eid) in enumerate([("\u2699\uFE0F", "Settings", "um-settings"),
+                                    ("\U0001F512", "Privacy Policy", "um-privacy"),
+                                    ("\u2753", "Help", "um-help")]):
+    y = 142 + i * 40
+    d.rect(eid, 32, y, 276, 34, cls="sub", rx=8)
+    d.text(f"{eid}-icon", 50, y + 22, ic, 12)
+    d.text(f"{eid}-label", 76, y + 22, lab, 11.5, "t")
+d.line(20, 266, 320, 266)
+d.rect("um-logout", 32, 274, 276, 32, cls="", rx=8, style=f"fill:{C['badL']};stroke:none")
+d.text("um-logout-icon", 50, 295, "\u23CF", 12)
+d.text("um-logout-label", 76, 295, "Logout", 11.5, "t b", style=f"fill:{C['bad']}")
+
+d.note("um-avatar", "Your initial, at the end of the top bar", 300, 24, (311, 26, 384, 30))
+d.note("um-name", "Who you are signed in as", 452, 100, (441, 100, 324, 100))
+d.note("um-settings", "The same dialog as \u2699\uFE0F \u2014 seven tabs", 452, 158,
+       (441, 158, 312, 158))
+d.note("um-logout", "Signs you out on this device", 452, 290, (441, 290, 312, 290))
+d.save()
+
+d = Dia("screen-template-new", 700, 640, "The new template dialog", "08-templates", "/phones/<phone>/templates")
+d.rect("tn-dialog", 20, 16, 660, 608, rx=14)
+d.text("tn-title", 44, 48, "New template", 15, "t b")
+d.text("tn-close", 658, 48, "\u00D7", 15, "t-mut", "end")
+d.line(20, 68, 680, 68)
+
+for i, (lab, val, x, w) in enumerate([("Name", "order_update", 44, 240),
+                                      ("Language", "en", 300, 140),
+                                      ("Category", "UTILITY", 456, 180)]):
+    d.text(f"tn-f{i}-label", x, 94, lab, 9, "t-mut b")
+    d.rect(f"tn-f{i}", x, 102, w, 30, cls="sub", rx=8)
+    d.text(f"tn-f{i}-value", x + 14, 122, val, 11, "t")
+    if i:
+        d.text(f"tn-f{i}-caret", x + w - 16, 122, "\u25BE", 9, "t-mut")
+
+d.rect("tn-header", 44, 148, 612, 56, cls="", rx=10,
+       style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
+d.text("tn-header-label", 62, 170, "HEADER", 11, "t b")
+d.rect("tn-header-kind", 580, 158, 60, 22, cls="sub", rx=8)
+d.text("tn-header-kind-v", 610, 173, "none \u25BE", 9.5, "t-mut", "middle")
+d.text("tn-header-hint", 62, 192, "Optional \u2014 text, image, document or video. 60 characters.",
+       9.5, "t-mut")
+
+d.rect("tn-body", 44, 214, 612, 118, cls="", rx=10,
+       style=f"fill:none;stroke:{C['pri']};stroke-width:1.5")
+d.text("tn-body-label", 62, 238, "BODY *", 11, "t b")
+d.rect("tn-add-param", 560, 226, 80, 22, cls="", rx=11,
+       style=f"fill:{C['priL']};stroke:{C['pri']}")
+d.text("tn-add-param-v", 600, 241, "+ {{n}}", 9.5, "t b", "middle", f"fill:{C['pri']}")
+d.rect("tn-body-box", 62, 250, 578, 54, cls="sub", rx=8)
+d.text("tn-body-text", 76, 272, "Hi {{1}}, your order {{2}} is on its way.", 11, "t")
+d.text("tn-body-count", 640, 320, "41/1024", 9.5, "t-mut", "end")
+
+d.rect("tn-footer", 44, 342, 612, 40, cls="", rx=10,
+       style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
+d.text("tn-footer-label", 62, 366, "FOOTER", 11, "t b")
+d.text("tn-footer-hint", 130, 366, "Optional, 60 characters", 9.5, "t-mut")
+
+d.text("tn-buttons-label", 44, 408, "Buttons", 9, "t-mut b")
+d.rect("tn-buttons", 44, 416, 612, 36, cls="", rx=10,
+       style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
+d.text("tn-buttons-hint", 62, 439, "Up to three. Quick reply, or a link.", 10, "t-mut")
+
+d.text("tn-preview-label", 44, 478, "Preview", 9, "t-mut b")
+d.rect("tn-preview", 44, 486, 300, 54, cls="", rx=10, style=f"fill:{C['waOut']};stroke:#00000014")
+d.text("tn-preview-text", 60, 508, "Hi Dana, your order 4471 is", 10.5, "t")
+d.text("tn-preview-text2", 60, 524, "on its way.", 10.5, "t")
+
+d.text("tn-params-label", 364, 478, "Parameters", 9, "t-mut b")
+d.rect("tn-params", 364, 486, 292, 54, cls="sub", rx=10)
+d.text("tn-params-v", 382, 508, "HEADER: 0  \u00B7  BODY: 2", 10.5, "t")
+d.text("tn-params-total", 382, 526, "Total: 2", 10.5, "t b")
+
+d.rect("tn-issues", 44, 552, 612, 28, cls="", rx=8,
+       style=f"fill:{C['warnL']};stroke:{C['warn']}66")
+d.text("tn-issues-text", 62, 571, "\u26A0 2 issues to fix", 10.5, "t b",
+       style=f"fill:{C['warn']}")
+
+d.btn("tn-cancel", 476, 590, 76, "Cancel", "ghost", 28)
+d.btn("tn-save", 562, 590, 94, "Save", "primary", 28)
+
+d.note("tn-f0", "Name, language and category \u2014 all three go to Meta", 300, 8,
+       (300, 14, 160, 98))
+d.note("tn-add-param", "Adds the next {{n}} where the cursor is", 692, 237,
+       (681, 237, 644, 237))
+d.note("tn-body-count", "1,024 characters in the body; 60 in the header and footer",
+       692, 320, (681, 320, 648, 320))
+d.note("tn-preview", "What the message will look like, with your examples filled in",
+       692, 462, (681, 462, 352, 480))
+d.note("tn-issues", "Everything Meta would reject, counted before you send it", 692, 566,
+       (681, 566, 660, 566))
 d.save()
 
 MANUAL = {}   # every screen is generated above

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 470" width="620" height="470" role="img" aria-label="Renting a phone">
+  <title>Renting a phone</title>
+
+  <style>
+    .bg{fill:#F7F9FC}.panel{fill:#FFFFFF;stroke:#E4EAF4;stroke-width:1.5}
+    .sub{fill:#F1F5F9;stroke:#E4EAF4;stroke-width:1}.line{stroke:#E4EAF4}
+    .t{font-family:'Segoe UI',Tahoma,sans-serif;fill:#1A2332}
+    .t-mut{font-family:'Segoe UI',Tahoma,sans-serif;fill:#8896A7}
+    .t-dis{font-family:'Segoe UI',Tahoma,sans-serif;fill:#BCC5D3}
+    .b{font-weight:700}.mono{font-family:Consolas,'JetBrains Mono',monospace}
+    .cal{fill:#7048E8}
+    .cal-t{font-family:'Segoe UI',Tahoma,sans-serif;fill:#FFF;font-weight:700;font-size:11px}
+    .dash{stroke:#7048E8;stroke-width:1.2;stroke-dasharray:3 3;fill:none}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#0F1420}.panel{fill:#171D2B;stroke:#2A3347}.sub{fill:#1F2738;stroke:#2A3347}
+      .line{stroke:#2A3347}.t{fill:#E6EAF2}.t-mut{fill:#7D8899}.t-dis{fill:#4F5A6B}
+      .cal{fill:#9775FA}.dash{stroke:#9775FA}
+    }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="620" height="470" rx="10"/>
+  <rect id="rd-dialog" x="20" y="16" width="580" height="438" rx="14" class="panel"/>
+  <text id="rd-title" x="48" y="58" font-size="16" class="t b" text-anchor="start">Rent +972504477197</text>
+  <text id="rd-sub" x="48" y="78" font-size="10" class="t-mut" text-anchor="start">SM-A065F · Android 16 · WhatsApp verified</text>
+  <rect id="rd-price" x="48" y="96" width="522" height="86" rx="10" class="" style="fill:#EEF2FF;stroke:#3B5BDB33"/>
+  <text id="rd-price-hour" x="70" y="134" font-size="24" class="t b" text-anchor="start" style="fill:#3B5BDB">$5.00</text>
+  <text id="rd-price-unit" x="142" y="134" font-size="12" class="t" text-anchor="start" style="fill:#3B5BDB">/ hour</text>
+  <text id="rd-price-min" x="70" y="158" font-size="10.5" class="t-mut" text-anchor="start">= $0.0833 a minute · every minute that starts is charged</text>
+  <rect id="rd-price-open" x="404" y="112" width="146" height="18" rx="9" class="" style="fill:#FFFFFF"/>
+  <text id="rd-price-open-text" x="477.0" y="125" font-size="9.5" class="t b" text-anchor="middle" style="fill:#3B5BDB">until you stop</text>
+  <rect id="rd-bonus" x="48" y="194" width="522" height="44" rx="10" class="" style="fill:#EBFBEE;stroke:#2F9E4433"/>
+  <text id="rd-bonus-icon" x="70" y="222" font-size="13" class="t" text-anchor="start">🕯</text>
+  <text id="rd-bonus-text" x="94" y="221" font-size="11.5" class="t b" text-anchor="start" style="fill:#2F9E44">No charge on Shabbat and Yom Tov — Ashdod</text>
+  <rect id="rd-balance" x="48" y="252" width="522" height="36" rx="10" class="sub"/>
+  <text id="rd-balance-text" x="70" y="275" font-size="11" class="t" text-anchor="start">The amount is added to your balance (Settings → Billing).</text>
+  <text id="rd-terms-1" x="48" y="318" font-size="11" class="t" text-anchor="start">The phone is handed over clean (setup templates are kept).</text>
+  <text id="rd-terms-2" x="48" y="338" font-size="11" class="t" text-anchor="start">When you stop, it returns to the pool and everything</text>
+  <text id="rd-terms-3" x="48" y="358" font-size="11" class="t" text-anchor="start">created on it is deleted.</text>
+  <rect id="rd-cancel" x="404" y="392" width="76" height="32" rx="8" class="panel"/>
+  <text id="rd-cancel-label" x="442.0" y="412.0" font-size="11" class="t b" text-anchor="middle">Cancel</text>
+  <rect id="rd-start" x="490" y="392" width="80" height="32" rx="8" class="" style="fill:#3B5BDB"/>
+  <text id="rd-start-label" x="530.0" y="412.0" font-size="11" class="t b" text-anchor="middle" style="fill:#FFFFFF">Rent</text>
+  <g id="callout-1">
+    <circle cx="28" cy="128" r="11" class="cal"/>
+    <text x="28" y="132" class="cal-t" text-anchor="middle">1</text>
+  </g>
+  <path class="dash" d="M 39 128 L 44 128"/>
+  <g id="callout-2">
+    <circle cx="28" cy="216" r="11" class="cal"/>
+    <text x="28" y="220" class="cal-t" text-anchor="middle">2</text>
+  </g>
+  <path class="dash" d="M 39 216 L 44 216"/>
+  <g id="callout-3">
+    <circle cx="28" cy="272" r="11" class="cal"/>
+    <text x="28" y="276" class="cal-t" text-anchor="middle">3</text>
+  </g>
+  <path class="dash" d="M 39 272 L 44 272"/>
+  <g id="callout-4">
+    <circle cx="530" cy="448" r="11" class="cal"/>
+    <text x="530" y="452" class="cal-t" text-anchor="middle">4</text>
+  </g>
+  <path class="dash" d="M 530 437 L 530 426"/>
+</svg>

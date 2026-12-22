@@ -27,43 +27,43 @@
   <rect id="nb-clear-all" x="468" y="32" width="110" height="26" rx="8" class="panel"/>
   <text id="nb-clear-all-label" x="523.0" y="49.0" font-size="11" class="t b" text-anchor="middle">🗑 Clear all</text>
   <line x1="20" y1="70" x2="600" y2="70" class="line"/>
-  <rect id="nb-0-row" x="21" y="78" width="578" height="104" rx="0" class="" style="fill:#EEF2FF;stroke:none"/>
-  <rect id="nb-0-icon" x="40" y="92" width="30" height="30" rx="8" class="" style="fill:#EBFBEE;stroke:none"/>
-  <text id="nb-0-icon-g" x="55" y="112" font-size="13" class="" text-anchor="middle">✅</text>
-  <text id="nb-0-title" x="82" y="108" font-size="12.5" class="t b" text-anchor="start">The phone is back</text>
+  <rect id="nb-0-row" x="21" y="78" width="578" height="104" rx="0" class="" style="fill:#F3F0FF;stroke:none"/>
+  <rect id="nb-0-icon" x="40" y="92" width="30" height="30" rx="8" class="" style="fill:#F3F0FF;stroke:none"/>
+  <text id="nb-0-icon-g" x="55" y="112" font-size="13" class="" text-anchor="middle">📢</text>
+  <text id="nb-0-title" x="82" y="108" font-size="12.5" class="t b" text-anchor="start">Rental ended</text>
   <text id="nb-0-time" x="580" y="108" font-size="9.5" class="t-mut" text-anchor="end">2 h ago</text>
-  <text id="nb-0-msg" x="82" y="128" font-size="11" class="t-mut" text-anchor="start">972546252491 answered the health check again.</text>
-  <rect id="nb-0-level" x="82" y="140" width="56" height="18" rx="9" class="" style="fill:#EBFBEE"/>
-  <text id="nb-0-level-text" x="110.0" y="153" font-size="9" class="t b" text-anchor="middle" style="fill:#2F9E44">success</text>
+  <text id="nb-0-msg" x="82" y="128" font-size="11" class="t-mut" text-anchor="start">+972504477197 went back to the pool. Total: $0.25.</text>
+  <rect id="nb-0-level" x="82" y="140" width="56" height="18" rx="9" class="" style="fill:#F3F0FF"/>
+  <text id="nb-0-level-text" x="110.0" y="153" font-size="9" class="t b" text-anchor="middle" style="fill:#6741D9">system</text>
   <rect id="nb-0-sent" x="146" y="140" width="72" height="18" rx="9" class="" style="fill:#EBFBEE"/>
   <text id="nb-0-sent-text" x="182.0" y="153" font-size="9" class="t b" text-anchor="middle" style="fill:#2F9E44">📤 Sent</text>
   <rect id="nb-0-new" x="226" y="140" width="44" height="18" rx="9" class="" style="fill:#EEF2FF"/>
   <text id="nb-0-new-text" x="248.0" y="153" font-size="9" class="t b" text-anchor="middle" style="fill:#3B5BDB">New</text>
-  <text id="nb-0-source" x="280" y="153" font-size="9.5" class="t-mut" text-anchor="start">canary</text>
+  <text id="nb-0-source" x="280" y="153" font-size="9.5" class="t-mut" text-anchor="start">rent</text>
   <text id="nb-0-del" x="584" y="130" font-size="11" class="t-mut" text-anchor="end">✕</text>
   <line x1="20" y1="182" x2="600" y2="182" class="line"/>
-  <rect id="nb-1-icon" x="40" y="202" width="30" height="30" rx="8" class="" style="fill:#FFF5F5;stroke:none"/>
-  <text id="nb-1-icon-g" x="55" y="222" font-size="13" class="" text-anchor="middle">🔴</text>
-  <text id="nb-1-title" x="82" y="218" font-size="12.5" class="t" text-anchor="start">Health check failed</text>
+  <rect id="nb-1-icon" x="40" y="202" width="30" height="30" rx="8" class="" style="fill:#EBFBEE;stroke:none"/>
+  <text id="nb-1-icon-g" x="55" y="222" font-size="13" class="" text-anchor="middle">✅</text>
+  <text id="nb-1-title" x="82" y="218" font-size="12.5" class="t" text-anchor="start">The phone is back</text>
   <text id="nb-1-time" x="580" y="218" font-size="9.5" class="t-mut" text-anchor="end">2 h ago</text>
-  <text id="nb-1-msg" x="82" y="238" font-size="11" class="t-mut" text-anchor="start">972546252491 did not answer today&#x27;s check.</text>
-  <rect id="nb-1-level" x="82" y="250" width="56" height="18" rx="9" class="" style="fill:#FFF5F5"/>
-  <text id="nb-1-level-text" x="110.0" y="263" font-size="9" class="t b" text-anchor="middle" style="fill:#C92A2A">error</text>
+  <text id="nb-1-msg" x="82" y="238" font-size="11" class="t-mut" text-anchor="start">972546252491 answered the health check again.</text>
+  <rect id="nb-1-level" x="82" y="250" width="56" height="18" rx="9" class="" style="fill:#EBFBEE"/>
+  <text id="nb-1-level-text" x="110.0" y="263" font-size="9" class="t b" text-anchor="middle" style="fill:#2F9E44">success</text>
   <rect id="nb-1-sent" x="146" y="250" width="72" height="18" rx="9" class="" style="fill:#F1F5F9"/>
   <text id="nb-1-sent-text" x="182.0" y="263" font-size="9" class="t b" text-anchor="middle" style="fill:#8896A7">📭 Not sent</text>
   <text id="nb-1-source" x="226" y="263" font-size="9.5" class="t-mut" text-anchor="start">canary</text>
   <text id="nb-1-del" x="584" y="240" font-size="11" class="t-mut" text-anchor="end">✕</text>
   <line x1="20" y1="292" x2="600" y2="292" class="line"/>
-  <rect id="nb-2-icon" x="40" y="312" width="30" height="30" rx="8" class="" style="fill:#EEF2FF;stroke:none"/>
-  <text id="nb-2-icon-g" x="55" y="332" font-size="13" class="" text-anchor="middle">ℹ️</text>
-  <text id="nb-2-title" x="82" y="328" font-size="12.5" class="t" text-anchor="start">Price change on 01/02/2027</text>
+  <rect id="nb-2-icon" x="40" y="312" width="30" height="30" rx="8" class="" style="fill:#FFF5F5;stroke:none"/>
+  <text id="nb-2-icon-g" x="55" y="332" font-size="13" class="" text-anchor="middle">🔴</text>
+  <text id="nb-2-title" x="82" y="328" font-size="12.5" class="t" text-anchor="start">Health check failed</text>
   <text id="nb-2-time" x="580" y="328" font-size="9.5" class="t-mut" text-anchor="end">2 h ago</text>
-  <text id="nb-2-msg" x="82" y="348" font-size="11" class="t-mut" text-anchor="start">Advanced goes from $49 to $59 a month.</text>
-  <rect id="nb-2-level" x="82" y="360" width="56" height="18" rx="9" class="" style="fill:#EEF2FF"/>
-  <text id="nb-2-level-text" x="110.0" y="373" font-size="9" class="t b" text-anchor="middle" style="fill:#3B5BDB">info</text>
+  <text id="nb-2-msg" x="82" y="348" font-size="11" class="t-mut" text-anchor="start">972546252491 did not answer today&#x27;s check.</text>
+  <rect id="nb-2-level" x="82" y="360" width="56" height="18" rx="9" class="" style="fill:#FFF5F5"/>
+  <text id="nb-2-level-text" x="110.0" y="373" font-size="9" class="t b" text-anchor="middle" style="fill:#C92A2A">error</text>
   <rect id="nb-2-sent" x="146" y="360" width="72" height="18" rx="9" class="" style="fill:#F1F5F9"/>
   <text id="nb-2-sent-text" x="182.0" y="373" font-size="9" class="t b" text-anchor="middle" style="fill:#8896A7">📭 Not sent</text>
-  <text id="nb-2-source" x="226" y="373" font-size="9.5" class="t-mut" text-anchor="start">billing</text>
+  <text id="nb-2-source" x="226" y="373" font-size="9.5" class="t-mut" text-anchor="start">canary</text>
   <text id="nb-2-del" x="584" y="350" font-size="11" class="t-mut" text-anchor="end">✕</text>
   <g id="callout-1">
     <circle cx="300" cy="8" r="11" class="cal"/>
