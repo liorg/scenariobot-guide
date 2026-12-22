@@ -1,6 +1,6 @@
 {
  "note": "One flat record per retrievable thing: a chapter, a section of a chapter, or an action. kind says which. An action's api block names the backend operation behind it; operations.json has them all.",
- "count": 418,
+ "count": 421,
  "records": [
   {
    "id": "01-what-it-does",
@@ -1757,12 +1757,12 @@
    "html": "16-troubleshooting.html#i-deleted-an-execution-and-the-copied-scenarios-are-still-there"
   },
   {
-   "id": "16-troubleshooting#i-got-no-warning-before-my-rental-ended",
+   "id": "16-troubleshooting#my-rental-ended-and-i-was-not-warned",
    "kind": "section",
-   "text": "I got no warning before my rental ended",
+   "text": "My rental ended and I was not warned",
    "chapter": "16-troubleshooting",
    "url": null,
-   "html": "16-troubleshooting.html#i-got-no-warning-before-my-rental-ended"
+   "html": "16-troubleshooting.html#my-rental-ended-and-i-was-not-warned"
   },
   {
    "id": "16-troubleshooting#what-is-the-striped-frame-around-a-phone-card",
@@ -1773,12 +1773,12 @@
    "html": "16-troubleshooting.html#what-is-the-striped-frame-around-a-phone-card"
   },
   {
-   "id": "16-troubleshooting#the-battery-icon-on-my-phone-is-red",
+   "id": "16-troubleshooting#my-rental-is-costing-more-than-i-expected",
    "kind": "section",
-   "text": "The battery icon on my phone is red",
+   "text": "My rental is costing more than I expected",
    "chapter": "16-troubleshooting",
    "url": null,
-   "html": "16-troubleshooting.html#the-battery-icon-on-my-phone-is-red"
+   "html": "16-troubleshooting.html#my-rental-is-costing-more-than-i-expected"
   },
   {
    "id": "16-troubleshooting#the-rented-phones-tab-isn-t-there",
@@ -2554,11 +2554,17 @@
     "rental",
     "hire a phone",
     "physical phone",
+    "stop a rental",
     "end rental",
-    "expiry",
+    "per minute",
+    "how much does a rental cost",
+    "price per hour",
+    "price change",
+    "Shabbat",
+    "Yom Tov",
+    "no charge on Shabbat",
+    "free time",
     "wipe",
-    "battery",
-    "three warnings",
     "striped frame",
     "SMS",
     "text message",
@@ -2566,8 +2572,8 @@
     "message when it starts",
     "message when it ends",
     "no text message",
-    "did not get an SMS",
-    "which number texted me"
+    "which number texted me",
+    "stop link"
    ],
    "html": "20-rented-phones.html"
   },
@@ -2580,12 +2586,12 @@
    "html": "20-rented-phones.html#what-it-is"
   },
   {
-   "id": "20-rented-phones#the-list",
+   "id": "20-rented-phones#choosing-one",
    "kind": "section",
-   "text": "The list",
+   "text": "Choosing one",
    "chapter": "20-rented-phones",
    "url": "/rent",
-   "html": "20-rented-phones.html#the-list"
+   "html": "20-rented-phones.html#choosing-one"
   },
   {
    "id": "20-rented-phones#renting-one",
@@ -2594,6 +2600,30 @@
    "chapter": "20-rented-phones",
    "url": "/rent",
    "html": "20-rented-phones.html#renting-one"
+  },
+  {
+   "id": "20-rented-phones#how-you-are-charged",
+   "kind": "section",
+   "text": "How you are charged",
+   "chapter": "20-rented-phones",
+   "url": "/rent",
+   "html": "20-rented-phones.html#how-you-are-charged"
+  },
+  {
+   "id": "20-rented-phones#shabbat-and-yom-tov-no-charge",
+   "kind": "section",
+   "text": "Shabbat and Yom Tov: no charge",
+   "chapter": "20-rented-phones",
+   "url": "/rent",
+   "html": "20-rented-phones.html#shabbat-and-yom-tov-no-charge"
+  },
+  {
+   "id": "20-rented-phones#stopping",
+   "kind": "section",
+   "text": "Stopping",
+   "chapter": "20-rented-phones",
+   "url": "/rent",
+   "html": "20-rented-phones.html#stopping"
   },
   {
    "id": "20-rented-phones#while-it-is-yours",
@@ -2612,28 +2642,20 @@
    "html": "20-rented-phones.html#what-a-rented-phone-may-not-be-used-for"
   },
   {
-   "id": "20-rented-phones#you-get-told-three-times",
+   "id": "20-rented-phones#the-text-messages",
    "kind": "section",
-   "text": "You get told three times",
+   "text": "The text messages",
    "chapter": "20-rented-phones",
    "url": "/rent",
-   "html": "20-rented-phones.html#you-get-told-three-times"
+   "html": "20-rented-phones.html#the-text-messages"
   },
   {
-   "id": "20-rented-phones#and-a-text-message-to-you",
+   "id": "20-rented-phones#system-notifications-in-the-bell",
    "kind": "section",
-   "text": "And a text message, to you",
+   "text": "System notifications in the bell",
    "chapter": "20-rented-phones",
    "url": "/rent",
-   "html": "20-rented-phones.html#and-a-text-message-to-you"
-  },
-  {
-   "id": "20-rented-phones#ending-it",
-   "kind": "section",
-   "text": "Ending it",
-   "chapter": "20-rented-phones",
-   "url": "/rent",
-   "html": "20-rented-phones.html#ending-it"
+   "html": "20-rented-phones.html#system-notifications-in-the-bell"
   },
   {
    "id": "20-rented-phones#worth-knowing",
@@ -3156,6 +3178,14 @@
    "chapter": "26-rest",
    "url": "/settings/rest",
    "html": "26-rest.html#saving-and-what-your-bots-get"
+  },
+  {
+   "id": "26-rest#it-also-stops-the-rental-meter",
+   "kind": "section",
+   "text": "It also stops the rental meter",
+   "chapter": "26-rest",
+   "url": "/settings/rest",
+   "html": "26-rest.html#it-also-stops-the-rental-meter"
   },
   {
    "id": "26-rest#the-icon-in-the-top-bar",
@@ -4034,25 +4064,10 @@
    "text": "Show where to rent a phone",
    "chapter": "20-rented-phones",
    "screen": "screen-rent-list",
-   "target": "rent-row-1-btn",
+   "target": "rent-card-1-btn",
    "type": "navigate-highlight",
    "url": "/rent",
-   "element": "Rent — on a row that is not yours",
-   "api": {
-    "operationId": "rent_start"
-   },
-   "mcp": false
-  },
-  {
-   "id": "choose-rental-length",
-   "kind": "action",
-   "text": "Show where to choose how long to rent for, and what it costs",
-   "chapter": "20-rented-phones",
-   "screen": "screen-rent-dialog",
-   "target": "rd-opt-1",
-   "type": "highlight",
-   "url": "/rent",
-   "element": "Pick how long — each length has its own price",
+   "element": "Rent — the hour price is on the button",
    "api": {
     "operationId": "rent_start"
    },
@@ -4061,28 +4076,43 @@
   {
    "id": "end-rental",
    "kind": "action",
-   "text": "Show where to end your rental",
+   "text": "Show where to stop your rental",
    "chapter": "20-rented-phones",
    "screen": "screen-rent-list",
-   "target": "rent-row-1-btn",
+   "target": "rent-card-0-btn",
    "type": "navigate-highlight",
    "url": "/rent",
-   "element": "Rent — on a row that is not yours",
+   "element": "Stop rental — on yours",
    "api": {
     "operationId": "rent_end"
    },
    "mcp": false
   },
   {
-   "id": "check-rental-time-left",
+   "id": "check-rental-cost",
    "kind": "action",
-   "text": "Show how long is left on a rental",
+   "text": "Show what a rental has cost so far",
    "chapter": "20-rented-phones",
    "screen": "screen-rent-list",
-   "target": "rent-row-1-left",
+   "target": "rent-card-0-amount",
    "type": "navigate-highlight",
    "url": "/rent",
-   "element": "No countdown on a row that is not yours",
+   "element": "What your rental has cost so far",
+   "api": {
+    "operationId": "rent_phone_list"
+   },
+   "mcp": false
+  },
+  {
+   "id": "check-rental-rest-bonus",
+   "kind": "action",
+   "text": "Show when a rental is not being charged for Shabbat or Yom Tov",
+   "chapter": "20-rented-phones",
+   "screen": "screen-rent-list",
+   "target": "rent-card-0-rest",
+   "type": "navigate-highlight",
+   "url": "/rent",
+   "element": "🕯 while Shabbat or Yom Tov is in — the meter is paused",
    "api": {
     "operationId": "rent_phone_list"
    },
@@ -4094,10 +4124,10 @@
    "text": "Show whether the handset is online",
    "chapter": "20-rented-phones",
    "screen": "screen-rent-list",
-   "target": "rent-row-1-dot",
+   "target": "rent-card-1-dot",
    "type": "navigate-highlight",
    "url": "/rent",
-   "element": "The handset's state on an available row",
+   "element": "Green = handset online, red = unplugged",
    "api": {
     "operationId": "rent_phone_list"
    },
@@ -4109,10 +4139,10 @@
    "text": "Show whether WhatsApp is on the handset",
    "chapter": "20-rented-phones",
    "screen": "screen-rent-list",
-   "target": "rent-row-1-whatsapp",
+   "target": "rent-card-1-wa",
    "type": "navigate-highlight",
    "url": "/rent",
-   "element": "WhatsApp, Business, or not installed",
+   "element": "WhatsApp or Business on an available handset",
    "api": {
     "operationId": "rent_phone_list"
    },

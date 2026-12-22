@@ -123,7 +123,7 @@ rather than to one phone, which is why they live out here beside the list.
 | **4** | The first button **depends on the phone** | see below |
 | **5** | **Manage** | opens the phone — its calls, bots (agents), SMS and mail |
 | **6** | **ℹ Phone details** | the mail address, the SMS number, and where a phone is deleted |
-| **7** | Rental battery | beside the bars, and only on a rented phone — it drains as the rental runs ([Chapter 20](20-rented-phones.md)) |
+| **7** | Rental marker | beside the bars, and only on a rented phone — the meter is running ([Chapter 20](20-rented-phones.md)) |
 | **8** | Rented frame | the green-and-white striped border, the other sign that a phone is **rented** and not yours |
 
 **The last two only ever appear together.** A phone of your own has neither, so
@@ -139,7 +139,7 @@ a card with a striped frame is a card with a clock running on it.
 
 **A rented phone cannot be disconnected at all**, and that is deliberate: the
 handset is not yours to unlink. Ending the rental is the only thing you can do
-to it from here ([Chapter 20](20-rented-phones.md#ending-it)).
+to it from here ([Chapter 20](20-rented-phones.md#stopping)).
 
 Clicking anywhere on the card except a button opens the phone.
 
@@ -158,15 +158,10 @@ Three things on the card tell you where a phone stands without opening it.
 runs all the way round the card, so a rented phone is recognisable from across
 the screen without reading anything ([Chapter 20](20-rented-phones.md)).
 
-**🔋 A battery gauge**, on rented phones only, beside the signal bars:
-
-- it **drains as the rental runs**, so how full it is tells you how much of your
-  time is left at a glance
-- **green** over half, **amber** under half, **red** for the last stretch
-- the exact time left is printed next to it
-
-The red threshold is the same moment you get the "ending soon" notification, so
-a red battery and a bell are the same news twice.
+**A rental marker**, on rented phones only, beside the signal bars. A rental
+has no end time to count towards — it runs until you stop it
+([Chapter 20](20-rented-phones.md#how-you-are-charged)) — so what it tells you
+is that the meter is running, not how much is left.
 
 **Disconnect asks first.** The dialog says *"Disconnect this phone? The phone
 will become disconnected and won't receive messages"*, names the phone, and
@@ -218,7 +213,7 @@ reach this phone on.
 
 | # | What it is |
 |---|---|
-| **1** | Rented or not — a rented one shows a live countdown and when it ends |
+| **1** | Rented or not — a rented one shows how long it has run and what it has cost |
 | **2** | The phone's own inbox address, with **Copy** |
 | **3** | The SIM's number — live only while the phone is rented |
 | **4** | **Delete phone** — not offered while the phone is rented |
@@ -305,7 +300,7 @@ something ends it. See [Chapter 15](15-tips.md) for what keeps it alive.
 
 > **Your plan sets how many phones you may add.** At the limit, **Add Phone**
 > is blocked and a banner says so. **Rented phones are not counted** — they
-> are billed by the hour instead ([Chapter 25](25-plans.md)).
+> are billed by the minute instead ([Chapter 25](25-plans.md)).
 
 ## The daily health check
 
@@ -465,7 +460,7 @@ watching your own phone.
 |---|---|
 | **1** | Back to the phone list |
 | **2** | The phone itself — name, number, live status |
-| **3** | Rental countdown — only on a rented phone |
+| **3** | Rental meter — only on a rented phone |
 | **4** | Calls — the WhatsApp conversations |
 | **5** | Bots (Agents) — who this phone can talk to |
 | **6** | SMS — rented phones only |
@@ -492,14 +487,18 @@ Three things sit beside the phone's name and number:
 
 | | |
 |---|---|
-| **⏱ countdown** | rented phones only. It ticks every second, and turns **red under five minutes**. At zero it reads **Ended** |
+| **⏱ meter** | rented phones only. It ticks every second, counting **up** from when the rental started, with the amount so far beside it |
 | **ℹ️ Phone details** | the mail address, the number for SMS, and the only route to deleting the phone |
 | **Remove from rental** | rented phones only — the same thing as **End** on the rental list |
 
 **Remove from rental** asks first, and the confirmation is blunt about what
 goes: *Everything on the phone (bots, calls, scenarios, SMS) will be deleted.*
 Confirm it and you are returned to the phone list, because the phone is no
-longer yours ([Chapter 20](20-rented-phones.md#ending-it)).
+longer yours ([Chapter 20](20-rented-phones.md#stopping)).
+
+**Nothing ends a rental except you.** There is no clock running out, so the
+only thing that empties a rented phone is this button, or **Stop rental** in
+the rental gallery.
 
 **Scenarios are not in here.** They moved out to a tab beside the phone list,
 because a scenario is yours rather than one phone's —

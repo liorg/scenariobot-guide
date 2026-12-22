@@ -119,7 +119,7 @@ short retry cycle, so a few seconds is normal; a minute is not.
 
 **Messages are not deleted when they arrive** — they stay on the phone for as
 long as your rental lasts, and go when it ends, along with everything else
-([Chapter 20](20-rented-phones.md#ending-it)).
+([Chapter 20](20-rented-phones.md#stopping)).
 
 ## Worth knowing
 

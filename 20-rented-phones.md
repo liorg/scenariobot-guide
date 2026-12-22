@@ -14,11 +14,17 @@ keywords:
   - rental
   - hire a phone
   - physical phone
+  - stop a rental
   - end rental
-  - expiry
+  - per minute
+  - how much does a rental cost
+  - price per hour
+  - price change
+  - Shabbat
+  - Yom Tov
+  - no charge on Shabbat
+  - free time
   - wipe
-  - battery
-  - three warnings
   - striped frame
   - SMS
   - text message
@@ -26,47 +32,49 @@ keywords:
   - message when it starts
   - message when it ends
   - no text message
-  - did not get an SMS
   - which number texted me
+  - stop link
 related:
   - 21-sms
   - 03-phones
+  - 25-plans
+  - 26-rest
   - 14-settings
 actions:
   - id: rent-phone
     description: Show where to rent a phone
     screen: screen-rent-list
-    target: rent-row-1-btn
+    target: rent-card-1-btn
     type: navigate-highlight
-    api: rent_start
-  - id: choose-rental-length
-    description: Show where to choose how long to rent for, and what it costs
-    screen: screen-rent-dialog
-    target: rd-opt-1
-    type: highlight
     api: rent_start
   - id: end-rental
-    description: Show where to end your rental
+    description: Show where to stop your rental
     screen: screen-rent-list
-    target: rent-row-1-btn
+    target: rent-card-0-btn
     type: navigate-highlight
     api: rent_end
-  - id: check-rental-time-left
-    description: Show how long is left on a rental
+  - id: check-rental-cost
+    description: Show what a rental has cost so far
     screen: screen-rent-list
-    target: rent-row-1-left
+    target: rent-card-0-amount
+    type: navigate-highlight
+    api: rent_phone_list
+  - id: check-rental-rest-bonus
+    description: Show when a rental is not being charged for Shabbat or Yom Tov
+    screen: screen-rent-list
+    target: rent-card-0-rest
     type: navigate-highlight
     api: rent_phone_list
   - id: check-handset-online
     description: Show whether the handset is online
     screen: screen-rent-list
-    target: rent-row-1-dot
+    target: rent-card-1-dot
     type: navigate-highlight
     api: rent_phone_list
   - id: check-whatsapp-installed
     description: Show whether WhatsApp is on the handset
     screen: screen-rent-list
-    target: rent-row-1-whatsapp
+    target: rent-card-1-wa
     type: navigate-highlight
     api: rent_phone_list
 ---
@@ -82,107 +90,155 @@ actions:
 
 ## What it is
 
-A pool of **real phones with real SIM cards**, sitting on a rack and connected
-to the platform. You rent one for a while, it becomes yours, and when the time
-is up it goes back to the pool.
+A real phone, with a real SIM and WhatsApp already on it, in a rack somewhere.
+You rent it, it joins your phone list, and it behaves like any other phone you
+own — until you stop the rental, which is the moment it is wiped and handed to
+the next person.
 
-The difference from a phone you add yourself ([Chapter 03](03-phones.md)) is
-simply whose handset it is. Once rented it behaves like any other phone — the
-same bots (agents), scenarios, schedules and templates — **plus** an SMS tab, because
-a rented phone has a SIM that receives text messages
-([Chapter 21](21-sms.md)).
+**It runs until you stop it, and you pay for the minutes you used.** There is
+no length to pick, nothing to extend and nothing that expires under you.
 
-That is what makes it useful for testing: you get a working number with a real
-WhatsApp registration, without buying a SIM.
+## Choosing one
 
-## The list
+![Choosing a phone to rent](img/screen-rent-list.svg)
 
-![The rented phones list](img/screen-rent-list.svg)
+| # | What it is |
+|---|---|
+| **1** | The hour price, that it is billed per minute, and that it runs until you stop |
+| **2** | Find a number by how it starts — digits only, for example `+972 50` |
+| **3** | **All · Available · Rented · Mine**, each with a count |
+| **4** | What the last rental came to, after you stopped it |
+| **5** | Your own rental: how long it has run, and how much it has cost so far |
+| **6** | 🕯 while Shabbat or Yom Tov is in — the meter is paused |
+| **7** | **Rent**, with the hour price on the button |
+| **8** | Somebody else has this one |
 
-| # | Column | Shows |
-|---|---|---|
-| **1** | Number | the phone's number, and a **Mine** or **Available** chip |
-| **2** | WhatsApp | WhatsApp, Business, or *Not installed* |
-| **3** | Verified | whether the link to the handset is live, and when it was checked |
-| **4** | Device | green dot = the handset is online, red = unplugged |
-| **5** | Time left | your rental's countdown, ticking every second |
-| **6** | Action | **Rent** on an available row, **End** on yours |
+Every phone is drawn as a handset, and the screen tells you its state:
 
-Your own rentals are highlighted and listed first. A greyed-out **Rent** means
-the row cannot be rented — see below.
+| What you see | What it means |
+|---|---|
+| **Green screen, Available** | free to rent, WhatsApp installed and verified |
+| **Blue badge, Business** | free to rent, with WhatsApp Business |
+| **Orange frame, Mine** | your rental, with the clock and the amount on the screen |
+| **Lock, Taken right now** | someone else is renting it |
 
-The list refreshes itself every half a minute, so a phone someone else takes
-disappears without you reloading.
+Under the number you get the device model and its Android version, and the dot
+at the top of the screen says whether that handset is online.
 
-**Search** filters by number.
-
-> **A rental is charged by the hour and does not use a plan phone slot.**
-> The price per duration is shown as you pick, the amount joins your balance
-> for that month, and **the price is fixed when you book**
-> ([Chapter 25](25-plans.md)). A duration priced at zero shows as **Free**.
+Five handsets fit in a row on a computer and two on a phone. Paging is done on
+the server, so **Previous** and **Next** fetch a new page rather than scrolling.
+The list refreshes itself, so a phone somebody else takes disappears without
+you reloading.
 
 ## Renting one
 
-Press **Rent** on an available row. The dialog is headed with the number you
-are renting, and asks one question: **how long**.
+Press **Rent** on an available handset.
 
 ![Renting a phone](img/screen-rent-dialog.svg)
 
 | # | What it is |
 |---|---|
-| **1** | Pick how long — each length has its own price |
-| **2** | It is not paid now — it joins this month's bill |
-| **3** | What you get, and what is lost at the end |
-| **4** | **Start** — the phone is yours, and the clock begins |
+| **1** | The hour price, and the minute it is actually billed in |
+| **2** | Shown only if your rest policy earns it |
+| **3** | Not paid now — it joins this month's bill |
+| **4** | **Rent** — the meter starts at once |
 
-**Four lengths, each with its own price:**
+The phone is handed to you clean; only the setup templates stay on it. It
+appears in your phone list straight away and the meter starts immediately, not
+when you first use it.
 
-| Rental time | Price |
+**Starting a rental needs two-step verification** — the same gate that puts the
+tab there at all.
+
+## How you are charged
+
+**Per minute, at the hour price ÷ 60.** Every minute that *starts* is charged,
+so a rental of 2 hours and 14 minutes at $5 an hour costs **$11.17**.
+
+**Until you stop.** There is no fixed length, nothing to extend, and nothing
+that runs out. The only thing that ends a rental is you ending it.
+
+**The charge joins your balance** in **Settings → Billing**, on its own
+*Phone rental* line beside the plan ([Chapter 25](25-plans.md#renting-a-phone)).
+It updates while the rental runs, and the final figure is fixed when you stop.
+The whole rental is billed to the month it **started** in, even if it runs past
+the end of that month.
+
+### When the price changes
+
+**A new price applies from the minute it was set — up or down. Minutes already
+charged keep the price they had.**
+
+This is the one rule worth reading twice, because it is not how the plan works.
+A plan price that rises waits for next month ([Chapter 25](25-plans.md#when-a-price-changes));
+a rental has no next month to wait for, so it changes on the spot.
+
+Worked through, at three different prices:
+
+| Minutes | Hour price | Comes to |
+|---|---|---|
+| the first 60 | $5 | $5.00 |
+| the next 30 | $10 | $5.00 |
+| the next 15 | $2 | $0.50 |
+| **total** | | **$10.50** |
+
+You are never re-billed for time you have already used. A price rise cannot
+reach backwards into the hour you have already run.
+
+## Shabbat and Yom Tov: no charge
+
+**If you keep Shabbat and Yom Tov, the meter stops for them.** The rental keeps
+running and nothing on the phone pauses — only the billing does.
+
+Who gets it, and for how long, comes from your rest policy in
+**Settings → 💤 Rest** ([Chapter 26](26-rest.md)) — the same calendar the bots
+use, not a second setting:
+
+| Your rest policy | Free time |
 |---|---|
-| **1 hour** | $5 |
-| **3 hours** | $15 |
-| **8 hours** | $40 |
-| **24 hours** | $120 |
+| **Shabbat**, with your city chosen | candle lighting to havdalah, by that city's calendar, **including Yom Tov** |
+| **Weekend**, with **both** Friday and Saturday ticked | Friday 00:00 to Sunday 00:00 in your timezone — a flat 48 hours |
 
-**Nothing is charged to a card here.** The line under the choices says where
-the money goes instead — *$15 is added to your balance (Settings →
-Billing)* — and the figure follows whichever length you picked. It joins the
-current month's bill, on its own **Phone rental** line beside the plan
-([Chapter 25](25-plans.md#renting-a-phone)).
+A weekend of other days is charged normally. The Shabbat mode is the one that
+follows a real calendar; the weekend mode is a pair of clock times.
 
-And under that, the terms, in the dialog's own words:
+**What you see and get told:**
 
-> The phone is handed over clean (setup templates are kept). When the time is up
-> it returns to the pool and everything created on it is deleted.
+- **It begins** — billing stops, the handset shows 🕯 with the time billing
+  comes back, and you get a text message.
+- **It ends** — the amount so far is worked out immediately and billing
+  resumes. The text message tells you the total and how much time was free.
 
-Press **Start** and the phone is yours. It appears in your phone list straight
-away, and the clock starts at once — not when you first use it.
+## Stopping
 
-**Rent is never greyed out into silence.** When a row cannot be rented the
-button is dimmed but still live, and pressing it tells you which of three
-reasons it is — shown as an error at the top of the screen rather than left
-for you to guess:
+**Stop rental** on your handset, or the link in any of the rental text
+messages. The dialog is specific before you commit:
 
-| Reason | What to do |
+| It shows | |
 |---|---|
-| the device is **offline** | wait — the handset is unplugged or the rack is down |
-| **WhatsApp is not installed** on that SIM | pick another number; nothing can run on it |
-| another action is still running | wait a second |
+| **Total if you stop now** | the figure that will be charged |
+| **Billed time** | the minutes you paid for |
+| **Free time** | the minutes Shabbat or Yom Tov took off |
 
-**The price is the same per hour at every length** — $5, whether you take one
-hour or twenty-four. There is no discount for the long blocks, so the length
-is a question about the work, not about the money.
+Press through and the final amount is charged, everything created on the phone
+is deleted, the phone goes back to the pool, and a green banner across the top
+tells you the total. A text message says the same.
 
-**What the long block buys is room to finish.** The rental dialog asks for the
-length once and has no *add an hour* in it, and the terms are plain about what
-happens when the time is up: the phone returns to the pool and **everything
-created on it is deleted**. A one-hour rental that runs out is not one you can
-pick up again — renting the same number afterwards gives you a phone handed
-over clean, with the bots, scenarios and calls from the first hour gone.
+**Take anything you want to keep before you stop.** A scenario built on a
+rented phone is gone when the rental ends — export it first
+([Chapter 05](05-scenarios.md#export-and-import)) and import it onto a phone of
+your own.
 
-So pick the length by how long the work will really take, and round up. The
-hour costs the same either way, and the hour you did not buy is the one that
-costs you the setup.
+What survives is only the **setup templates** — the ones every phone starts
+with — so the next renter gets a working phone rather than an empty one.
+
+**The handset stays linked to WhatsApp.** Stopping clears your data off the
+phone and returns it to the pool; it does not unregister the number from
+WhatsApp. That is why the next renter gets a phone that works straight away,
+and also why its SMS tab can show messages meant for whoever had it before.
+
+**You cannot delete a rented phone.** Deleting is for phones you added; a
+rented one is stopped, not deleted — the handset stays in the pool.
 
 ## While it is yours
 
@@ -193,7 +249,7 @@ while the rental runs. Two are added:
 | | |
 |---|---|
 | **An 📬 SMS tab** | the fourth tab on the phone, beside Calls, Bots (Agents) and Mail ([Chapter 21](21-sms.md)) |
-| **The striped frame** | green and white, around the card in the phone list, with the rental battery beside the signal bars ([Chapter 03](03-phones.md#reading-a-card-at-a-glance)) |
+| **The striped frame** | green and white, around the card in your phone list ([Chapter 03](03-phones.md#reading-a-card-at-a-glance)). In the rental gallery the handset is framed in orange instead, with the clock and the running total on its screen |
 
 And one is taken away:
 
@@ -204,41 +260,19 @@ And one is taken away:
 **You cannot disconnect a rented phone, and there is nothing to reconnect.**
 The handset stays linked to WhatsApp throughout — the rental is over the
 number, not over the link — so the pair of buttons that would connect and
-disconnect a phone of your own has nothing to act on. Ending the rental is the
-whole of it ([Ending it](#ending-it)).
+disconnect a phone of your own has nothing to act on. Stopping the rental is
+the whole of it.
 
 That also means the usual first move for a phone behaving oddly — disconnect
 and reconnect ([Chapter 16](16-troubleshooting.md)) — is not available here. On
 a rented phone a dead link is the rack operator's to fix, which is what the
-*Verified* column is telling you.
+*Verified* badge is telling you.
 
 **The SMS tab is not just for reading.** It is what a scenario reaches for
 when a step needs a code or a message that arrived by text rather than by
 WhatsApp — the 📩 Expected SMS and 🔢 Send SMS value steps in the designer
 ([Chapter 06](06-components.md#expected-sms-and-send-sms-value)). A scenario
 that needs those needs a rented phone to run on.
-
-### How it looks in the phone list
-
-A rented phone is marked twice, so you never confuse it with one of your own:
-
-**A green-and-white striped frame** around the whole card — the hire-plate look.
-It is there for as long as the rental lasts and disappears when it ends.
-
-**A 🔋 battery gauge** next to the signal bars, which **drains as your time
-runs out**:
-
-| Battery | Means |
-|---|---|
-| green, over half full | plenty of time |
-| amber | under half |
-| **red** | the last stretch — the same moment you get the warning notification |
-
-The remaining time is printed beside it and ticks every second. The phone's own
-screen shows the same countdown next to its name.
-
-A draining battery is a better signal than a number: you read it without
-thinking, which is the point when the thing it measures is destructive.
 
 ## What a rented phone may not be used for
 
@@ -257,62 +291,33 @@ and it is the main reason to rent a phone at all ([Chapter 21](21-sms.md)).
 
 **It belongs to one account at a time.** A phone out on rental is not
 *Available* to anybody else until the rental ends, however idle it looks. The
-list shows it as taken, and there is no sharing of a rented number between two
-accounts.
+gallery shows it as taken, and there is no sharing of a rented number between
+two accounts.
 
-## You get told three times
+## The text messages
 
-Rentals are the one thing in the platform that **deletes your work on a timer**,
-so there are three notifications in the bell
-([Chapter 14](14-settings.md#notifications)):
+Four moments reach you **by SMS**, on the mobile you verified in two-step
+verification ([Chapter 14](14-settings.md#-two-step-verification)):
 
-| When | Level | Says |
-|---|---|---|
-| you rent it | ℹ️ info | the rental started, and when it ends |
-| part-way through | ⚠️ warning | *Rental ending soon* — with the end time |
-| at the end | ❌ error | *Rental ended* — the phone went back and its data is gone |
+| When | What it says |
+|---|---|
+| you start | the number is yours, the hour price, that it is per minute until you stop, any bonus, and a link to stop |
+| Shabbat or Yom Tov begins | no charge until the time billing resumes, and a link to stop |
+| Shabbat or Yom Tov ends | billing resumed, the amount so far, and how much time was free |
+| you stop | the total, the billed time and the free time |
 
-The warning comes at a **proportion of the rental**, not a fixed number of
-minutes before the end. At the usual 80%, an hour's rental warns you with twelve
-minutes left — and a three-minute rental warns you with thirty-six seconds.
-Short rentals give short warning.
+**Every one of them carries the stop link.** Opening it goes straight to the
+stop dialog for that phone, so a rental can be ended from the message without
+finding the screen first.
 
-All three are in your own language, with the time in your own timezone.
-
-> **If you have "Errors only" switched on for email, the warning will not
-> reach your inbox** — only the *ended* one does, because it is the only one
-> logged as an error. The bell shows all three either way. If you want the
-> advance warning by mail, turn **Errors only** off in
-> [Settings → ⚙️ Advanced](https://grossman.bot/settings/advanced).
-
-The end-of-rental notification **cannot be clicked through to the phone**, which
-is correct — by then it isn't yours.
-
-**You cannot delete a rented phone.** Deleting is for phones you added; a rented
-one is ended, not deleted — the handset stays in the pool for the next person.
-
-## And a text message, to you
-
-Two of those moments also reach you **by SMS**, on the mobile you verified in
-two-step verification ([Chapter 14](14-settings.md#-two-step-verification)) — so a rental starting
-or ending finds you even with the app closed.
-
-**It comes from the rented phone itself**, using that handset's own SIM. The
-sender is the number you rented, which is also the number named in the message:
-
-> Hi {name}! This phone (+972…) is now rented to you. Thank you for choosing
-> Grossman.Bot. Time left: 1h (until Nov 30 00:59).
-
-and at the end:
-
-> Your rental of +972… has ended - we are done here. Thank you for choosing
-> Grossman.Bot!
+**It comes from the rented phone itself**, using that handset's own SIM — so
+the sender is the number you rented, which is also the number named in the
+message.
 
 **No verified mobile, no SMS.** The text goes only to a number confirmed by
-two-step verification — never to one merely typed into a profile. If you have
-not verified a mobile, both messages are skipped and the bell is your only
-notice. The same skip applies if your verified mobile *is* the number you
-rented, since the phone would be texting itself.
+two-step verification — never to one merely typed into a profile. The same skip
+applies if your verified mobile *is* the number you rented, since the phone
+would be texting itself.
 
 Two differences from the bell worth knowing:
 
@@ -323,47 +328,33 @@ Two differences from the bell worth knowing:
   cannot go out within the hour it is dropped rather than sent late — a text
   saying your rental started is worthless once it has ended.
 
-Only the start and the end are texted. The *ending soon* warning stays in the
-bell.
+## System notifications in the bell
 
-## Ending it
+Rentals raise **System** notifications, a level above the everyday ones
+([Chapter 14](14-settings.md#notifications)):
 
-**End** on your row, **Remove from rental** on the phone's own screen, or let
-the clock run out. All three do the same thing, and the confirmation says it
-plainly:
+| When | Says |
+|---|---|
+| Shabbat or Yom Tov begins | *Shabbat mode — no charge* |
+| it ends | *Billing resumed* |
+| you stop | *Rental ended* |
 
-> Everything on the phone (bots (agents), calls, scenarios, SMS) will be deleted.
-
-Ending it from the phone's own screen sends you back to the phone list, since
-the phone stops being yours the moment it goes through.
-
-**Take anything you want to keep before the time runs out.** A scenario you
-built on a rented phone is gone when the rental ends — export it first
-([Chapter 05](05-scenarios.md#export-and-import)) and import it onto a phone of
-your own.
-
-What survives the wipe is only the **setup templates** — the ones every phone
-starts with — so the next renter gets a working phone rather than an empty one.
-
-**The handset stays linked to WhatsApp.** Ending a rental clears your data off
-the phone and returns it to the pool; it does not unregister the number from
-WhatsApp. That is why the next renter gets a phone that works straight away,
-and also why its SMS tab can show messages meant for whoever had it before.
-
-Expiry is swept on the server every half a minute or so, so a phone may show
-*Ended* for a few seconds before it reappears as available. The sweep is also
-what sends the notification, so the bell and the list agree.
+**A System notification is always emailed**, even with *Errors only* switched
+on. It is the one level that setting does not filter, because the things that
+raise it — your money and your phones — are not things to find out about late.
+In the bell it sorts to the top, the row is tinted purple, and the bell itself
+turns 📢.
 
 ## Worth knowing
 
 **It is a shared pool.** Someone else may take the number you were looking at.
-The list refreshing under you is that, not a glitch.
+The gallery refreshing under you is that, not a glitch.
 
 **The number is real and so is its history.** It was registered on WhatsApp like
 any other number, and the SMS tab shows whatever arrives on it — including
 messages meant for whoever used it before you.
 
-**Verification is about the link, not about you.** The *Verified* column tells
+**Verification is about the link, not about you.** The *Verified* badge tells
 you the platform's connection to that handset is live. A number that is not
 verified will not send, and the rack operator is the one who fixes it.
 

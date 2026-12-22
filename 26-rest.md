@@ -181,6 +181,24 @@ tab worth filling in before you add bots rather than after.
 existing bots**, which overwrites each of them with what you just saved.
 Without the tick, a bot you already configured keeps what it has.
 
+## It also stops the rental meter
+
+Rest is not only about conversations. **If you rent a phone, the same windows
+stop the billing** — the rental keeps running and nothing on the phone pauses,
+but no minutes are charged from candle lighting to havdalah, Yom Tov included
+([Chapter 20](20-rented-phones.md#shabbat-and-yom-tov-no-charge)).
+
+| Your mode | What the rental gets |
+|---|---|
+| **Shabbat**, with a city chosen | candle lighting to havdalah by that city's calendar, including Yom Tov |
+| **Weekend**, with **both** Friday and Saturday | Friday 00:00 to Sunday 00:00 in your timezone — a flat 48 hours |
+| **Weekend**, any other pair of days | nothing; those hours are charged |
+| **None** | nothing |
+
+So the mode you pick here is also a billing setting. A rented handset shows
+🕯 while the meter is paused, and you get a text message at each end of
+the window.
+
 ## The icon in the top bar
 
 Beside the AI badge, one icon shows **your own** policy — not any one bot's:

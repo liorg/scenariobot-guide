@@ -105,7 +105,7 @@ Three things are counted, and one thing is unlocked:
 
 | | What it counts |
 |---|---|
-| **Phones** | the phones you added. **Rented phones don't count** ([Chapter 20](20-rented-phones.md)) — they are billed by the hour instead |
+| **Phones** | the phones you added. **Rented phones don't count** ([Chapter 20](20-rented-phones.md)) — they are billed by the minute instead |
 | **Bots (agents)** | **per phone** — every phone, personal or rented, gets the plan's number of bot (agent) slots |
 | **Schedules** | your schedules, not counting finished ones |
 | **API · Parallel executions** | on or off, by plan, rather than counted |
@@ -134,14 +134,16 @@ Unwanted is not using a slot — see the cooldown below for the catch.
 | **Advanced** | $49 | 5 | 10 | ∞ | ✓ | ✓ | ✓ |
 | **Enterprise** | Custom | ∞ | ∞ | ∞ | ✓ | ✓ | ✓ |
 
-### Renting a phone, by the hour
+### Renting a phone, by the minute
 
-| Length | Price |
+| | |
 |---|---|
-| 1 hour | $5 |
-| 3 hours | $15 |
-| 8 hours | $40 |
-| 24 hours | $120 |
+| **Price** | $5 an hour |
+| **Billed** | per minute — every minute that starts costs the hour price ÷ 60 |
+| **Length** | none. It runs until you stop it |
+
+The amount joins the month the rental **started** in, on its own *Phone rental*
+line ([Chapter 20](20-rented-phones.md#how-you-are-charged)).
 
 *Last updated 2026-12-10.*
 <!-- plans:end -->
@@ -274,25 +276,26 @@ duration and added to the same balance ([Chapter 20](20-rented-phones.md)).
 
 The rental dialog shows the price next to each duration, and:
 
-- **Free** — that duration is set to zero; nothing is charged
 - **{price} is added to your balance** — it joins the current month's bill
-- **not available right now** — no durations are on offer at the moment
+- **not available right now** — nothing is on offer at the moment
 
-**A rental is priced by the hour, so a change reaches it by the hour.** If the
-rate moves while your rental is running, the hours you have already used keep
-the price they were charged at and **the new rate applies from the hour the
-change takes effect** — up or down alike.
+**A rental is billed by the minute, so a change reaches it in a minute.** If
+the rate moves while your rental is running, the minutes you have already used
+keep the price they were charged at, and **the new rate applies from the minute
+the change takes effect** — up or down alike.
 
 **That is the one place a rise does not wait**, and it is a consequence of the
 unit rather than an exception to the rule: a plan is billed by the month, so a
-rise waits for the next month; a rental is billed by the hour, so it waits for
-the next hour. There is no 30-day notice for something that turns over sixty
-times a day — what protects you here is that the price is on the screen when
-you press Start, and a rental is hours long, not months.
+rise waits for the next month; a rental is billed by the minute, so it waits
+for the next minute. There is no 30-day notice for something that turns over
+sixty times an hour. What protects you instead is that **you are never
+re-billed for time already used** — a rise cannot reach backwards into the
+hour you have already run — and that the running total is on the handset the
+whole time ([Chapter 20](20-rented-phones.md#when-the-price-changes)).
 
 ## Common questions
 
-**Do rented phones use up my phone limit?** No. They are billed by the hour
+**Do rented phones use up my phone limit?** No. They are billed by the minute
 instead.
 
 **I deleted a bot (agent) and still can't add one.** The 24-hour wait. The

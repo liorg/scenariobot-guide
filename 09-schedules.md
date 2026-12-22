@@ -117,6 +117,27 @@ Then **✓ Create Schedule**.
 **You do not pick the bot (agent).** It comes from the scenario, and is overwritten
 whenever you change which scenario the schedule runs.
 
+### Whose nine o'clock
+
+`09:00 AM` is nine **where the bot is**, and the platform works that out in
+order:
+
+| | Used when |
+|---|---|
+| **the bot's own rest policy timezone** | that bot was given one of its own ([Chapter 26](26-rest.md#per-bot-when-one-bot-is-different)) |
+| **your rest policy timezone** | the usual case — the one in **Settings → 💤 Rest** |
+| **your profile timezone** | no rest policy at all |
+| **UTC** | nothing else is set |
+
+The first of those that has a value wins, so a bot with no rest policy of its
+own follows you, and changing yours moves it too.
+
+**This is worth checking on an old schedule.** Scheduled runs used to be
+worked out on Israel time for everybody, whatever the account said. They now
+follow the chain above, so a schedule created before the change can fire at a
+different hour than it used to — the stored time did not move, the clock it is
+read against did.
+
 The scenario must be **published**
 ([Chapter 05](05-scenarios.md#saving-vs-publishing)) and its bot (agent) must be
 **linked** ([Chapter 04](04-contacts.md)), or nothing will run.
