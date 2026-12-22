@@ -2,7 +2,7 @@
 id: 25-plans
 title: Your plan, your limits and the bill
 label: Plan and billing
-terms: ["plan", "billing", "balance", "price", "invoice", "payment", "subscription", "quota"]
+terms: ["plan", "billing", "balance", "price", "invoice", "payment", "subscription", "quota", "rental"]
 screen:
   - screen-plan
   - screen-billing
@@ -35,6 +35,10 @@ keywords:
   - performance test price
   - load test price
   - how much does a load test cost
+  - rental price
+  - price per minute
+  - rent by the minute
+  - shabbat free rental
 related:
   - 14-settings
   - 20-rented-phones
@@ -141,9 +145,10 @@ Unwanted is not using a slot — see the cooldown below for the catch.
 | **Price** | $5 an hour |
 | **Billed** | per minute — every minute that starts costs the hour price ÷ 60 |
 | **Length** | none. It runs until you stop it |
+| **Shabbat and Yom Tov** | no charge for Shabbat keepers, candle lighting to havdalah ([Chapter 20](20-rented-phones.md#shabbat-and-yom-tov-no-charge)) |
 
-The amount joins the month the rental **started** in, on its own *Phone rental*
-line ([Chapter 20](20-rented-phones.md#how-you-are-charged)).
+The amount joins the month the rental **started** in, on its own line with the number and
+the minutes billed ([Chapter 20](20-rented-phones.md#how-you-are-charged)).
 
 *Last updated 2026-12-10.*
 <!-- plans:end -->
@@ -271,13 +276,19 @@ about.
 
 ## Renting a phone
 
-Rentals are **not** part of the plan's phone count — they are priced per
-duration and added to the same balance ([Chapter 20](20-rented-phones.md)).
+Rentals are **not** part of the plan's phone count. They have one price per
+hour, are **billed by the minute until you stop them**, and go to the same
+balance ([Chapter 20](20-rented-phones.md)).
 
-The rental dialog shows the price next to each duration, and:
+The rental dialog shows the price per hour and per minute. While the rental
+runs, the amount so far is on the phone and on your balance; the final amount is
+set when you stop.
 
-- **{price} is added to your balance** — it joins the current month's bill
-- **not available right now** — nothing is on offer at the moment
+**Shabbat and Yom Tov are free for Shabbat keepers.** With the rest policy set
+to Shabbat ([Chapter 26](26-rest.md)), no minute is charged from candle lighting
+to havdalah; with a weekend of Friday and Saturday, from Friday 00:00 to Sunday
+00:00. The rental keeps running the whole time
+([Chapter 20](20-rented-phones.md#shabbat-and-yom-tov-no-charge)).
 
 **A rental is billed by the minute, so a change reaches it in a minute.** If
 the rate moves while your rental is running, the minutes you have already used
@@ -297,6 +308,10 @@ whole time ([Chapter 20](20-rented-phones.md#when-the-price-changes)).
 
 **Do rented phones use up my phone limit?** No. They are billed by the minute
 instead.
+
+**My rental cost less than the hours it ran.** Shabbat and Yom Tov are not
+charged for Shabbat keepers. Open the month in 💳 Billing: the rental's line
+shows the minutes billed.
 
 **I deleted a bot (agent) and still can't add one.** The 24-hour wait. The
 banner gives the exact time.
