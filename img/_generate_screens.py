@@ -354,6 +354,7 @@ d.text("plan-dialog-title", 44, 46, "User settings", 15, "t b")
 d.text("plan-dialog-close", 858, 46, "\u00D7", 15, "t-mut", "end")
 d.line(20, 66, 880, 66)
 _side = [("\U0001F464", "Personal details"), ("\U0001F48E", "Plan"), ("\U0001F4B3", "Billing"),
+         ("\U0001F4F1", "Rental credit"),
          ("\U0001F30D", "Language & countries"), ("\U0001F4A4", "Rest"),
          ("\U0001F510", "Two-step verification"), ("\u2699\uFE0F", "Advanced settings")]
 for i, (ic, lab) in enumerate(_side):
@@ -406,12 +407,13 @@ d.note("plan-note", "Nothing is charged here \u2014 it joins the month's balance
        (883, 292, 660, 292))
 d.save()
 
-d = Dia("screen-billing", 900, 500, "The billing tab", "25-plans", "/settings/billing")
-d.rect("bill-dialog", 20, 16, 860, 468, rx=14)
+d = Dia("screen-billing", 900, 510, "The billing tab", "25-plans", "/settings/billing")
+d.rect("bill-dialog", 20, 16, 860, 478, rx=14)
 d.text("bill-dialog-title", 44, 46, "User settings", 15, "t b")
 d.text("bill-dialog-close", 858, 46, "\u00D7", 15, "t-mut", "end")
 d.line(20, 66, 880, 66)
 _side = [("\U0001F464", "Personal details"), ("\U0001F48E", "Plan"), ("\U0001F4B3", "Billing"),
+         ("\U0001F4F1", "Rental credit"),
          ("\U0001F30D", "Language & countries"), ("\U0001F4A4", "Rest"),
          ("\U0001F510", "Two-step verification"), ("\u2699\uFE0F", "Advanced settings")]
 for i, (ic, lab) in enumerate(_side):
@@ -422,18 +424,19 @@ for i, (ic, lab) in enumerate(_side):
     d.text(f"bill-tab-side-{i}-label", 46, y + 19, f"{ic}  {lab}", 11,
            "t b" if on else "t", style=f"fill:{C['pri']}" if on else "")
 d.rect("bill-tab-2-dot", 188, 160, 7, 7, cls="", rx=3.5, style=f"fill:{C['warn']};stroke:none")
+d.key("bill-no-rent", "Rentals are paid up front, not billed here")
 d.line(212, 66, 212, 420)
 
 d.rect("plan-balance", 236, 90, 620, 72, cls="", rx=12,
        style=f"fill:{C['badL']};stroke:{C['bad']}44")
 d.text("bill-balance-label", 258, 114, "BALANCE DUE", 9, "t-mut b")
-d.text("bill-balance-value", 258, 146, "$258.00", 22, "t b", style=f"fill:{C['bad']}")
+d.text("bill-balance-value", 258, 146, "$98.00", 22, "t b", style=f"fill:{C['bad']}")
 d.btn("plan-pay", 716, 112, 118, "\U0001F4B3 Pay now", "ghost", 30)
 
 d.rect("bill-notice", 236, 174, 620, 36, cls="", rx=10,
        style=f"fill:{C['warnL']};stroke:{C['warn']}66")
 d.text("bill-notice-text", 256, 197,
-       "\u26A0 Online payment is not available yet. Your balance is kept until it is.",
+       "\U0001F9EA Pilot \u2014 card payment is not live yet. Your balance is kept until it is.",
        10, "t b", style=f"fill:{C['warn']}")
 
 d.text("bill-method-label", 236, 236, "PAYMENT METHOD", 9, "t-mut b")
@@ -444,27 +447,27 @@ d.text("bill-method-text", 258, 268,
 
 d.text("bill-months-label", 236, 310, "BY MONTH", 9, "t-mut b")
 d.rect("bill-months", 236, 318, 620, 90, rx=10)
-d.head("bill", 236, 318, 620, [("m", 258, "Month"), ("p", 420, "Plan"),
-                               ("r", 500, "Phone rental"), ("t", 620, "Total"),
-                               ("s", 740, "Status")])
-for i, (mon, pl, rent, tot) in enumerate([("December 2026", "$49.00", "$10.00", "$59.00"),
-                                          ("November 2026", "$49.00", "$150.00", "$199.00")]):
+d.head("bill", 236, 318, 620, [("m", 258, "Month"), ("p", 460, "Plan"),
+                               ("t", 620, "Total"), ("s", 740, "Status")])
+for i, (mon, pl, tot) in enumerate([("December 2026", "$49.00", "$49.00"),
+                                    ("November 2026", "$49.00", "$49.00")]):
     ry = 348 + i * 30
     d.text(f"bill-{i}-month", 258, ry + 20, "\u25C2 " + mon, 10.5, "t b")
-    d.text(f"bill-{i}-plan", 420, ry + 20, pl, 10, "t")
-    d.text(f"bill-{i}-rent", 500, ry + 20, rent, 10, "t")
+    d.text(f"bill-{i}-plan", 460, ry + 20, pl, 10, "t")
     d.text(f"bill-{i}-total", 620, ry + 20, tot, 10, "t b")
     d.chip(f"bill-{i}-status", 740, ry + 7, 48, "Due", C["bad"], C["badL"], 9)
     if i == 0:
         d.line(236, ry + 30, 856, ry + 30)
+d.text("bill-no-rent", 236, 418, "\U0001F4F1  Phone rentals are not on this bill \u2014 "
+       "they are paid up front from your rental credit.", 9.5, "t-mut")
 
-d.line(20, 420, 880, 420)
-d.btn("bill-cancel", 652, 434, 76, "Cancel", "ghost", 30)
-d.btn("bill-save", 738, 434, 108, "Save changes", "primary", 30)
+d.line(20, 430, 880, 430)
+d.btn("bill-cancel", 652, 442, 76, "Cancel", "ghost", 30)
+d.btn("bill-save", 738, 442, 108, "Save changes", "primary", 30)
 
 d.note("bill-tab-2", "The \U0001F4B3 tab \u2014 its dot means there is a balance", 36, 56,
        (36, 66, 36, 162))
-d.note("plan-balance", "Charges minus payments, across every month", 894, 126,
+d.note("plan-balance", "Your plan, minus payments, across every month", 894, 126,
        (883, 126, 860, 126))
 d.note("plan-pay", "Pay the whole balance, when you choose to", 450, 56, (450, 66, 730, 108))
 d.note("bill-method", "No card is stored here \u2014 the provider keeps it", 894, 264,
@@ -472,6 +475,77 @@ d.note("bill-method", "No card is stored here \u2014 the provider keeps it", 894
 d.note("bill-0-month", "A month opens to show every line in it", 894, 368,
        (883, 368, 860, 368))
 d.note("bill-1-status", "Paid \u00B7 Partly paid \u00B7 Due", 894, 398, (883, 398, 794, 398))
+d.save()
+
+# ═══════════════════════════════════════════════ rental credit ══
+d = Dia("screen-rent-budget", 900, 510, "The rental credit tab", "20-rented-phones",
+        "/settings/rent-budget")
+d.rect("rb-dialog", 20, 16, 860, 478, rx=14)
+d.text("rb-dialog-title", 44, 46, "User settings", 15, "t b")
+d.text("rb-dialog-close", 858, 46, "\u00D7", 15, "t-mut", "end")
+d.line(20, 66, 880, 66)
+for i, (ic, lab) in enumerate(_side):
+    y = 80 + i * 34
+    on = lab == "Rental credit"
+    d.rect(f"rb-tab-side-{i}", 32, y, 170, 28, cls="", rx=8,
+           style=f"fill:{C['priL']};stroke:{C['pri']}55" if on else "fill:none;stroke:none")
+    d.text(f"rb-tab-side-{i}-label", 46, y + 19, f"{ic}  {lab}", 11,
+           "t b" if on else "t", style=f"fill:{C['pri']}" if on else "")
+d.rect("rent-budget", 188, 194, 7, 7, cls="", rx=3.5,
+       style=f"fill:{C['warn']};stroke:none")
+d.line(212, 66, 212, 420)
+
+# -- the pilot, said once at the top --
+d.rect("rb-pilot", 236, 86, 620, 46, cls="", rx=10,
+       style=f"fill:{C['warnL']};stroke:{C['warn']}66")
+d.text("rb-pilot-title", 256, 106, "\U0001F9EA Pilot \u2014 card payment is not live yet", 10.5,
+       "t b", style=f"fill:{C['warn']}")
+d.text("rb-pilot-body", 256, 122,
+       "Top-ups are added free of charge. CardCom opens right after the pilot.", 9.5, "t-mut")
+
+# -- what is left --
+d.text("rb-left-label", 236, 158, "RENTAL CREDIT LEFT", 9, "t-mut b")
+d.rect("rent-budget-left", 236, 166, 620, 84, cls="", rx=12,
+       style=f"fill:{C['priL']};stroke:{C['pri']}44")
+d.text("rb-left-value", 258, 204, "$224.42", 24, "t b", style=f"fill:{C['pri']}")
+d.text("rb-left-mins", 366, 203, "\u2248 2,693 minutes \u00B7 44 h at $5.00 an hour", 10.5, "t")
+d.chip("rb-state", 760, 182, 76, "ok", C["ok"], "#FFFFFF", 9)
+d.rect("rb-bar-bg", 258, 222, 578, 8, cls="", rx=4, style="fill:#E4EAF4;stroke:none")
+d.rect("rb-bar", 258, 222, 404, 8, cls="", rx=4, style=f"fill:{C['pri']};stroke:none")
+
+# -- adding to it --
+d.text("rb-add-label", 236, 276, "TOP UP", 9, "t-mut b")
+for i, amt in enumerate(["+$5", "+$10", "+$20", "+$50"]):
+    d.btn(f"rent-budget-expand-{i}", 236 + i * 84, 286, 74, amt, "ghost", 32)
+d.rect("rb-amount", 578, 286, 128, 32, cls="sub", rx=9)
+d.text("rb-amount-val", 598, 307, "or an amount", 10.5, "t-mut")
+d.btn("rent-budget-expand", 716, 286, 140, "\U0001F4B3 Top up", "primary", 32)
+
+# -- the one thing that waits --
+d.rect("rb-auto", 236, 338, 620, 52, cls="sub", rx=10)
+d.text("rb-auto-title", 258, 360, "\U0001F512  Auto top-up", 11, "t b")
+d.chip("rb-auto-tag", 760, 348, 84, "after the pilot", "#8896A7", "#F1F5F9", 8.5)
+d.text("rb-auto-body", 258, 378,
+       "Charge the saved card when the credit runs low.", 9.5, "t-mut")
+
+d.line(20, 430, 880, 430)
+d.btn("rb-cancel", 652, 442, 76, "Cancel", "ghost", 30)
+d.btn("rb-save", 738, 442, 108, "Save changes", "primary", 30)
+
+d.note("rent-budget", "The \U0001F4F1 tab \u2014 its dot means the credit is low or gone", 36, 56,
+       (36, 66, 36, 196))
+d.note("rent-budget-left", "What is left, and how many minutes that buys today", 894, 196,
+       (883, 196, 860, 196))
+d.note("rb-bar", "How much of what you topped up is still there", 894, 226,
+       (883, 226, 840, 226))
+d.note("rent-budget-expand", "Add to it \u2014 a set amount or your own", 894, 302,
+       (883, 302, 860, 302))
+d.note("rb-auto", "Topping up by itself \u2014 after the pilot", 894, 364,
+       (883, 364, 860, 364))
+d.note("rb-pilot", "While the pilot runs, a top-up costs nothing", 894, 108,
+       (883, 108, 860, 108))
+d.key("rb-state", "ok \u00B7 low \u00B7 out \u00B7 auto")
+d.key("rb-amount", "Type any amount up to the maximum")
 d.save()
 
 # ═════════════════════════════════════════════════════════ mail ══
@@ -766,6 +840,7 @@ d.text("loc-title", 44, 46, "User settings", 15, "t b")
 d.text("loc-close", 898, 46, "\u00D7", 15, "t-mut", "end")
 d.line(20, 66, 920, 66)
 _lside = [("\U0001F464", "Personal details"), ("\U0001F48E", "Plan"), ("\U0001F4B3", "Billing"),
+          ("\U0001F4F1", "Rental credit"),
           ("\U0001F30D", "Language & countries"), ("\U0001F4A4", "Rest"),
           ("\U0001F510", "Two-step verification"), ("\u2699\uFE0F", "Advanced settings")]
 for i, (ic, lab) in enumerate(_lside):
@@ -870,6 +945,7 @@ d.line(20, 66, 880, 66)
 
 # -- the tabs run down the start side --
 _side = [("\U0001F464", "Personal details"), ("\U0001F48E", "Plan"), ("\U0001F4B3", "Billing"),
+         ("\U0001F4F1", "Rental credit"),
          ("\U0001F30D", "Language & countries"), ("\U0001F4A4", "Rest"),
          ("\U0001F510", "Two-step verification"), ("\u2699\uFE0F", "Advanced settings")]
 for i, (ic, lab) in enumerate(_side):
@@ -1095,6 +1171,7 @@ d.line(20, 66, 860, 66)
 _tabs = [("settings-tab-personal", "\U0001F464", "Personal details"),
          ("settings-tab-plan", "\U0001F48E", "Plan"),
          ("settings-tab-billing", "\U0001F4B3", "Billing"),
+         ("settings-tab-rent-budget", "\U0001F4F1", "Rental credit"),
          ("settings-tab-locale", "\U0001F30D", "Language & countries"),
          ("settings-tab-rest", "\U0001F4A4", "Rest"),
          ("settings-tab-two-step", "\U0001F510", "Two-step verification"),
@@ -1501,6 +1578,14 @@ d.text("rent-price-line", 32, 66,
 d.text("rent-price-bonus", 290, 66, "No charge on Shabbat and Yom Tov", 10.5, "t b",
        style=f"fill:{C['warn']}")
 
+# -- what is left to spend, and a way to add to it --
+d.rect("rent-credit", 636, 28, 352, 50, cls="", rx=10,
+       style=f"fill:{C['priL']};stroke:{C['pri']}33")
+d.text("rent-credit-label", 654, 46, "RENTAL CREDIT", 8.5, "t-mut b")
+d.text("rent-credit-left", 654, 68, "$224.42", 16, "t b", style=f"fill:{C['pri']}")
+d.text("rent-credit-mins", 716, 68, "\u2248 44 h at $5.00 an hour", 9.5, "t-mut")
+d.btn("rent-credit-topup", 896, 40, 76, "Top up", "primary", 26)
+
 # -- the prefix filter and the four chips --
 d.text("rent-prefix-label", 32, 92, "Number starts with\u2026", 9.5, "t-mut")
 d.rect("rent-prefix", 32, 100, 200, 34, cls="sub", rx=9)
@@ -1569,8 +1654,10 @@ for i, (num, state, mine, wa, waCol) in enumerate(_cards):
 d.text("rent-paging", 510, 588, "\u2039 Previous    page 1 of 2    Next \u203A", 10,
        "t-mut", "middle")
 
-d.note("rent-price-line", "What it costs, and that it runs until you stop", 1004, 62,
-       (993, 62, 478, 62))
+d.note("rent-price-line", "What it costs, and that it runs until you stop", 500, 62,
+       (489, 62, 478, 62))
+d.note("rent-credit", "What is left to spend, and roughly how long that buys", 616, 52,
+       (627, 52, 632, 52))
 d.note("rent-prefix", "Find a number by how it starts", 28, 118, (39, 118, 28, 118))
 d.note("rent-filter-1", "All \u00B7 Available \u00B7 Rented \u00B7 Mine, each with a count",
        760, 117, (749, 117, 662, 117))
@@ -1588,6 +1675,7 @@ d.key("rent-card-1-verified", "Whether the handset was ever verified")
 d.key("rent-card-1-dot", "Green = handset online, red = unplugged")
 d.key("rent-card-1-number", "An available number")
 d.key("rent-card-0-amount", "What your rental has cost so far")
+d.key("rent-credit-topup", "Add to the credit")
 d.save()
 
 d = Dia("screen-notifications", 620, 470, "The notifications panel", "14-settings", "/")

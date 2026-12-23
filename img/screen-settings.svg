@@ -29,14 +29,16 @@
   <text id="settings-tab-plan-label" x="46" y="135" font-size="11" class="t" text-anchor="start">💎  Plan</text>
   <rect id="settings-tab-billing" x="32" y="150" width="176" height="28" rx="8" class="" style="fill:none;stroke:none"/>
   <text id="settings-tab-billing-label" x="46" y="169" font-size="11" class="t" text-anchor="start">💳  Billing</text>
-  <rect id="settings-tab-locale" x="32" y="184" width="176" height="28" rx="8" class="" style="fill:none;stroke:none"/>
-  <text id="settings-tab-locale-label" x="46" y="203" font-size="11" class="t" text-anchor="start">🌍  Language &amp; countries</text>
-  <rect id="settings-tab-rest" x="32" y="218" width="176" height="28" rx="8" class="" style="fill:none;stroke:none"/>
-  <text id="settings-tab-rest-label" x="46" y="237" font-size="11" class="t" text-anchor="start">💤  Rest</text>
-  <rect id="settings-tab-two-step" x="32" y="252" width="176" height="28" rx="8" class="" style="fill:none;stroke:none"/>
-  <text id="settings-tab-two-step-label" x="46" y="271" font-size="11" class="t" text-anchor="start">🔐  Two-step verification</text>
-  <rect id="settings-tab-advanced" x="32" y="286" width="176" height="28" rx="8" class="" style="fill:none;stroke:none"/>
-  <text id="settings-tab-advanced-label" x="46" y="305" font-size="11" class="t" text-anchor="start">⚙️  Advanced settings</text>
+  <rect id="settings-tab-rent-budget" x="32" y="184" width="176" height="28" rx="8" class="" style="fill:none;stroke:none"/>
+  <text id="settings-tab-rent-budget-label" x="46" y="203" font-size="11" class="t" text-anchor="start">📱  Rental credit</text>
+  <rect id="settings-tab-locale" x="32" y="218" width="176" height="28" rx="8" class="" style="fill:none;stroke:none"/>
+  <text id="settings-tab-locale-label" x="46" y="237" font-size="11" class="t" text-anchor="start">🌍  Language &amp; countries</text>
+  <rect id="settings-tab-rest" x="32" y="252" width="176" height="28" rx="8" class="" style="fill:none;stroke:none"/>
+  <text id="settings-tab-rest-label" x="46" y="271" font-size="11" class="t" text-anchor="start">💤  Rest</text>
+  <rect id="settings-tab-two-step" x="32" y="286" width="176" height="28" rx="8" class="" style="fill:none;stroke:none"/>
+  <text id="settings-tab-two-step-label" x="46" y="305" font-size="11" class="t" text-anchor="start">🔐  Two-step verification</text>
+  <rect id="settings-tab-advanced" x="32" y="320" width="176" height="28" rx="8" class="" style="fill:none;stroke:none"/>
+  <text id="settings-tab-advanced-label" x="46" y="339" font-size="11" class="t" text-anchor="start">⚙️  Advanced settings</text>
   <rect id="settings-tab-alert" x="194" y="160" width="7" height="7" rx="3.5" class="" style="fill:#E67700;stroke:none"/>
   <line x1="216" y1="66" x2="216" y2="452" class="line"/>
   <circle id="settings-avatar" cx="534" cy="116" r="28" fill="#3B5BDB" fill-opacity="0.15"/>

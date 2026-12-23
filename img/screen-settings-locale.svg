@@ -30,13 +30,15 @@
   <rect id="loc-side-2" x="32" y="150" width="176" height="28" rx="8" class="" style="fill:none;stroke:none"/>
   <text id="loc-side-2-label" x="46" y="169" font-size="11" class="t" text-anchor="start">💳  Billing</text>
   <rect id="loc-side-3" x="32" y="184" width="176" height="28" rx="8" class="" style="fill:#EEF2FF;stroke:#3B5BDB55"/>
-  <text id="loc-side-3-label" x="46" y="203" font-size="11" class="t b" text-anchor="start" style="fill:#3B5BDB">🌍  Language &amp; countries</text>
+  <text id="loc-side-3-label" x="46" y="203" font-size="11" class="t b" text-anchor="start" style="fill:#3B5BDB">📱  Rental credit</text>
   <rect id="loc-side-4" x="32" y="218" width="176" height="28" rx="8" class="" style="fill:none;stroke:none"/>
-  <text id="loc-side-4-label" x="46" y="237" font-size="11" class="t" text-anchor="start">💤  Rest</text>
+  <text id="loc-side-4-label" x="46" y="237" font-size="11" class="t" text-anchor="start">🌍  Language &amp; countries</text>
   <rect id="loc-side-5" x="32" y="252" width="176" height="28" rx="8" class="" style="fill:none;stroke:none"/>
-  <text id="loc-side-5-label" x="46" y="271" font-size="11" class="t" text-anchor="start">🔐  Two-step verification</text>
+  <text id="loc-side-5-label" x="46" y="271" font-size="11" class="t" text-anchor="start">💤  Rest</text>
   <rect id="loc-side-6" x="32" y="286" width="176" height="28" rx="8" class="" style="fill:none;stroke:none"/>
-  <text id="loc-side-6-label" x="46" y="305" font-size="11" class="t" text-anchor="start">⚙️  Advanced settings</text>
+  <text id="loc-side-6-label" x="46" y="305" font-size="11" class="t" text-anchor="start">🔐  Two-step verification</text>
+  <rect id="loc-side-7" x="32" y="320" width="176" height="28" rx="8" class="" style="fill:none;stroke:none"/>
+  <text id="loc-side-7-label" x="46" y="339" font-size="11" class="t" text-anchor="start">⚙️  Advanced settings</text>
   <rect id="loc-side-2-dot" x="194" y="160" width="7" height="7" rx="3.5" class="" style="fill:#E67700;stroke:none"/>
   <line x1="216" y1="66" x2="216" y2="492" class="line"/>
   <text id="loc-langs-label" x="244" y="100" font-size="9" class="t-mut b" text-anchor="start">MY LANGUAGES · 3 OF 4</text>
