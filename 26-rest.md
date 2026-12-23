@@ -39,15 +39,21 @@ keywords:
   - call ended during rest
   - why did the call end
   - 24/7
+  - weekend and shabbat
+  - shabbat on top of the weekend
+  - rental bonus
+  - free rental on shabbat
+  - change history
+  - who changed the rest policy
 related:
   - 14-settings
   - 04-contacts
   - 06-components
 actions:
   - id: edit-rest-policy
-    description: Open the rest policy and choose a mode
+    description: Open the rest policy and choose weekend days and Shabbat & Yom Tov
     screen: screen-rest
-    target: rest-mode-1
+    target: rest-days
     type: navigate-highlight
     api: rest_policy_me_update
   - id: check-rest-status
@@ -62,6 +68,12 @@ actions:
     target: rest-zone
     type: navigate-highlight
     api: rest_policy_detect
+  - id: rest-history
+    description: Show the change history of the rest policy
+    screen: screen-rest
+    target: rest-history
+    type: navigate-highlight
+    api: rest_policy_history_list
   - id: edit-rest-location
     description: Show where to pick the city for Shabbat times
     screen: screen-rest
@@ -85,10 +97,12 @@ opens it too.
 | **2** | Rest applies to a human agent only |
 | **3** | Where you are, from your connection and your browser |
 | **4** | **Detect again** |
-| **5** | The mode: no rest, Shabbat & holidays, or a weekly weekend |
-| **6** | Which city's times to use |
-| **7** | The next window only, from the loaded calendar |
-| **8** | **Save changes** — existing bots change only if the box above is ticked |
+| **5** | **💤 Weekend days** — none ticked means no weekend |
+| **6** | **🕯 Shabbat & Yom Tov**, with the city whose times to use — on its own or on top of the weekend |
+| **7** | What you chose, and whether rentals get the Shabbat bonus |
+| **8** | The next window only, from the loaded calendar |
+| **9** | **🕘 Change history** — every change to this policy, newest first |
+| **10** | **Save changes** — existing bots change only if the box above is ticked |
 
 ## What it is
 
@@ -117,20 +131,26 @@ the tab says it too:
 What a bot *is* — AI agent, human agent, or plain bot — is set per bot in its
 **Edit** dialog ([Chapter 04](04-contacts.md#bot-type-and-its-rest-policy)).
 
-## Choosing the mode
+## Choosing when the bot rests
 
-Three modes, and the hint under them changes with your choice:
+Two things, set independently: **💤 weekend days**, and **🕯 Shabbat & Yom
+Tov**. Together they make four choices, and the line under them says which one
+you have:
 
-| Mode | When the bot rests |
+| Your choice | When the bot rests |
 |---|---|
-| **— No rest** | never; the bot talks to human agents at any time |
-| **🕯 Shabbat & holidays** | from candle lighting to havdalah, including Yom Tov, by the chosen location |
-| **💤 Weekend** | whole days, 00:00–24:00, in the bot's time zone |
+| **No days, Shabbat off** | never — 24/7 |
+| **🕯 Shabbat & Yom Tov** only | from candle lighting to havdalah, including Yom Tov on a weekday, by the chosen city |
+| **💤 Weekend** only | the ticked days, 00:00–24:00, in the bot's time zone |
+| **💤 Weekend + 🕯 Shabbat & Yom Tov** | on a weekend day **or** during Shabbat and Yom Tov — whichever applies |
 
-**Shabbat and weekend are alternatives, not a pair.** Pick the one that
-describes how your business actually closes. A company that is shut Friday
-evening to Saturday night wants Shabbat; one that is shut every Saturday and
-Sunday as calendar days wants Weekend.
+**Combine them when your business closes both ways.** A company shut every
+Sunday that also keeps Shabbat and Yom Tov ticks Sunday and Shabbat & Yom Tov:
+the bot rests on Sundays, from Friday's candle lighting to havdalah, and on a
+Yom Tov that falls mid-week.
+
+**Shabbat & Yom Tov is also what gives the rental bonus** — see
+[below](#it-also-stops-the-rental-meter).
 
 ## The zone
 
@@ -147,7 +167,7 @@ Location data is by DB-IP, credited at the foot of the tab.
 
 ## Shabbat times come from a loaded calendar
 
-In Shabbat mode you pick a **location for Shabbat times**, and every entry in
+With **Shabbat & Yom Tov** ticked you pick a **location for Shabbat times**, and every entry in
 that list names its own candle-lighting rule — *Ashdod · candles 18 min before
 sunset*. The list holds only cities whose calendar has been loaded.
 
@@ -155,7 +175,7 @@ Under it, a box headed with that location shows **the next Shabbat or holiday
 only** — its name, and its start and end in that location's time zone. Its
 corner says how far ahead the calendar reaches: *Loaded until 12/20/2036*.
 
-**If it says the calendar is not loaded,** the mode is set but there are no
+**If it says the calendar is not loaded,** Shabbat & Yom Tov is on but there are no
 windows to act on, and the header icon says so too. That is an operations task,
 not something the screen can fix — report it.
 
@@ -165,9 +185,9 @@ Israel the second day of a festival is included.
 
 ## Weekend days
 
-In Weekend mode you tick the days, Sunday first. Each ticked day is a **full 24
-hours** in the time zone shown below the days — there is no candle lighting and
-no calendar, so nothing has to be loaded for this mode to work.
+Tick the days, Sunday first. Each ticked day is a **full 24 hours** in the
+time zone shown below — there is no candle lighting and no calendar, so nothing
+has to be loaded for the weekend to work. **No days ticked means no weekend.**
 
 ## Saving, and what your bots get
 
@@ -183,19 +203,24 @@ Without the tick, a bot you already configured keeps what it has.
 
 ## It also stops the rental meter
 
-Rest is not only about conversations. **If you rent a phone, the same windows
-stop the billing** — the rental keeps running and nothing on the phone pauses,
-but no minutes are charged from candle lighting to havdalah, Yom Tov included
+Rest is not only about conversations. **If you rent a phone and chose Shabbat &
+Yom Tov, its windows stop the billing** — the rental keeps running and nothing
+on the phone pauses, but no minutes are charged from candle lighting to
+havdalah, Yom Tov included
 ([Chapter 20](20-rented-phones.md#shabbat-and-yom-tov-no-charge)).
 
-| Your mode | What the rental gets |
+| Your choice | What the rental gets |
 |---|---|
-| **Shabbat**, with a city chosen | candle lighting to havdalah by that city's calendar, including Yom Tov |
-| **Weekend**, with **both** Friday and Saturday | Friday 00:00 to Sunday 00:00 in your timezone — a flat 48 hours |
-| **Weekend**, any other pair of days | nothing; those hours are charged |
-| **None** | nothing |
+| **Shabbat & Yom Tov**, with a city chosen | candle lighting to havdalah by that city's calendar, including Yom Tov |
+| **Weekend + Shabbat & Yom Tov** | the same — Shabbat and Yom Tov are free; the weekend days themselves are charged |
+| **Weekend** only | nothing; those hours are charged |
+| **No rest** | nothing |
 
-So the mode you pick here is also a billing setting. A rented handset shows
+**Only Shabbat & Yom Tov gives the bonus.** Weekend days alone, any days, do not.
+The line under your choice says whether you get it. The bonus follows this tab —
+your own policy — not any one bot's.
+
+So ticking Shabbat & Yom Tov here is also a billing setting. A rented handset shows
 🕯 while the meter is paused, and you get a text message at each end of
 the window.
 
@@ -205,12 +230,24 @@ Beside the AI badge, one icon shows **your own** policy — not any one bot's:
 
 | What you see | What it means |
 |---|---|
-| 🕯 or 💤, amber | in rest now; the tooltip gives the time it ends |
+| 🕯 or 💤, amber | in rest now — 🕯 for Shabbat or Yom Tov, 💤 for a weekend day; the tooltip gives the time it ends |
 | 🕯 or 💤, grey | a policy is set, not in rest; the tooltip gives the next window |
 | a green dot | no policy — active 24/7 |
 
 It refreshes every minute, and flips exactly on the edge of a window rather
 than up to a minute late. Clicking it opens this tab.
+
+## Change history
+
+**Every change to a rest policy is recorded**, yours and each bot's. The
+**🕘 Change history** at the foot of the tab lists them newest first: what
+changed — days, Shabbat & Yom Tov, city, time zone — what it was before and
+after, and when. A bot's own history is in its **Rest** tab, with its type
+changes too.
+
+Only real changes count. Re-detecting your zone, or saving without changing
+anything, adds nothing. **Also apply to all my existing bots** adds one entry
+to each bot it overwrites.
 
 ## What happens to a call during rest
 
@@ -238,7 +275,8 @@ calls — only the transfer to the human is.
 Most accounts set this once and never touch it again. When one bot needs its
 own hours, its **Edit** dialog has a **Rest** tab with the same fields plus a
 choice: **Follow my default**, or **Own setting for this bot**
-([Chapter 04](04-contacts.md#bot-type-and-its-rest-policy)).
+([Chapter 04](04-contacts.md#bot-type-and-its-rest-policy)). It shows the bot's
+last few changes underneath.
 
 Switching back to **Follow my default** drops the bot's own copy, and it
 follows the account again from then on.

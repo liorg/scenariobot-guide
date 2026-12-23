@@ -52,25 +52,25 @@ actions:
     screen: screen-rent-list
     target: rent-card-1-btn
     type: navigate-highlight
-    api: rent_start
+    api: rent_v2_start
   - id: end-rental
     description: Show where to stop your rental
     screen: screen-rent-list
     target: rent-card-0-btn
     type: navigate-highlight
-    api: rent_end
+    api: rent_v2_stop
   - id: check-rental-cost
     description: Show what a rental has cost so far
     screen: screen-rent-list
     target: rent-card-0-amount
     type: navigate-highlight
-    api: rent_phone_list
+    api: rent_v2_meter
   - id: check-rental-rest-bonus
     description: Show when a rental is not being charged for Shabbat or Yom Tov
     screen: screen-rent-list
     target: rent-card-0-rest
     type: navigate-highlight
-    api: rent_phone_list
+    api: rent_v2_list
   - id: rental-budget
     description: Show the rental credit and what is left of it
     screen: screen-rent-budget
@@ -88,13 +88,13 @@ actions:
     screen: screen-rent-list
     target: rent-card-1-dot
     type: navigate-highlight
-    api: rent_phone_list
+    api: rent_v2_list
   - id: check-whatsapp-installed
     description: Show whether WhatsApp is on the handset
     screen: screen-rent-list
     target: rent-card-1-wa
     type: navigate-highlight
-    api: rent_phone_list
+    api: rent_v2_list
 ---
 # 20. Rented phones
 
@@ -256,17 +256,23 @@ locked until after the pilot.
 **If you keep Shabbat and Yom Tov, the meter stops for them.** The rental keeps
 running and nothing on the phone pauses — only the billing does.
 
-Who gets it, and for how long, comes from your rest policy in
-**Settings → 💤 Rest** ([Chapter 26](26-rest.md)) — the same calendar the bots
-use, not a second setting:
+It comes from your rest policy in **Settings → 💤 Rest**
+([Chapter 26](26-rest.md)) — the same calendar the bots use, not a second
+setting. **One box decides it:**
 
-| Your rest policy | Free time |
+| In your rest policy | Free time |
 |---|---|
-| **Shabbat**, with your city chosen | candle lighting to havdalah, by that city's calendar, **including Yom Tov** |
-| **Weekend**, with **both** Friday and Saturday ticked | Friday 00:00 to Sunday 00:00 in your timezone — a flat 48 hours |
+| **🕯 Shabbat & Yom Tov** ticked, with a city chosen | candle lighting to havdalah, by that city's calendar, **including Yom Tov on a weekday** |
+| weekend days only, box unticked | **nothing** — those days are charged in full |
+| both | the Shabbat and Yom Tov windows, and nothing extra for the weekend days |
 
-A weekend of other days is charged normally. The Shabbat mode is the one that
-follows a real calendar; the weekend mode is a pair of clock times.
+**Weekend days earn no bonus on their own**, however many you pick and
+whichever they are. The bonus follows the Shabbat calendar, not the working
+week: a Sunday-to-Thursday business that marks Friday and Saturday as its
+weekend is still charged for them unless it ticks the box.
+
+The two settings are independent. Weekend days say when your bots stop
+talking; the box says when the meter stops.
 
 - **It begins** — billing stops, the handset shows 🕯 with the time billing
   comes back, and you get a text message.

@@ -1,6 +1,6 @@
 {
  "note": "One flat record per retrievable thing: a chapter, a section of a chapter, or an action. kind says which. An action's api block names the backend operation behind it; operations.json has them all.",
- "count": 423,
+ "count": 425,
  "records": [
   {
    "id": "01-what-it-does",
@@ -3128,7 +3128,13 @@
     "next shabbat",
     "call ended during rest",
     "why did the call end",
-    "24/7"
+    "24/7",
+    "weekend and shabbat",
+    "shabbat on top of the weekend",
+    "rental bonus",
+    "free rental on shabbat",
+    "change history",
+    "who changed the rest policy"
    ],
    "html": "26-rest.html"
   },
@@ -3149,12 +3155,12 @@
    "html": "26-rest.html#it-applies-to-a-human-agent-only"
   },
   {
-   "id": "26-rest#choosing-the-mode",
+   "id": "26-rest#choosing-when-the-bot-rests",
    "kind": "section",
-   "text": "Choosing the mode",
+   "text": "Choosing when the bot rests",
    "chapter": "26-rest",
    "url": "/settings/rest",
-   "html": "26-rest.html#choosing-the-mode"
+   "html": "26-rest.html#choosing-when-the-bot-rests"
   },
   {
    "id": "26-rest#the-zone",
@@ -3203,6 +3209,14 @@
    "chapter": "26-rest",
    "url": "/settings/rest",
    "html": "26-rest.html#the-icon-in-the-top-bar"
+  },
+  {
+   "id": "26-rest#change-history",
+   "kind": "section",
+   "text": "Change history",
+   "chapter": "26-rest",
+   "url": "/settings/rest",
+   "html": "26-rest.html#change-history"
   },
   {
    "id": "26-rest#what-happens-to-a-call-during-rest",
@@ -3316,7 +3330,7 @@
   {
    "id": "check-rental-battery",
    "kind": "action",
-   "text": "Show how much rental time is left on a card",
+   "text": "Show that a card's phone is out on rental",
    "chapter": "03-phones",
    "screen": "screen-phone-card",
    "target": "rent-battery-fill",
@@ -4078,7 +4092,7 @@
    "url": "/rent",
    "element": "Rent — the hour price is on the button",
    "api": {
-    "operationId": "rent_start"
+    "operationId": "rent_v2_start"
    },
    "mcp": false
   },
@@ -4093,7 +4107,7 @@
    "url": "/rent",
    "element": "Stop rental — on yours",
    "api": {
-    "operationId": "rent_end"
+    "operationId": "rent_v2_stop"
    },
    "mcp": false
   },
@@ -4108,7 +4122,7 @@
    "url": "/rent",
    "element": "What your rental has cost so far",
    "api": {
-    "operationId": "rent_phone_list"
+    "operationId": "rent_v2_meter"
    },
    "mcp": false
   },
@@ -4123,7 +4137,7 @@
    "url": "/rent",
    "element": "🕯 while Shabbat or Yom Tov is in — the meter is paused",
    "api": {
-    "operationId": "rent_phone_list"
+    "operationId": "rent_v2_list"
    },
    "mcp": false
   },
@@ -4168,7 +4182,7 @@
    "url": "/rent",
    "element": "Green = handset online, red = unplugged",
    "api": {
-    "operationId": "rent_phone_list"
+    "operationId": "rent_v2_list"
    },
    "mcp": false
   },
@@ -4183,7 +4197,7 @@
    "url": "/rent",
    "element": "WhatsApp or Business on an available handset",
    "api": {
-    "operationId": "rent_phone_list"
+    "operationId": "rent_v2_list"
    },
    "mcp": false
   },
@@ -4456,13 +4470,13 @@
   {
    "id": "edit-rest-policy",
    "kind": "action",
-   "text": "Open the rest policy and choose a mode",
+   "text": "Open the rest policy and choose weekend days and Shabbat & Yom Tov",
    "chapter": "26-rest",
    "screen": "screen-rest",
-   "target": "rest-mode-1",
+   "target": "rest-days",
    "type": "navigate-highlight",
    "url": "/settings/rest",
-   "element": "No rest, Shabbat & holidays, or a weekly weekend",
+   "element": "Weekend days — none ticked means no weekend",
    "api": {
     "operationId": "rest_policy_me_update"
    },
@@ -4497,6 +4511,21 @@
     "operationId": "rest_policy_detect"
    },
    "mcp": true
+  },
+  {
+   "id": "rest-history",
+   "kind": "action",
+   "text": "Show the change history of the rest policy",
+   "chapter": "26-rest",
+   "screen": "screen-rest",
+   "target": "rest-history",
+   "type": "navigate-highlight",
+   "url": "/settings/rest",
+   "element": "Every change to this policy, newest first",
+   "api": {
+    "operationId": "rest_policy_history_list"
+   },
+   "mcp": false
   },
   {
    "id": "edit-rest-location",

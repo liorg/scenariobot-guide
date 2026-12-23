@@ -73,7 +73,7 @@ actions:
     type: navigate-highlight
     api: phone_list
   - id: check-rental-battery
-    description: Show how much rental time is left on a card
+    description: Show that a card's phone is out on rental
     screen: screen-phone-card
     target: rent-battery-fill
     type: navigate-highlight
@@ -202,9 +202,11 @@ schedules and the chat view do not care which you picked.
 ### Or rent one instead
 
 You don't have to supply a handset. **Rented phones** are real phones with real
-SIMs that the platform keeps on a rack — you take one for an hour, it works like
-any other phone, and it goes back when you're done
-([Chapter 20](20-rented-phones.md)).
+SIMs that the platform keeps on a rack — you take one for as long as you want
+it, it works like any other phone, and it goes back when you stop. You are
+charged by the minute, from a **rental credit** you top up in advance rather
+than on your monthly bill
+([Chapter 20](20-rented-phones.md#your-rental-credit)).
 
 **Phone details**, on the card, shows the two addresses an outside service can
 reach this phone on.

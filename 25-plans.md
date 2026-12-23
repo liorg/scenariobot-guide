@@ -295,11 +295,14 @@ there; when it is used up, the minutes until the rentals end are not charged.
 During the pilot, top-ups are free; card payment opens after the pilot
 ([Chapter 20](20-rented-phones.md#your-rental-credit)).
 
-**Shabbat and Yom Tov are free for Shabbat keepers.** With the rest policy set
-to Shabbat ([Chapter 26](26-rest.md)), no minute is charged from candle lighting
-to havdalah; with a weekend of Friday and Saturday, from Friday 00:00 to Sunday
-00:00. The rental keeps running the whole time
+**Shabbat and Yom Tov are free for Shabbat keepers.** Tick **🕯 Shabbat & Yom
+Tov** in the rest policy and choose a city ([Chapter 26](26-rest.md)), and no
+minute is charged from candle lighting to havdalah, Yom Tov included. The
+rental keeps running the whole time
 ([Chapter 20](20-rented-phones.md#shabbat-and-yom-tov-no-charge)).
+
+**Weekend days alone earn nothing.** The bonus is tied to that one box, not to
+how many days you marked as your weekend.
 
 **A rental is billed by the minute, so a change reaches it in a minute.** If
 the rate moves while your rental is running, the minutes you have already used
