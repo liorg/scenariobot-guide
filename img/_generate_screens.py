@@ -937,97 +937,6 @@ d.note("unw-ref", "The reference to quote to support — the only way back", 540
 d.save()
 
 # ══════════════════════════════════════════════════════ rest ══
-d = Dia("screen-rest", 900, 660, "The rest policy tab", "26-rest", "/settings/rest")
-d.rect("rest-dialog", 20, 16, 860, 628, rx=14)
-d.text("rest-dialog-title", 44, 46, "User settings", 15, "t b")
-d.text("rest-dialog-close", 858, 46, "\u00D7", 15, "t-mut", "end")
-d.line(20, 66, 880, 66)
-
-# -- the tabs run down the start side --
-_side = [("\U0001F464", "Personal details"), ("\U0001F48E", "Plan"), ("\U0001F4B3", "Billing"),
-         ("\U0001F4F1", "Rental credit"),
-         ("\U0001F30D", "Language & countries"), ("\U0001F4A4", "Rest"),
-         ("\U0001F510", "Two-step verification"), ("\u2699\uFE0F", "Advanced settings")]
-for i, (ic, lab) in enumerate(_side):
-    y = 80 + i * 34
-    on = lab == "Rest"
-    d.rect(f"rest-side-{i}", 32, y, 170, 28, cls="", rx=8,
-           style=f"fill:{C['priL']};stroke:{C['pri']}55" if on else "fill:none;stroke:none")
-    d.text(f"rest-side-{i}-label", 46, y + 19, f"{ic}  {lab}", 11,
-           "t b" if on else "t", style=f"fill:{C['pri']}" if on else "")
-d.rect("rest-side-2-dot", 188, 160, 7, 7, cls="", rx=3.5, style=f"fill:{C['warn']};stroke:none")
-d.line(212, 66, 212, 576)
-
-d.text("rest-title", 236, 98, "Rest policy", 16, "t b")
-d.text("rest-subtitle", 236, 118,
-       "When the bot must not talk to a human agent: Shabbat and holidays, or a weekly weekend.", 10, "t-mut")
-d.text("rest-subtitle2", 236, 133, "New bots copy this setting; each bot can change it.", 10, "t-mut")
-
-d.rect("rest-human-notice", 236, 146, 620, 42, cls="", rx=10,
-       style=f"fill:{C['warnL']};stroke:{C['warn']}66")
-d.text("rest-human-notice-1", 252, 164,
-       "\U0001F9D1\u200D\U0001F4BC Applies to a human agent only. During rest the bot does not talk to a human agent: a",
-       10, "t b", style=f"fill:{C['warn']}")
-d.text("rest-human-notice-2", 252, 178,
-       "call that reaches a transfer to a human agent is ended, and a bot that is a human agent only gets no calls.",
-       10, "t b", style=f"fill:{C['warn']}")
-
-# -- zone --
-d.rect("rest-zone", 236, 200, 620, 44, cls="", rx=10, style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
-d.text("rest-zone-label", 254, 227, "\U0001F4CD Zone", 11, "t b")
-d.text("rest-zone-value", 322, 227, "Giv'at Brenner, IL", 11, "t")
-d.text("rest-zone-israel", 434, 227, "\u00B7 Israel", 11, "t", style=f"fill:{C['pri']}")
-d.btn("rest-detect", 736, 208, 104, "Detect again", "ghost", 26)
-
-# -- mode and its fields --
-d.rect("rest-mode-box", 236, 256, 620, 256, cls="", rx=10, style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
-d.text("rest-mode-label", 254, 280, "REST MODE", 9, "t-mut b")
-d.chip("rest-mode-0", 254, 288, 78, "\u2014 No rest", "#8896A7", "#F1F5F9", 10)
-d.chip("rest-mode-1", 340, 288, 136, "\U0001F56F Shabbat & holidays", C["pri"], C["priL"], 10)
-d.chip("rest-mode-2", 484, 288, 88, "\U0001F4A4 Weekend", "#8896A7", "#F1F5F9", 10)
-d.text("rest-mode-hint", 254, 326,
-       "From candle lighting to havdalah, including Yom Tov, by the chosen location.", 10, "t-mut")
-
-d.text("rest-location-label", 254, 348, "LOCATION FOR SHABBAT TIMES", 9, "t-mut b")
-d.rect("rest-location", 254, 356, 440, 28, cls="sub", rx=8)
-d.text("rest-location-value", 268, 375, "Ashdod \u00B7 candles 18 min before sunset", 10.5, "t")
-d.text("rest-location-caret", 678, 375, "\u25BE", 9, "t-mut")
-
-d.text("rest-tz-label", 254, 404, "TIME ZONE", 9, "t-mut b")
-d.rect("rest-tz", 254, 412, 440, 28, cls="sub", rx=8)
-d.text("rest-tz-value", 268, 431, "Asia/Jerusalem", 10.5, "t")
-d.text("rest-tz-caret", 678, 431, "\u25BE", 9, "t-mut")
-
-d.rect("rest-calendar", 254, 448, 584, 56, cls="", rx=8, style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
-d.text("rest-calendar-title", 270, 467, "SHABBAT & HOLIDAYS \u2014 ASHDOD", 9, "t-mut b")
-d.text("rest-calendar-loaded", 822, 467, "Loaded until 12/20/2036", 9, "t-mut", "end")
-d.rect("rest-calendar-row", 268, 476, 556, 22, cls="sub", rx=6)
-d.text("rest-calendar-name", 280, 491, "\U0001F56F Shabbat", 10, "t b")
-d.text("rest-calendar-start-l", 372, 491, "Starts", 9, "t-mut")
-d.text("rest-calendar-start", 406, 491, "Fri, 12/25, 04:25 PM", 10, "t")
-d.text("rest-calendar-end-l", 570, 491, "Ends", 9, "t-mut")
-d.text("rest-calendar-end", 600, 491, "Sat, 12/26, 05:24 PM", 10, "t")
-
-# -- apply to bots --
-d.rect("rest-apply", 236, 524, 14, 14, cls="sub", rx=4)
-d.text("rest-apply-label", 258, 536, "Also apply to all my existing bots", 11, "t")
-d.text("rest-apply-hint", 258, 553, "New bots always get this setting when they are created.", 9.5, "t-mut")
-
-d.line(20, 576, 880, 576)
-d.btn("rest-cancel", 676, 590, 78, "Cancel", "ghost", 30)
-d.btn("rest-save", 764, 590, 110, "Save changes", "primary", 30)
-
-d.note("rest-side-4", "The \U0001F4A4 Rest tab, down the side of the settings dialog", 36, 54, (36, 64, 36, 228))
-d.note("rest-human-notice", "A human agent only \u2014 AI agents and plain bots keep working", 224, 167, (235, 167, 248, 167))
-d.note("rest-zone", "Where you are, from your connection and your browser", 224, 222, (235, 222, 248, 222))
-d.note("rest-detect", "Detect again, after you move", 870, 221, (859, 221, 846, 221))
-d.note("rest-mode-1", "No rest, Shabbat & holidays, or a weekly weekend", 224, 295, (235, 295, 248, 295))
-d.note("rest-location", "Whose candle lighting and havdalah times to use", 224, 370, (235, 370, 248, 370))
-d.note("rest-calendar", "The next window only, from the loaded calendar", 224, 467, (235, 467, 248, 467))
-d.note("rest-save", "Save changes \u2014 existing bots only if the box is ticked", 548, 605, (559, 605, 668, 605))
-d.save()
-
-# ═════════════════════════════════════════════ bot edit / rest ══
 d = Dia("screen-contact-edit", 760, 600, "Editing a bot (agent) — the Rest tab",
         "04-contacts", "/phones/<phone>/contacts/<contact>/edit")
 d.rect("ce-dialog", 20, 16, 720, 568, rx=14)
@@ -1827,9 +1736,14 @@ d.note("tn-issues", "Everything Meta would reject, counted before you send it", 
        (681, 566, 660, 566))
 d.save()
 
-MANUAL = {}   # every screen is generated above
-for name, (title, chapter, url, els) in MANUAL.items():
-    INDEX[name] = {"title": title, "chapter": chapter, "url": url, "elements": els, "callouts": {}}
+# Hand-drawn screens: the .svg in this folder is the artifact and is never
+# rewritten from here. Their callouts are still declared, so _build_index.py
+# can go on checking the numbered table under the image in the chapter.
+MANUAL = json.loads((OUT / "_manual.json").read_text(encoding="utf-8")) \
+         if (OUT / "_manual.json").exists() else {}
+for name, m in MANUAL.items():
+    INDEX[name] = {"title": m["title"], "chapter": m["chapter"], "url": m["url"],
+                   "elements": m["elements"], "callouts": m.get("callouts", {})}
 
 (OUT / "index.json").write_text(json.dumps(
     {"generated_from": "src/screens + src/components (ui repo)",

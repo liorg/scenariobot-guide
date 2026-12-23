@@ -1,0 +1,32 @@
+{
+  "screen-rest": {
+    "title": "The rest policy tab",
+    "chapter": "26-rest",
+    "url": "/settings/rest",
+    "elements": {
+      "rest-side-5": "The 💤 Rest tab, down the side of the settings dialog",
+      "rest-human-notice": "A human agent only — AI agents and plain bots keep working",
+      "rest-zone": "Where you are, from your connection and your browser",
+      "rest-detect": "Detect again, after you move",
+      "rest-days": "Weekend days — none ticked means no weekend",
+      "rest-shabbat": "🕯 Shabbat & Yom Tov — on its own or on top of the weekend",
+      "rest-location": "Whose candle lighting and havdalah times to use",
+      "rest-bonus": "What you chose, and whether rentals get the Shabbat bonus",
+      "rest-calendar": "The next window only, from the loaded calendar",
+      "rest-history": "Every change to this policy, newest first",
+      "rest-save": "Save changes — existing bots only if the box is ticked"
+    },
+    "callouts": {
+      "1": "rest-side-5",
+      "2": "rest-human-notice",
+      "3": "rest-zone",
+      "4": "rest-detect",
+      "5": "rest-days",
+      "6": "rest-shabbat",
+      "7": "rest-bonus",
+      "8": "rest-calendar",
+      "9": "rest-history",
+      "10": "rest-save"
+    }
+  }
+}
