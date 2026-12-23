@@ -71,31 +71,40 @@ closes it.
 | # | Component | What it is |
 |---|---|---|
 | **1** | Title bar | Settings opens over the screen you were on; **✕** closes it |
-| **2** | The tabs | they run **down the side**, not across the top — seven of them |
+| **2** | The tabs | they run **down the side**, not across the top — eight of them |
 | **3** | Alert dot | an orange dot marks a tab that needs attention |
 | **4** | Avatar | click it to change the photo |
 | **5** | Package | read-only — **Change plan** beside it opens the 💎 Plan tab |
 | **6** | Save changes | one button for the whole dialog |
 
-Settings has **seven tabs**, listed down the side of the dialog. Three of them
+Settings has **eight tabs**, listed down the side of the dialog. Four of them
 have a chapter of their own — 💎 **Plan** and 💳 **Billing** in
-[Chapter 25](25-plans.md), 🌍 **Language & countries** in
-[Chapter 22](22-languages.md), 💤 **Rest** in [Chapter 26](26-rest.md). Each
-tab has its own address, so you can link straight to one:
+[Chapter 25](25-plans.md), 📱 **Rental credit** in
+[Chapter 20](20-rented-phones.md#your-rental-credit), 🌍 **Language &
+countries** in [Chapter 22](22-languages.md), 💤 **Rest** in
+[Chapter 26](26-rest.md). Each tab has its own address, so you can link
+straight to one:
 
 | Tab | URL | What's in it |
 |---|---|---|
 | 👤 **Personal details** | [/settings/personal](https://grossman.bot/settings/personal) | name, email, avatar, language, package |
+| 📱 **Rental credit** | [/settings/rent-budget](https://grossman.bot/settings/rent-budget) | what is left to spend on rentals, and topping it up |
 | 💤 **Rest** | [/settings/rest](https://grossman.bot/settings/rest) | when the bot must not talk to a human agent |
 | 🔐 **Two-step verification** | [/settings/2fa](https://grossman.bot/settings/2fa) | your mobile number and the WhatsApp code |
 | ⚙️ **Advanced** | [/settings/advanced](https://grossman.bot/settings/advanced) | trusted domain, email notifications |
 
-**Four of the seven tabs can show an orange dot**, and each has its own
+**💳 Billing and 📱 Rental credit are two different pockets.** The bill is your
+plan, paid after the month; the credit is for rentals, paid before the minute.
+Money in one is never money in the other
+([Chapter 20](20-rented-phones.md#your-rental-credit)).
+
+**Five of the eight tabs can show an orange dot**, and each has its own
 reason:
 
 | Tab | The dot is on while… |
 |---|---|
 | 💳 **Billing** | there is a balance due |
+| 📱 **Rental credit** | the credit is low, or gone |
 | 🌍 **Language & countries** | no country is selected — the list may not be empty |
 | 🔐 **Two-step verification** | your number is not verified |
 | ⚙️ **Advanced** | a trusted domain is not valid |
@@ -271,7 +280,7 @@ Things worth knowing:
 | Toggle | Effect |
 |---|---|
 | **Send notifications by email** | off by default. On, you get notifications by email as well as in the bell |
-| **Errors only** | appears when the first toggle is on. **On by default** — only failures reach your inbox |
+| **Errors only** | appears when the first toggle is on. **On by default** — only failures reach your inbox, **except 📢 System notifications, which are always emailed** |
 
 With **Errors only** off you get an email for every notification, including the
 successful calls.
@@ -283,6 +292,11 @@ on the Personal tab — in your chosen language, with times in your own timezone
 If you expected an email and did not get one, the usual reasons are: email
 notifications are off, **Errors only** is on and the notification was a success,
 or there is no email address on the account.
+
+**📢 System is the exception to all of this.** Rentals and the daily
+health check write at that level, and it is emailed whatever the toggles say,
+with a 📢 at the front of the subject. It is reserved for the two things
+you cannot afford to read about late: your money and your phones.
 
 ---
 
@@ -368,7 +382,7 @@ are not.
 | **1** | How many are unread |
 | **2** | An unread one is tinted, and a click marks it read |
 | **3** | The level · whether it was emailed · unread · who raised it |
-| **4** | ℹ️ info · ✅ success · ⚠️ warning · 🔴 error |
+| **4** | ℹ️ info · ✅ success · ⚠️ warning · 🔴 error · 📢 system |
 | **5** | **Clear all** — it asks first, and cannot be undone |
 
 **The last chip on a row says who raised it**, and it is the quickest way to
@@ -400,21 +414,30 @@ Clicking through takes you to that call ([Chapter 11](11-reading-a-call.md)).
 A scenario that finishes cleanly but with mismatches is deliberately a
 **warning, not a success** — it ran to the end, but not the way it was written.
 
-### Rentals write notifications too
+### 📢 System — the level that ignores your settings
 
-A rented phone deletes its contents when the rental ends, so it tells you three
-times ([Chapter 20](20-rented-phones.md#you-get-told-three-times)): **ℹ️ info**
-when it starts, **⚠️ warning** part-way through, and **❌ error** when it ends.
+Four of the five levels are about how a call went. **System** is not: it is for
+the platform telling you something about your money or your hardware, and it
+behaves differently in three ways.
 
-They name the number and the end time, in your language and your timezone. The
-last one has nothing to click through to — the phone isn't yours by then.
+| | |
+|---|---|
+| **It is always emailed** | even with **Errors only** on. No toggle filters it |
+| **It sorts to the top** | an unread System notification is first in the bell, whatever its time |
+| **It is marked** | the row is tinted purple and labelled 📢 System, and the bell itself turns 📢 with a purple badge |
 
-**Only the ❌ ones reach your inbox** if you turned email notifications on with
-**Errors only** — see Advanced, above. ⚠️ warnings stay in the bell.
+Two things raise it:
 
-That is worth knowing for rentals: the *ending soon* warning is a ⚠️, so with
-**Errors only** on you get the mail saying the rental **ended** but not the one
-warning you it was about to. Turn **Errors only** off if you want that one.
+| Source | When |
+|---|---|
+| **rentals** | Shabbat or Yom Tov starts or ends, and a rental is stopped ([Chapter 20](20-rented-phones.md#system-notifications)) |
+| **canary** | a phone fails the daily health check, or passes it again ([Chapter 03](03-phones.md#the-daily-health-check)) |
+
+The canary ones are in English whatever your language, because they come from
+the monitor rather than from the site.
+
+**A stopped rental has nothing to click through to** — the phone isn't yours
+by then.
 
 ## The account menu
 
@@ -426,7 +449,7 @@ Your initial at the end of the top bar opens it.
 |---|---|
 | **1** | Your initial, at the end of the top bar |
 | **2** | Who you are signed in as — name and email |
-| **3** | **Settings** — the same dialog as ⚙️, seven tabs |
+| **3** | **Settings** — the same dialog as ⚙️, eight tabs |
 | **4** | **Logout** — signs you out on this device |
 
 Between them sit **Privacy Policy** and **Help**. There is nothing else in the

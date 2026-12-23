@@ -1,39 +1,45 @@
 ---
 id: 20-rented-phones
-title: Renting a physical phone
-label: Rented phone
-terms: ["rent", "rental", "handset"]
+title: Rented phones
+label: Rented phones
+terms: ["rent", "rental", "rented phone", "per minute", "stop rental", "rental credit", "top up", "prepaid", "auto top-up"]
 screen:
   - screen-rent-list
   - screen-rent-dialog
+  - screen-rent-budget
 url: /rent
 two_fa: tab-hidden
 keywords:
-  - rent
+  - rent a phone
   - rented phone
   - rental
-  - hire a phone
-  - physical phone
-  - stop a rental
-  - end rental
   - per minute
-  - how much does a rental cost
   - price per hour
   - price change
-  - Shabbat
-  - Yom Tov
-  - no charge on Shabbat
+  - stop rental
+  - end rental
+  - shabbat
+  - yom tov
+  - no charge on shabbat
+  - weekend
   - free time
-  - wipe
-  - striped frame
-  - SMS
+  - sms
   - text message
   - rental SMS
-  - message when it starts
-  - message when it ends
   - no text message
-  - which number texted me
   - stop link
+  - available
+  - taken
+  - rental credit
+  - top up
+  - prepaid
+  - rental budget
+  - auto charge
+  - budget used up
+  - credit ran out
+  - cannot start a rental
+  - wipe
+  - striped frame
 related:
   - 21-sms
   - 03-phones
@@ -65,6 +71,18 @@ actions:
     target: rent-card-0-rest
     type: navigate-highlight
     api: rent_phone_list
+  - id: rental-budget
+    description: Show the rental credit and what is left of it
+    screen: screen-rent-budget
+    target: rent-budget-left
+    type: navigate-highlight
+    api: rent_v2_budget_retrieve
+  - id: expand-budget
+    description: Show where to top up the rental credit
+    screen: screen-rent-budget
+    target: rent-budget-expand
+    type: navigate-highlight
+    api: rent_v2_budget_add
   - id: check-handset-online
     description: Show whether the handset is online
     screen: screen-rent-list
@@ -78,40 +96,35 @@ actions:
     type: navigate-highlight
     api: rent_phone_list
 ---
-# 20. Renting a phone
+# 20. Rented phones
 
 **How to get there:** **Top bar → Rented phones.**
 
-**URL:** [grossman.bot/rent](https://grossman.bot/rent)
+**URL:** [`grossman.bot/rent`](https://grossman.bot/rent)
 
 > **The tab only appears after two-step verification**, like the API console.
 > Until your mobile is verified there is no Rented phones button, and `/rent`
 > sends you back to the phone list — see [Chapter 14](14-settings.md).
 
-## What it is
+Rent a real phone with a real SIM and WhatsApp ready to go. It is yours from
+the moment you start until the moment you stop, and you pay only for the
+minutes you use.
 
-A real phone, with a real SIM and WhatsApp already on it, in a rack somewhere.
-You rent it, it joins your phone list, and it behaves like any other phone you
-own — until you stop the rental, which is the moment it is wiped and handed to
-the next person.
-
-**It runs until you stop it, and you pay for the minutes you used.** There is
-no length to pick, nothing to extend and nothing that expires under you.
-
-## Choosing one
+## Pick a phone
 
 ![Choosing a phone to rent](img/screen-rent-list.svg)
 
 | # | What it is |
 |---|---|
 | **1** | The hour price, that it is billed per minute, and that it runs until you stop |
-| **2** | Find a number by how it starts — digits only, for example `+972 50` |
-| **3** | **All · Available · Rented · Mine**, each with a count |
-| **4** | What the last rental came to, after you stopped it |
-| **5** | Your own rental: how long it has run, and how much it has cost so far |
-| **6** | 🕯 while Shabbat or Yom Tov is in — the meter is paused |
-| **7** | **Rent**, with the hour price on the button |
-| **8** | Somebody else has this one |
+| **2** | What is left of your rental credit, and roughly how long that buys |
+| **3** | Find a number by how it starts — digits only, for example `+972 50` |
+| **4** | **All · Available · Rented · Mine**, each with a count |
+| **5** | What the last rental came to, after you stopped it |
+| **6** | Your own rental: how long it has run, and how much it has cost so far |
+| **7** | 🕯 while Shabbat or Yom Tov is in — the meter is paused |
+| **8** | **Rent**, with the hour price on the button |
+| **9** | Somebody else has this one |
 
 Every phone is drawn as a handset, and the screen tells you its state:
 
@@ -122,15 +135,15 @@ Every phone is drawn as a handset, and the screen tells you its state:
 | **Orange frame, Mine** | your rental, with the clock and the amount on the screen |
 | **Lock, Taken right now** | someone else is renting it |
 
-Under the number you get the device model and its Android version, and the dot
-at the top of the screen says whether that handset is online.
+The dot at the top of the screen says whether the handset is online, and under
+the number you get the device model and its Android version.
 
 Five handsets fit in a row on a computer and two on a phone. Paging is done on
-the server, so **Previous** and **Next** fetch a new page rather than scrolling.
-The list refreshes itself, so a phone somebody else takes disappears without
-you reloading.
+the server, so **Previous** and **Next** fetch a new page rather than
+scrolling. The list refreshes itself, so a phone somebody else takes
+disappears without you reloading.
 
-## Renting one
+## Start a rental
 
 Press **Rent** on an available handset.
 
@@ -140,7 +153,7 @@ Press **Rent** on an available handset.
 |---|---|
 | **1** | The hour price, and the minute it is actually billed in |
 | **2** | Shown only if your rest policy earns it |
-| **3** | Not paid now — it joins this month's bill |
+| **3** | Paid from your rental credit, not added to your bill |
 | **4** | **Rent** — the meter starts at once |
 
 The phone is handed to you clean; only the setup templates stay on it. It
@@ -148,7 +161,8 @@ appears in your phone list straight away and the meter starts immediately, not
 when you first use it.
 
 **Starting a rental needs two-step verification** — the same gate that puts the
-tab there at all.
+tab there at all — **and it needs credit.** With nothing left, **Rent** opens
+the top-up instead of starting anything.
 
 ## How you are charged
 
@@ -156,13 +170,12 @@ tab there at all.
 so a rental of 2 hours and 14 minutes at $5 an hour costs **$11.17**.
 
 **Until you stop.** There is no fixed length, nothing to extend, and nothing
-that runs out. The only thing that ends a rental is you ending it.
+that runs out on a clock. What ends a rental is you ending it — or your credit
+running out.
 
-**The charge joins your balance** in **Settings → Billing**, on its own
-*Phone rental* line beside the plan ([Chapter 25](25-plans.md#renting-a-phone)).
-It updates while the rental runs, and the final figure is fixed when you stop.
-The whole rental is billed to the month it **started** in, even if it runs past
-the end of that month.
+**Paid up front.** The charge comes out of your **rental credit**, not your
+monthly bill. It updates while the rental runs, and the final amount is set
+when you stop.
 
 ### When the price changes
 
@@ -170,8 +183,9 @@ the end of that month.
 charged keep the price they had.**
 
 This is the one rule worth reading twice, because it is not how the plan works.
-A plan price that rises waits for next month ([Chapter 25](25-plans.md#when-a-price-changes));
-a rental has no next month to wait for, so it changes on the spot.
+A plan price that rises waits for next month
+([Chapter 25](25-plans.md#when-a-price-changes)); a rental has no next month to
+wait for, so it changes on the spot.
 
 Worked through, at three different prices:
 
@@ -184,6 +198,58 @@ Worked through, at three different prices:
 
 You are never re-billed for time you have already used. A price rise cannot
 reach backwards into the hour you have already run.
+
+## Your rental credit
+
+**Rentals are paid up front, and they are not on your monthly bill.** You top
+up your rental credit, the meter draws from it, and rentals stop when it is
+empty — so a rental can never cost you more than you have put in. The bill in
+**Settings → 💳 Billing** is your plan and nothing else
+([Chapter 25](25-plans.md#the-bill)).
+
+That is the whole point of the split: **there is no spending you have not
+already agreed to.** A plan you pay for after the month; rentals you pay for
+before the minute.
+
+![The rental credit tab](img/screen-rent-budget.svg)
+
+| # | What it is |
+|---|---|
+| **1** | The 📱 tab — its dot means the credit is low or gone |
+| **2** | What is left, and how many minutes that buys at today's price |
+| **3** | How much of what you topped up is still there |
+| **4** | **Top up** — a set amount or your own |
+| **5** | Topping up by itself — after the pilot |
+| **6** | While the pilot runs, a top-up costs nothing |
+
+The same figure is on the strip at the top of **Rented phones**, so you can see
+it without leaving the gallery.
+
+> 🧪 **Pilot.** Card payment is not live yet. **Top up** shows the amount and
+> marks the pilot, and adds the credit **free of charge**. Payment through
+> CardCom opens right after the pilot — the window you see now is the one you
+> will pay in then.
+
+### Running out
+
+It does not simply stop. There are three stages, and each one reaches you by
+both a 📢 System notification and a text message:
+
+| Stage | What happens |
+|---|---|
+| **Low** | a warning with what is left and a link to top up. Once per top-up, so it does not nag |
+| **Empty** | a notice naming **the time your rentals will end** |
+| **After a few minutes** | the rentals end: data deleted, phones back in the pool, exactly as if you had stopped them |
+
+**The minutes between empty and the end are not charged.** They exist so you
+can top up, and a top-up in that window cancels the ending — the rentals simply
+carry on.
+
+A rental ended this way says so: the notification begins *Your rental budget
+ran out*, which is how you tell it apart from one you stopped yourself.
+
+**Auto top-up** — charging a saved card the moment the credit runs low — is
+locked until after the pilot.
 
 ## Shabbat and Yom Tov: no charge
 
@@ -202,27 +268,25 @@ use, not a second setting:
 A weekend of other days is charged normally. The Shabbat mode is the one that
 follows a real calendar; the weekend mode is a pair of clock times.
 
-**What you see and get told:**
-
 - **It begins** — billing stops, the handset shows 🕯 with the time billing
   comes back, and you get a text message.
 - **It ends** — the amount so far is worked out immediately and billing
   resumes. The text message tells you the total and how much time was free.
 
-## Stopping
+## Stop a rental
 
 **Stop rental** on your handset, or the link in any of the rental text
 messages. The dialog is specific before you commit:
 
 | It shows | |
 |---|---|
-| **Total if you stop now** | the figure that will be charged |
+| **Total if you stop now** | what will come off your credit |
 | **Billed time** | the minutes you paid for |
 | **Free time** | the minutes Shabbat or Yom Tov took off |
 
-Press through and the final amount is charged, everything created on the phone
-is deleted, the phone goes back to the pool, and a green banner across the top
-tells you the total. A text message says the same.
+Press through and the final amount is taken from your credit, everything
+created on the phone is deleted, the phone goes back to the pool, and a green
+banner across the top tells you the total. A text message says the same.
 
 **Take anything you want to keep before you stop.** A scenario built on a
 rented phone is gone when the rental ends — export it first
@@ -294,9 +358,9 @@ and it is the main reason to rent a phone at all ([Chapter 21](21-sms.md)).
 gallery shows it as taken, and there is no sharing of a rented number between
 two accounts.
 
-## The text messages
+## Text messages, to you
 
-Four moments reach you **by SMS**, on the mobile you verified in two-step
+Six moments reach you **by SMS**, on the mobile you verified in two-step
 verification ([Chapter 14](14-settings.md#-two-step-verification)):
 
 | When | What it says |
@@ -304,11 +368,13 @@ verification ([Chapter 14](14-settings.md#-two-step-verification)):
 | you start | the number is yours, the hour price, that it is per minute until you stop, any bonus, and a link to stop |
 | Shabbat or Yom Tov begins | no charge until the time billing resumes, and a link to stop |
 | Shabbat or Yom Tov ends | billing resumed, the amount so far, and how much time was free |
-| you stop | the total, the billed time and the free time |
+| your credit runs low | what is left, roughly how many minutes, and a link to top up |
+| your credit is used up | when your rentals will end, and a link to top up |
+| you stop, or the credit runs out | the total, the billed time and the free time |
 
-**Every one of them carries the stop link.** Opening it goes straight to the
-stop dialog for that phone, so a rental can be ended from the message without
-finding the screen first.
+**Every one of them carries a link.** The rental messages open the stop dialog
+for that phone; the credit ones open the top-up. Either way the message is
+enough on its own — you do not have to go and find the screen.
 
 **It comes from the rented phone itself**, using that handset's own SIM — so
 the sender is the number you rented, which is also the number named in the
@@ -328,7 +394,7 @@ Two differences from the bell worth knowing:
   cannot go out within the hour it is dropped rather than sent late — a text
   saying your rental started is worthless once it has ended.
 
-## System notifications in the bell
+## System notifications
 
 Rentals raise **System** notifications, a level above the everyday ones
 ([Chapter 14](14-settings.md#notifications)):
@@ -337,6 +403,8 @@ Rentals raise **System** notifications, a level above the everyday ones
 |---|---|
 | Shabbat or Yom Tov begins | *Shabbat mode — no charge* |
 | it ends | *Billing resumed* |
+| your credit runs low | what is left, and a link to top up |
+| your credit is used up | when the rentals will end |
 | you stop | *Rental ended* |
 
 **A System notification is always emailed**, even with *Errors only* switched
@@ -360,4 +428,4 @@ verified will not send, and the rack operator is the one who fixes it.
 
 ---
 
-**Next:** [SMS on a rented phone](21-sms.md)
+**Next:** [SMS on a rented phone](21-sms.md) · [Plan and billing](25-plans.md)

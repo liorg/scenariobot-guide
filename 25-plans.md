@@ -2,7 +2,7 @@
 id: 25-plans
 title: Your plan, your limits and the bill
 label: Plan and billing
-terms: ["plan", "billing", "balance", "price", "invoice", "payment", "subscription", "quota", "rental"]
+terms: ["plan", "billing", "balance", "price", "invoice", "payment", "subscription", "quota"]
 screen:
   - screen-plan
   - screen-billing
@@ -97,11 +97,14 @@ tab.
 | # | What it is |
 |---|---|
 | **1** | The 💳 tab — its dot means there is a balance |
-| **2** | What you owe: charges minus payments, across every month |
+| **2** | Your plan, minus payments, across every month |
 | **3** | **Pay now** — the whole balance |
 | **4** | No card is stored here — the provider keeps it |
 | **5** | A month opens to show every line in it |
 | **6** | **Paid** · **Partly paid** · **Due** |
+
+**There is no rental column.** Rentals are paid up front from your rental
+credit and never reach this table ([Chapter 20](20-rented-phones.md#your-rental-credit)).
 
 ## What a plan limits
 
@@ -147,8 +150,8 @@ Unwanted is not using a slot — see the cooldown below for the catch.
 | **Length** | none. It runs until you stop it |
 | **Shabbat and Yom Tov** | no charge for Shabbat keepers, candle lighting to havdalah ([Chapter 20](20-rented-phones.md#shabbat-and-yom-tov-no-charge)) |
 
-The amount joins the month the rental **started** in, on its own line with the number and
-the minutes billed ([Chapter 20](20-rented-phones.md#how-you-are-charged)).
+Rentals are **paid up front** from your rental credit, not added to the plan bill
+([Chapter 20](20-rented-phones.md#your-rental-credit)).
 
 *Last updated 2026-12-10.*
 <!-- plans:end -->
@@ -223,9 +226,8 @@ choose.** Nothing is blocked while a balance is outstanding.
 
 **Settings → 💳 Billing** shows:
 
-- the **balance due** — everything charged, minus everything paid
-- **by month** — one row per month, each opening to show the plan charge and
-  every phone rental in it
+- the **balance due** — your plan, minus everything paid
+- **by month** — one row per month, each opening to show the plan charge
 - each month marked **Paid**, **Partly paid** or **Due**
 - the **payments** you have made
 
@@ -272,17 +274,26 @@ up phones and bots if you decide to move down
 A drop is simply applied; there is nothing to decide and nothing to warn
 about.
 
-**None of this applies to rentals** — see [Renting a phone](#renting-a-phone).
+**Phone rentals are not on this bill.** They are paid up front from your rental
+credit — see [Renting a phone](#renting-a-phone).
+
+> 🧪 **Pilot.** Card payment is not live yet. **Pay now** shows what you owe and
+> marks the pilot; nothing is charged to a card. Your balance is kept, and card
+> payment through CardCom opens right after the pilot.
 
 ## Renting a phone
 
 Rentals are **not** part of the plan's phone count. They have one price per
-hour, are **billed by the minute until you stop them**, and go to the same
-balance ([Chapter 20](20-rented-phones.md)).
+hour, are **billed by the minute until you stop them**, and are **paid up front
+from your rental credit** — not added to the plan bill ([Chapter 20](20-rented-phones.md)).
 
 The rental dialog shows the price per hour and per minute. While the rental
-runs, the amount so far is on the phone and on your balance; the final amount is
-set when you stop.
+runs, the amount so far is on the phone; the final amount is set when you stop.
+
+**Rental credit is prepaid.** You top it up, rentals draw from it and stop
+there; when it is used up, the minutes until the rentals end are not charged.
+During the pilot, top-ups are free; card payment opens after the pilot
+([Chapter 20](20-rented-phones.md#your-rental-credit)).
 
 **Shabbat and Yom Tov are free for Shabbat keepers.** With the rest policy set
 to Shabbat ([Chapter 26](26-rest.md)), no minute is charged from candle lighting
@@ -310,8 +321,8 @@ whole time ([Chapter 20](20-rented-phones.md#when-the-price-changes)).
 instead.
 
 **My rental cost less than the hours it ran.** Shabbat and Yom Tov are not
-charged for Shabbat keepers. Open the month in 💳 Billing: the rental's line
-shows the minutes billed.
+charged for Shabbat keepers. The rental's end notification and text message
+show the minutes billed and the free time.
 
 **I deleted a bot (agent) and still can't add one.** The 24-hour wait. The
 banner gives the exact time.
@@ -319,8 +330,8 @@ banner gives the exact time.
 **I downgraded — did I lose anything?** No. You keep what you have and cannot
 add more until you are under the new limit.
 
-**Why is this month more than the plan price?** Open the month in 💳 Billing —
-phone rentals are charged into the same month, each listed separately.
+**Are my rentals on the monthly bill?** No. The bill is the plan only; rentals
+are paid up front from your rental credit.
 
 **I was charged for a plan I only had for a few days.** A month is billed at
 the most expensive plan that was active in it. There is no proration.

@@ -1,6 +1,6 @@
 {
  "note": "One flat record per retrievable thing: a chapter, a section of a chapter, or an action. kind says which. An action's api block names the backend operation behind it; operations.json has them all.",
- "count": 421,
+ "count": 423,
  "records": [
   {
    "id": "01-what-it-does",
@@ -2545,61 +2545,58 @@
   {
    "id": "20-rented-phones",
    "kind": "chapter",
-   "text": "Renting a physical phone",
+   "text": "Rented phones",
    "chapter": "20-rented-phones",
    "url": "/rent",
    "keywords": [
-    "rent",
+    "rent a phone",
     "rented phone",
     "rental",
-    "hire a phone",
-    "physical phone",
-    "stop a rental",
-    "end rental",
     "per minute",
-    "how much does a rental cost",
     "price per hour",
     "price change",
-    "Shabbat",
-    "Yom Tov",
-    "no charge on Shabbat",
+    "stop rental",
+    "end rental",
+    "shabbat",
+    "yom tov",
+    "no charge on shabbat",
+    "weekend",
     "free time",
-    "wipe",
-    "striped frame",
-    "SMS",
+    "sms",
     "text message",
     "rental SMS",
-    "message when it starts",
-    "message when it ends",
     "no text message",
-    "which number texted me",
-    "stop link"
+    "stop link",
+    "available",
+    "taken",
+    "rental credit",
+    "top up",
+    "prepaid",
+    "rental budget",
+    "auto charge",
+    "budget used up",
+    "credit ran out",
+    "cannot start a rental",
+    "wipe",
+    "striped frame"
    ],
    "html": "20-rented-phones.html"
   },
   {
-   "id": "20-rented-phones#what-it-is",
+   "id": "20-rented-phones#pick-a-phone",
    "kind": "section",
-   "text": "What it is",
+   "text": "Pick a phone",
    "chapter": "20-rented-phones",
    "url": "/rent",
-   "html": "20-rented-phones.html#what-it-is"
+   "html": "20-rented-phones.html#pick-a-phone"
   },
   {
-   "id": "20-rented-phones#choosing-one",
+   "id": "20-rented-phones#start-a-rental",
    "kind": "section",
-   "text": "Choosing one",
+   "text": "Start a rental",
    "chapter": "20-rented-phones",
    "url": "/rent",
-   "html": "20-rented-phones.html#choosing-one"
-  },
-  {
-   "id": "20-rented-phones#renting-one",
-   "kind": "section",
-   "text": "Renting one",
-   "chapter": "20-rented-phones",
-   "url": "/rent",
-   "html": "20-rented-phones.html#renting-one"
+   "html": "20-rented-phones.html#start-a-rental"
   },
   {
    "id": "20-rented-phones#how-you-are-charged",
@@ -2610,6 +2607,14 @@
    "html": "20-rented-phones.html#how-you-are-charged"
   },
   {
+   "id": "20-rented-phones#your-rental-credit",
+   "kind": "section",
+   "text": "Your rental credit",
+   "chapter": "20-rented-phones",
+   "url": "/rent",
+   "html": "20-rented-phones.html#your-rental-credit"
+  },
+  {
    "id": "20-rented-phones#shabbat-and-yom-tov-no-charge",
    "kind": "section",
    "text": "Shabbat and Yom Tov: no charge",
@@ -2618,12 +2623,12 @@
    "html": "20-rented-phones.html#shabbat-and-yom-tov-no-charge"
   },
   {
-   "id": "20-rented-phones#stopping",
+   "id": "20-rented-phones#stop-a-rental",
    "kind": "section",
-   "text": "Stopping",
+   "text": "Stop a rental",
    "chapter": "20-rented-phones",
    "url": "/rent",
-   "html": "20-rented-phones.html#stopping"
+   "html": "20-rented-phones.html#stop-a-rental"
   },
   {
    "id": "20-rented-phones#while-it-is-yours",
@@ -2642,20 +2647,20 @@
    "html": "20-rented-phones.html#what-a-rented-phone-may-not-be-used-for"
   },
   {
-   "id": "20-rented-phones#the-text-messages",
+   "id": "20-rented-phones#text-messages-to-you",
    "kind": "section",
-   "text": "The text messages",
+   "text": "Text messages, to you",
    "chapter": "20-rented-phones",
    "url": "/rent",
-   "html": "20-rented-phones.html#the-text-messages"
+   "html": "20-rented-phones.html#text-messages-to-you"
   },
   {
-   "id": "20-rented-phones#system-notifications-in-the-bell",
+   "id": "20-rented-phones#system-notifications",
    "kind": "section",
-   "text": "System notifications in the bell",
+   "text": "System notifications",
    "chapter": "20-rented-phones",
    "url": "/rent",
-   "html": "20-rented-phones.html#system-notifications-in-the-bell"
+   "html": "20-rented-phones.html#system-notifications"
   },
   {
    "id": "20-rented-phones#worth-knowing",
@@ -3019,7 +3024,11 @@
     "wait before adding",
     "performance test price",
     "load test price",
-    "how much does a load test cost"
+    "how much does a load test cost",
+    "rental price",
+    "price per minute",
+    "rent by the minute",
+    "shabbat free rental"
    ],
    "html": "25-plans.html"
   },
@@ -4119,6 +4128,36 @@
    "mcp": false
   },
   {
+   "id": "rental-budget",
+   "kind": "action",
+   "text": "Show the rental credit and what is left of it",
+   "chapter": "20-rented-phones",
+   "screen": "screen-rent-budget",
+   "target": "rent-budget-left",
+   "type": "navigate-highlight",
+   "url": "/settings/rent-budget",
+   "element": "What is left, and how many minutes that buys today",
+   "api": {
+    "operationId": "rent_v2_budget_retrieve"
+   },
+   "mcp": false
+  },
+  {
+   "id": "expand-budget",
+   "kind": "action",
+   "text": "Show where to top up the rental credit",
+   "chapter": "20-rented-phones",
+   "screen": "screen-rent-budget",
+   "target": "rent-budget-expand",
+   "type": "navigate-highlight",
+   "url": "/settings/rent-budget",
+   "element": "Add to it — a set amount or your own",
+   "api": {
+    "operationId": "rent_v2_budget_add"
+   },
+   "mcp": false
+  },
+  {
    "id": "check-handset-online",
    "kind": "action",
    "text": "Show whether the handset is online",
@@ -4393,7 +4432,7 @@
    "target": "plan-balance",
    "type": "navigate-highlight",
    "url": "/settings/billing",
-   "element": "Charges minus payments, across every month",
+   "element": "Your plan, minus payments, across every month",
    "api": {
     "operationId": "billing_summary_retrieve"
    },

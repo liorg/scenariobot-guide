@@ -151,12 +151,13 @@
    "screens": []
   },
   "20-rented-phones": {
-   "title": "Renting a physical phone",
-   "label": "Rented phone",
+   "title": "Rented phones",
+   "label": "Rented phones",
    "label_key": "guideChapter20RentedPhones",
    "screens": [
     "screen-rent-list",
-    "screen-rent-dialog"
+    "screen-rent-dialog",
+    "screen-rent-budget"
    ]
   },
   "21-sms": {
@@ -310,7 +311,13 @@
    "20-rented-phones": [
     "rent",
     "rental",
-    "handset"
+    "rented phone",
+    "per minute",
+    "stop rental",
+    "rental credit",
+    "top up",
+    "prepaid",
+    "auto top-up"
    ],
    "21-sms": [
     "sms",
@@ -468,6 +475,7 @@
     "05-scenarios",
     "08-templates",
     "13-executions",
+    "20-rented-phones",
     "23-unwanted",
     "25-plans"
    ],

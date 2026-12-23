@@ -579,35 +579,39 @@ what you don't want.
 
 → [Chapter 13](13-executions.md)
 
-## I got no warning before my rental ended
+## My rental ended and I was not warned
 
-**Cause:** two possibilities. The warning is a **share of the rental**, not a
-fixed lead time — on a very short rental it arrives seconds before the end. Or
-you have **Errors only** on for email, which filters it out, because the warning
-is a ⚠️ and only ❌ errors are mailed.
+**Cause:** nothing ends a rental but you, so there is nothing to warn about.
+A rental that stopped was stopped — from the gallery, from the phone's own
+screen, or from the link in a rental text message, which goes straight to the
+stop dialog and can be tapped by accident.
 
-**Fix:** the bell always shows it. For the email, turn **Errors only** off in
-[Settings → ⚙️ Advanced](https://grossman.bot/settings/advanced).
+**Fix:** check the 📢 System notification and the text message; both
+name the total and the time it stopped. Rentals no longer expire, so a phone
+that is still rented stays rented, and is still being charged.
 
-→ [Chapter 20](20-rented-phones.md#you-get-told-three-times)
+→ [Chapter 20](20-rented-phones.md#stop-a-rental)
 
 ## What is the striped frame around a phone card?
 
 **Cause:** nothing is wrong — a green-and-white frame marks a **rented** phone,
 and it disappears when the rental ends.
 
-→ [Chapter 20](20-rented-phones.md#how-it-looks-in-the-phone-list)
+→ [Chapter 20](20-rented-phones.md#pick-a-phone)
 
-## The battery icon on my phone is red
+## My rental is costing more than I expected
 
-**Cause:** it is the rental gauge, and red means the last stretch of your time.
-It turns red at the same moment the "ending soon" notification is sent.
+**Cause:** a rental runs until you stop it, and every minute that starts is
+charged. Nothing ends it on its own, so a phone left rented overnight is
+charged for the night.
 
-**Fix:** export anything you want to keep now
-([Chapter 05](05-scenarios.md#export-and-import)) — when the clock runs out
-everything on the phone is deleted.
+**Fix:** stop it from the rental gallery, from the phone's own screen, or from
+the link in any of the rental text messages. Check what it has cost so far on
+the handset in the gallery, where the figure updates as it runs. If you keep
+Shabbat, set your rest policy — those hours are then free
+([Chapter 26](26-rest.md)).
 
-→ [Chapter 20](20-rented-phones.md#how-it-looks-in-the-phone-list)
+→ [Chapter 20](20-rented-phones.md#how-you-are-charged)
 
 ## The Rented phones tab isn't there
 
@@ -637,7 +641,7 @@ phone went back to the pool and everything on it was deleted.
 **Fix:** nothing to recover. Next time, export the scenario before the time is
 up and import it onto a phone of your own.
 
-→ [Chapter 20](20-rented-phones.md#ending-it)
+→ [Chapter 20](20-rented-phones.md#stop-a-rental)
 
 ## There's no SMS tab on my phone
 

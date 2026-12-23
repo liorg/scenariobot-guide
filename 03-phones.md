@@ -139,7 +139,7 @@ a card with a striped frame is a card with a clock running on it.
 
 **A rented phone cannot be disconnected at all**, and that is deliberate: the
 handset is not yours to unlink. Ending the rental is the only thing you can do
-to it from here ([Chapter 20](20-rented-phones.md#stopping)).
+to it from here ([Chapter 20](20-rented-phones.md#stop-a-rental)).
 
 Clicking anywhere on the card except a button opens the phone.
 
@@ -494,7 +494,7 @@ Three things sit beside the phone's name and number:
 **Remove from rental** asks first, and the confirmation is blunt about what
 goes: *Everything on the phone (bots, calls, scenarios, SMS) will be deleted.*
 Confirm it and you are returned to the phone list, because the phone is no
-longer yours ([Chapter 20](20-rented-phones.md#stopping)).
+longer yours ([Chapter 20](20-rented-phones.md#stop-a-rental)).
 
 **Nothing ends a rental except you.** There is no clock running out, so the
 only thing that empties a rented phone is this button, or **Stop rental** in
