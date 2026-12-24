@@ -324,8 +324,9 @@ whole time ([Chapter 20](20-rented-phones.md#when-the-price-changes)).
 instead.
 
 **My rental cost less than the hours it ran.** Shabbat and Yom Tov are not
-charged for Shabbat keepers. The rental's end notification and text message
-show the minutes billed and the free time.
+charged for Shabbat keepers. The **Stop rental** dialog shows the billed time
+and the free time before you confirm, and the rental's end notification and
+text message repeat them ([Chapter 20](20-rented-phones.md#stop-a-rental)).
 
 **I deleted a bot (agent) and still can't add one.** The 24-hour wait. The
 banner gives the exact time.

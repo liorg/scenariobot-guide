@@ -247,7 +247,8 @@ changes too.
 
 Only real changes count. Re-detecting your zone, or saving without changing
 anything, adds nothing. **Also apply to all my existing bots** adds one entry
-to each bot it overwrites.
+to each bot whose setting it actually changes — a bot that already had the
+same setting gets none.
 
 ## What happens to a call during rest
 
@@ -280,6 +281,11 @@ last few changes underneath.
 
 Switching back to **Follow my default** drops the bot's own copy, and it
 follows the account again from then on.
+
+**A bot's own setting never affects the rental bonus.** Free rental time
+during Shabbat and Yom Tov comes only from **your account's** policy on this
+tab — a bot with Shabbat & Yom Tov ticked does not earn it when the account
+has it off ([Chapter 20](20-rented-phones.md#shabbat-and-yom-tov-no-charge)).
 
 ---
 
