@@ -548,6 +548,117 @@ d.key("rb-state", "ok \u00B7 low \u00B7 out \u00B7 auto")
 d.key("rb-amount", "Type any amount up to the maximum")
 d.save()
 
+# ═══════════════════════════════════════════════ applications ══
+d = Dia("screen-app-picker", 940, 520, "Choosing an application", "27-team", "/applications")
+d.rect("ap-bg", 0, 0, 500, 520, cls="", rx=0, style="fill:#FFFFFF;stroke:none")
+d.rect("ap-hero", 500, 0, 440, 520, cls="", rx=0, style=f"fill:{C['pri']};stroke:none")
+d.text("ap-hero-1", 540, 236, "WhatsApp conversation", 19, "", style="fill:#FFFFFF;font-weight:800")
+d.text("ap-hero-2", 540, 264, "automation \u2014 from", 19, "", style="fill:#FFFFFF;font-weight:800")
+d.text("ap-hero-3", 540, 292, "scenario to live chat", 19, "", style="fill:#FFFFFF;font-weight:800")
+
+d.raw('<circle cx="60" cy="58" r="18" style="fill:#1F2733"/>')
+d.text("ap-brand", 88, 65, "grossman.bot", 15, "t b")
+d.text("ap-title", 44, 116, "Choose application", 21, "t b")
+d.text("ap-count", 44, 140, "You are a member of 2 applications", 10.5, "t-mut")
+
+# -- who you are signed in as --
+d.raw('<circle cx="60" cy="180" r="15" style="fill:#E4EAF4"/>')
+d.text("ap-me-name", 86, 178, "lior grossman", 11.5, "t b")
+d.text("ap-me-mail", 86, 194, "lior.grosman@gmail.com", 9.5, "t-mut")
+d.text("ap-logout", 456, 182, "Logout", 10.5, "t b", "end", f"fill:{C['pri']}")
+d.line(44, 212, 456, 212)
+
+# -- the applications --
+for i, (nm, sub, role, mine) in enumerate([
+        ("lior grossman Workspace", "Your application", "Owner", True),
+        ("SALEMAN Workspace!", "Owner: SALEMAN", "Read & write", False)]):
+    y = 230 + i * 78
+    d.rect(f"ap-app-{i}", 44, y, 412, 64, cls="", rx=12,
+           style=f"fill:{C['priL']};stroke:{C['pri']}66" if mine else "fill:#FFFFFF;stroke:#E4EAF4")
+    d.raw(f'<circle cx="80" cy="{y+32}" r="17" style="fill:{"#1F2733" if mine else C["pri"]}"/>')
+    d.text(f"ap-app-{i}-name", 110, y + 28, nm, 12, "t b")
+    d.text(f"ap-app-{i}-sub", 110, y + 46, sub, 9.5, "t-mut")
+    d.chip(f"ap-app-{i}-role", 360, y + 20, 84, role,
+           "#FFFFFF", C["pri"] if mine else "#5C7CFA", 9)
+
+d.text("ap-hint-1", 44, 406, "You can switch later from your profile menu. The choice applies", 9.5, "t-mut")
+d.text("ap-hint-2", 44, 422, "to this browser tab only.", 9.5, "t-mut")
+
+d.note("ap-count", "How many you belong to \u2014 one application, no question asked",
+       476, 140, (465, 140, 300, 140))
+d.note("ap-logout", "The account itself, not an application", 476, 182, (465, 182, 448, 182))
+d.note("ap-app-0-role", "Your own \u2014 you are always its Owner", 476, 262,
+       (465, 262, 448, 262))
+d.note("ap-app-1-role", "Somebody else's \u2014 the badge is what you may do in it", 476, 340,
+       (465, 340, 448, 340))
+d.note("ap-hint-1", "Per browser tab, so two tabs can be two applications", 476, 414,
+       (465, 414, 380, 414))
+d.key("ap-app-1", "Open an application you were invited to")
+d.key("ap-app-0", "Open your own application")
+d.save()
+
+d = Dia("screen-members", 1000, 560, "The Users tab", "27-team", "/phones/members")
+d.text("mb-h1", 32, 46, "My Phones", 16, "t b")
+d.tabs("mb-tab", 32, 70, ["My Phones", "\U0001F916 Scenarios", "Templates", "Users"], 3)
+d.line(32, 104, 968, 104)
+
+d.text("mb-intro", 32, 134,
+       "People who work with you in SALEMAN Workspace!. Phones, scenarios and schedules stay yours.",
+       10.5, "t-mut")
+d.btn("mb-invite", 820, 118, 148, "+ Invite user", "primary", 34)
+d.rect("mb-search", 32, 164, 300, 34, cls="sub", rx=9)
+d.text("mb-search-ph", 50, 186, "Search by name or email", 10.5, "t-mut")
+
+d.head("mb", 32, 216, 936, [("u", 54, "User"), ("r", 400, "Permission"),
+                            ("s", 580, "Status"), ("d", 720, "Since")])
+_rows = [("Lior Grossman", "lior.grosman@gmail.com", "Owner", "owner", "Active", "ok", "02 Nov 2026"),
+         ("Michal Cohen", "michal@michal-solutions.com", "Read & write", "select", "Active", "ok", "11 Dec 2026"),
+         ("Dani Levi", "dani@example.com", "Read only", "select", "Inactive", "off", "03 Dec 2026"),
+         ("", "new.person@example.com", "Read only", "badge", "Invited", "wait", "24 Dec 2026")]
+for i, (nm, mail, role, kind, st, tone, since) in enumerate(_rows):
+    y = 246 + i * 58
+    d.text(f"mb-{i}-name", 54, y + 22, nm or mail, 11, "t b")
+    if nm:
+        d.text(f"mb-{i}-mail", 54, y + 38, mail, 9, "t-mut")
+    if kind == "select":
+        d.rect(f"mb-{i}-role", 400, y + 12, 130, 30, cls="sub", rx=8)
+        d.text(f"mb-{i}-role-l", 414, y + 32, role + "   \u25BE", 10, "t")
+    else:
+        d.chip(f"mb-{i}-role", 400, y + 14, 110, role,
+               C["pri"] if kind == "owner" else "#8896A7", "#FFFFFF", 9)
+    d.chip(f"mb-{i}-status", 580, y + 14, 84, st,
+           {"ok": C["ok"], "off": "#8896A7", "wait": C["warn"]}[tone], "#FFFFFF", 9)
+    d.text(f"mb-{i}-since", 720, y + 22, since, 9.5, "t-mut")
+    if kind == "owner":
+        pass
+    elif kind == "badge":
+        d.btn(f"mb-{i}-resend", 812, y + 12, 76, "Send again", "ghost", 30)
+        d.btn(f"mb-{i}-cancel", 894, y + 12, 74, "Cancel", "ghost", 30)
+    elif st == "Active":
+        d.btn(f"mb-{i}-off", 858, y + 12, 110, "Deactivate", "ghost", 30)
+    else:
+        d.btn(f"mb-{i}-on", 858, y + 12, 110, "Activate", "ghost", 30)
+    d.line(32, y + 54, 968, y + 54)
+
+d.text("mb-total", 32, 512, "4 users and invitations", 9.5, "t-mut")
+
+d.note("mb-tab-3", "The Users tab \u2014 the owner is the only one who sees it", 300, 56,
+       (300, 64, 300, 74))
+d.note("mb-invite", "Invite by email \u2014 the link lasts 7 days", 984, 136,
+       (973, 136, 968, 136))
+d.note("mb-1-role", "A member's permission, changed here and in force at once", 360, 331,
+       (371, 331, 396, 331))
+d.note("mb-2-status", "Deactivated \u2014 still listed, nothing deleted", 552, 385,
+       (563, 385, 576, 385))
+d.note("mb-2-on", "Activate puts them back", 984, 389, (973, 389, 968, 389))
+d.note("mb-3-name", "An invitation nobody has accepted yet", 20, 438,
+       (31, 438, 48, 438))
+d.note("mb-3-resend", "Send it again, or cancel it and the link dies", 984, 447,
+       (973, 447, 968, 447))
+d.key("mb-search", "Find a user by name or email")
+d.key("mb-0-role", "The owner's own row \u2014 nothing to change")
+d.save()
+
 # ═════════════════════════════════════════════════════════ mail ══
 d = Dia("screen-mail", 780, 320, "The mail tab", "24-mail", "/phones/<phone>/mail")
 d.text("mail-title", 28, 36, "3 senders", 14, "t b")

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" role="img" aria-label="Choosing an application">
+  <title>Choosing an application</title>
+
+  <style>
+    .bg{fill:#F7F9FC}.panel{fill:#FFFFFF;stroke:#E4EAF4;stroke-width:1.5}
+    .sub{fill:#F1F5F9;stroke:#E4EAF4;stroke-width:1}.line{stroke:#E4EAF4}
+    .t{font-family:'Segoe UI',Tahoma,sans-serif;fill:#1A2332}
+    .t-mut{font-family:'Segoe UI',Tahoma,sans-serif;fill:#8896A7}
+    .t-dis{font-family:'Segoe UI',Tahoma,sans-serif;fill:#BCC5D3}
+    .b{font-weight:700}.mono{font-family:Consolas,'JetBrains Mono',monospace}
+    .cal{fill:#7048E8}
+    .cal-t{font-family:'Segoe UI',Tahoma,sans-serif;fill:#FFF;font-weight:700;font-size:11px}
+    .dash{stroke:#7048E8;stroke-width:1.2;stroke-dasharray:3 3;fill:none}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#0F1420}.panel{fill:#171D2B;stroke:#2A3347}.sub{fill:#1F2738;stroke:#2A3347}
+      .line{stroke:#2A3347}.t{fill:#E6EAF2}.t-mut{fill:#7D8899}.t-dis{fill:#4F5A6B}
+      .cal{fill:#9775FA}.dash{stroke:#9775FA}
+    }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="940" height="520" rx="10"/>
+  <rect id="ap-bg" x="0" y="0" width="500" height="520" rx="0" class="" style="fill:#FFFFFF;stroke:none"/>
+  <rect id="ap-hero" x="500" y="0" width="440" height="520" rx="0" class="" style="fill:#3B5BDB;stroke:none"/>
+  <text id="ap-hero-1" x="540" y="236" font-size="19" class="" text-anchor="start" style="fill:#FFFFFF;font-weight:800">WhatsApp conversation</text>
+  <text id="ap-hero-2" x="540" y="264" font-size="19" class="" text-anchor="start" style="fill:#FFFFFF;font-weight:800">automation — from</text>
+  <text id="ap-hero-3" x="540" y="292" font-size="19" class="" text-anchor="start" style="fill:#FFFFFF;font-weight:800">scenario to live chat</text>
+  <circle cx="60" cy="58" r="18" style="fill:#1F2733"/>
+  <text id="ap-brand" x="88" y="65" font-size="15" class="t b" text-anchor="start">grossman.bot</text>
+  <text id="ap-title" x="44" y="116" font-size="21" class="t b" text-anchor="start">Choose application</text>
+  <text id="ap-count" x="44" y="140" font-size="10.5" class="t-mut" text-anchor="start">You are a member of 2 applications</text>
+  <circle cx="60" cy="180" r="15" style="fill:#E4EAF4"/>
+  <text id="ap-me-name" x="86" y="178" font-size="11.5" class="t b" text-anchor="start">lior grossman</text>
+  <text id="ap-me-mail" x="86" y="194" font-size="9.5" class="t-mut" text-anchor="start">lior.grosman@gmail.com</text>
+  <text id="ap-logout" x="456" y="182" font-size="10.5" class="t b" text-anchor="end" style="fill:#3B5BDB">Logout</text>
+  <line x1="44" y1="212" x2="456" y2="212" class="line"/>
+  <rect id="ap-app-0" x="44" y="230" width="412" height="64" rx="12" class="" style="fill:#EEF2FF;stroke:#3B5BDB66"/>
+  <circle cx="80" cy="262" r="17" style="fill:#1F2733"/>
+  <text id="ap-app-0-name" x="110" y="258" font-size="12" class="t b" text-anchor="start">lior grossman Workspace</text>
+  <text id="ap-app-0-sub" x="110" y="276" font-size="9.5" class="t-mut" text-anchor="start">Your application</text>
+  <rect id="ap-app-0-role" x="360" y="250" width="84" height="18" rx="9" class="" style="fill:#3B5BDB"/>
+  <text id="ap-app-0-role-text" x="402.0" y="263" font-size="9" class="t b" text-anchor="middle" style="fill:#FFFFFF">Owner</text>
+  <rect id="ap-app-1" x="44" y="308" width="412" height="64" rx="12" class="" style="fill:#FFFFFF;stroke:#E4EAF4"/>
+  <circle cx="80" cy="340" r="17" style="fill:#3B5BDB"/>
+  <text id="ap-app-1-name" x="110" y="336" font-size="12" class="t b" text-anchor="start">SALEMAN Workspace!</text>
+  <text id="ap-app-1-sub" x="110" y="354" font-size="9.5" class="t-mut" text-anchor="start">Owner: SALEMAN</text>
+  <rect id="ap-app-1-role" x="360" y="328" width="84" height="18" rx="9" class="" style="fill:#5C7CFA"/>
+  <text id="ap-app-1-role-text" x="402.0" y="341" font-size="9" class="t b" text-anchor="middle" style="fill:#FFFFFF">Read &amp; write</text>
+  <text id="ap-hint-1" x="44" y="406" font-size="9.5" class="t-mut" text-anchor="start">You can switch later from your profile menu. The choice applies</text>
+  <text id="ap-hint-2" x="44" y="422" font-size="9.5" class="t-mut" text-anchor="start">to this browser tab only.</text>
+  <g id="callout-1">
+    <circle cx="476" cy="140" r="11" class="cal"/>
+    <text x="476" y="144" class="cal-t" text-anchor="middle">1</text>
+  </g>
+  <path class="dash" d="M 465 140 L 300 140"/>
+  <g id="callout-2">
+    <circle cx="476" cy="182" r="11" class="cal"/>
+    <text x="476" y="186" class="cal-t" text-anchor="middle">2</text>
+  </g>
+  <path class="dash" d="M 465 182 L 448 182"/>
+  <g id="callout-3">
+    <circle cx="476" cy="262" r="11" class="cal"/>
+    <text x="476" y="266" class="cal-t" text-anchor="middle">3</text>
+  </g>
+  <path class="dash" d="M 465 262 L 448 262"/>
+  <g id="callout-4">
+    <circle cx="476" cy="340" r="11" class="cal"/>
+    <text x="476" y="344" class="cal-t" text-anchor="middle">4</text>
+  </g>
+  <path class="dash" d="M 465 340 L 448 340"/>
+  <g id="callout-5">
+    <circle cx="476" cy="414" r="11" class="cal"/>
+    <text x="476" y="418" class="cal-t" text-anchor="middle">5</text>
+  </g>
+  <path class="dash" d="M 465 414 L 380 414"/>
+</svg>

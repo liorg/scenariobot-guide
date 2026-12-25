@@ -21,6 +21,27 @@
         "5": "api-response"
       }
     },
+    "screen-app-picker": {
+      "title": "Choosing an application",
+      "chapter": "27-team",
+      "url": "/applications",
+      "elements": {
+        "ap-count": "How many you belong to — one application, no question asked",
+        "ap-logout": "The account itself, not an application",
+        "ap-app-0-role": "Your own — you are always its Owner",
+        "ap-app-1-role": "Somebody else's — the badge is what you may do in it",
+        "ap-hint-1": "Per browser tab, so two tabs can be two applications",
+        "ap-app-1": "Open an application you were invited to",
+        "ap-app-0": "Open your own application"
+      },
+      "callouts": {
+        "1": "ap-count",
+        "2": "ap-logout",
+        "3": "ap-app-0-role",
+        "4": "ap-app-1-role",
+        "5": "ap-hint-1"
+      }
+    },
     "screen-billing": {
       "title": "The billing tab",
       "chapter": "25-plans",
@@ -275,6 +296,31 @@
         "3": "mail-0-sender",
         "4": "mail-0-count",
         "5": "mail-0-status"
+      }
+    },
+    "screen-members": {
+      "title": "The Users tab",
+      "chapter": "27-team",
+      "url": "/phones/members",
+      "elements": {
+        "mb-tab-3": "The Users tab — the owner is the only one who sees it",
+        "mb-invite": "Invite by email — the link lasts 7 days",
+        "mb-1-role": "A member's permission, changed here and in force at once",
+        "mb-2-status": "Deactivated — still listed, nothing deleted",
+        "mb-2-on": "Activate puts them back",
+        "mb-3-name": "An invitation nobody has accepted yet",
+        "mb-3-resend": "Send it again, or cancel it and the link dies",
+        "mb-search": "Find a user by name or email",
+        "mb-0-role": "The owner's own row — nothing to change"
+      },
+      "callouts": {
+        "1": "mb-tab-3",
+        "2": "mb-invite",
+        "3": "mb-1-role",
+        "4": "mb-2-status",
+        "5": "mb-2-on",
+        "6": "mb-3-name",
+        "7": "mb-3-resend"
       }
     },
     "screen-notifications": {
