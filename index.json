@@ -209,6 +209,15 @@
    "screens": [
     "screen-rest"
    ]
+  },
+  "27-team": {
+   "title": "Working as a team",
+   "label": "Team",
+   "label_key": "guideChapter27Team",
+   "screens": [
+    "screen-app-picker",
+    "screen-members"
+   ]
   }
  },
  "no_clarify": [
@@ -357,6 +366,16 @@
     "weekend",
     "havdalah",
     "candle lighting"
+   ],
+   "27-team": [
+    "application",
+    "workspace",
+    "member",
+    "invitation",
+    "permission",
+    "owner",
+    "read only",
+    "read and write"
    ]
   },
   "verbs": {
@@ -455,7 +474,8 @@
     "14-settings",
     "22-languages",
     "25-plans",
-    "26-rest"
+    "26-rest",
+    "27-team"
    ],
    "publish": [
     "05-scenarios",
@@ -477,7 +497,8 @@
     "13-executions",
     "20-rented-phones",
     "23-unwanted",
-    "25-plans"
+    "25-plans",
+    "27-team"
    ],
    "grey": [
     "03-phones",

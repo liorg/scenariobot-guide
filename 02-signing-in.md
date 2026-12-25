@@ -72,6 +72,15 @@ On the Log in tab there are three ways in:
   to *Log in* as soon as you type into it.
 - **Google or GitHub** — the two buttons below the divider.
 
+**A Last used badge** marks the button this browser signed in with last time,
+so you don't have to remember which of the three you used. It is stored in this
+browser only and holds **the method alone** — `google`, `github` or `email`,
+with no address and no name — so a shared computer gives nothing away. It
+moves only after a sign-in that worked: a wrong password or a cancelled Google
+screen leaves it where it was. A magic link opened in a different browser does
+not update it, because the badge belongs to the browser that gets the
+session.
+
 **Passwords are at least six characters**, checked before anything is sent.
 
 **The email arrives in your interface language.** Magic links, confirmations

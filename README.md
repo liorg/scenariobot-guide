@@ -45,6 +45,7 @@ phone or bot (agent), the URL is a live link you can follow from here.
 | 24 | [Mail](24-mail.md) | every phone's email address, the Mail tab, pulling a code out of an email |
 | 25 | [Your plan and the bill](25-plans.md) | what a plan limits, the 24-hour bot wait, changing plan, the balance and paying |
 | 26 | [Rest policy](26-rest.md) | Shabbat, holidays and weekends — when the bot must not hand a conversation to a human agent |
+| 27 | [Working as a team](27-team.md) | applications, the three permissions, inviting colleagues, and which application you are in |
 
 ## Every screen has an address
 

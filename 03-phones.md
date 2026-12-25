@@ -111,6 +111,15 @@ This screen has three tabs: **My phones**, **🤖 Scenarios**
 ([Chapter 08](08-templates.md)). Scenarios and templates belong to the account
 rather than to one phone, which is why they live out here beside the list.
 
+**A fourth appears if you work with other people.** **Users** is where an
+application's owner invites colleagues and sets what each may do
+([Chapter 27](27-team.md)) — and only the owner sees that tab at all.
+
+> **Adding, connecting and deleting a phone is the owner's.** Working in
+> somebody else's application, even with Read & write, you see the phones and
+> use them but cannot change the list
+> ([Chapter 27](27-team.md#three-permissions)).
+
 ### Reading a card at a glance
 
 ![A phone card in the phone list](img/screen-phone-card.svg)

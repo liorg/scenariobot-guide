@@ -1,6 +1,6 @@
 {
  "note": "One flat record per retrievable thing: a chapter, a section of a chapter, or an action. kind says which. An action's api block names the backend operation behind it; operations.json has them all.",
- "count": 425,
+ "count": 438,
  "records": [
   {
    "id": "01-what-it-does",
@@ -3235,6 +3235,104 @@
    "html": "26-rest.html#per-bot-when-one-bot-is-different"
   },
   {
+   "id": "27-team",
+   "kind": "chapter",
+   "text": "Working as a team",
+   "chapter": "27-team",
+   "url": "/phones/members",
+   "keywords": [
+    "team",
+    "teams",
+    "work together",
+    "colleague",
+    "invite",
+    "invite a user",
+    "invitation",
+    "invitation expired",
+    "join",
+    "member",
+    "members",
+    "users",
+    "permission",
+    "permissions",
+    "role",
+    "owner",
+    "read only",
+    "read and write",
+    "cannot edit",
+    "button is greyed out",
+    "why can I not",
+    "403",
+    "application",
+    "applications",
+    "workspace",
+    "switch application",
+    "choose application",
+    "two applications",
+    "remove a user",
+    "deactivate",
+    "who changed this",
+    "edited by"
+   ],
+   "html": "27-team.html"
+  },
+  {
+   "id": "27-team#an-application-is-one-person-s-world",
+   "kind": "section",
+   "text": "An application is one person's world",
+   "chapter": "27-team",
+   "url": "/phones/members",
+   "html": "27-team.html#an-application-is-one-person-s-world"
+  },
+  {
+   "id": "27-team#three-permissions",
+   "kind": "section",
+   "text": "Three permissions",
+   "chapter": "27-team",
+   "url": "/phones/members",
+   "html": "27-team.html#three-permissions"
+  },
+  {
+   "id": "27-team#choosing-which-application-you-are-in",
+   "kind": "section",
+   "text": "Choosing which application you are in",
+   "chapter": "27-team",
+   "url": "/phones/members",
+   "html": "27-team.html#choosing-which-application-you-are-in"
+  },
+  {
+   "id": "27-team#users-and-invitations",
+   "kind": "section",
+   "text": "Users and invitations",
+   "chapter": "27-team",
+   "url": "/phones/members",
+   "html": "27-team.html#users-and-invitations"
+  },
+  {
+   "id": "27-team#who-changed-what",
+   "kind": "section",
+   "text": "Who changed what",
+   "chapter": "27-team",
+   "url": "/phones/members",
+   "html": "27-team.html#who-changed-what"
+  },
+  {
+   "id": "27-team#settings-when-you-are-a-member",
+   "kind": "section",
+   "text": "Settings, when you are a member",
+   "chapter": "27-team",
+   "url": "/phones/members",
+   "html": "27-team.html#settings-when-you-are-a-member"
+  },
+  {
+   "id": "27-team#common-questions",
+   "kind": "section",
+   "text": "Common questions",
+   "chapter": "27-team",
+   "url": "/phones/members",
+   "html": "27-team.html#common-questions"
+  },
+  {
    "id": "sign-in",
    "kind": "action",
    "text": "Show where to sign in",
@@ -4541,6 +4639,81 @@
     "operationId": "rest_policy_location_list"
    },
    "mcp": true
+  },
+  {
+   "id": "open-members",
+   "kind": "action",
+   "text": "Show the users of this application",
+   "chapter": "27-team",
+   "screen": "screen-members",
+   "target": "mb-tab-3",
+   "type": "navigate-highlight",
+   "url": "/phones/members",
+   "element": "The Users tab — the owner is the only one who sees it",
+   "api": {
+    "operationId": "member_list"
+   },
+   "mcp": false
+  },
+  {
+   "id": "invite-user",
+   "kind": "action",
+   "text": "Show where to invite someone",
+   "chapter": "27-team",
+   "screen": "screen-members",
+   "target": "mb-invite",
+   "type": "navigate-highlight",
+   "url": "/phones/members",
+   "element": "Invite by email — the link lasts 7 days",
+   "api": {
+    "operationId": "member_invite"
+   },
+   "mcp": false
+  },
+  {
+   "id": "change-member-role",
+   "kind": "action",
+   "text": "Show where to change what a user may do",
+   "chapter": "27-team",
+   "screen": "screen-members",
+   "target": "mb-1-role",
+   "type": "navigate-highlight",
+   "url": "/phones/members",
+   "element": "A member's permission, changed here and in force at once",
+   "api": {
+    "operationId": "member_update"
+   },
+   "mcp": false
+  },
+  {
+   "id": "deactivate-member",
+   "kind": "action",
+   "text": "Show where to stop someone's access",
+   "chapter": "27-team",
+   "screen": "screen-members",
+   "target": "mb-2-on",
+   "type": "navigate-highlight",
+   "url": "/phones/members",
+   "element": "Activate puts them back",
+   "api": {
+    "operationId": "member_update"
+   },
+   "mcp": false
+  },
+  {
+   "id": "choose-application",
+   "kind": "action",
+   "text": "Show where to choose which application to work in",
+   "chapter": "27-team",
+   "screen": "screen-app-picker",
+   "target": "ap-app-1",
+   "type": "navigate-highlight",
+   "url": "/applications",
+   "element": "Open an application you were invited to",
+   "api": {
+    "operationId": "application_list"
+   },
+   "mcp": false
   }
  ]
 }

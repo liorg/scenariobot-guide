@@ -82,7 +82,7 @@ for md in sorted(GUIDE.glob("[0-9]*.md")):
         "url": fm.get("url"),
         "screens": sc,
         "two_fa": fm.get("two_fa"),
-        "keywords": fm.get("keywords", []),
+        "keywords": [str(k) for k in fm.get("keywords", [])],
         "terms": terms,
         "related": fm.get("related", []),
         "sections": re.findall(r"^## (.+)$", text, re.M),

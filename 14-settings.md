@@ -77,6 +77,15 @@ closes it.
 | **5** | Package | read-only — **Change plan** beside it opens the 💎 Plan tab |
 | **6** | Save changes | one button for the whole dialog |
 
+> **In somebody else's application almost all of this is read-only**, and a
+> line at the top of the dialog says so. **The only thing you can change there
+> is your own name.** Plan, billing, rental credit, rest policy, two-step
+> verification and language all belong to your own application — switch to it
+> and the dialog is yours again ([Chapter 27](27-team.md#settings-when-you-are-a-member)).
+>
+> The **application's name**, which members see in the picker and the top bar,
+> is the owner's to set here.
+
 Settings has **eight tabs**, listed down the side of the dialog. Four of them
 have a chapter of their own — 💎 **Plan** and 💳 **Billing** in
 [Chapter 25](25-plans.md), 📱 **Rental credit** in
@@ -454,6 +463,10 @@ Your initial at the end of the top bar opens it.
 
 Between them sit **Privacy Policy** and **Help**. There is nothing else in the
 menu: it is four items, and the one you will use is Settings.
+
+**With more than one application**, an **Applications** section is added at the
+top of this menu, listing each one with what you may do in it. Picking one
+reloads the page into that application ([Chapter 27](27-team.md)).
 
 ## Privacy policy
 
