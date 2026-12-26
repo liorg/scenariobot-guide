@@ -52,6 +52,14 @@ keywords:
   - multiple choice answers
   - connect steps
   - back to the menu
+  - pairs
+  - matching step
+  - suggested next step
+  - dashed box
+  - json
+  - json structure
+  - canvas json
+  - step fields
   - opening message
   - welcome message
 related:
@@ -76,7 +84,7 @@ actions:
 ---
 # 06. Scenario components
 
-**How to get there:** **Top bar → Phones → 🤖 Scenarios → 🧩 Design** on a
+**How to get there:** **Top bar → Phones → Scenarios → 🧩 Design** on a
 scenario. The components are the two side columns of the designer.
 
 **URL:** `grossman.bot/phones/scenarios/<phone>/<scenario>/design`
@@ -303,6 +311,34 @@ actually receives the text, while the scenario matches on the id.
 Switching from template back to text clears the template selection, so pick your
 mode before filling values in. Templates are the only way to open a conversation
 outside WhatsApp's 24-hour window → [Chapter 08](08-templates.md).
+
+## Steps that come in pairs
+
+Most EXPECT steps have one SEND step that answers them:
+
+| EXPECT | The SEND step that goes with it |
+|---|---|
+| 📋 Menu | ☑️ Menu select |
+| 🔘 Buttons | 👆 Button select |
+| 🎴 Card Expect | 🃏 Card Sender |
+| 📩 Expected SMS | 🔢 Send SMS value |
+| 📧 Receive mail | ✉️ Send mail code |
+| 🧑‍💼 Agent transfer | ↩️ Reply to agent |
+| 💬 Text | ✏️ Input — optional, not every message needs an answer |
+
+**The designer offers the partner for you.** Add an EXPECT step and a dashed
+box appears under it — **Suggested next step** — with the matching SEND step.
+Click it and the step is added right after, ready to fill in. The values are
+not copied: a Menu select still needs the id and the text of the item it picks.
+
+It is only an offer:
+
+- It appears under the **last EXPECT step you added**, and not on a scenario
+  you just opened.
+- **✕** closes it. It also goes away when you add another step, or when a SEND
+  step already follows.
+- It is never saved, and it does not affect validation, publishing or the call.
+- A published scenario, or a member with *Read* permission, does not see it.
 
 ## The arrows between steps
 
@@ -671,6 +707,304 @@ Placeholders are for text fields only. Inside a code card you read `payload`
 directly instead.
 
 
+## The JSON of each step
+
+Every card on the canvas is stored as one JSON object, in order, in the
+scenario's `canvas` list. This is the same shape in an exported file
+([Chapter 05](05-scenarios.md#what-is-in-the-file)) and in the API. You never
+have to write it by hand; it is here for reading a file, building one from
+code, or comparing two versions.
+
+### Keys every step has
+
+| Key | Holds |
+|---|---|
+| `id` | the step's id, unique in the scenario. It is the one shown in the flow chart and in the call's events |
+| `type` | which component it is — one of the fourteen below |
+| `side` | `expect` or `send` |
+
+An EXPECT step may also carry these two. **When a key is missing, its default
+applies**, so a card you never opened is shorter than the examples here.
+
+| Key | Holds | Missing means |
+|---|---|---|
+| `ttl` | the step's own wait from the ⏳ button: `{"mins": 2, "secs": 30}` | the scenario's interval |
+| `onFailure` | `{"action": "retry", "retryCount": 3}` — `action` is `skip`, `retry` or `stop` | `skip` |
+
+### EXPECT: Text — `text`
+
+```json
+{
+  "id": "a1k7m2p",
+  "type": "text",
+  "side": "expect",
+  "value": "How can I help",
+  "matchMode": "contain"
+}
+```
+
+`matchMode` is `exact`, `contain`, `pattern` or `any`; missing means `exact`.
+In `pattern` mode `value` is the regular expression itself, and two more keys
+may appear: `regexPrompt`, the description it was generated from, and
+`regexTests`, the list of sample messages.
+
+### EXPECT: Menu — `menu`
+
+```json
+{
+  "id": "b4t9x0c",
+  "type": "menu",
+  "side": "expect",
+  "value": "Choose a service",
+  "items": [
+    {"id": "billing", "name": "Billing", "description": "Invoices and payments"},
+    {"id": "support", "name": "Technical support", "description": ""}
+  ],
+  "matchMode": "contains"
+}
+```
+
+`value` is the menu's name. `matchMode` is `exact` or `contains` — with an
+*s*, unlike Text. An item's `id` is generated when you leave it empty.
+
+### EXPECT: Buttons — `buttons`
+
+```json
+{
+  "id": "c7w2n5d",
+  "type": "buttons",
+  "side": "expect",
+  "header": "Do you confirm the appointment?",
+  "buttons": [
+    {"id": "yes", "name": "Yes", "description": ""},
+    {"id": "no", "name": "No", "description": ""}
+  ],
+  "matchMode": "exact"
+}
+```
+
+The text is in `header`, not in `value`. The buttons have the same three keys
+as menu items.
+
+### EXPECT: Code card — `card_expect`
+
+```json
+{
+  "id": "d3r8q1f",
+  "type": "card_expect",
+  "side": "expect",
+  "code": "export default async function (payload: ScenarioPayload) { … }",
+  "label": "",
+  "varName": "selectedValue",
+  "matchMode": "any",
+  "expectedText": "12345",
+  "ttl": 90,
+  "onFailure": {"action": "retry", "retryCount": 2, "timeoutSecs": 30}
+}
+```
+
+- `code` is the whole TypeScript file as one string. It is shortened here.
+- `expectedText` is only the sample input for **▶ Check**.
+- `ttl` is a **number of seconds** when it is set inside the card.
+- `onFailure.timeoutSecs` is how long the code may run: 1–300, 30 if missing.
+- `label`, `varName` and `matchMode` are written with these values and have no
+  control on the card.
+
+### EXPECT: Expected SMS — `sms_expect`
+
+```json
+{
+  "id": "e6y5s4g",
+  "type": "sms_expect",
+  "side": "expect",
+  "senders": [{"op": "equals", "value": "Google"}],
+  "capture": {"mode": "format", "format": "Your code is <?>", "regex": "", "caseSensitive": false},
+  "compiled": {"from_regex": ["(?i)^Google$"], "normalize_from": true, "text_regex": "(?i)Your\\s*code\\s*is\\s*(?<value>[\\w-]+)", "digits_only": false}
+}
+```
+
+| Key | Values |
+|---|---|
+| `senders[].op` | `equals`, `contains`, `startsWith`, `endsWith`. An empty list means any sender |
+| `capture.mode` | `6`, `4`, `33`, `format`, `regex` |
+| `capture.format` | used in `format` mode: exactly one `<?>` for the value, `<_>` for parts that vary |
+| `capture.regex` | used in `regex` mode: group 1 is the value |
+| `compiled` | the patterns the call really runs — see below |
+
+### EXPECT: Receive mail — `mail_expect`
+
+```json
+{
+  "id": "f0u3v7h",
+  "type": "mail_expect",
+  "side": "expect",
+  "senders": [{"op": "endsWith", "value": "@bank.co.il"}],
+  "subjects": [{"op": "contains", "value": "code"}],
+  "capture": {"mode": "6", "format": "", "regex": "", "linkDomain": "", "caseSensitive": false},
+  "compiled": {"from_regex": ["@bank\\.co\\.il$"], "subject_regex": ["code"], "text_regex": "(?i)(?<!\\d)(\\d{6})(?!\\d)", "digits_only": false}
+}
+```
+
+Like the SMS step, with three differences: `subjects` filters by subject the
+same way `senders` filters by address, `capture.mode` can also be `link`, and
+`capture.linkDomain` then limits which links count.
+
+### EXPECT: Agent transfer — `agent_transfer`
+
+```json
+{
+  "id": "g9p1z6j",
+  "type": "agent_transfer",
+  "side": "expect",
+  "agentKind": "human",
+  "match": {"mode": "format", "format": "Transferring you to agent <?>", "regex": ""},
+  "compiled": {"text_regex": "Transferring\\s+you\\s+to\\s+agent\\s+(?<name>[^\\n.,!?;:]+)"}
+}
+```
+
+`agentKind` is `ai`, `human` or `unknown`. `match.mode` is `format`, `regex` or
+`any`.
+
+### SEND: Input — `input`
+
+Free text:
+
+```json
+{
+  "id": "h2m6k8l",
+  "type": "input",
+  "side": "send",
+  "value": "Hi {{payload.target_contact.name}}"
+}
+```
+
+A template:
+
+```json
+{
+  "id": "p3k6e9w",
+  "type": "input",
+  "side": "send",
+  "value": "",
+  "templateId": "2f0c9b1e-…",
+  "templateName": "check_contact",
+  "templateLang": "en_US",
+  "templateParams": {"header": [], "body": ["Dana", "10:30"]}
+}
+```
+
+`templateParams` holds the values in the order of the template's slots. When
+`templateId` is set, the template is sent and `value` is not required.
+
+### SEND: Button select — `button_select`
+
+```json
+{
+  "id": "i5c4b3n",
+  "type": "button_select",
+  "side": "send",
+  "buttonId": "yes",
+  "buttonText": "Yes"
+}
+```
+
+### SEND: Menu select — `menu_select`
+
+```json
+{
+  "id": "j8x7d0q",
+  "type": "menu_select",
+  "side": "send",
+  "menuId": "support",
+  "menuText": "Technical support"
+}
+```
+
+In both, the id and the text are the ones of the button or item being chosen.
+Both are required.
+
+### SEND: Code card — `card_sender`
+
+```json
+{
+  "id": "k1f9w2r",
+  "type": "card_sender",
+  "side": "send",
+  "code": "export default async function (payload: ScenarioPayload) { … }",
+  "label": "",
+  "varName": "selectedValue",
+  "onFailure": {"action": "continue", "retryCount": 3, "timeoutSecs": 10, "fallbackValue": "not available"}
+}
+```
+
+`onFailure.action` is `continue`, `retry` or `stop`; missing means `continue`.
+`timeoutSecs` is 1–120, 10 if missing. `fallbackValue` is what is used instead
+of the result when the action is `continue`.
+
+### SEND: Send SMS value — `sms_input`
+
+```json
+{
+  "id": "l4g2t5s",
+  "type": "sms_input",
+  "side": "send",
+  "value": "{{payload.lastMessage.Value}}"
+}
+```
+
+### SEND: Send mail code — `mail_input`
+
+```json
+{
+  "id": "m7h5y8u",
+  "type": "mail_input",
+  "side": "send",
+  "value": "{{payload.lastMessage.Value}}"
+}
+```
+
+### SEND: Reply to agent — `agent_send_back`
+
+```json
+{
+  "id": "n0j8a1v",
+  "type": "agent_send_back",
+  "side": "send",
+  "value": "Hello {{AgentName}}, I need help"
+}
+```
+
+These three have a single field, `value`: ordinary text with placeholders. The
+first two start as `{{payload.lastMessage.Value}}`, the last as
+`{{AgentName}}`.
+
+### The `compiled` block
+
+Three EXPECT steps — SMS, mail and agent transfer — store the regular
+expression made from what you filled in. **It is written by the designer. If
+you change `capture`, `senders`, `subjects` or `match` in a file, `compiled`
+does not follow**, and the call runs the old pattern until the card is edited
+in the designer.
+
+### The arrows — `arrowData`
+
+What you set on an arrow is not part of a step. It is kept beside the canvas,
+in `arrowData` (`arrow_data` in the API), under the **position** of the step
+the arrow leads to, counting from 0:
+
+```json
+{
+  "0": {"type": "time", "mins": 0, "secs": 30},
+  "2": {"type": "skipCount", "count": 1},
+  "3": {"type": "waitUntil", "maxSkips": 3},
+  "5": {"type": "stop"}
+}
+```
+
+An arrow with nothing set has no entry. **Because the key is a position and not
+a step id, adding, moving or deleting a step does not carry the setting with
+it** — check the arrows below the place you changed.
+
 ## Questions people ask while building
 
 Short answers to how people phrase things in the designer — *the bot*, *a step*,
@@ -681,7 +1015,9 @@ draw belong to the **scenario**.
 
 Drag a card from the EXPECT or SEND column onto the canvas, or use
 **🧩 Components** on the ribbon. Components adds *after the selected step*, so to
-put a message between two steps, select the upper one first.
+put a message between two steps, select the upper one first. After an EXPECT
+step, the [suggested next step](#steps-that-come-in-pairs) adds its partner in
+one click.
 
 ### Which step runs first, and how steps connect
 

@@ -6,6 +6,7 @@ terms: ["bot", "agent", "contact", "customer"]
 screen:
   - screen-contacts
   - screen-contact-edit
+  - screen-contact-agent
 url: /phones/<phone>/contacts
 keywords:
   - add bot
@@ -36,6 +37,13 @@ keywords:
   - regulated
   - context for the bot
   - edit bot
+  - agent tab
+  - agent description
+  - describe the agent
+  - business rules
+  - business rule
+  - rules for the bot
+  - what the bot must not do
   - domain
 related:
   - 10-watching-a-call
@@ -65,6 +73,12 @@ actions:
     target: ce-type-human
     type: highlight
     api: contact_agent_settings_update
+  - id: edit-agent-rules
+    description: Show where a bot's description and business rules are written
+    screen: screen-contact-agent
+    target: ca-rules
+    type: highlight
+    api: contact_agent_details_update
   - id: find-contact
     description: Show the bot (agent) search
     screen: screen-contacts
@@ -77,7 +91,7 @@ actions:
 > **These used to be called contacts.** The screens now say **bot (agent)**;
 > the URL, the API and the stored fields still say `contact`.
 
-**How to get there:** **Top bar → Phones → click a phone → 👥 Bots (Agents) tab**.
+**How to get there:** **Top bar → Phones → click a phone → Bots (Agents) tab**.
 
 **URL:** `grossman.bot/phones/<phone>/contacts`
 
@@ -93,7 +107,7 @@ The parts in `<angle brackets>` are ids filled in as you click, so this one cann
 | **2** | Search by name or number |
 | **3** | The bot (agent)'s state — active, new, draft, inactive |
 | **4** | The **LID** — the WhatsApp identity, filled in by the handshake |
-| **5** | Edit — name, language, rest, domain & role |
+| **5** | Edit — name, language, rest, domain & role, agent |
 
 ## Why this isn't just a form
 
@@ -228,14 +242,15 @@ watch while it happens is one you start yourself →
 
 ## Bot type and its rest policy
 
-**Edit** on a bot (agent) opens a dialog with three tabs: **👤 General**,
-**💤 Rest** and **🎯 Domain & role**.
+**Edit** on a bot (agent) opens a dialog with four tabs: **👤 General**,
+**💤 Rest**, **🎯 Domain & role** and **🤖 Agent**. On a phone the row of tabs
+scrolls sideways.
 
 ![Editing a bot (agent) — the Rest tab](img/screen-contact-edit.svg)
 
 | # | What it is |
 |---|---|
-| **1** | Three tabs: General, Rest, Domain & role |
+| **1** | Four tabs: General, Rest, Domain & role, Agent |
 | **2** | What is on the other end — one or more |
 | **3** | This bot's rest status right now |
 | **4** | Follow the account, or set this bot alone |
@@ -260,8 +275,8 @@ from you: the **WhatsApp name** (shown only once there is one), the **phone
 number**, and the **UID / LID**, which reads *filled in automatically after
 linking* until the handshake links the bot.
 
-**The three tabs keep what you typed when you switch between them.** Only
-**💾 Save** at the foot commits the General and Domain & role tabs — and if
+**The tabs keep what you typed when you switch between them.** Only
+**💾 Save** at the foot commits the General, Domain & role and Agent tabs — and if
 the name is empty it refuses, and jumps you back to General to show you
 why.
 
@@ -372,6 +387,73 @@ renamed bot whose profile silently did not change.
 Capability and domain names are translated like the rest of the interface, so a
 Hebrew screen shows Hebrew chips. The English names listed here are the
 fallback, and the ones the API returns.
+
+## The Agent tab — description and business rules
+
+The **🤖 Agent** tab is where you write down, in your own words, who this agent
+is and what it is and isn't allowed to do. Domain & role is picked from lists;
+this tab is free text.
+
+![Editing a bot (agent) — the Agent tab](img/screen-contact-agent.svg)
+
+| # | What it is |
+|---|---|
+| **1** | The tab, with the number of rules |
+| **2** | Agent description — free text |
+| **3** | Business rules — one rule in each row |
+| **4** | Removes that rule |
+| **5** | Adds an empty row |
+| **6** | One Save for the whole dialog, except the Rest tab |
+
+**Agent description** — what the agent is, who it serves and what it can do. Up
+to 4,000 characters, in any language.
+
+> Customer service agent of an online store. Answers questions about orders,
+> deliveries and returns.
+
+**Business rules** — what the agent must always or never do. Write one rule in
+each row:
+
+- Require identity verification before disclosing personal information
+- Do not promise refunds without approval
+- Transfer to a human agent upon request
+
+**+ Add business rule** opens a new row, and so does **Enter** inside a rule.
+**🗑** removes one. Up to 50 rules of 500 characters each. Empty rows and exact
+repeats are dropped when you save, and the order is kept.
+
+**Today the two fields are stored with the bot and nothing more.** They do not
+change what a scenario sends or how a reply is matched.
+
+Anyone who can edit bots can edit this tab. A member with *Read* permission
+sees it but cannot change it ([Chapter 27](27-users.md)).
+
+### How it is stored
+
+The rules are one JSON value, an object with a single list:
+
+```json
+{
+  "business_rules": [
+    "Require identity verification before disclosing personal information",
+    "Do not promise refunds without approval",
+    "Transfer to a human agent upon request"
+  ]
+}
+```
+
+From code, `GET` and `PUT /contacts/{contact_id}/agent-details` read and
+replace both fields together. The API takes the rules as a plain list:
+
+```json
+{
+  "agent_description": "Customer service agent of an online store.",
+  "business_rules": ["Do not promise refunds without approval"]
+}
+```
+
+**`PUT` replaces everything**: a list with one rule leaves one rule, and an
+empty list clears them all.
 
 ## Deactivating, ignoring, restoring
 

@@ -30,7 +30,8 @@
    "label_key": "guideChapter04Contacts",
    "screens": [
     "screen-contacts",
-    "screen-contact-edit"
+    "screen-contact-edit",
+    "screen-contact-agent"
    ]
   },
   "05-scenarios": {
@@ -210,13 +211,13 @@
     "screen-rest"
    ]
   },
-  "27-team": {
-   "title": "Working as a team",
-   "label": "Team",
-   "label_key": "guideChapter27Team",
+  "27-users": {
+   "title": "Users, invitations and permissions — sharing one application",
+   "label": "Users",
+   "label_key": "guideChapter27Users",
    "screens": [
-    "screen-app-picker",
-    "screen-members"
+    "screen-members",
+    "screen-app-picker"
    ]
   }
  },
@@ -367,15 +368,17 @@
     "havdalah",
     "candle lighting"
    ],
-   "27-team": [
-    "application",
-    "workspace",
+   "27-users": [
+    "user",
     "member",
+    "teammate",
+    "team",
     "invitation",
+    "invite",
     "permission",
     "owner",
-    "read only",
-    "read and write"
+    "workspace",
+    "application"
    ]
   },
   "verbs": {
@@ -475,7 +478,7 @@
     "22-languages",
     "25-plans",
     "26-rest",
-    "27-team"
+    "27-users"
    ],
    "publish": [
     "05-scenarios",
@@ -493,12 +496,13 @@
     "03-phones",
     "04-contacts",
     "05-scenarios",
+    "06-components",
     "08-templates",
     "13-executions",
     "20-rented-phones",
     "23-unwanted",
     "25-plans",
-    "27-team"
+    "27-users"
    ],
    "grey": [
     "03-phones",

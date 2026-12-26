@@ -45,7 +45,7 @@ phone or bot (agent), the URL is a live link you can follow from here.
 | 24 | [Mail](24-mail.md) | every phone's email address, the Mail tab, pulling a code out of an email |
 | 25 | [Your plan and the bill](25-plans.md) | what a plan limits, the 24-hour bot wait, changing plan, the balance and paying |
 | 26 | [Rest policy](26-rest.md) | Shabbat, holidays and weekends — when the bot must not hand a conversation to a human agent |
-| 27 | [Working as a team](27-team.md) | applications, the three permissions, inviting colleagues, and which application you are in |
+| 27 | [Users and permissions](27-users.md) | inviting people, Read only and Read & write, choosing an application, taking access away |
 
 ## Every screen has an address
 
@@ -67,16 +67,16 @@ The product is a single web app, but **each screen has its own URL**. That means
 /phones/new                           add-phone wizard
 /phones/<phone>/reconnect             reconnect an existing number
 
-/phones/<phone>/calls                 📞 Calls tab — conversation list
+/phones/<phone>/calls                 Calls tab — conversation list
 /phones/<phone>/calls/<contact>       one conversation
-/phones/<phone>/contacts              👥 Contacts tab
+/phones/<phone>/contacts              Bots (Agents) tab
 /phones/<phone>/contacts/new          contact wizard — new contact
 /phones/<phone>/contacts/<c>/wizard   contact wizard — finish an existing one
 /phones/<phone>/contacts/<c>/edit     edit a contact
 /phones/<phone>/contacts/<c>/chat     the full conversation
 /phones/<phone>/contacts/<c>/calls    that contact's scenario calls
 /phones/<phone>/contacts/<c>/calls/<call>   one call — flow chart and events
-/phones/scenarios                     🤖 Scenarios tab — every phone
+/phones/scenarios                     Scenarios tab — every phone
 /phones/scenarios/<phone>             filtered to one phone
 /phones/scenarios/all/<s>/design      the designer
 /phones/scenarios/<phone>/<s>/design  the designer, filter kept
@@ -88,6 +88,9 @@ The product is a single web app, but **each screen has its own URL**. That means
 /phones/templates/<phone>/new         create a template
 /phones/templates/<phone>/<t>/edit    edit one
 /phones/templates/<phone>/<t>/test    test-send one
+
+/phones/members                       Users tab — owner only
+/invite/<token>                       an invitation, opened from the email
 
 /scheduling                           schedules
 /scheduling/new                       create a schedule
@@ -126,6 +129,7 @@ showing an error.
 | [grossman.bot/phones](https://grossman.bot/phones) | the home screen |
 | [grossman.bot/phones/new](https://grossman.bot/phones/new) | add a phone |
 | [grossman.bot/phones/templates](https://grossman.bot/phones/templates) | templates |
+| [grossman.bot/phones/members](https://grossman.bot/phones/members) | users and invitations (owner) |
 | [grossman.bot/scheduling](https://grossman.bot/scheduling) | your schedules |
 | [grossman.bot/executions](https://grossman.bot/executions) | parallel runs |
 | [grossman.bot/api](https://grossman.bot/api) | the API console |
@@ -271,7 +275,7 @@ the page — check one rendered chapter after the first publish.
 
 ## Conventions in this guide
 
-- **Bold** with arrows is a click path: **Phones → a phone → 👥 Bots (Agents)**.
+- **Bold** with arrows is a click path: **Phones → a phone → Bots (Agents)**.
 - **`URL:`** under it is the same screen's address. It is a **live link** when
   the screen doesn't depend on a particular record, and plain text containing
   `<phone>`, `<contact>` or similar when it does.

@@ -50,6 +50,8 @@ keywords:
   - component
   - deleted by mistake
   - bring back
+  - suggested next step
+  - json file
 related:
   - 06-components
   - 07-playback
@@ -105,7 +107,7 @@ you expected. This chapter is how you create one, build it in the designer, and
 save and publish it; [Chapter 09](09-schedules.md) is how you run it — on a
 schedule or with **Run now**.
 
-**How to get there:** **Top bar → Phones → 🤖 Scenarios tab**. It sits next to
+**How to get there:** **Top bar → Phones → Scenarios tab**. It sits next to
 **My phones** and **Templates**, not inside a phone.
 
 **URL:** [`grossman.bot/phones/scenarios`](https://grossman.bot/phones/scenarios)
@@ -195,7 +197,7 @@ the designer rather than leaving the app.
 ## Deleting a scenario
 
 You delete a scenario from the **Scenarios list** — Top bar → Phones →
-🤖 Scenarios — on the scenario's own row. The designer has no delete: open the
+Scenarios — on the scenario's own row. The designer has no delete: open the
 list, find the row (filter to its phone if the list is long), and delete it
 there. From code, the same thing is the API operation `scenario_delete`
 ([Chapter 19](19-api-reference.md)).
@@ -262,6 +264,14 @@ a long run of steps quickly, and the only practical way on a keyboard.
 
 Drag still works — from either side panel, from the collapsed strip, and by
 touch with a long press.
+
+### The suggested next step
+
+Add an EXPECT step and the designer offers the SEND step that answers it, in a
+**dashed box right under the card**: a Menu suggests Menu select, Buttons
+suggest Button select, and so on. Click the box to add it, or **✕** to dismiss
+it. The box is only an offer — it is not a step, and nothing of it is saved
+([all the pairs](06-components.md#steps-that-come-in-pairs)).
 
 ## Export and import
 
@@ -338,13 +348,15 @@ what travels, because that is exactly what will exist at the other end:
 | `estimatedTime` | the duration estimate, with `stepCount` and `totalSeconds` |
 | `endMessage` | the end-of-call message |
 | `canvas` | the steps, in order |
-| `arrowData` | the links drawn between them |
+| `arrowData` | what is set on the arrows — a time, skip, wait until or stop — by the position of the step below each one |
 | `metadata` | `version`, `exportedAt`, and the full definition of every template used |
 
 **`canvas` is the scenario.** Each step is one object with an `id`, a `side`
 (`send` or `expect`) and a `type` — and the rest of its keys depend on that
 type. A send step carries a `value`, or a `templateId` with its name and
-language. An expect step carries what it is matching on. The six steps of a
+language. An expect step carries what it is matching on.
+[Chapter 06](06-components.md#the-json-of-each-step) has the full JSON of every
+step type. The six steps of a
 transfer test look like this, trimmed to the fields that matter:
 
 ```json
