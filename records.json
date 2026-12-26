@@ -3619,7 +3619,7 @@
    "api": {
     "operationId": "contact_agent_details_update"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "find-contact",
@@ -3951,7 +3951,7 @@
    "api": {
     "operationId": "contact_call_flow_retrieve"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "find-unmatched-replies",
@@ -3966,7 +3966,7 @@
    "api": {
     "operationId": "contact_call_flow_retrieve"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "find-last-step",
@@ -3981,7 +3981,7 @@
    "api": {
     "operationId": "contact_call_flow_retrieve"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "inspect-failed-reply",
@@ -3996,7 +3996,7 @@
    "api": {
     "operationId": "contact_call_flow_retrieve"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "connect-unsynced-contact",
@@ -4112,7 +4112,7 @@
    "api": {
     "operationId": "two_factor_status_retrieve"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "open-trusted-domains",
@@ -4127,7 +4127,7 @@
    "api": {
     "operationId": "auth_settings_retrieve"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "edit-personal-details",
@@ -4142,7 +4142,7 @@
    "api": {
     "operationId": "auth_settings_retrieve"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "change-avatar",
@@ -4157,7 +4157,7 @@
    "api": {
     "operationId": "auth_avatar_upload"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "save-settings",
@@ -4172,7 +4172,7 @@
    "api": {
     "operationId": "auth_settings_update"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "diagnose-phone-offline",
@@ -4243,7 +4243,7 @@
    "api": {
     "operationId": "two_factor_status_retrieve"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "send-api-request",
@@ -4302,7 +4302,7 @@
    "api": {
     "operationId": "rent_v2_start"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "end-rental",
@@ -4317,7 +4317,7 @@
    "api": {
     "operationId": "rent_v2_stop"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "check-rental-cost",
@@ -4332,7 +4332,7 @@
    "api": {
     "operationId": "rent_v2_meter"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "check-rental-rest-bonus",
@@ -4347,7 +4347,7 @@
    "api": {
     "operationId": "rent_v2_list"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "rental-budget",
@@ -4392,7 +4392,7 @@
    "api": {
     "operationId": "rent_v2_list"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "check-whatsapp-installed",
@@ -4407,7 +4407,7 @@
    "api": {
     "operationId": "rent_v2_list"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "read-sms",
@@ -4422,7 +4422,7 @@
    "api": {
     "operationId": "rent_sms_thread_retrieve"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "search-sms",
@@ -4437,7 +4437,7 @@
    "api": {
     "operationId": "rent_sms_thread_list"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "find-unknown-sender-sms",
@@ -4452,7 +4452,7 @@
    "api": {
     "operationId": "rent_sms_thread_list"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "change-language",
@@ -4628,7 +4628,7 @@
    "api": {
     "operationId": "plan_me_retrieve"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "change-plan",
@@ -4643,7 +4643,7 @@
    "api": {
     "operationId": "plan_change"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "open-billing",
@@ -4658,7 +4658,7 @@
    "api": {
     "operationId": "billing_summary_retrieve"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "pay-balance",
@@ -4673,7 +4673,7 @@
    "api": {
     "operationId": "billing_checkout_create"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "edit-rest-policy",
@@ -4733,7 +4733,7 @@
    "api": {
     "operationId": "rest_policy_history_list"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "edit-rest-location",

@@ -806,6 +806,14 @@ as menu items.
 - `code` is the whole TypeScript file as one string. It is shortened here.
 - `expectedText` is only the sample input for **▶ Check**.
 - `ttl` is a **number of seconds** when it is set inside the card.
+
+> ⚠️ **Set a code card's wait with the ⏳ button, not inside the card.**
+> The two write the same field in different shapes — the button writes
+> `{"mins": 2, "secs": 30}`, the card writes `90` — and nothing reconciles
+> them. A number written by the card gets **no ⏳ badge on the step**, so the
+> wait is invisible on the canvas; a value written by the button shows as
+> **NaN** in the card's own field. Use the button and the step behaves like
+> every other one.
 - `onFailure.timeoutSecs` is how long the code may run: 1–300, 30 if missing.
 - `label`, `varName` and `matchMode` are written with these values and have no
   control on the card.
