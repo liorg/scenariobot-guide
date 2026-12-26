@@ -32,13 +32,13 @@
   <text id="pd-status" x="714" y="100" font-size="12" class="t b" text-anchor="start" style="fill:#2F9E44">Active</text>
   <rect id="pd-body" x="24" y="142" width="772" height="164" rx="8" class="panel"/>
   <rect id="pd-tab-0" x="40" y="152" width="74" height="30" rx="8" class="" style="fill:#EEF2FF;stroke:#3B5BDB"/>
-  <text id="pd-tab-0-label" x="77.0" y="171" font-size="10" class="t b" text-anchor="middle" style="fill:#3B5BDB">📞 Calls</text>
-  <rect id="pd-tab-1" x="120" y="152" width="117.0" height="30" rx="8" class="sub"/>
-  <text id="pd-tab-1-label" x="178.5" y="171" font-size="10" class="t-mut" text-anchor="middle">👥 Bots (Agents)</text>
-  <rect id="pd-tab-2" x="243.0" y="152" width="74" height="30" rx="8" class="sub"/>
-  <text id="pd-tab-2-label" x="280.0" y="171" font-size="10" class="t-mut" text-anchor="middle">📱 SMS</text>
-  <rect id="pd-tab-3" x="323.0" y="152" width="74" height="30" rx="8" class="sub"/>
-  <text id="pd-tab-3-label" x="360.0" y="171" font-size="10" class="t-mut" text-anchor="middle">📧 Mail</text>
+  <text id="pd-tab-0-label" x="77.0" y="171" font-size="10" class="t b" text-anchor="middle" style="fill:#3B5BDB">Calls</text>
+  <rect id="pd-tab-1" x="120" y="152" width="102.60000000000001" height="30" rx="8" class="sub"/>
+  <text id="pd-tab-1-label" x="171.3" y="171" font-size="10" class="t-mut" text-anchor="middle">Bots (Agents)</text>
+  <rect id="pd-tab-2" x="228.60000000000002" y="152" width="74" height="30" rx="8" class="sub"/>
+  <text id="pd-tab-2-label" x="265.6" y="171" font-size="10" class="t-mut" text-anchor="middle">SMS</text>
+  <rect id="pd-tab-3" x="308.6" y="152" width="74" height="30" rx="8" class="sub"/>
+  <text id="pd-tab-3-label" x="345.6" y="171" font-size="10" class="t-mut" text-anchor="middle">Mail</text>
   <line x1="24" y1="194" x2="796" y2="194" class="line"/>
   <text id="pd-content" x="410" y="250" font-size="12" class="t-mut" text-anchor="middle">the selected tab&#x27;s content</text>
   <g id="callout-1">

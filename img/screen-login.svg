@@ -34,6 +34,8 @@
   <text id="lg-google-label" x="242.0" y="263.0" font-size="11" class="t b" text-anchor="middle">Google</text>
   <rect id="lg-github" x="314" y="246" width="128" height="26" rx="8" class="panel"/>
   <text id="lg-github-label" x="378.0" y="263.0" font-size="11" class="t b" text-anchor="middle">GitHub</text>
+  <rect id="lg-last" x="244" y="231" width="58" height="18" rx="9" class="" style="fill:#FFFFFF;stroke:#3B5BDB"/>
+  <text id="lg-last-text" x="273.0" y="244" font-size="8.5" class="t b" text-anchor="middle" style="fill:#3B5BDB">Last used</text>
   <g id="callout-1">
     <circle cx="138" cy="137" r="11" class="cal"/>
     <text x="138" y="141" class="cal-t" text-anchor="middle">1</text>
@@ -52,4 +54,9 @@
     <circle cx="378" cy="290" r="11" class="cal"/>
     <text x="378" y="294" class="cal-t" text-anchor="middle">4</text>
   </g>
+  <g id="callout-5">
+    <circle cx="508" cy="240" r="11" class="cal"/>
+    <text x="508" y="244" class="cal-t" text-anchor="middle">5</text>
+  </g>
+  <path class="dash" d="M 497 240 L 306 240"/>
 </svg>

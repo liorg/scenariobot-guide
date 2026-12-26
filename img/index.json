@@ -22,24 +22,18 @@
       }
     },
     "screen-app-picker": {
-      "title": "Choosing an application",
-      "chapter": "27-team",
-      "url": "/applications",
+      "title": "Choose application",
+      "chapter": "27-users",
+      "url": "/",
       "elements": {
-        "ap-count": "How many you belong to — one application, no question asked",
-        "ap-logout": "The account itself, not an application",
-        "ap-app-0-role": "Your own — you are always its Owner",
-        "ap-app-1-role": "Somebody else's — the badge is what you may do in it",
-        "ap-hint-1": "Per browser tab, so two tabs can be two applications",
-        "ap-app-1": "Open an application you were invited to",
-        "ap-app-0": "Open your own application"
+        "ap-me": "Who you are signed in as",
+        "ap-row-0": "Your own application",
+        "ap-row-1": "Somebody else's — with the owner's picture and your permission"
       },
       "callouts": {
-        "1": "ap-count",
-        "2": "ap-logout",
-        "3": "ap-app-0-role",
-        "4": "ap-app-1-role",
-        "5": "ap-hint-1"
+        "1": "ap-me",
+        "2": "ap-row-0",
+        "3": "ap-row-1"
       }
     },
     "screen-billing": {
@@ -159,12 +153,33 @@
         "6": "chat-send-btn"
       }
     },
+    "screen-contact-agent": {
+      "title": "Editing a bot (agent) — the Agent tab",
+      "chapter": "04-contacts",
+      "url": "/phones/<phone>/contacts/<contact>/edit",
+      "elements": {
+        "ca-tab-3": "The Agent tab, with the number of rules",
+        "ca-desc": "What the agent is — free text",
+        "ca-rules": "One business rule in each row",
+        "ca-rule-1-del": "Remove this rule",
+        "ca-add": "Add an empty row",
+        "ca-save": "Saves the whole dialog, except the Rest tab"
+      },
+      "callouts": {
+        "1": "ca-tab-3",
+        "2": "ca-desc",
+        "3": "ca-rules",
+        "4": "ca-rule-1-del",
+        "5": "ca-add",
+        "6": "ca-save"
+      }
+    },
     "screen-contact-edit": {
       "title": "Editing a bot (agent) — the Rest tab",
       "chapter": "04-contacts",
       "url": "/phones/<phone>/contacts/<contact>/edit",
       "elements": {
-        "ce-tab-1": "Three tabs: General, Rest, Domain & role",
+        "ce-tab-1": "Four tabs: General, Rest, Domain & role, Agent",
         "ce-type-human": "What is on the other end — one or more",
         "ce-rest-now": "This bot's rest status right now",
         "ce-own": "Follow the account, or set this bot alone",
@@ -191,7 +206,7 @@
         "ct-search": "Search by name or number",
         "ct-0-status": "The bot (agent) state — active, new, draft, inactive",
         "ct-0-lid": "The WhatsApp identity, filled in by the handshake",
-        "ct-0-edit": "Edit — name, language, rest, domain & role"
+        "ct-0-edit": "Edit — name, language, rest, domain & role, agent"
       },
       "callouts": {
         "1": "ct-add",
@@ -270,13 +285,15 @@
         "lg-email": "Email and password, or a provider below",
         "lg-submit": "Sign in",
         "lg-google": "Google and GitHub sign-in — same account either way",
-        "lg-github": "First sign-in creates the account"
+        "lg-github": "First sign-in creates the account",
+        "lg-last": "Last used — how you signed in last time on this browser"
       },
       "callouts": {
         "1": "lg-email",
         "2": "lg-submit",
         "3": "lg-google",
-        "4": "lg-github"
+        "4": "lg-github",
+        "5": "lg-last"
       }
     },
     "screen-mail": {
@@ -300,26 +317,24 @@
     },
     "screen-members": {
       "title": "The Users tab",
-      "chapter": "27-team",
+      "chapter": "27-users",
       "url": "/phones/members",
       "elements": {
-        "mb-tab-3": "The Users tab — the owner is the only one who sees it",
-        "mb-invite": "Invite by email — the link lasts 7 days",
-        "mb-1-role": "A member's permission, changed here and in force at once",
-        "mb-2-status": "Deactivated — still listed, nothing deleted",
-        "mb-2-on": "Activate puts them back",
-        "mb-3-name": "An invitation nobody has accepted yet",
-        "mb-3-resend": "Send it again, or cancel it and the link dies",
-        "mb-search": "Find a user by name or email",
-        "mb-0-role": "The owner's own row — nothing to change"
+        "mb-tab-3": "The Users tab — owner only",
+        "mb-invite": "+ Invite user — an email address and a permission",
+        "mb-search": "Search by name or email",
+        "mb-0-role": "The owner — one per application, cannot be changed or removed",
+        "mb-1-role": "The permission, changed on the spot",
+        "mb-1-off": "Deactivate — the access stops at once, the user stays in the list",
+        "mb-3-resend": "An invitation nobody has accepted yet, with Send again"
       },
       "callouts": {
         "1": "mb-tab-3",
         "2": "mb-invite",
-        "3": "mb-1-role",
-        "4": "mb-2-status",
-        "5": "mb-2-on",
-        "6": "mb-3-name",
+        "3": "mb-search",
+        "4": "mb-0-role",
+        "5": "mb-1-role",
+        "6": "mb-1-off",
         "7": "mb-3-resend"
       }
     },

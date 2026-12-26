@@ -113,7 +113,7 @@ d.chip("pd-rent-clock", 230, 86, 92, "0:42:10", C["pri"], C["priL"], 11)
 d.raw(f'<circle id="pd-status-dot" cx="700" cy="95" r="5" style="fill:{C["ok"]}"/>')
 d.text("pd-status", 714, 100, "Active", 12, "t b", "start", f"fill:{C['ok']}")
 d.rect("pd-body", 24, 142, 772, 164)
-d.tabs("pd-tab", 40, 152, ["📞 Calls", "👥 Bots (Agents)", "📱 SMS", "📧 Mail"], 0)
+d.tabs("pd-tab", 40, 152, ["Calls", "Bots (Agents)", "SMS", "Mail"], 0)
 d.line(24, 194, 796, 194)
 d.text("pd-content", 410, 250, "the selected tab's content", 12, "t-mut", "middle")
 d.note("pd-back", "Back to the phone list", 814, 34, (803, 34, 106, 34))
@@ -198,7 +198,7 @@ d.note("ct-add", "Add Bot (Agent) \u2014 starts the PING handshake", 1008, 34, (
 d.note("ct-search", "Search by name or number", 690, 34, (679, 34, 696, 34))
 d.note("ct-0-status", "The bot (agent) state \u2014 active, new, draft, inactive", 700, 348, (700, 338, 724, 124))
 d.note("ct-0-lid", "The WhatsApp identity, filled in by the handshake", 320, 348, (320, 338, 540, 124))
-d.note("ct-0-edit", "Edit \u2014 name, language, rest, domain & role", 960, 348, (960, 338, 946, 130))
+d.note("ct-0-edit", "Edit \u2014 name, language, rest, domain & role, agent", 960, 348, (960, 338, 946, 130))
 d.save()
 
 # ══════════════════════════════════════════════════ scenarios ══
@@ -548,117 +548,6 @@ d.key("rb-state", "ok \u00B7 low \u00B7 out \u00B7 auto")
 d.key("rb-amount", "Type any amount up to the maximum")
 d.save()
 
-# ═══════════════════════════════════════════════ applications ══
-d = Dia("screen-app-picker", 940, 520, "Choosing an application", "27-team", "/applications")
-d.rect("ap-bg", 0, 0, 500, 520, cls="", rx=0, style="fill:#FFFFFF;stroke:none")
-d.rect("ap-hero", 500, 0, 440, 520, cls="", rx=0, style=f"fill:{C['pri']};stroke:none")
-d.text("ap-hero-1", 540, 236, "WhatsApp conversation", 19, "", style="fill:#FFFFFF;font-weight:800")
-d.text("ap-hero-2", 540, 264, "automation \u2014 from", 19, "", style="fill:#FFFFFF;font-weight:800")
-d.text("ap-hero-3", 540, 292, "scenario to live chat", 19, "", style="fill:#FFFFFF;font-weight:800")
-
-d.raw('<circle cx="60" cy="58" r="18" style="fill:#1F2733"/>')
-d.text("ap-brand", 88, 65, "grossman.bot", 15, "t b")
-d.text("ap-title", 44, 116, "Choose application", 21, "t b")
-d.text("ap-count", 44, 140, "You are a member of 2 applications", 10.5, "t-mut")
-
-# -- who you are signed in as --
-d.raw('<circle cx="60" cy="180" r="15" style="fill:#E4EAF4"/>')
-d.text("ap-me-name", 86, 178, "lior grossman", 11.5, "t b")
-d.text("ap-me-mail", 86, 194, "lior.grosman@gmail.com", 9.5, "t-mut")
-d.text("ap-logout", 456, 182, "Logout", 10.5, "t b", "end", f"fill:{C['pri']}")
-d.line(44, 212, 456, 212)
-
-# -- the applications --
-for i, (nm, sub, role, mine) in enumerate([
-        ("lior grossman Workspace", "Your application", "Owner", True),
-        ("SALEMAN Workspace!", "Owner: SALEMAN", "Read & write", False)]):
-    y = 230 + i * 78
-    d.rect(f"ap-app-{i}", 44, y, 412, 64, cls="", rx=12,
-           style=f"fill:{C['priL']};stroke:{C['pri']}66" if mine else "fill:#FFFFFF;stroke:#E4EAF4")
-    d.raw(f'<circle cx="80" cy="{y+32}" r="17" style="fill:{"#1F2733" if mine else C["pri"]}"/>')
-    d.text(f"ap-app-{i}-name", 110, y + 28, nm, 12, "t b")
-    d.text(f"ap-app-{i}-sub", 110, y + 46, sub, 9.5, "t-mut")
-    d.chip(f"ap-app-{i}-role", 360, y + 20, 84, role,
-           "#FFFFFF", C["pri"] if mine else "#5C7CFA", 9)
-
-d.text("ap-hint-1", 44, 406, "You can switch later from your profile menu. The choice applies", 9.5, "t-mut")
-d.text("ap-hint-2", 44, 422, "to this browser tab only.", 9.5, "t-mut")
-
-d.note("ap-count", "How many you belong to \u2014 one application, no question asked",
-       476, 140, (465, 140, 300, 140))
-d.note("ap-logout", "The account itself, not an application", 476, 182, (465, 182, 448, 182))
-d.note("ap-app-0-role", "Your own \u2014 you are always its Owner", 476, 262,
-       (465, 262, 448, 262))
-d.note("ap-app-1-role", "Somebody else's \u2014 the badge is what you may do in it", 476, 340,
-       (465, 340, 448, 340))
-d.note("ap-hint-1", "Per browser tab, so two tabs can be two applications", 476, 414,
-       (465, 414, 380, 414))
-d.key("ap-app-1", "Open an application you were invited to")
-d.key("ap-app-0", "Open your own application")
-d.save()
-
-d = Dia("screen-members", 1000, 560, "The Users tab", "27-team", "/phones/members")
-d.text("mb-h1", 32, 46, "My Phones", 16, "t b")
-d.tabs("mb-tab", 32, 70, ["My Phones", "\U0001F916 Scenarios", "Templates", "Users"], 3)
-d.line(32, 104, 968, 104)
-
-d.text("mb-intro", 32, 134,
-       "People who work with you in SALEMAN Workspace!. Phones, scenarios and schedules stay yours.",
-       10.5, "t-mut")
-d.btn("mb-invite", 820, 118, 148, "+ Invite user", "primary", 34)
-d.rect("mb-search", 32, 164, 300, 34, cls="sub", rx=9)
-d.text("mb-search-ph", 50, 186, "Search by name or email", 10.5, "t-mut")
-
-d.head("mb", 32, 216, 936, [("u", 54, "User"), ("r", 400, "Permission"),
-                            ("s", 580, "Status"), ("d", 720, "Since")])
-_rows = [("Lior Grossman", "lior.grosman@gmail.com", "Owner", "owner", "Active", "ok", "02 Nov 2026"),
-         ("Michal Cohen", "michal@michal-solutions.com", "Read & write", "select", "Active", "ok", "11 Dec 2026"),
-         ("Dani Levi", "dani@example.com", "Read only", "select", "Inactive", "off", "03 Dec 2026"),
-         ("", "new.person@example.com", "Read only", "badge", "Invited", "wait", "24 Dec 2026")]
-for i, (nm, mail, role, kind, st, tone, since) in enumerate(_rows):
-    y = 246 + i * 58
-    d.text(f"mb-{i}-name", 54, y + 22, nm or mail, 11, "t b")
-    if nm:
-        d.text(f"mb-{i}-mail", 54, y + 38, mail, 9, "t-mut")
-    if kind == "select":
-        d.rect(f"mb-{i}-role", 400, y + 12, 130, 30, cls="sub", rx=8)
-        d.text(f"mb-{i}-role-l", 414, y + 32, role + "   \u25BE", 10, "t")
-    else:
-        d.chip(f"mb-{i}-role", 400, y + 14, 110, role,
-               C["pri"] if kind == "owner" else "#8896A7", "#FFFFFF", 9)
-    d.chip(f"mb-{i}-status", 580, y + 14, 84, st,
-           {"ok": C["ok"], "off": "#8896A7", "wait": C["warn"]}[tone], "#FFFFFF", 9)
-    d.text(f"mb-{i}-since", 720, y + 22, since, 9.5, "t-mut")
-    if kind == "owner":
-        pass
-    elif kind == "badge":
-        d.btn(f"mb-{i}-resend", 812, y + 12, 76, "Send again", "ghost", 30)
-        d.btn(f"mb-{i}-cancel", 894, y + 12, 74, "Cancel", "ghost", 30)
-    elif st == "Active":
-        d.btn(f"mb-{i}-off", 858, y + 12, 110, "Deactivate", "ghost", 30)
-    else:
-        d.btn(f"mb-{i}-on", 858, y + 12, 110, "Activate", "ghost", 30)
-    d.line(32, y + 54, 968, y + 54)
-
-d.text("mb-total", 32, 512, "4 users and invitations", 9.5, "t-mut")
-
-d.note("mb-tab-3", "The Users tab \u2014 the owner is the only one who sees it", 300, 56,
-       (300, 64, 300, 74))
-d.note("mb-invite", "Invite by email \u2014 the link lasts 7 days", 984, 136,
-       (973, 136, 968, 136))
-d.note("mb-1-role", "A member's permission, changed here and in force at once", 360, 331,
-       (371, 331, 396, 331))
-d.note("mb-2-status", "Deactivated \u2014 still listed, nothing deleted", 552, 385,
-       (563, 385, 576, 385))
-d.note("mb-2-on", "Activate puts them back", 984, 389, (973, 389, 968, 389))
-d.note("mb-3-name", "An invitation nobody has accepted yet", 20, 438,
-       (31, 438, 48, 438))
-d.note("mb-3-resend", "Send it again, or cancel it and the link dies", 984, 447,
-       (973, 447, 968, 447))
-d.key("mb-search", "Find a user by name or email")
-d.key("mb-0-role", "The owner's own row \u2014 nothing to change")
-d.save()
-
 # ═════════════════════════════════════════════════════════ mail ══
 d = Dia("screen-mail", 780, 320, "The mail tab", "24-mail", "/phones/<phone>/mail")
 d.text("mail-title", 28, 36, "3 senders", 14, "t b")
@@ -914,10 +803,12 @@ d.btn("lg-submit", 178, 196, 264, "Sign in", "primary")
 d.line(178, 238, 442, 238)
 d.btn("lg-google", 178, 246, 128, "Google", "ghost", 26)
 d.btn("lg-github", 314, 246, 128, "GitHub", "ghost", 26)
+d.chip("lg-last", 244, 231, 58, "Last used", C["pri"], "#FFFFFF;stroke:" + C["pri"], 8.5)
 d.note("lg-email", "Email and password, or a provider below", 138, 137, (149, 137, 174, 137))
 d.note("lg-submit", "Sign in", 482, 210, (471, 210, 446, 210))
 d.note("lg-google", "Google and GitHub sign-in — same account either way", 242, 290)
 d.note("lg-github", "First sign-in creates the account", 378, 290)
+d.note("lg-last", "Last used \u2014 how you signed in last time on this browser", 508, 240, (497, 240, 306, 240))
 d.save()
 
 # ── write the index ───────────────────────────────────────────────────────
@@ -1056,7 +947,7 @@ d.text("ce-avatar-i", 61, 58, "D", 13, "t b", "middle", style=f"fill:{C['pri']}"
 d.text("ce-name", 92, 50, "Dana Levi", 14, "t b")
 d.text("ce-number", 92, 66, "972501234567", 10, "t-mut")
 d.text("ce-close", 716, 52, "\u00D7", 15, "t-mut", "end")
-d.tabs("ce-tab", 44, 82, ["\U0001F464 General", "\U0001F4A4 Rest", "\U0001F3AF Domain & role"], 1)
+d.tabs("ce-tab", 44, 82, ["\U0001F464 General", "\U0001F4A4 Rest", "\U0001F3AF Domain & role", "\U0001F916 Agent"], 1)
 d.line(20, 124, 740, 124)
 
 d.rect("ce-rest-box", 44, 144, 672, 336, cls="", rx=10, style="fill:none;stroke:#E4EAF4;stroke-width:1.5")
@@ -1096,13 +987,49 @@ d.line(20, 512, 740, 512)
 d.btn("ce-save", 44, 528, 86, "\U0001F4BE Save", "primary", 30)
 d.btn("ce-cancel", 140, 528, 78, "Cancel", "ghost", 30)
 
-d.note("ce-tab-1", "Three tabs: General, Rest, Domain & role", 300, 68, (300, 78, 300, 94))
+d.note("ce-tab-1", "Four tabs: General, Rest, Domain & role, Agent", 300, 68, (300, 78, 300, 94))
 d.note("ce-type-human", "What is on the other end \u2014 one or more", 736, 189, (725, 189, 364, 189))
 d.note("ce-rest-now", "This bot's rest status right now", 736, 238, (725, 238, 180, 238))
 d.note("ce-own", "Follow the account, or set this bot alone", 736, 262, (725, 262, 368, 262))
 d.note("ce-mode-1", "The same modes as the account tab", 736, 309, (725, 309, 388, 309))
 d.note("ce-loc", "Only in Shabbat mode", 736, 364, (725, 364, 510, 364))
 d.note("ce-save-rest", "This box saves itself \u2014 it does not wait for Save", 736, 457, (725, 457, 238, 457))
+d.save()
+
+# ═════════════════════════════════════════ bot dialog: agent ══
+d = Dia("screen-contact-agent", 760, 560, "Editing a bot (agent) — the Agent tab",
+        "04-contacts", "/phones/<phone>/contacts/<contact>/edit")
+d.rect("ca-dialog", 20, 16, 720, 528, rx=14)
+d.rect("ca-avatar", 44, 36, 34, 34, cls="", rx=17, style=f"fill:{C['priL']};stroke:{C['pri']}55")
+d.text("ca-avatar-i", 61, 58, "S", 13, "t b", "middle", style=f"fill:{C['pri']}")
+d.text("ca-name", 92, 50, "Store bot", 14, "t b")
+d.text("ca-number", 92, 66, "972501234567", 10, "t-mut")
+d.text("ca-close", 716, 52, "\u00D7", 15, "t-mut", "end")
+d.tabs("ca-tab", 44, 82, ["\U0001F464 General", "\U0001F4A4 Rest", "\U0001F3AF Domain & role", "\U0001F916 Agent  3"], 3)
+d.line(20, 124, 740, 124)
+d.text("ca-desc-label", 44, 150, "Agent description", 11.5, "t b")
+d.text("ca-desc-hint", 44, 166, "What the agent is, who it serves and what it can do", 10, "t-mut")
+d.rect("ca-desc", 44, 176, 470, 68, cls="sub", rx=8)
+d.text("ca-desc-1", 58, 198, "Customer service agent of an online store. Answers", 10.5, "t")
+d.text("ca-desc-2", 58, 214, "questions about orders, deliveries and returns.", 10.5, "t")
+d.text("ca-rules-label", 44, 272, "Business rules", 11.5, "t b")
+d.text("ca-rules-hint", 44, 288, "What the agent must always or never do. One rule in each row.", 10, "t-mut")
+for i2, rule in enumerate(["Require identity verification before disclosing personal information",
+                           "Do not promise refunds without approval",
+                           "Transfer to a human agent upon request"]):
+    d.rect("ca-rules" if i2 == 0 else f"ca-rule-{i2}", 44, 298 + i2 * 40, 436, 32, cls="sub", rx=8)
+    d.text(f"ca-rule-{i2}-v", 58, 318 + i2 * 40, rule, 10.5, "t")
+    d.text(f"ca-rule-{i2}-del", 498, 319 + i2 * 40, "\U0001F5D1", 12, "t-mut", "middle")
+d.btn("ca-add", 44, 420, 470, "+ Add business rule", "ghost", 32)
+d.line(20, 476, 740, 476)
+d.btn("ca-save", 44, 494, 86, "\U0001F4BE Save", "primary", 30)
+d.btn("ca-cancel", 140, 494, 78, "Cancel", "ghost", 30)
+d.note("ca-tab-3", "The Agent tab, with the number of rules", 560, 97, (549, 97, 413, 97))
+d.note("ca-desc", "What the agent is \u2014 free text", 560, 210, (549, 210, 518, 210))
+d.note("ca-rules", "One business rule in each row", 560, 290, (549, 292, 470, 304))
+d.note("ca-rule-1-del", "Remove this rule", 560, 354, (549, 354, 510, 354))
+d.note("ca-add", "Add an empty row", 560, 436, (549, 436, 518, 436))
+d.note("ca-save", "Saves the whole dialog, except the Rest tab", 560, 509, (549, 509, 224, 509))
 d.save()
 
 # ════════════════════════════════════════ scenario settings ══
@@ -1845,6 +1772,72 @@ d.note("tn-preview", "What the message will look like, with your examples filled
        692, 462, (681, 462, 352, 480))
 d.note("tn-issues", "Everything Meta would reject, counted before you send it", 692, 566,
        (681, 566, 660, 566))
+d.save()
+
+# ══════════════════════════════════════════════════ users ══
+d = Dia("screen-members", 900, 396, "The Users tab", "27-users", "/phones/members")
+d.tabs("mb-tab", 24, 16, ["My phones", "Scenarios", "Templates", "Users"], 3)
+d.btn("mb-invite", 716, 58, 130, "+ Invite user", "primary", 32)
+d.rect("mb-search", 24, 58, 280, 32, cls="sub", rx=8)
+d.text("mb-search-ph", 40, 78, "Search by name or email", 11, "t-mut")
+d.rect("mb-list", 24, 106, 822, 270, rx=10)
+d.head("mb", 24, 106, 822, [("user", 44, "User"), ("role", 330, "Permission"), ("status", 480, "Status")])
+for i, (nm, mail, role, st, fg, bg, acts) in enumerate([
+        ("SALEMAN", "saleman@example.com", "Owner", "Active", C["ok"], C["okL"], []),
+        ("Noa Levi", "noa@example.com", "Read & write", "Active", C["ok"], C["okL"], [("off", "Deactivate", "danger", 96)]),
+        ("Dan Cohen", "dan@example.com", "Read only", "Inactive", "#868E96", "#F1F3F5", [("on", "Activate", "ghost", 96)]),
+        ("new@example.com", "", "Read only", "Invited", C["pri"], C["priL"], [("resend", "Send again", "ghost", 92), ("cancel", "Cancel invitation", "ghost", 122)])]):
+    ry = 136 + i * 60
+    d.line(24, ry, 846, ry)
+    if mail:
+        d.raw(f'<circle id="mb-{i}-avatar" cx="58" cy="{ry+30}" r="15" fill="{C["pri"]}" fill-opacity="0.15"/>')
+        d.text(f"mb-{i}-initial", 58, ry + 35, nm[0], 12, "t b", "middle", f"fill:{C['pri']}")
+        d.text(f"mb-{i}-name", 84, ry + 27, nm, 12, "t b")
+        d.text(f"mb-{i}-mail", 84, ry + 43, mail, 10, "t-mut")
+    else:
+        d.text(f"mb-{i}-name", 44, ry + 35, nm, 12, "t b")
+    if i == 1:
+        d.btn(f"mb-{i}-role", 326, ry + 16, 124, role + "  \u25be", "ghost", 28)
+    else:
+        d.chip(f"mb-{i}-role", 330, ry + 21, 84, role, "#FFFFFF" if i == 0 else C["pri"], "#1E3A8A" if i == 0 else C["priL"])
+    d.chip(f"mb-{i}-status", 480, ry + 21, 62, st, fg, bg)
+    x = 836
+    for eid, lab, kind, w in reversed(acts):
+        x -= w
+        d.btn(f"mb-{i}-{eid}", x, ry + 16, w, lab, kind, 28)
+        x -= 8
+d.note("mb-tab-3", "The Users tab \u2014 owner only", 368, 31, (357, 31, 344, 31))
+d.note("mb-invite", "+ Invite user \u2014 an email address and a permission", 876, 74, (865, 74, 850, 74))
+d.note("mb-search", "Search by name or email", 330, 74, (319, 74, 308, 74))
+d.note("mb-0-role", "The owner \u2014 one per application, cannot be changed or removed", 446, 166, (435, 166, 418, 166))
+d.note("mb-1-role", "The permission, changed on the spot", 300, 226, (311, 226, 322, 226))
+d.note("mb-1-off", "Deactivate \u2014 the access stops at once, the user stays in the list", 876, 226, (865, 226, 840, 226))
+d.note("mb-3-resend", "An invitation nobody has accepted yet, with Send again", 582, 346, (593, 346, 608, 346))
+d.save()
+
+# ══════════════════════════════════════════════════ choose application ══
+d = Dia("screen-app-picker", 520, 330, "Choose application", "27-users", "/")
+d.rect("ap-card", 40, 20, 420, 290, rx=14)
+d.text("ap-title", 64, 54, "Choose application", 15, "t b")
+d.raw(f'<circle id="ap-me" cx="84" cy="96" r="18" fill="{C["pri"]}"/>')
+d.text("ap-me-i", 84, 102, "N", 14, "t b", "middle", "fill:#FFFFFF")
+d.text("ap-me-name", 114, 92, "Noa Levi", 12.5, "t b")
+d.text("ap-me-mail", 114, 109, "noa@example.com", 10, "t-mut")
+d.text("ap-logout", 436, 100, "Logout", 11, "t b", "end", f"fill:{C['pri']}")
+d.line(64, 130, 436, 130)
+for i, (nm, sub, role, fg, bg) in enumerate([
+        ("Noa Workspace", "Your application", "Owner", "#FFFFFF", "#1E3A8A"),
+        ("SALEMAN Workspace", "Owner: SALEMAN", "Read & write", C["pri"], C["priL"])]):
+    ry = 146 + i * 76
+    d.rect(f"ap-row-{i}", 64, ry, 372, 64, rx=12)
+    d.rect(f"ap-row-{i}-pic", 78, ry + 14, 36, 36, cls="", rx=10, style=f"fill:{C['priL']}")
+    d.text(f"ap-row-{i}-i", 96, ry + 38, nm[0], 15, "t b", "middle", f"fill:{C['pri']}")
+    d.text(f"ap-row-{i}-name", 126, ry + 29, nm, 12.5, "t b")
+    d.text(f"ap-row-{i}-sub", 126, ry + 46, sub, 10, "t-mut")
+    d.chip(f"ap-row-{i}-role", 344, ry + 23, 80, role, fg, bg)
+d.note("ap-me", "Who you are signed in as", 22, 96, (33, 96, 63, 96))
+d.note("ap-row-0", "Your own application", 488, 178, (477, 178, 440, 178))
+d.note("ap-row-1", "Somebody else's \u2014 with the owner's picture and your permission", 488, 254, (477, 254, 440, 254))
 d.save()
 
 # Hand-drawn screens: the .svg in this folder is the artifact and is never

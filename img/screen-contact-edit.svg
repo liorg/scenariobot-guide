@@ -31,6 +31,8 @@
   <text id="ce-tab-1-label" x="161.0" y="101" font-size="10" class="t b" text-anchor="middle" style="fill:#3B5BDB">💤 Rest</text>
   <rect id="ce-tab-2" x="204" y="82" width="117.0" height="30" rx="8" class="sub"/>
   <text id="ce-tab-2-label" x="262.5" y="101" font-size="10" class="t-mut" text-anchor="middle">🎯 Domain &amp; role</text>
+  <rect id="ce-tab-3" x="327.0" y="82" width="74" height="30" rx="8" class="sub"/>
+  <text id="ce-tab-3-label" x="364.0" y="101" font-size="10" class="t-mut" text-anchor="middle">🤖 Agent</text>
   <line x1="20" y1="124" x2="740" y2="124" class="line"/>
   <rect id="ce-rest-box" x="44" y="144" width="672" height="336" rx="10" class="" style="fill:none;stroke:#E4EAF4;stroke-width:1.5"/>
   <text id="ce-type-label" x="62" y="170" font-size="9" class="t-mut b" text-anchor="start">BOT TYPE</text>
