@@ -23,17 +23,21 @@
     },
     "screen-app-picker": {
       "title": "Choose application",
-      "chapter": "27-users",
+      "chapter": "27-team",
       "url": "/",
       "elements": {
-        "ap-me": "Who you are signed in as",
-        "ap-row-0": "Your own application",
-        "ap-row-1": "Somebody else's — with the owner's picture and your permission"
+        "ap-count": "How many you belong to — with one, there is no question to ask",
+        "ap-me": "The account itself, not an application",
+        "ap-app-0": "Your own — you are always its Owner",
+        "ap-app-1": "Somebody else's — the badge is what you may do in it",
+        "ap-tab": "Per browser tab, so two tabs can be two applications"
       },
       "callouts": {
-        "1": "ap-me",
-        "2": "ap-row-0",
-        "3": "ap-row-1"
+        "1": "ap-count",
+        "2": "ap-me",
+        "3": "ap-app-0",
+        "4": "ap-app-1",
+        "5": "ap-tab"
       }
     },
     "screen-billing": {
@@ -317,24 +321,25 @@
     },
     "screen-members": {
       "title": "The Users tab",
-      "chapter": "27-users",
+      "chapter": "27-team",
       "url": "/phones/members",
       "elements": {
         "mb-tab-3": "The Users tab — owner only",
-        "mb-invite": "+ Invite user — an email address and a permission",
-        "mb-search": "Search by name or email",
-        "mb-0-role": "The owner — one per application, cannot be changed or removed",
-        "mb-1-role": "The permission, changed on the spot",
-        "mb-1-off": "Deactivate — the access stops at once, the user stays in the list",
-        "mb-3-resend": "An invitation nobody has accepted yet, with Send again"
+        "mb-invite": "+ Invite user — the link lasts 7 days",
+        "mb-1-role": "A member's permission, changed here and in force at once",
+        "mb-2-status": "Deactivated — still listed, nothing deleted",
+        "mb-2-on": "Activate puts them back",
+        "mb-3-status": "An invitation nobody has accepted yet",
+        "mb-3-resend": "Send it again, or cancel it and the link dies",
+        "mb-1-off": "Deactivate — the access stops at once, the user stays in the list"
       },
       "callouts": {
         "1": "mb-tab-3",
         "2": "mb-invite",
-        "3": "mb-search",
-        "4": "mb-0-role",
-        "5": "mb-1-role",
-        "6": "mb-1-off",
+        "3": "mb-1-role",
+        "4": "mb-2-status",
+        "5": "mb-2-on",
+        "6": "mb-3-status",
         "7": "mb-3-resend"
       }
     },

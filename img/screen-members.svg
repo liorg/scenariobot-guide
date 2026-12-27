@@ -88,28 +88,28 @@
   </g>
   <path class="dash" d="M 865 74 L 850 74"/>
   <g id="callout-3">
-    <circle cx="330" cy="74" r="11" class="cal"/>
-    <text x="330" y="78" class="cal-t" text-anchor="middle">3</text>
-  </g>
-  <path class="dash" d="M 319 74 L 308 74"/>
-  <g id="callout-4">
-    <circle cx="446" cy="166" r="11" class="cal"/>
-    <text x="446" y="170" class="cal-t" text-anchor="middle">4</text>
-  </g>
-  <path class="dash" d="M 435 166 L 418 166"/>
-  <g id="callout-5">
     <circle cx="300" cy="226" r="11" class="cal"/>
-    <text x="300" y="230" class="cal-t" text-anchor="middle">5</text>
+    <text x="300" y="230" class="cal-t" text-anchor="middle">3</text>
   </g>
   <path class="dash" d="M 311 226 L 322 226"/>
+  <g id="callout-4">
+    <circle cx="568" cy="286" r="11" class="cal"/>
+    <text x="568" y="290" class="cal-t" text-anchor="middle">4</text>
+  </g>
+  <path class="dash" d="M 557 286 L 546 286"/>
+  <g id="callout-5">
+    <circle cx="876" cy="286" r="11" class="cal"/>
+    <text x="876" y="290" class="cal-t" text-anchor="middle">5</text>
+  </g>
+  <path class="dash" d="M 865 286 L 840 286"/>
   <g id="callout-6">
-    <circle cx="876" cy="226" r="11" class="cal"/>
-    <text x="876" y="230" class="cal-t" text-anchor="middle">6</text>
+    <circle cx="568" cy="346" r="11" class="cal"/>
+    <text x="568" y="350" class="cal-t" text-anchor="middle">6</text>
   </g>
-  <path class="dash" d="M 865 226 L 840 226"/>
+  <path class="dash" d="M 557 346 L 546 346"/>
   <g id="callout-7">
-    <circle cx="582" cy="346" r="11" class="cal"/>
-    <text x="582" y="350" class="cal-t" text-anchor="middle">7</text>
+    <circle cx="582" cy="322" r="11" class="cal"/>
+    <text x="582" y="326" class="cal-t" text-anchor="middle">7</text>
   </g>
-  <path class="dash" d="M 593 346 L 608 346"/>
+  <path class="dash" d="M 593 330 L 608 340"/>
 </svg>

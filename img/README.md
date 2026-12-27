@@ -29,8 +29,8 @@ assistant reading one chapter.
 
 | File | Chapter | URL |
 |---|---|---|
-| `screen-app-picker.svg` | [27-users](../27-users.md) | `/` |
-| `screen-members.svg` | [27-users](../27-users.md) | `/phones/members` |
+| `screen-app-picker.svg` | [27-team](../27-team.md) | `/` |
+| `screen-members.svg` | [27-team](../27-team.md) | `/phones/members` |
 | `screen-api.svg` | [18-api-explorer](../18-api-explorer.md) | `/api` |
 | `screen-call-history.svg` | [11-reading-a-call](../11-reading-a-call.md) | `/phones/<phone>/contacts/<contact>/calls/<call>` |
 | `screen-calls-list.svg` | [12-chat-view](../12-chat-view.md) | `/phones/<phone>/calls` |
