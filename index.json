@@ -235,7 +235,9 @@
     "sign up",
     "account",
     "register",
-    "password"
+    "password",
+    "magic link",
+    "last used"
    ],
    "03-phones": [
     "phone",
