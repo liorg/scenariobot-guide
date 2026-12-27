@@ -180,14 +180,8 @@ Replying to them does not extend it; only a new message from them does.
 You can still press send on free text while the window is closed. **It is a
 warning, not a lock.**
 
-What happens next depends on how the phone is connected:
-
-- On a **Cloud API** phone, WhatsApp rejects it and the error appears above the
-  input box.
-- On a **Baileys** phone there is no such restriction, and it goes through.
-
-The strip shows the WhatsApp rule in both cases, so what you read is the same
-wherever the phone runs.
+The message goes through: a linked phone is not held to the 24-hour rule. The
+strip shows WhatsApp's rule for business messages, for you to weigh.
 
 ## Sending a template
 

@@ -175,8 +175,8 @@ that runs from **1 to 120**, with **2′ 5′ 10′ 15′ 30′** beside it for 
 common ones, and five minutes to begin with. This is the budget for the whole
 conversation, not per step.
 
-**📤 Opening message** — *Sent automatically when the call opens, as in the
-Cloud API.* It is a dropdown, and **only published templates are in it**, each
+**📤 Opening message** — sent automatically when the call
+opens. It is a dropdown, and **only published templates are in it**, each
 shown as `name (lang) · N params`. The first entry is **None — start empty**,
 and it is a real choice: pick it and the call opens with nothing sent, which
 is what you want for a number that has already written to you.

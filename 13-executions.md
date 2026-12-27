@@ -157,11 +157,6 @@ the slow path. Enter moves on.
 The bot (agent)'s card appears with the phones it is linked on. Tick the ones to run
 against.
 
-**Only linked phones (Baileys) can be targets.** A Cloud API phone is shown but
-cannot be ticked, and hovering it says why. Cloud API templates live on the
-business account rather than on the phone, so the per-phone template copying
-this feature relies on has nothing to copy to.
-
 A phone that is linked to the bot (agent) but **disconnected** can still be ticked —
 its status is shown in amber. It will not run until it is back.
 
@@ -322,8 +317,7 @@ The second case is the one behind the red **source deleted** chip in the list
 **Templates are created approved and published.** This is the one place the
 platform does not wait for the provider: a copy is inserted as **approved** and
 **published** on the target phone, so the run can start at once. It is the
-whole point of the per-phone copy — and the reason target phones must be
-linked (Baileys) ones, where approval is the platform's to give
+whole point of the per-phone copy
 ([Chapter 08](08-templates.md)).
 
 **A prefix collision aborts the whole creation.** If `{prefix}_{template}`

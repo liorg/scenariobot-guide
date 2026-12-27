@@ -255,9 +255,10 @@ A scenario of thirty steps is hard to work with by scrolling, so the ribbon's
 | **🧩 Components** | every step type there is, EXPECT and SEND together, to add without hunting through the side panels |
 
 **🧩 Components adds *after the step you have selected*,** not at the bottom —
-and then selects what it just added, so adding three in a row builds them in
-order in the middle of an existing flow. Close it and the canvas scrolls to the
-last one you added.
+and then selects what it just added. The window closes once you press **Add**,
+and the canvas scrolls to the new step. Open it again and the next one goes
+right after it, so a few in a row build up in order in the middle of an
+existing flow.
 
 The canvas also has **▲ ▼ buttons** when there is more above or below. Click to
 page, hold to scroll continuously — and **dragging a card over one scrolls the

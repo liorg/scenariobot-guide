@@ -12,7 +12,6 @@ keywords:
   - approved
   - pending
   - rejected
-  - Cloud API template
   - send template
   - 24 hour window
   - create template
@@ -116,23 +115,19 @@ deleting it.
 Setting it to anything other than `approved` also unpublishes the template, so
 pausing one takes it out of every scenario picker until you set it back.
 
-This does not ask the provider for anything, and it cannot grant an approval
-the provider hasn't given — on a Cloud API phone the next status check
-overwrites whatever you typed. Treat it as a local switch, not an approval.
+This does not ask the provider for anything. Treat it as a local switch, not an
+approval.
 
 ### The publish button says different things
 
-The same button carries three labels, and on a linked phone it does two jobs at
-once:
+The same button carries two labels, and the first does two jobs at once:
 
-| Phone | Not published yet | Pressing it |
-|---|---|---|
-| **Linked (Baileys)** | **Approve & publish** | approves and publishes in one step — nothing external to wait for |
-| **Cloud API** | **Draft** | publishes only; approval is Meta's and already happened or hasn't |
-| either | **✓ Published** | unpublishes it |
+| The button | Pressing it |
+|---|---|
+| **Approve & publish** | approves and publishes in one step — nothing external to wait for |
+| **✓ Published** | unpublishes it |
 
-With a single phone selected, a line above the table names its provider, and on
-a linked phone it adds the reason: *Templates are approved automatically — no
+With a single phone selected, a line above the table gives the reason: *Templates are approved automatically — no
 external review*.
 
 ### Writing one
@@ -178,11 +173,9 @@ two different places:
 | `sample_movie_ticket_confirmation` | the provider's catalog | ~15 minutes |
 | `sample_purchase_feedback` | the provider's catalog | ~15 minutes |
 
-The first is ours — a one-line **"Are you a bot?"** used by the bot (agent)
-handshake. It is the one template that needs no waiting: on a linked phone it is
-created, **approved and published in the same step as the phone itself**, so the
-handshake works the moment the phone is connected. Nothing external approves it,
-because nothing external needs to — it is our own template on our own phone.
+The first is ours — a one-line **"Are you a bot?"** that a scenario or a
+recording can open with. It needs no waiting: it is created, **approved and
+published in the same step as the phone itself**.
 
 That also repairs itself: if the template is already there but stuck pending or
 unpublished, provisioning the phone again approves and publishes it.
@@ -218,19 +211,6 @@ Two consequences worth knowing:
 
 This is also why the wording is worth getting right before you create the
 template: nothing sits in review long enough for a second look.
-
-### On a Cloud API phone, templates are shared
-
-Templates belong to the **business account**, not to the phone. Twenty numbers
-on the same WhatsApp Business Account see **one catalogue** — create a template
-on one and it appears on all of them, and deleting it removes it everywhere.
-
-Approval is Meta's, and it is real: a new template sits as *pending* until Meta
-reviews it, which can take anything from minutes to a day. Nothing in this
-product can speed that up.
-
-That is the opposite of a linked phone, where templates are per phone and
-approval is immediate.
 
 ### Rules that catch people out
 

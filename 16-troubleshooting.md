@@ -302,16 +302,6 @@ renaming an established one.
 
 → [Chapter 08](08-templates.md#rules-that-catch-people-out)
 
-## The bot (agent) handshake won't start at all
-
-**Cause:** the PING is sent as a template, and the phone has no approved,
-published template to send. Usually `check_contact` was deleted.
-
-**Fix:** re-provision the phone, or ask whoever runs the system to recreate
-`check_contact`.
-
-→ [Chapter 04](04-contacts.md), [Chapter 08](08-templates.md)
-
 ## A template isn't in the designer's list
 
 **Cause:** the Input step lists only templates that are **approved AND
@@ -577,17 +567,6 @@ clears.
 
 **Fix:** a few seconds is normal. Much longer means the Scheduler isn't
 running — report it.
-
-→ [Chapter 13](13-executions.md)
-
-## A phone can't be ticked as an execution target
-
-**Cause:** it is a Cloud API phone. Only linked phones (Baileys) can be targets,
-because the feature copies templates **per phone** and Cloud API templates
-belong to the business account instead.
-
-**Fix:** use linked phones for the run, or run the scenario on the Cloud API
-phone directly.
 
 → [Chapter 13](13-executions.md)
 

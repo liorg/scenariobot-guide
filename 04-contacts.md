@@ -157,22 +157,14 @@ PING hasn't gone yet) or **waiting_reply** (it has, and nothing has come back).
 ScenarioBot sends a message from your phone to that number. Nothing for you to
 do here.
 
-The message it sends is a **template**, because the person has not written to
-you yet and WhatsApp only allows templates for first contact. It picks
-`check_contact` — a one-line "Are you a bot?" created with every phone — and
-falls back to `hello_world` or any other approved, published template without
-placeholders if that one is missing.
+The person receives one message: the platform's **opt-in notice**.
 
-**If the phone has no approved, published template at all, the handshake cannot
-start.** A new phone gets `check_contact` automatically, so this only comes up
-if it was deleted. See [Chapter 08](08-templates.md).
+It says that this is an automated message for testing
+messaging systems, gives **your name, your phone number and your email**, and
+explains how to stop: reply STOP, or open the unsubscribe link. It is sent in
+English plus the mother tongue of that number's prefix.
 
-> **A second message goes out with it — not from you.** The platform adds its
-> own opt-in notice: that this is automated testing, **your name, your phone
-> number and your email**, how to reply STOP, and an unsubscribe link. It is
-> sent in English plus the mother tongue of that number's prefix.
->
-> If the person uses either one, that number is blocked for the whole
+> If the person stops it either way, that number is blocked for the whole
 > platform and you cannot undo it. [Chapter 23](23-unwanted.md) is the whole
 > story — read it before your first real campaign.
 

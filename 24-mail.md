@@ -72,7 +72,7 @@ up — it is created for you, and **Phone details** shows it with a Copy button.
 A new phone's address can take **a few minutes** to start working; until then
 the dialog says so. Mail sent before that is lost, so copy it and send a test.
 
-**Unlike SMS, this is on every phone** — rented or not, Cloud API or linked.
+**Unlike SMS, this is on every phone** — rented or not.
 [SMS](21-sms.md) needs a rented handset with a real SIM; mail doesn't.
 
 ## What it is for

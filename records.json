@@ -1,6 +1,6 @@
 {
  "note": "One flat record per retrievable thing: a chapter, a section of a chapter, or an action. kind says which. An action's api block names the backend operation behind it; operations.json has them all.",
- "count": 466,
+ "count": 464,
  "records": [
   {
    "id": "01-what-it-does",
@@ -173,7 +173,7 @@
     "phone card",
     "battery",
     "signal",
-    "Cloud API",
+    "linked phone",
     "Baileys",
     "provision",
     "responsibility",
@@ -206,12 +206,12 @@
    "html": "03-phones.html#the-phone-list"
   },
   {
-   "id": "03-phones#two-kinds-of-phone",
+   "id": "03-phones#what-a-phone-is-here",
    "kind": "section",
-   "text": "Two kinds of phone",
+   "text": "What a phone is here",
    "chapter": "03-phones",
    "url": "/phones",
-   "html": "03-phones.html#two-kinds-of-phone"
+   "html": "03-phones.html#what-a-phone-is-here"
   },
   {
    "id": "03-phones#adding-a-phone",
@@ -975,7 +975,6 @@
     "approved",
     "pending",
     "rejected",
-    "Cloud API template",
     "send template",
     "24 hour window",
     "create template",
@@ -1748,14 +1747,6 @@
    "html": "16-troubleshooting.html#a-duplicate-template-appeared"
   },
   {
-   "id": "16-troubleshooting#the-bot-agent-handshake-won-t-start-at-all",
-   "kind": "section",
-   "text": "The bot (agent) handshake won't start at all",
-   "chapter": "16-troubleshooting",
-   "url": null,
-   "html": "16-troubleshooting.html#the-bot-agent-handshake-won-t-start-at-all"
-  },
-  {
    "id": "16-troubleshooting#a-template-isn-t-in-the-designer-s-list",
    "kind": "section",
    "text": "A template isn't in the designer's list",
@@ -1994,14 +1985,6 @@
    "chapter": "16-troubleshooting",
    "url": null,
    "html": "16-troubleshooting.html#an-execution-is-stuck-on-pending"
-  },
-  {
-   "id": "16-troubleshooting#a-phone-can-t-be-ticked-as-an-execution-target",
-   "kind": "section",
-   "text": "A phone can't be ticked as an execution target",
-   "chapter": "16-troubleshooting",
-   "url": null,
-   "html": "16-troubleshooting.html#a-phone-can-t-be-ticked-as-an-execution-target"
   },
   {
    "id": "16-troubleshooting#i-deleted-an-execution-and-the-copied-scenarios-are-still-there",

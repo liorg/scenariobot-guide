@@ -244,7 +244,7 @@ an email address in that field, the token is not a Supabase token.
 precisely so that `creds_base64` cannot leak to a browser.
 
 The two internal template routes are the ones to reach for when a phone's
-handshake will not start: the first validates each seed template locally **and**
+starting templates are missing: the first validates each seed template locally **and**
 against the agent without writing anything, and the second creates
 `check_contact` if provisioning failed to.
 
@@ -738,7 +738,7 @@ scenarios, ten templates and five schedules.
 |---|---|
 | `contact_phone_number` | `972` + 8–10 digits |
 | `template_prefix` | starts with a letter, then `a-z`, `0-9`, `_`, max 40 |
-| `targets` | **Baileys phones only** — Cloud API templates belong to the business account, so there is nothing per-phone to copy |
+| `targets` | the phones to copy the scenario to — `provider` is `baileys` |
 
 ### Pending
 
@@ -849,7 +849,7 @@ These three are **not** under `/api`.
 | Did the schedule fire? | `GET /api/schedules/{id}/calls` |
 | Is my token what I think it is? | `GET /api/auth/me` |
 | Is the regex assistant down? | `GET /ai/regex/health` — `ok:false` means it is |
-| Why won't the handshake start? | `POST /api/phones/{id}/templates/test` *(internal)* |
+| Why are a phone's starting templates missing? | `POST /api/phones/{id}/templates/test` *(internal)* |
 | What happened inside that call? | `GET /api/schedules/calls/{call_id}/events` |
 
 ---

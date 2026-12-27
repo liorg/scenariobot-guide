@@ -21,7 +21,7 @@ keywords:
   - phone card
   - battery
   - signal
-  - Cloud API
+  - linked phone
   - Baileys
   - provision
   - responsibility
@@ -176,24 +176,12 @@ itself when the phone's status actually changes.
 If the phone was **already** disconnected there is no change to wait for, so the
 dimming clears on a timer instead, after about three minutes.
 
-## Two kinds of phone
+## What a phone is here
 
-Before adding one, the choice that shapes everything after it:
-
-| | **Linked phone** (Baileys) | **Cloud API** |
-|---|---|---|
-| How it connects | you scan a QR with a real handset | official credentials from Meta |
-| What you need | the handset, nearby | a WhatsApp Business Account, a phone number id and an access token |
-| The handset | must stay on and online | **not needed at all** |
-| Setup | minutes | Meta's business verification first |
-| Templates | per phone | shared across every number on the same business account |
-
-A linked phone is the quick way to start and the right choice for a number you
-already own and keep powered on. Cloud API is Meta's official route: nothing to
-keep charged, nothing to re-scan, and it is the one that scales.
-
-The rest of the product behaves identically either way. Scenarios, bots (agents),
-schedules and the chat view do not care which you picked.
+A phone in ScenarioBot is a **real handset linked to your account**, the way
+WhatsApp Web is linked: you scan a QR once, and the handset stays on and
+online. The technical name for this kind of connection is **Baileys**, and
+that is what you will see in the API. Setting one up takes minutes. Each phone keeps its own templates.
 
 ## Adding a phone
 
@@ -248,13 +236,7 @@ Beta access is checked first, so if you are not on the list yet, verifying your
 number will not unlock the button. Verification is the one you can resolve
 yourself, and it takes a minute.
 
-### Step 1 — Choose the provider
-
-Pick **linked phone** or **Cloud API**. The wizard asks for different things
-after this, and the choice cannot be changed later — a number moves between
-providers by removing it and adding it again.
-
-### Step 2 — Phone details
+### Step 1 — Phone details
 
 Nickname, number, a label (Business, Private, Marketing, Support, Sales,
 General) and a colour. Accept the terms to continue.
@@ -268,23 +250,14 @@ verified in [Settings → 🔐](https://grossman.bot/settings/2fa) is rejected w
 phone* — a bot phone that received your codes could read them itself. Use a
 different number ([Chapter 14](14-settings.md)).
 
-**For Cloud API** you also supply the business account id, the phone number id
-and an access token, all from Meta's dashboard. They are checked against Meta
-before the phone is created, so a wrong value is rejected here rather than
-producing a phone that never works.
+### Step 2 — Connect
 
-### Step 3 — Connect
-
-**Linked phone:** open WhatsApp on the handset → **Linked devices** → scan the
+Open WhatsApp on the handset → **Linked devices** → scan the
 code shown on screen. Keep the handset nearby, because the code refreshes on a
 timer. A **pairing code** is offered as an alternative if scanning isn't
 practical — you type an 8-character code into WhatsApp instead.
 
-**Cloud API:** nothing to do. There is no QR and no pairing code; the
-credentials are the connection. The phone turns active once it has registered,
-which takes a few seconds.
-
-### Step 4 — Confirm
+### Step 3 — Confirm
 
 The phone joins the list and turns active.
 
@@ -292,10 +265,6 @@ The phone joins the list and turns active.
 
 If a phone shows **disconnected**, use **Reconnect** on its card. The same
 wizard opens with the number already filled in, and you rescan.
-
-**A Cloud API phone has no session to lose**, so it does not drop the way a
-linked phone does. If one shows disconnected, the usual cause is an expired or
-revoked access token rather than anything on a handset.
 
 The session behaves like any WhatsApp Web session: it stays linked until
 something ends it. See [Chapter 15](15-tips.md) for what keeps it alive.
@@ -310,7 +279,8 @@ something ends it. See [Chapter 15](15-tips.md) for what keeps it alive.
 not start it, you cannot schedule it, and in the normal case you never hear
 about it.
 
-A dedicated number sends each phone a short WhatsApp template:
+A dedicated number of the platform's own, on WhatsApp's official Cloud API,
+sends each active phone a short WhatsApp template:
 
 > Automated service health check. CHECK ID: `4821` . No action is needed.
 
@@ -337,9 +307,8 @@ and both are about a change of state:
 once, when it breaks, and once when it comes back. That is deliberate: a
 notification that arrives daily stops being read.
 
-**Cloud API phones are not checked.** The test is about a linked handset still
-being reachable through WhatsApp, which is a question that only applies to
-Baileys phones ([Chapter 03](03-phones.md#two-kinds-of-phone)).
+**Only active phones are checked.** One that is already disconnected is not
+sent anything; its card already says so.
 
 ### What a failure actually means
 
@@ -437,8 +406,7 @@ show up there first and nowhere else.
 **Refresh the link about once a week.** A linked phone's session stays valid
 until something ends it — but a session that has been open for months is the one
 that drops at the worst moment. Reconnecting it on a quiet day is a minute's
-work; discovering it dropped mid-campaign is not. A Cloud API phone has no
-session to refresh, but its access token does expire.
+work; discovering it dropped mid-campaign is not.
 
 **Anything that looks wrong — write to us.** A message you did not send, a
 conversation you do not recognise, a sign-in you cannot place: mail
