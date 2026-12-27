@@ -16,6 +16,7 @@ keywords:
   - sign up
   - sign out
   - privacy policy
+  - last used
   - invited
   - choose application after sign in
 related:

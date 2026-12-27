@@ -37,6 +37,12 @@ keywords:
   - regulated
   - context for the bot
   - edit bot
+  - checker phone
+  - locked bot
+  - grossman.bot in my list
+  - CHECK ID message
+  - ACK message
+  - cannot edit a bot
   - agent tab
   - agent description
   - describe the agent
@@ -454,6 +460,24 @@ replace both fields together. The API takes the rules as a plain list:
 
 **`PUT` replaces everything**: a list with one rule leaves one rule, and an
 empty list clears them all.
+
+## The checker phone — a locked row you did not add
+
+At the top of the **Bots (Agents)** and **Calls** tabs there is a yellow row
+named **grossman.bot**, tagged **Checker phone**, with a 🔒. It is a phone of
+the platform, not one of your bots (agents). It writes to your phone from time
+to time — *Automated service health check. CHECK ID: …* — and your phone
+answers `ACK` with the same code by itself. That is how we know that your phone
+is connected and working.
+
+**It is locked.** It cannot be edited, connected, deactivated, ignored or
+written to, and it cannot be chosen for a scenario or a parallel execution.
+It does not take a bot (agent) slot of your plan. The same applies through the
+API, which answers `403` with the code `CHECKER_PHONE`.
+
+**Click the row to read its chat.** Before the first check there is nothing to
+open. If you type its number in **Add Bot (Agent)**, the wizard says that it is
+the checker phone and does not send a PING.
 
 ## Deactivating, ignoring, restoring
 

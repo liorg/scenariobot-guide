@@ -102,6 +102,9 @@ The 📞 Calls tab groups bots (agents) into three sections, each with a count:
 | **⏸ Inactive** | set aside |
 | **⛔ Unwanted** | numbers that asked to stop ([Chapter 23](23-unwanted.md)) |
 
+Above the three sections is the locked **Checker phone** row, which only shows automatic
+checks ([Chapter 04](04-contacts.md#the-checker-phone--a-locked-row-you-did-not-add)).
+
 **Active and unidentified share one list on purpose**, ordered by the most
 recent message, exactly as WhatsApp orders a chat list. What you are looking
 for is the conversation, and whether its bot finished the handshake is a
