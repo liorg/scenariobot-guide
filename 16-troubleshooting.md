@@ -67,7 +67,7 @@ actions:
 
 **Cause:** the PING/PONG handshake wasn't finished — the reply was never picked.
 
-**Fix:** **Phones → a phone → 👥 Bots (Agents)** → reopen the wizard for that number.
+**Fix:** **Phones → a phone → Bots (Agents)** → reopen the wizard for that number.
 You'll get the **Override** answer; complete step 3 by picking the reply.
 
 → [Chapter 04](04-contacts.md)
@@ -84,6 +84,16 @@ when its steps run out or its time expires, and the next attempt will go
 through once it has.
 
 → [Chapter 10](10-watching-a-call.md)
+
+## A recording is missing from the bot's calls
+
+**Cause:** the same bot (agent) was recorded again. Each new recording retires
+the earlier ones, so that old messages cannot mix into it.
+
+**Fix:** the messages are still in the bot's chat under **Calls**. To keep a
+recording as a scenario, press **Design** when it ends, before recording again.
+
+→ [Chapter 07](07-playback.md#recording-the-same-bot-agent-again)
 
 ## A call ended as soon as the bot transferred to a person
 
@@ -390,6 +400,19 @@ Its slot stays taken for **24 hours**. The ⏳ banner gives the exact time it
 frees up. This applies however the bot (agent) left — deleted, deactivated,
 ignored, STOPped, or a rental that ended — and it is what prevents a small plan
 being used for mass messaging. [Chapter 25](25-plans.md).
+
+## I can't edit anything, or a button is missing
+
+You are in an application you were invited to, with **Read only** permission —
+or it is something only the owner does, such as adding a phone or a template.
+Ask the owner to change your permission, or switch to your own application from
+the avatar menu. [Chapter 27](27-users.md#permissions).
+
+## I was invited but the link doesn't work
+
+It works once, for seven days, and only for the invited address. A newer email
+replaces it. Ask the owner to press **Send again**, and open the most recent
+email. [Chapter 27](27-users.md#accepting-an-invitation).
 
 ## The API or Executions button is missing from the top bar
 
@@ -732,6 +755,9 @@ that one is on our side — try again shortly, and report it if it persists.
 → [Chapter 14](14-settings.md)
 
 ## "Add Phone" is greyed out
+
+**If the button is not there at all**, you are in somebody else's application;
+only the owner adds phones ([Chapter 27](27-users.md#permissions)).
 
 **Cause:** one of three gates. Adding phones is still limited to beta accounts;
 your mobile number is not verified; or you are at your plan's phone limit. The

@@ -18,6 +18,11 @@ keywords:
   - dry run
   - preview without sending
   - play pause reset
+  - end a recording
+  - recording ended
+  - time is up
+  - old recordings
+  - record again
 related:
   - 05-scenarios
   - 10-watching-a-call
@@ -41,7 +46,7 @@ actions:
 # 07. Playback
 
 **How to get there:** open a scenario in the designer, then the **playback**
-action. Or **▶ Playback** on its row in the **🤖 Scenarios** tab.
+action. Or **▶ Playback** on its row in the **Scenarios** tab.
 
 **The button is only on a scenario that has a bot (agent).** Playback opens a
 real conversation, so there has to be someone to have it with — a scenario
@@ -75,7 +80,7 @@ for you, by one question:
 There is no switch and no warning. A scenario with a bot assigned in
 ⚙ settings always opens the recording dialog; one without always opens the
 player. That is also why **▶ Playback only appears on a scenario that has a
-bot** in the 🤖 Scenarios list — from there, you can only ever reach the live
+bot** in the Scenarios list — from there, you can only ever reach the live
 mode.
 
 ## Simulation — reading a scenario as a chat
@@ -211,6 +216,12 @@ way the screen says *Sending the opening message…*, and the box says *Waiting
 for the opening message to be sent…* — so you cannot get a word in ahead of
 the template and break the order of the conversation you are recording.
 
+**Send is gray whenever it cannot be pressed**: the box is empty, the
+recording is not active, or a message is on its way. While one is being sent
+the button says *Sending...*, a thin bar moves above the box, and your text
+stays there until it has gone — so if sending fails, nothing has to be typed
+again.
+
 The status beside the call id is one of **Active**, **Starting**,
 **Completed**, **Failed** or **Idle**, and the chat closes with the matching
 line: ✅ *Call ended*, ❌ *Call failed*, or ⛔ *Call cancelled*.
@@ -219,6 +230,9 @@ line: ✅ *Call ended*, ❌ *Call failed*, or ⛔ *Call cancelled*.
 conversation on the screen, turns it into canvas steps, **saves them onto the
 scenario**, and opens the designer there. That is the moment a recording
 becomes a scenario.
+
+**Design is locked while the recording runs.** End it first; the button lights
+up once the recording is over and at least one message was recorded.
 
 > **It replaces the scenario's canvas with what was just recorded.** Anything
 > that was on the canvas before is gone. On a new, empty scenario that is
@@ -229,10 +243,45 @@ Four buttons at the top right:
 
 | Button | What it does |
 |---|---|
-| **■ End** | closes the call now, without waiting for the clock |
+| **■ End** | closes the call now, without waiting for the clock, and opens the end window |
 | **↻** | refreshes the conversation |
-| **🧩 Design** | turns the recording into the scenario, and opens the designer on it |
-| **⌃ Back** | leaves the screen; the call keeps its own clock |
+| **🧩 Design** | turns the recording into the scenario, and opens the designer on it — once the recording has ended |
+| **↶ Back** | while recording, ends it like **End**; after that, leaves the screen |
+
+## When it ends
+
+Press **End** or **Back**, or let the clock run out, and a window opens:
+**✅ Recording ended**, or **⏰ Time is up** when it was the clock. It says how
+many messages were recorded and how long the recording was.
+
+| | |
+|---|---|
+| **Design** | saves the conversation as the scenario's steps and opens the designer |
+| **Cancel** | **saves nothing.** The conversation stays on the screen, and **🧩 Design** stays lit if you change your mind |
+
+If the scenario already has steps, the window says how many, because **Design
+replaces them**. If nothing was recorded it says *No messages were recorded*,
+and there is nothing to design from.
+
+Someone with **Read** access sees **View** in place of **Design**: they can
+record and talk to the bot, but not change the scenario.
+
+## Recording the same bot (agent) again
+
+**Every recording starts clean.** Starting one retires the earlier recordings
+of that bot (agent), including any made from another scenario, so an old
+message cannot turn up in the new one:
+
+- The earlier recordings no longer appear in that bot's list of calls.
+- Their messages stay in the bot's chat under **Calls** — nothing disappears
+  from the conversation itself.
+- **A recording still open for that bot is closed**, even when someone else
+  started it. Their screen shows that the recording ended.
+- A scenario you already made from an earlier recording is not affected, and
+  neither are calls started by a schedule or a trigger.
+
+So if you want to keep a recording, press **Design** before you record that
+bot again.
 
 ## What it is not
 

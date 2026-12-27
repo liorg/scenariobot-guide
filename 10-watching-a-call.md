@@ -59,8 +59,13 @@ when it closes the call ends by itself.
 ## Ending it early
 
 **⏹ End** closes the call there and then, without waiting for the clock. The
-conversation stays — it is a call like any other and you can read it
-afterwards ([Chapter 11](11-reading-a-call.md)).
+conversation stays, and you can read it afterwards like any other call
+([Chapter 11](11-reading-a-call.md)) — until you record the same bot (agent)
+again, which retires the earlier recording.
+
+A window then offers **Design**, to turn the conversation into the scenario's
+steps, or **Cancel**, which saves nothing
+([Chapter 07](07-playback.md#when-it-ends)).
 
 **↻** beside it re-reads the conversation, for when you have been typing on
 the handset and want the screen to catch up.

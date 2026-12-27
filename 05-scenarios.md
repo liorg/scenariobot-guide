@@ -240,7 +240,9 @@ says ✓ will publish, and one that says ⚠ will not.
 
 The two panels can be pinned open or left to slide out on hover, and the
 preference is remembered between sessions. **📌 pins one open**; unpinned, it
-closes again when the pointer leaves.
+closes again when the pointer leaves. When a panel holds more step types than
+fit, **▲ ▼** appear at its top and bottom: click to page, hold to keep
+scrolling.
 
 ### Two ways round a long scenario
 

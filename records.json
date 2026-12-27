@@ -1,6 +1,6 @@
 {
  "note": "One flat record per retrievable thing: a chapter, a section of a chapter, or an action. kind says which. An action's api block names the backend operation behind it; operations.json has them all.",
- "count": 460,
+ "count": 472,
  "records": [
   {
    "id": "01-what-it-does",
@@ -85,8 +85,7 @@
     "sign up",
     "sign out",
     "privacy policy",
-    "invited",
-    "choose application after sign in"
+    "last used"
    ],
    "html": "02-signing-in.html"
   },
@@ -295,6 +294,12 @@
     "regulated",
     "context for the bot",
     "edit bot",
+    "checker phone",
+    "locked bot",
+    "grossman.bot in my list",
+    "CHECK ID message",
+    "ACK message",
+    "cannot edit a bot",
     "agent tab",
     "agent description",
     "describe the agent",
@@ -353,6 +358,14 @@
    "chapter": "04-contacts",
    "url": "/phones/<phone>/contacts",
    "html": "04-contacts.html#the-agent-tab-description-and-business-rules"
+  },
+  {
+   "id": "04-contacts#the-checker-phone-a-locked-row-you-did-not-add",
+   "kind": "section",
+   "text": "The checker phone — a locked row you did not add",
+   "chapter": "04-contacts",
+   "url": "/phones/<phone>/contacts",
+   "html": "04-contacts.html#the-checker-phone-a-locked-row-you-did-not-add"
   },
   {
    "id": "04-contacts#deactivating-ignoring-restoring",
@@ -860,7 +873,12 @@
     "simulate a scenario",
     "dry run",
     "preview without sending",
-    "play pause reset"
+    "play pause reset",
+    "end a recording",
+    "recording ended",
+    "time is up",
+    "old recordings",
+    "record again"
    ],
    "html": "07-playback.html"
   },
@@ -919,6 +937,22 @@
    "chapter": "07-playback",
    "url": "/phones/scenarios/<phone>/<scenario>/playback",
    "html": "07-playback.html#while-it-runs"
+  },
+  {
+   "id": "07-playback#when-it-ends",
+   "kind": "section",
+   "text": "When it ends",
+   "chapter": "07-playback",
+   "url": "/phones/scenarios/<phone>/<scenario>/playback",
+   "html": "07-playback.html#when-it-ends"
+  },
+  {
+   "id": "07-playback#recording-the-same-bot-agent-again",
+   "kind": "section",
+   "text": "Recording the same bot (agent) again",
+   "chapter": "07-playback",
+   "url": "/phones/scenarios/<phone>/<scenario>/playback",
+   "html": "07-playback.html#recording-the-same-bot-agent-again"
   },
   {
    "id": "07-playback#what-it-is-not",
@@ -1552,6 +1586,14 @@
    "html": "16-troubleshooting.html#a-call-won-t-start-for-a-bot-agent"
   },
   {
+   "id": "16-troubleshooting#a-recording-is-missing-from-the-bot-s-calls",
+   "kind": "section",
+   "text": "A recording is missing from the bot's calls",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#a-recording-is-missing-from-the-bot-s-calls"
+  },
+  {
    "id": "16-troubleshooting#a-call-ended-as-soon-as-the-bot-transferred-to-a-person",
    "kind": "section",
    "text": "A call ended as soon as the bot transferred to a person",
@@ -1790,6 +1832,22 @@
    "chapter": "16-troubleshooting",
    "url": null,
    "html": "16-troubleshooting.html#i-deleted-a-bot-agent-but-still-cannot-add-a-new-one"
+  },
+  {
+   "id": "16-troubleshooting#i-can-t-edit-anything-or-a-button-is-missing",
+   "kind": "section",
+   "text": "I can't edit anything, or a button is missing",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#i-can-t-edit-anything-or-a-button-is-missing"
+  },
+  {
+   "id": "16-troubleshooting#i-was-invited-but-the-link-doesn-t-work",
+   "kind": "section",
+   "text": "I was invited but the link doesn't work",
+   "chapter": "16-troubleshooting",
+   "url": null,
+   "html": "16-troubleshooting.html#i-was-invited-but-the-link-doesn-t-work"
   },
   {
    "id": "16-troubleshooting#the-api-or-executions-button-is-missing-from-the-top-bar",
@@ -2171,6 +2229,14 @@
    "html": "17-glossary.html#agent-transfer"
   },
   {
+   "id": "17-glossary#application",
+   "kind": "section",
+   "text": "Application",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#application"
+  },
+  {
    "id": "17-glossary#balance",
    "kind": "section",
    "text": "Balance",
@@ -2379,6 +2445,14 @@
    "html": "17-glossary.html#override"
   },
   {
+   "id": "17-glossary#owner",
+   "kind": "section",
+   "text": "Owner",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#owner"
+  },
+  {
    "id": "17-glossary#parallel-execution",
    "kind": "section",
    "text": "Parallel execution",
@@ -2401,6 +2475,14 @@
    "chapter": "17-glossary",
    "url": null,
    "html": "17-glossary.html#phone"
+  },
+  {
+   "id": "17-glossary#permission",
+   "kind": "section",
+   "text": "Permission",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#permission"
   },
   {
    "id": "17-glossary#ping-pong",
@@ -2704,6 +2786,14 @@
    "chapter": "19-api-reference",
    "url": null,
    "html": "19-api-reference.html#notifications"
+  },
+  {
+   "id": "19-api-reference#applications-and-users-internal",
+   "kind": "section",
+   "text": "Applications and users *(internal)*",
+   "chapter": "19-api-reference",
+   "url": null,
+   "html": "19-api-reference.html#applications-and-users-internal"
   },
   {
    "id": "19-api-reference#rest-policy",
@@ -3430,102 +3520,107 @@
    "html": "26-rest.html#per-bot-when-one-bot-is-different"
   },
   {
-   "id": "27-team",
+   "id": "27-users",
    "kind": "chapter",
-   "text": "Working as a team",
-   "chapter": "27-team",
+   "text": "Users, invitations and permissions — sharing one application",
+   "chapter": "27-users",
    "url": "/phones/members",
    "keywords": [
-    "team",
-    "teams",
-    "work together",
-    "colleague",
-    "invite",
-    "invite a user",
-    "invitation",
-    "invitation expired",
-    "join",
-    "member",
-    "members",
     "users",
+    "members",
+    "team",
+    "colleague",
+    "share my account",
+    "give access",
+    "invite user",
+    "invitation email",
+    "invitation expired",
     "permission",
-    "permissions",
-    "role",
-    "owner",
     "read only",
     "read and write",
-    "cannot edit",
-    "button is greyed out",
-    "why can I not",
-    "403",
-    "application",
-    "applications",
+    "owner",
+    "application name",
     "workspace",
-    "switch application",
     "choose application",
-    "two applications",
-    "remove a user",
-    "deactivate",
-    "who changed this",
-    "edited by"
+    "switch application",
+    "deactivate user",
+    "remove access",
+    "edited by",
+    "who changed this"
    ],
-   "html": "27-team.html"
+   "html": "27-users.html"
   },
   {
-   "id": "27-team#an-application-is-one-person-s-world",
+   "id": "27-users#what-an-application-is",
    "kind": "section",
-   "text": "An application is one person's world",
-   "chapter": "27-team",
+   "text": "What an application is",
+   "chapter": "27-users",
    "url": "/phones/members",
-   "html": "27-team.html#an-application-is-one-person-s-world"
+   "html": "27-users.html#what-an-application-is"
   },
   {
-   "id": "27-team#three-permissions",
+   "id": "27-users#permissions",
    "kind": "section",
-   "text": "Three permissions",
-   "chapter": "27-team",
+   "text": "Permissions",
+   "chapter": "27-users",
    "url": "/phones/members",
-   "html": "27-team.html#three-permissions"
+   "html": "27-users.html#permissions"
   },
   {
-   "id": "27-team#choosing-which-application-you-are-in",
+   "id": "27-users#inviting-someone",
    "kind": "section",
-   "text": "Choosing which application you are in",
-   "chapter": "27-team",
+   "text": "Inviting someone",
+   "chapter": "27-users",
    "url": "/phones/members",
-   "html": "27-team.html#choosing-which-application-you-are-in"
+   "html": "27-users.html#inviting-someone"
   },
   {
-   "id": "27-team#users-and-invitations",
+   "id": "27-users#accepting-an-invitation",
    "kind": "section",
-   "text": "Users and invitations",
-   "chapter": "27-team",
+   "text": "Accepting an invitation",
+   "chapter": "27-users",
    "url": "/phones/members",
-   "html": "27-team.html#users-and-invitations"
+   "html": "27-users.html#accepting-an-invitation"
   },
   {
-   "id": "27-team#who-changed-what",
+   "id": "27-users#choosing-an-application",
+   "kind": "section",
+   "text": "Choosing an application",
+   "chapter": "27-users",
+   "url": "/phones/members",
+   "html": "27-users.html#choosing-an-application"
+  },
+  {
+   "id": "27-users#taking-away-access",
+   "kind": "section",
+   "text": "Taking away access",
+   "chapter": "27-users",
+   "url": "/phones/members",
+   "html": "27-users.html#taking-away-access"
+  },
+  {
+   "id": "27-users#who-changed-what",
    "kind": "section",
    "text": "Who changed what",
-   "chapter": "27-team",
+   "chapter": "27-users",
    "url": "/phones/members",
-   "html": "27-team.html#who-changed-what"
+   "html": "27-users.html#who-changed-what"
   },
   {
-   "id": "27-team#settings-when-you-are-a-member",
+   "id": "27-users#naming-the-application",
    "kind": "section",
-   "text": "Settings, when you are a member",
-   "chapter": "27-team",
+   "text": "Naming the application",
+   "chapter": "27-users",
    "url": "/phones/members",
-   "html": "27-team.html#settings-when-you-are-a-member"
+   "html": "27-users.html#naming-the-application"
   },
   {
-   "id": "27-team#common-questions",
+   "id": "27-users#what-a-user-sees-in-settings",
    "kind": "section",
-   "text": "Common questions",
-   "chapter": "27-team",
+   "text": "What a user sees in Settings",
+   "chapter": "27-users",
    "url": "/phones/members",
-   "html": "27-team.html#common-questions"
+   "html": "27-users.html#what-a-user-sees-in-settings"
   },
   {
    "id": "sign-in",
@@ -3719,7 +3814,7 @@
    "api": {
     "operationId": "contact_agent_details_update"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "find-contact",
@@ -4051,7 +4146,7 @@
    "api": {
     "operationId": "contact_call_flow_retrieve"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "find-unmatched-replies",
@@ -4066,7 +4161,7 @@
    "api": {
     "operationId": "contact_call_flow_retrieve"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "find-last-step",
@@ -4081,7 +4176,7 @@
    "api": {
     "operationId": "contact_call_flow_retrieve"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "inspect-failed-reply",
@@ -4096,7 +4191,7 @@
    "api": {
     "operationId": "contact_call_flow_retrieve"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "connect-unsynced-contact",
@@ -4212,7 +4307,7 @@
    "api": {
     "operationId": "two_factor_status_retrieve"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "open-trusted-domains",
@@ -4227,7 +4322,7 @@
    "api": {
     "operationId": "auth_settings_retrieve"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "edit-personal-details",
@@ -4242,7 +4337,7 @@
    "api": {
     "operationId": "auth_settings_retrieve"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "change-avatar",
@@ -4257,7 +4352,7 @@
    "api": {
     "operationId": "auth_avatar_upload"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "save-settings",
@@ -4272,7 +4367,7 @@
    "api": {
     "operationId": "auth_settings_update"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "diagnose-phone-offline",
@@ -4343,7 +4438,7 @@
    "api": {
     "operationId": "two_factor_status_retrieve"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "send-api-request",
@@ -4402,7 +4497,7 @@
    "api": {
     "operationId": "rent_v2_start"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "end-rental",
@@ -4417,7 +4512,7 @@
    "api": {
     "operationId": "rent_v2_stop"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "check-rental-cost",
@@ -4432,7 +4527,7 @@
    "api": {
     "operationId": "rent_v2_meter"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "check-rental-rest-bonus",
@@ -4447,7 +4542,7 @@
    "api": {
     "operationId": "rent_v2_list"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "rental-budget",
@@ -4492,7 +4587,7 @@
    "api": {
     "operationId": "rent_v2_list"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "check-whatsapp-installed",
@@ -4507,7 +4602,7 @@
    "api": {
     "operationId": "rent_v2_list"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "read-sms",
@@ -4522,7 +4617,7 @@
    "api": {
     "operationId": "rent_sms_thread_retrieve"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "search-sms",
@@ -4537,7 +4632,7 @@
    "api": {
     "operationId": "rent_sms_thread_list"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "find-unknown-sender-sms",
@@ -4552,7 +4647,7 @@
    "api": {
     "operationId": "rent_sms_thread_list"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "change-language",
@@ -4728,7 +4823,7 @@
    "api": {
     "operationId": "plan_me_retrieve"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "change-plan",
@@ -4743,7 +4838,7 @@
    "api": {
     "operationId": "plan_change"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "open-billing",
@@ -4758,7 +4853,7 @@
    "api": {
     "operationId": "billing_summary_retrieve"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "pay-balance",
@@ -4773,7 +4868,7 @@
    "api": {
     "operationId": "billing_checkout_create"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "edit-rest-policy",
@@ -4833,7 +4928,7 @@
    "api": {
     "operationId": "rest_policy_history_list"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "edit-rest-location",
@@ -4851,55 +4946,40 @@
    "mcp": true
   },
   {
-   "id": "open-members",
-   "kind": "action",
-   "text": "Show the users of this application",
-   "chapter": "27-team",
-   "screen": "screen-members",
-   "target": "mb-tab-3",
-   "type": "navigate-highlight",
-   "url": "/phones/members",
-   "element": "The Users tab — owner only",
-   "api": {
-    "operationId": "member_list"
-   },
-   "mcp": false
-  },
-  {
    "id": "invite-user",
    "kind": "action",
-   "text": "Show where to invite someone",
-   "chapter": "27-team",
+   "text": "Show where to invite a user",
+   "chapter": "27-users",
    "screen": "screen-members",
    "target": "mb-invite",
    "type": "navigate-highlight",
    "url": "/phones/members",
-   "element": "+ Invite user — the link lasts 7 days",
+   "element": "+ Invite user — an email address and a permission",
    "api": {
     "operationId": "member_invite"
    },
    "mcp": false
   },
   {
-   "id": "change-member-role",
+   "id": "change-user-permission",
    "kind": "action",
-   "text": "Show where to change what a user may do",
-   "chapter": "27-team",
+   "text": "Show where to change what a user can do",
+   "chapter": "27-users",
    "screen": "screen-members",
    "target": "mb-1-role",
    "type": "navigate-highlight",
    "url": "/phones/members",
-   "element": "A member's permission, changed here and in force at once",
+   "element": "The permission, changed on the spot",
    "api": {
     "operationId": "member_update"
    },
    "mcp": false
   },
   {
-   "id": "deactivate-member",
+   "id": "deactivate-user",
    "kind": "action",
-   "text": "Show where to stop someone's access",
-   "chapter": "27-team",
+   "text": "Show where to take away a user's access",
+   "chapter": "27-users",
    "screen": "screen-members",
    "target": "mb-1-off",
    "type": "navigate-highlight",
@@ -4911,15 +4991,30 @@
    "mcp": false
   },
   {
-   "id": "choose-application",
+   "id": "resend-invitation",
    "kind": "action",
-   "text": "Show where to choose which application to work in",
-   "chapter": "27-team",
-   "screen": "screen-app-picker",
-   "target": "ap-app-1",
+   "text": "Show where to send an invitation again",
+   "chapter": "27-users",
+   "screen": "screen-members",
+   "target": "mb-3-resend",
    "type": "navigate-highlight",
+   "url": "/phones/members",
+   "element": "An invitation nobody has accepted yet, with Send again",
+   "api": {
+    "operationId": "member_invite"
+   },
+   "mcp": false
+  },
+  {
+   "id": "switch-application",
+   "kind": "action",
+   "text": "Show the list of applications to choose from",
+   "chapter": "27-users",
+   "screen": "screen-app-picker",
+   "target": "ap-row-1",
+   "type": "highlight",
    "url": "/",
-   "element": "Somebody else's — the badge is what you may do in it",
+   "element": "Somebody else's — with the owner's picture and your permission",
    "api": {
     "operationId": "application_list"
    },
