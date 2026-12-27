@@ -211,13 +211,13 @@
     "screen-rest"
    ]
   },
-  "27-users": {
-   "title": "Users, invitations and permissions — sharing one application",
-   "label": "Users",
-   "label_key": "guideChapter27Users",
+  "27-team": {
+   "title": "Working as a team",
+   "label": "Team",
+   "label_key": "guideChapter27Team",
    "screens": [
-    "screen-members",
-    "screen-app-picker"
+    "screen-app-picker",
+    "screen-members"
    ]
   }
  },
@@ -368,17 +368,15 @@
     "havdalah",
     "candle lighting"
    ],
-   "27-users": [
-    "user",
+   "27-team": [
+    "application",
+    "workspace",
     "member",
-    "teammate",
-    "team",
     "invitation",
-    "invite",
     "permission",
     "owner",
-    "workspace",
-    "application"
+    "read only",
+    "read and write"
    ]
   },
   "verbs": {
@@ -478,7 +476,7 @@
     "22-languages",
     "25-plans",
     "26-rest",
-    "27-users"
+    "27-team"
    ],
    "publish": [
     "05-scenarios",
@@ -502,7 +500,7 @@
     "20-rented-phones",
     "23-unwanted",
     "25-plans",
-    "27-users"
+    "27-team"
    ],
    "grey": [
     "03-phones",
@@ -513,6 +511,8 @@
   "max_options": 6,
   "messages": [
    "guideClarifyQuestion",
+   "guideJsonDraft",
+   "guideJsonInvalid",
    "guideNoInfo",
    "guideNotOnPage",
    "guideVagueOnScreen"

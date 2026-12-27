@@ -16,6 +16,8 @@ keywords:
   - sign up
   - sign out
   - privacy policy
+  - invited
+  - choose application after sign in
 related:
   - 14-settings
   - 03-phones
@@ -51,6 +53,7 @@ automatically.
 | **2** | Sign in |
 | **3** | Google and GitHub sign-in — same account either way |
 | **4** | First sign-in creates the account |
+| **5** | **Last used** — how you signed in last time on this browser |
 
 ## First screen
 
@@ -154,6 +157,12 @@ version*, offering **✉ Email** and **💬 WhatsApp**.
 You land on `/phones`. From there every screen has its own address — see
 [the map](README.md#every-screen-has-an-address). If you open a saved link
 while signed out, you are asked to sign in and then taken to it.
+
+**If you were invited into someone else's application**, you belong to more than
+one, so after signing in you are asked which one to work in — your own or the
+one you were invited to. With a single application this question never comes
+up. The choice, and how to change it later from **Applications** in the profile
+menu, is in [Chapter 27](27-team.md#choosing-which-application-you-are-in).
 
 ## Privacy policy
 

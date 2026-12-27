@@ -67,7 +67,7 @@ actions:
   - id: deactivate-member
     description: Show where to stop someone's access
     screen: screen-members
-    target: mb-2-on
+    target: mb-1-off
     type: navigate-highlight
     api: member_update
   - id: choose-application

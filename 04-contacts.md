@@ -426,7 +426,7 @@ repeats are dropped when you save, and the order is kept.
 change what a scenario sends or how a reply is matched.
 
 Anyone who can edit bots can edit this tab. A member with *Read* permission
-sees it but cannot change it ([Chapter 27](27-users.md)).
+sees it but cannot change it ([Chapter 27](27-team.md)).
 
 ### How it is stored
 

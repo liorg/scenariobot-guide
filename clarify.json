@@ -76,6 +76,8 @@
     "guideClarifyQuestion": "What did you mean?",
     "guideNoInfo": "I couldn't find this in the guide.",
     "guideNotOnPage": "This isn't on this screen. From the guide:",
-    "guideVagueOnScreen": "Not sure what you meant. On this screen you can:"
+    "guideVagueOnScreen": "Not sure what you meant. On this screen you can:",
+    "guideJsonDraft": "Scenario JSON — save it as a .json file and press Import in the designer. It loads as a draft.",
+    "guideJsonInvalid": "This JSON does not pass the guide's rules yet:"
   }
 }
