@@ -58,6 +58,8 @@ keywords:
   - dashed box
   - json
   - json structure
+  - json of a component
+  - generate json
   - canvas json
   - step fields
   - opening message
@@ -711,7 +713,7 @@ directly instead.
 
 Every card on the canvas is stored as one JSON object, in order, in the
 scenario's `canvas` list. This is the same shape in an exported file
-([Chapter 05](05-scenarios.md#what-is-in-the-file)) and in the API. You never
+([Chapter 05](05-scenarios.md#the-json-of-a-scenario)) and in the API. You never
 have to write it by hand; it is here for reading a file, building one from
 code, or comparing two versions.
 
@@ -731,7 +733,7 @@ applies**, so a card you never opened is shorter than the examples here.
 | `ttl` | the step's own wait from the ⏳ button: `{"mins": 2, "secs": 30}` | the scenario's interval |
 | `onFailure` | `{"action": "retry", "retryCount": 3}` — `action` is `skip`, `retry` or `stop` | `skip` |
 
-### EXPECT: Text — `text`
+## JSON of the Text step (EXPECT, text)
 
 ```json
 {
@@ -744,11 +746,12 @@ applies**, so a card you never opened is shorter than the examples here.
 ```
 
 `matchMode` is `exact`, `contain`, `pattern` or `any`; missing means `exact`.
+With `any` still write something in `value`: publishing refuses an empty one.
 In `pattern` mode `value` is the regular expression itself, and two more keys
 may appear: `regexPrompt`, the description it was generated from, and
 `regexTests`, the list of sample messages.
 
-### EXPECT: Menu — `menu`
+## JSON of the Menu step (EXPECT, menu)
 
 ```json
 {
@@ -767,7 +770,7 @@ may appear: `regexPrompt`, the description it was generated from, and
 `value` is the menu's name. `matchMode` is `exact` or `contains` — with an
 *s*, unlike Text. An item's `id` is generated when you leave it empty.
 
-### EXPECT: Buttons — `buttons`
+## JSON of the Buttons step (EXPECT, buttons)
 
 ```json
 {
@@ -786,7 +789,7 @@ may appear: `regexPrompt`, the description it was generated from, and
 The text is in `header`, not in `value`. The buttons have the same three keys
 as menu items.
 
-### EXPECT: Code card — `card_expect`
+## JSON of the Code card step (EXPECT, card_expect)
 
 ```json
 {
@@ -806,19 +809,11 @@ as menu items.
 - `code` is the whole TypeScript file as one string. It is shortened here.
 - `expectedText` is only the sample input for **▶ Check**.
 - `ttl` is a **number of seconds** when it is set inside the card.
-
-> ⚠️ **Set a code card's wait with the ⏳ button, not inside the card.**
-> The two write the same field in different shapes — the button writes
-> `{"mins": 2, "secs": 30}`, the card writes `90` — and nothing reconciles
-> them. A number written by the card gets **no ⏳ badge on the step**, so the
-> wait is invisible on the canvas; a value written by the button shows as
-> **NaN** in the card's own field. Use the button and the step behaves like
-> every other one.
 - `onFailure.timeoutSecs` is how long the code may run: 1–300, 30 if missing.
 - `label`, `varName` and `matchMode` are written with these values and have no
   control on the card.
 
-### EXPECT: Expected SMS — `sms_expect`
+## JSON of the Expected SMS step (EXPECT, sms_expect)
 
 ```json
 {
@@ -839,7 +834,7 @@ as menu items.
 | `capture.regex` | used in `regex` mode: group 1 is the value |
 | `compiled` | the patterns the call really runs — see below |
 
-### EXPECT: Receive mail — `mail_expect`
+## JSON of the Receive mail step (EXPECT, mail_expect)
 
 ```json
 {
@@ -857,7 +852,7 @@ Like the SMS step, with three differences: `subjects` filters by subject the
 same way `senders` filters by address, `capture.mode` can also be `link`, and
 `capture.linkDomain` then limits which links count.
 
-### EXPECT: Agent transfer — `agent_transfer`
+## JSON of the Agent transfer step (EXPECT, agent_transfer)
 
 ```json
 {
@@ -873,7 +868,7 @@ same way `senders` filters by address, `capture.mode` can also be `link`, and
 `agentKind` is `ai`, `human` or `unknown`. `match.mode` is `format`, `regex` or
 `any`.
 
-### SEND: Input — `input`
+## JSON of the Input step (SEND, input)
 
 Free text:
 
@@ -904,7 +899,7 @@ A template:
 `templateParams` holds the values in the order of the template's slots. When
 `templateId` is set, the template is sent and `value` is not required.
 
-### SEND: Button select — `button_select`
+## JSON of the Button select step (SEND, button_select)
 
 ```json
 {
@@ -916,7 +911,10 @@ A template:
 }
 ```
 
-### SEND: Menu select — `menu_select`
+The id and the text are the ones of the button being chosen. Both are required.
+It answers a [`buttons`](#json-of-the-buttons-step-expect-buttons) step.
+
+## JSON of the Menu select step (SEND, menu_select)
 
 ```json
 {
@@ -928,10 +926,10 @@ A template:
 }
 ```
 
-In both, the id and the text are the ones of the button or item being chosen.
-Both are required.
+The id and the text are the ones of the item being chosen. Both are required. It
+answers a [`menu`](#json-of-the-menu-step-expect-menu) step.
 
-### SEND: Code card — `card_sender`
+## JSON of the Code card step (SEND, card_sender)
 
 ```json
 {
@@ -949,7 +947,7 @@ Both are required.
 `timeoutSecs` is 1–120, 10 if missing. `fallbackValue` is what is used instead
 of the result when the action is `continue`.
 
-### SEND: Send SMS value — `sms_input`
+## JSON of the Send SMS value step (SEND, sms_input)
 
 ```json
 {
@@ -960,7 +958,9 @@ of the result when the action is `continue`.
 }
 ```
 
-### SEND: Send mail code — `mail_input`
+`value` is the only field. It starts as the value the SMS step captured.
+
+## JSON of the Send mail code step (SEND, mail_input)
 
 ```json
 {
@@ -971,7 +971,9 @@ of the result when the action is `continue`.
 }
 ```
 
-### SEND: Reply to agent — `agent_send_back`
+`value` is the only field. It starts as the value the mail step captured.
+
+## JSON of the Reply to agent step (SEND, agent_send_back)
 
 ```json
 {
@@ -982,11 +984,10 @@ of the result when the action is `continue`.
 }
 ```
 
-These three have a single field, `value`: ordinary text with placeholders. The
-first two start as `{{payload.lastMessage.Value}}`, the last as
-`{{AgentName}}`.
+`value` is ordinary text, and may hold `{{AgentName}}`, `{{AgentKind}}` and
+`{{payload.lastMessage.Value}}`.
 
-### The `compiled` block
+## The compiled block
 
 Three EXPECT steps — SMS, mail and agent transfer — store the regular
 expression made from what you filled in. **It is written by the designer. If
@@ -994,7 +995,21 @@ you change `capture`, `senders`, `subjects` or `match` in a file, `compiled`
 does not follow**, and the call runs the old pattern until the card is edited
 in the designer.
 
-### The arrows — `arrowData`
+When you write the JSON yourself, these can be copied as they are:
+
+| Step | You want | `text_regex` | `digits_only` |
+|---|---|---|---|
+| SMS, mail | a 6-digit code (`capture.mode` `6`) | `"(?i)(?<!\\d)(\\d{6})(?!\\d)"` | `false` |
+| SMS, mail | a 4-digit code (`4`) | `"(?i)(?<!\\d)(\\d{4})(?!\\d)"` | `false` |
+| SMS, mail | a 3-3 code, like 123-456 (`33`) | `"(?i)(?<!\\d)(\\d{3}-?\\d{3})(?!\\d)"` | `true` |
+| Agent transfer | the next message, whatever it is (`match.mode` `any`) | `"^[\\s\\S]+$"` | not used |
+
+Around it, an SMS step with any sender has
+`"from_regex": [], "normalize_from": true`, and a mail step with any sender and
+subject has `"from_regex": [], "subject_regex": []`. For a sender filter, a
+`format` or a `regex`, fill in the card in the designer.
+
+## JSON of the arrows (arrowData)
 
 What you set on an arrow is not part of a step. It is kept beside the canvas,
 in `arrowData` (`arrow_data` in the API), under the **position** of the step

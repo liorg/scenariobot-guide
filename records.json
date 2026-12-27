@@ -1,6 +1,6 @@
 {
  "note": "One flat record per retrievable thing: a chapter, a section of a chapter, or an action. kind says which. An action's api block names the backend operation behind it; operations.json has them all.",
- "count": 450,
+ "count": 468,
  "records": [
   {
    "id": "01-what-it-does",
@@ -418,7 +418,13 @@
     "deleted by mistake",
     "bring back",
     "suggested next step",
-    "json file"
+    "json file",
+    "scenario json",
+    "json structure of a scenario",
+    "generate a scenario json",
+    "json generator",
+    "create a scenario from json",
+    "build a scenario with AI"
    ],
    "html": "05-scenarios.html"
   },
@@ -469,6 +475,22 @@
    "chapter": "05-scenarios",
    "url": "/phones/scenarios",
    "html": "05-scenarios.html#export-and-import"
+  },
+  {
+   "id": "05-scenarios#the-json-of-a-scenario",
+   "kind": "section",
+   "text": "The JSON of a scenario",
+   "chapter": "05-scenarios",
+   "url": "/phones/scenarios",
+   "html": "05-scenarios.html#the-json-of-a-scenario"
+  },
+  {
+   "id": "05-scenarios#rules-for-generating-a-scenario-json",
+   "kind": "section",
+   "text": "Rules for generating a scenario JSON",
+   "chapter": "05-scenarios",
+   "url": "/phones/scenarios",
+   "html": "05-scenarios.html#rules-for-generating-a-scenario-json"
   },
   {
    "id": "05-scenarios#scenario-settings",
@@ -554,6 +576,8 @@
     "dashed box",
     "json",
     "json structure",
+    "json of a component",
+    "generate json",
     "canvas json",
     "step fields",
     "opening message",
@@ -680,6 +704,134 @@
    "chapter": "06-components",
    "url": "/phones/scenarios/<phone>/<scenario>/design",
    "html": "06-components.html#the-json-of-each-step"
+  },
+  {
+   "id": "06-components#json-of-the-text-step-expect-text",
+   "kind": "section",
+   "text": "JSON of the Text step (EXPECT, text)",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#json-of-the-text-step-expect-text"
+  },
+  {
+   "id": "06-components#json-of-the-menu-step-expect-menu",
+   "kind": "section",
+   "text": "JSON of the Menu step (EXPECT, menu)",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#json-of-the-menu-step-expect-menu"
+  },
+  {
+   "id": "06-components#json-of-the-buttons-step-expect-buttons",
+   "kind": "section",
+   "text": "JSON of the Buttons step (EXPECT, buttons)",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#json-of-the-buttons-step-expect-buttons"
+  },
+  {
+   "id": "06-components#json-of-the-code-card-step-expect-card-expect",
+   "kind": "section",
+   "text": "JSON of the Code card step (EXPECT, card_expect)",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#json-of-the-code-card-step-expect-card-expect"
+  },
+  {
+   "id": "06-components#json-of-the-expected-sms-step-expect-sms-expect",
+   "kind": "section",
+   "text": "JSON of the Expected SMS step (EXPECT, sms_expect)",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#json-of-the-expected-sms-step-expect-sms-expect"
+  },
+  {
+   "id": "06-components#json-of-the-receive-mail-step-expect-mail-expect",
+   "kind": "section",
+   "text": "JSON of the Receive mail step (EXPECT, mail_expect)",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#json-of-the-receive-mail-step-expect-mail-expect"
+  },
+  {
+   "id": "06-components#json-of-the-agent-transfer-step-expect-agent-transfer",
+   "kind": "section",
+   "text": "JSON of the Agent transfer step (EXPECT, agent_transfer)",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#json-of-the-agent-transfer-step-expect-agent-transfer"
+  },
+  {
+   "id": "06-components#json-of-the-input-step-send-input",
+   "kind": "section",
+   "text": "JSON of the Input step (SEND, input)",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#json-of-the-input-step-send-input"
+  },
+  {
+   "id": "06-components#json-of-the-button-select-step-send-button-select",
+   "kind": "section",
+   "text": "JSON of the Button select step (SEND, button_select)",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#json-of-the-button-select-step-send-button-select"
+  },
+  {
+   "id": "06-components#json-of-the-menu-select-step-send-menu-select",
+   "kind": "section",
+   "text": "JSON of the Menu select step (SEND, menu_select)",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#json-of-the-menu-select-step-send-menu-select"
+  },
+  {
+   "id": "06-components#json-of-the-code-card-step-send-card-sender",
+   "kind": "section",
+   "text": "JSON of the Code card step (SEND, card_sender)",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#json-of-the-code-card-step-send-card-sender"
+  },
+  {
+   "id": "06-components#json-of-the-send-sms-value-step-send-sms-input",
+   "kind": "section",
+   "text": "JSON of the Send SMS value step (SEND, sms_input)",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#json-of-the-send-sms-value-step-send-sms-input"
+  },
+  {
+   "id": "06-components#json-of-the-send-mail-code-step-send-mail-input",
+   "kind": "section",
+   "text": "JSON of the Send mail code step (SEND, mail_input)",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#json-of-the-send-mail-code-step-send-mail-input"
+  },
+  {
+   "id": "06-components#json-of-the-reply-to-agent-step-send-agent-send-back",
+   "kind": "section",
+   "text": "JSON of the Reply to agent step (SEND, agent_send_back)",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#json-of-the-reply-to-agent-step-send-agent-send-back"
+  },
+  {
+   "id": "06-components#the-compiled-block",
+   "kind": "section",
+   "text": "The compiled block",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#the-compiled-block"
+  },
+  {
+   "id": "06-components#json-of-the-arrows-arrowdata",
+   "kind": "section",
+   "text": "JSON of the arrows (arrowData)",
+   "chapter": "06-components",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "html": "06-components.html#json-of-the-arrows-arrowdata"
   },
   {
    "id": "06-components#questions-people-ask-while-building",
@@ -3619,7 +3771,7 @@
    "api": {
     "operationId": "contact_agent_details_update"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "find-contact",
@@ -3951,7 +4103,7 @@
    "api": {
     "operationId": "contact_call_flow_retrieve"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "find-unmatched-replies",
@@ -3966,7 +4118,7 @@
    "api": {
     "operationId": "contact_call_flow_retrieve"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "find-last-step",
@@ -3981,7 +4133,7 @@
    "api": {
     "operationId": "contact_call_flow_retrieve"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "inspect-failed-reply",
@@ -3996,7 +4148,7 @@
    "api": {
     "operationId": "contact_call_flow_retrieve"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "connect-unsynced-contact",
@@ -4112,7 +4264,7 @@
    "api": {
     "operationId": "two_factor_status_retrieve"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "open-trusted-domains",
@@ -4127,7 +4279,7 @@
    "api": {
     "operationId": "auth_settings_retrieve"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "edit-personal-details",
@@ -4142,7 +4294,7 @@
    "api": {
     "operationId": "auth_settings_retrieve"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "change-avatar",
@@ -4157,7 +4309,7 @@
    "api": {
     "operationId": "auth_avatar_upload"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "save-settings",
@@ -4172,7 +4324,7 @@
    "api": {
     "operationId": "auth_settings_update"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "diagnose-phone-offline",
@@ -4243,7 +4395,7 @@
    "api": {
     "operationId": "two_factor_status_retrieve"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "send-api-request",
@@ -4302,7 +4454,7 @@
    "api": {
     "operationId": "rent_v2_start"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "end-rental",
@@ -4317,7 +4469,7 @@
    "api": {
     "operationId": "rent_v2_stop"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "check-rental-cost",
@@ -4332,7 +4484,7 @@
    "api": {
     "operationId": "rent_v2_meter"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "check-rental-rest-bonus",
@@ -4347,7 +4499,7 @@
    "api": {
     "operationId": "rent_v2_list"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "rental-budget",
@@ -4392,7 +4544,7 @@
    "api": {
     "operationId": "rent_v2_list"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "check-whatsapp-installed",
@@ -4407,7 +4559,7 @@
    "api": {
     "operationId": "rent_v2_list"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "read-sms",
@@ -4422,7 +4574,7 @@
    "api": {
     "operationId": "rent_sms_thread_retrieve"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "search-sms",
@@ -4437,7 +4589,7 @@
    "api": {
     "operationId": "rent_sms_thread_list"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "find-unknown-sender-sms",
@@ -4452,7 +4604,7 @@
    "api": {
     "operationId": "rent_sms_thread_list"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "change-language",
@@ -4628,7 +4780,7 @@
    "api": {
     "operationId": "plan_me_retrieve"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "change-plan",
@@ -4643,7 +4795,7 @@
    "api": {
     "operationId": "plan_change"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "open-billing",
@@ -4658,7 +4810,7 @@
    "api": {
     "operationId": "billing_summary_retrieve"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "pay-balance",
@@ -4673,7 +4825,7 @@
    "api": {
     "operationId": "billing_checkout_create"
    },
-   "mcp": false
+   "mcp": true
   },
   {
    "id": "edit-rest-policy",
@@ -4733,7 +4885,7 @@
    "api": {
     "operationId": "rest_policy_history_list"
    },
-   "mcp": true
+   "mcp": false
   },
   {
    "id": "edit-rest-location",

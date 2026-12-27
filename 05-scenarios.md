@@ -52,6 +52,12 @@ keywords:
   - bring back
   - suggested next step
   - json file
+  - scenario json
+  - json structure of a scenario
+  - generate a scenario json
+  - json generator
+  - create a scenario from json
+  - build a scenario with AI
 related:
   - 06-components
   - 07-playback
@@ -333,31 +339,92 @@ simply cannot be published until the template is approved
 designer, and templates are matched by their own content and name. Renaming the
 file on disk changes nothing about the import.
 
-### What is in the file
+### What is not imported
 
-One JSON object. You never have to edit it by hand, but it is worth knowing
-what travels, because that is exactly what will exist at the other end:
+- **The bot (agent)**, if it belongs to a different phone — bots (agents) are per
+  phone, so one from elsewhere is dropped rather than carried over.
+- **The publish state** — every import lands as a draft.
+- **The end-of-call message** — `endMessage` is written to the file but not read
+  back. A new scenario gets the default; an override keeps the one it had. Set it
+  again in ⚙️ settings.
+- **The priority** — it is not in the file. A new scenario gets 15.
 
-| Key | What it holds |
-|---|---|
-| `fileName` | the scenario's name — the one checked for a conflict on import |
-| `description` | the description from ⚙ settings |
-| `phone` / `botContact` | the phone it came from, with its label and number |
-| `eventType` | `trigger` or `scheduler` |
-| `interval` | the wait between steps, as `{mins, secs}` |
-| `estimatedTime` | the duration estimate, with `stepCount` and `totalSeconds` |
-| `endMessage` | the end-of-call message |
-| `canvas` | the steps, in order |
-| `arrowData` | what is set on the arrows — a time, skip, wait until or stop — by the position of the step below each one |
-| `metadata` | `version`, `exportedAt`, and the full definition of every template used |
+## The JSON of a scenario
 
-**`canvas` is the scenario.** Each step is one object with an `id`, a `side`
-(`send` or `expect`) and a `type` — and the rest of its keys depend on that
-type. A send step carries a `value`, or a `templateId` with its name and
-language. An expect step carries what it is matching on.
-[Chapter 06](06-components.md#the-json-of-each-step) has the full JSON of every
-step type. The six steps of a
-transfer test look like this, trimmed to the fields that matter:
+A whole scenario is one JSON object. This is what **Export** writes and what
+**Import** reads, so a file built by hand, by a script or by an AI is loaded the
+same way as an exported one. This is a complete, valid scenario of type
+`trigger`:
+
+```json
+{
+  "fileName": "Billing menu",
+  "description": "The bot opens with a menu, we pick Billing and give an order number",
+  "eventType": "trigger",
+  "interval": {"mins": 3, "secs": 0},
+  "canvas": [
+    {
+      "id": "a1b2c3d",
+      "side": "expect",
+      "type": "menu",
+      "value": "Main menu",
+      "items": [
+        {"id": "billing", "name": "Billing", "description": ""},
+        {"id": "support", "name": "Support", "description": ""}
+      ],
+      "matchMode": "contains"
+    },
+    {
+      "id": "b2c3d4e",
+      "side": "send",
+      "type": "menu_select",
+      "menuId": "billing",
+      "menuText": "Billing"
+    },
+    {
+      "id": "c3d4e5f",
+      "side": "expect",
+      "type": "text",
+      "value": "order number",
+      "matchMode": "contain",
+      "onFailure": {"action": "stop"}
+    },
+    {
+      "id": "d4e5f6g",
+      "side": "send",
+      "type": "input",
+      "value": "12345"
+    }
+  ],
+  "arrowData": {
+    "2": {"type": "time", "mins": 1, "secs": 0}
+  },
+  "endMessage": "the end",
+  "metadata": {"version": 1, "templates": {}}
+}
+```
+
+| Key | Holds | Required |
+|---|---|---|
+| `canvas` | the steps, in order, top to bottom | **yes** — a file without it is refused |
+| `fileName` | the scenario's name | no — the name in the designer is used |
+| `description` | the description from ⚙️ settings | no |
+| `eventType` | `trigger` or `scheduler` | no — `scheduler` if missing |
+| `interval` | the wait between steps, `{"mins": 3, "secs": 0}` | no — 3 minutes if missing |
+| `arrowData` | what is set on the arrows, by the position of the step below each one, counting from 0 | no — `{}` |
+| `botContact` / `phone` | the bot (agent) the scenario talks to, and its number | no — pick it in ⚙️ settings |
+| `estimatedTime` | the duration estimate: `hours`, `mins`, `secs`, `totalSeconds`, `stepCount` | no — the designer calculates it |
+| `endMessage` | the end-of-call message | no — written on export, not read on import |
+| `metadata` | `version`, `exportedAt`, and the full definition of every template used | only when a step sends a template |
+
+Every object in `canvas` needs an `id`, a `side` and a `type`; the other keys
+depend on the type. [Chapter 06](06-components.md#the-json-of-each-step) has the
+full JSON of all fourteen.
+
+### A real file
+
+The six steps of a transfer test look like this, trimmed to the fields that
+matter:
 
 ```json
 { "id": "pewu7o4", "side": "send",   "type": "input",
@@ -392,11 +459,52 @@ up in the flow chart and in every event the call writes
 ([Chapter 11](11-reading-a-call.md)) — which is how a line in a log is tied
 back to a card on the canvas.
 
-### What is not imported
+## Rules for generating a scenario JSON
 
-- **The bot (agent)**, if it belongs to a different phone — bots (agents) are per
-  phone, so one from elsewhere is dropped rather than carried over.
-- **The publish state** — every import lands as a draft.
+What a script or an AI has to keep to, so that the file imports and can be
+published:
+
+1. **One JSON object with a `canvas` list.** Every step has `id`, `side` and
+   `type`. The `id` is any short text that is unique in the scenario.
+2. **`side` follows from `type`.** `expect`: `text`, `menu`, `buttons`,
+   `card_expect`, `sms_expect`, `mail_expect`, `agent_transfer`. `send`:
+   `input`, `button_select`, `menu_select`, `card_sender`, `sms_input`,
+   `mail_input`, `agent_send_back`. There are no other types.
+3. **EXPECT is what the bot under test sends; SEND is our reply.** Answer a
+   `menu` with `menu_select`, `buttons` with `button_select`, and so on —
+   [the pairs](06-components.md#steps-that-come-in-pairs). The id and the text
+   in the answer must be ones that exist in the step above.
+4. **Steps run from top to bottom.** There is no branch, no loop and no jump
+   back, so each path is its own scenario.
+5. **`trigger` starts with an EXPECT step**, because the bot (agent) writes
+   first. **In a `scheduler` scenario the first `input` step must send a
+   template** (`templateId`); publishing is blocked without it.
+6. **Do not invent a `templateId`.** It belongs to one phone. Leave the step
+   with a `value` and pick the template in the designer.
+7. **`compiled` is required** in `sms_expect`, `mail_expect` and
+   `agent_transfer`. Copy one of the
+   [ready ones](06-components.md#the-compiled-block); for anything else, fill in
+   the step in the designer, which writes it.
+8. **Fill in every required field:**
+
+| Type | Required |
+|---|---|
+| `text`, `menu` | `value` — for `text` also when `matchMode` is `any` |
+| `buttons` | `header` |
+| `button_select` | `buttonId`, `buttonText` |
+| `menu_select` | `menuId`, `menuText` |
+| `input` | `value` or `templateId` |
+| `card_expect`, `card_sender` | `code` |
+| `sms_expect`, `mail_expect` | `compiled.text_regex` |
+| `agent_transfer` | `compiled.text_regex`, `agentKind` |
+| `sms_input`, `mail_input`, `agent_send_back` | `value` |
+
+**To load it:** save the object as a `.json` file, open or create a scenario in
+the designer, and press **Import** on the ribbon. From code, send it to
+`POST /api/phones/{phone_id}/scenarios/io/commit` as
+`{"scenario": { … }, "mode": "new"}`; the same path ending in `preview` checks
+the file without writing. **The result is always a draft**: an import checks
+only the shape, and the full check runs when you publish.
 
 ## Scenario settings
 
