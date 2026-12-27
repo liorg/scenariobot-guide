@@ -406,13 +406,13 @@ being used for mass messaging. [Chapter 25](25-plans.md).
 You are in an application you were invited to, with **Read only** permission —
 or it is something only the owner does, such as adding a phone or a template.
 Ask the owner to change your permission, or switch to your own application from
-the avatar menu. [Chapter 27](27-users.md#permissions).
+the avatar menu. [Chapter 27](27-team.md#three-permissions).
 
 ## I was invited but the link doesn't work
 
 It works once, for seven days, and only for the invited address. A newer email
 replaces it. Ask the owner to press **Send again**, and open the most recent
-email. [Chapter 27](27-users.md#accepting-an-invitation).
+email. [Chapter 27](27-team.md#inviting).
 
 ## The API or Executions button is missing from the top bar
 
@@ -757,7 +757,7 @@ that one is on our side — try again shortly, and report it if it persists.
 ## "Add Phone" is greyed out
 
 **If the button is not there at all**, you are in somebody else's application;
-only the owner adds phones ([Chapter 27](27-users.md#permissions)).
+only the owner adds phones ([Chapter 27](27-team.md#three-permissions)).
 
 **Cause:** one of three gates. Adding phones is still limited to beta accounts;
 your mobile number is not verified; or you are at your plan's phone limit. The

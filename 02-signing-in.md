@@ -2,7 +2,7 @@
 id: 02-signing-in
 title: Signing in and creating an account
 label: Signing in
-terms: ["login", "log in", "sign in", "sign up", "account", "register", "password"]
+terms: ["login", "log in", "sign in", "sign up", "account", "register", "password", "magic link", "last used"]
 screen: screen-login
 url: /
 keywords:
