@@ -179,6 +179,18 @@ choice is remembered between sessions.
 | **7** | Design — opens the canvas |
 | **8** | Playback — replay it without sending |
 
+## Creating a new scenario
+
+1. Go to **Top bar → Phones → Scenarios tab**.
+2. Press **+ New**. On **All phones** you pick the phone first; with the filter
+   on one phone, that phone is used.
+3. Give it a **name** and choose the **bot (agent)** it talks to.
+4. On its row, press **🧩 Design** and build the steps on the canvas.
+5. **Save**, then **publish** — a new scenario starts as a **draft**, and only an
+   active one runs.
+
+You don't need a JSON file or the API for this.
+
 ## Finding one
 
 The list is **newest first, 10 to a page**, with the count beside the title.
