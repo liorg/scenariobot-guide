@@ -1,6 +1,6 @@
 {
  "note": "One flat record per retrievable thing: a chapter, a section of a chapter, or an action. kind says which. An action's api block names the backend operation behind it; operations.json has them all.",
- "count": 464,
+ "count": 465,
  "records": [
   {
    "id": "01-what-it-does",
@@ -459,6 +459,14 @@
    "chapter": "05-scenarios",
    "url": "/phones/scenarios",
    "html": "05-scenarios.html#while-you-work"
+  },
+  {
+   "id": "05-scenarios#creating-a-new-scenario",
+   "kind": "section",
+   "text": "Creating a new scenario",
+   "chapter": "05-scenarios",
+   "url": "/phones/scenarios",
+   "html": "05-scenarios.html#creating-a-new-scenario"
   },
   {
    "id": "05-scenarios#finding-one",
