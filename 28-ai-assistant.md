@@ -165,8 +165,8 @@ passwords and personal details out of them.
 ## Building a new scenario with AI
 
 1. Go to **Top bar → Phones → Scenarios tab**.
-2. Press the **AI** button marked **Build**, beside the button that adds a
-   scenario.
+2. Press the **AI** button shaped like a **plus**, beside the button that adds
+   a scenario. Hold the mouse over it to see its name, *Build with AI*.
 3. The assistant asks **what the scenario is called**, then **which phone** it
    is for, then **which bot (agent)** it talks to. The phones and the bots are
    shown as lists; type to filter a long one. You can choose *Without a bot*

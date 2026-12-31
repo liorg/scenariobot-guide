@@ -5143,7 +5143,7 @@
    "target": "sc-ai-new",
    "type": "navigate-highlight",
    "url": "/phones/scenarios",
-   "element": "AI Build — a new scenario, built with the assistant"
+   "element": "AI plus — a new scenario, built with the assistant"
   },
   {
    "id": "continue-scenario-with-ai",

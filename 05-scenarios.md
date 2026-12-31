@@ -179,7 +179,7 @@ choice is remembered between sessions.
 | **7** | Design — opens the canvas |
 | **8** | Playback — replay it without sending |
 | **9** | **AI** on a row — opens the designer and continues the scenario with the assistant |
-| **10** | **AI Build** — a new scenario, built with the assistant |
+| **10** | **AI plus** — a new scenario, built with the assistant |
 
 ## Creating a new scenario
 
@@ -193,7 +193,7 @@ choice is remembered between sessions.
 
 You don't need a JSON file or the API for this.
 
-**Rather be asked?** The **AI** button marked **Build** makes the same draft and
+**Rather be asked?** The **AI** button shaped like a **plus** makes the same draft and
 then builds the steps with you, one question at a time
 ([Chapter 28](28-ai-assistant.md#building-a-new-scenario-with-ai)).
 
