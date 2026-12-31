@@ -190,8 +190,9 @@ service is unavailable. They are different problems.
 
 **Fix:** reword the description more concretely first — say what the message
 looks like rather than what it means. If that changes nothing, the service is
-likely down and nothing you write will help; the ✨ button works again once it
-is back.
+likely down and nothing you write will help; the **Generate regex** button works
+again once it is back. A grey **AI** button in the top bar says the same
+([Chapter 28](28-ai-assistant.md#when-the-ai-button-is-grey)).
 
 Meanwhile you can type a pattern into the field by hand — it is an ordinary
 text box, and the sample tests still run.

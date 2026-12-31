@@ -349,6 +349,7 @@ is told which mode the page is in.
 | Control | Where | What it does |
 |---|---|---|
 | **🔔 Notifications** | top bar | the notification bell — see below |
+| **AI** | top bar | the assistant: ask a question, or build a scenario with it ([Chapter 28](28-ai-assistant.md)). Grey means the AI is off right now |
 | **🌙 / ☀️ theme** | top bar | light or dark — see above |
 | **Language switcher** | top bar | the languages you picked in 🌍 — **your choice is remembered**, and Hebrew and Arabic flip the layout right-to-left ([Chapter 22](22-languages.md)) |
 | **❓ Help** | **in the avatar menu**, with Settings and Logout | opens this guide in a dialog |

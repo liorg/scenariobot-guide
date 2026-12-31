@@ -1,6 +1,6 @@
 {
  "note": "One flat record per retrievable thing: a chapter, a section of a chapter, or an action. kind says which. An action's api block names the backend operation behind it; operations.json has them all.",
- "count": 465,
+ "count": 484,
  "records": [
   {
    "id": "01-what-it-does",
@@ -439,8 +439,7 @@
     "json structure of a scenario",
     "generate a scenario json",
     "json generator",
-    "create a scenario from json",
-    "build a scenario with AI"
+    "create a scenario from json"
    ],
    "html": "05-scenarios.html"
   },
@@ -2222,6 +2221,14 @@
    "html": "17-glossary.html#agent-transfer"
   },
   {
+   "id": "17-glossary#ai-assistant",
+   "kind": "section",
+   "text": "AI assistant",
+   "chapter": "17-glossary",
+   "url": null,
+   "html": "17-glossary.html#ai-assistant"
+  },
+  {
    "id": "17-glossary#balance",
    "kind": "section",
    "text": "Balance",
@@ -3579,6 +3586,135 @@
    "html": "27-team.html#common-questions"
   },
   {
+   "id": "28-ai-assistant",
+   "kind": "chapter",
+   "text": "The AI assistant — ask, and build scenarios with it",
+   "chapter": "28-ai-assistant",
+   "url": "/phones",
+   "keywords": [
+    "AI",
+    "AI assistant",
+    "assistant",
+    "chat with the assistant",
+    "ask a question",
+    "ask AI",
+    "AI button",
+    "AI icon",
+    "AI is grey",
+    "AI is off",
+    "AI inactive",
+    "is the AI on",
+    "assistant is not answering",
+    "search this page",
+    "search this page only",
+    "show me where",
+    "build a scenario with AI",
+    "build with AI",
+    "create a scenario with AI",
+    "scenario wizard",
+    "continue a scenario with AI",
+    "continue from the last step",
+    "update scenario",
+    "export the scenario from the assistant",
+    "new chat",
+    "stop the answer",
+    "resize the assistant",
+    "assistant dark mode",
+    "close the assistant",
+    "wrong answer",
+    "what does the AI see"
+   ],
+   "html": "28-ai-assistant.html"
+  },
+  {
+   "id": "28-ai-assistant#opening-the-assistant-and-what-the-button-shows",
+   "kind": "section",
+   "text": "Opening the assistant, and what the button shows",
+   "chapter": "28-ai-assistant",
+   "url": "/phones",
+   "html": "28-ai-assistant.html#opening-the-assistant-and-what-the-button-shows"
+  },
+  {
+   "id": "28-ai-assistant#asking-a-question",
+   "kind": "section",
+   "text": "Asking a question",
+   "chapter": "28-ai-assistant",
+   "url": "/phones",
+   "html": "28-ai-assistant.html#asking-a-question"
+  },
+  {
+   "id": "28-ai-assistant#searching-this-page-only",
+   "kind": "section",
+   "text": "Searching this page only",
+   "chapter": "28-ai-assistant",
+   "url": "/phones",
+   "html": "28-ai-assistant.html#searching-this-page-only"
+  },
+  {
+   "id": "28-ai-assistant#what-the-assistant-knows-and-what-it-does-not",
+   "kind": "section",
+   "text": "What the assistant knows, and what it does not",
+   "chapter": "28-ai-assistant",
+   "url": "/phones",
+   "html": "28-ai-assistant.html#what-the-assistant-knows-and-what-it-does-not"
+  },
+  {
+   "id": "28-ai-assistant#building-a-new-scenario-with-ai",
+   "kind": "section",
+   "text": "Building a new scenario with AI",
+   "chapter": "28-ai-assistant",
+   "url": "/phones",
+   "html": "28-ai-assistant.html#building-a-new-scenario-with-ai"
+  },
+  {
+   "id": "28-ai-assistant#continuing-an-existing-scenario-with-ai",
+   "kind": "section",
+   "text": "Continuing an existing scenario with AI",
+   "chapter": "28-ai-assistant",
+   "url": "/phones",
+   "html": "28-ai-assistant.html#continuing-an-existing-scenario-with-ai"
+  },
+  {
+   "id": "28-ai-assistant#the-assistant-inside-the-designer",
+   "kind": "section",
+   "text": "The assistant inside the designer",
+   "chapter": "28-ai-assistant",
+   "url": "/phones",
+   "html": "28-ai-assistant.html#the-assistant-inside-the-designer"
+  },
+  {
+   "id": "28-ai-assistant#what-the-wizard-asks",
+   "kind": "section",
+   "text": "What the wizard asks",
+   "chapter": "28-ai-assistant",
+   "url": "/phones",
+   "html": "28-ai-assistant.html#what-the-wizard-asks"
+  },
+  {
+   "id": "28-ai-assistant#the-conversation-new-chat-and-how-long-it-is-kept",
+   "kind": "section",
+   "text": "The conversation: new chat, and how long it is kept",
+   "chapter": "28-ai-assistant",
+   "url": "/phones",
+   "html": "28-ai-assistant.html#the-conversation-new-chat-and-how-long-it-is-kept"
+  },
+  {
+   "id": "28-ai-assistant#who-can-use-the-assistant",
+   "kind": "section",
+   "text": "Who can use the assistant",
+   "chapter": "28-ai-assistant",
+   "url": "/phones",
+   "html": "28-ai-assistant.html#who-can-use-the-assistant"
+  },
+  {
+   "id": "28-ai-assistant#when-the-ai-button-is-grey",
+   "kind": "section",
+   "text": "When the AI button is grey",
+   "chapter": "28-ai-assistant",
+   "url": "/phones",
+   "html": "28-ai-assistant.html#when-the-ai-button-is-grey"
+  },
+  {
    "id": "sign-in",
    "kind": "action",
    "text": "Show where to sign in",
@@ -3841,7 +3977,7 @@
    "target": "designer-ribbon",
    "type": "highlight",
    "url": "/phones/scenarios/<phone>/<scenario>/design",
-   "element": "Grouped tools — History, File, View, Scenario",
+   "element": "Grouped tools — History, File, View, AI, Scenario",
    "api": {
     "operationId": "scenario_update"
    },
@@ -3856,7 +3992,7 @@
    "target": "designer-ribbon",
    "type": "highlight",
    "url": "/phones/scenarios/<phone>/<scenario>/design",
-   "element": "Grouped tools — History, File, View, Scenario",
+   "element": "Grouped tools — History, File, View, AI, Scenario",
    "api": {
     "operationId": "scenario_publish"
    },
@@ -4975,6 +5111,72 @@
     "operationId": "application_list"
    },
    "mcp": false
+  },
+  {
+   "id": "open-assistant",
+   "kind": "action",
+   "text": "Show the AI button that opens the assistant",
+   "chapter": "28-ai-assistant",
+   "screen": "screen-assistant",
+   "target": "ai-badge",
+   "type": "highlight",
+   "url": "/",
+   "element": "The AI button — opens and closes the assistant"
+  },
+  {
+   "id": "ask-this-page",
+   "kind": "action",
+   "text": "Show how to search this page only",
+   "chapter": "28-ai-assistant",
+   "screen": "screen-assistant",
+   "target": "ast-page-only",
+   "type": "highlight",
+   "url": "/",
+   "element": "Search this page only"
+  },
+  {
+   "id": "build-scenario-with-ai",
+   "kind": "action",
+   "text": "Show where to build a new scenario with AI",
+   "chapter": "28-ai-assistant",
+   "screen": "screen-scenarios",
+   "target": "sc-ai-new",
+   "type": "navigate-highlight",
+   "url": "/phones/scenarios",
+   "element": "AI Build — a new scenario, built with the assistant"
+  },
+  {
+   "id": "continue-scenario-with-ai",
+   "kind": "action",
+   "text": "Show where to continue a scenario with AI",
+   "chapter": "28-ai-assistant",
+   "screen": "screen-scenarios",
+   "target": "sc-0-ai",
+   "type": "navigate-highlight",
+   "url": "/phones/scenarios",
+   "element": "AI — opens the designer and continues the scenario"
+  },
+  {
+   "id": "update-scenario-from-assistant",
+   "kind": "action",
+   "text": "Show the button that puts the assistant's steps on the canvas",
+   "chapter": "28-ai-assistant",
+   "screen": "screen-assistant-designer",
+   "target": "ast-update",
+   "type": "highlight",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "element": "Update scenario — puts the finished steps on the canvas"
+  },
+  {
+   "id": "export-scenario-from-assistant",
+   "kind": "action",
+   "text": "Show the assistant's Export to JSON button",
+   "chapter": "28-ai-assistant",
+   "screen": "screen-assistant-designer",
+   "target": "ast-export",
+   "type": "highlight",
+   "url": "/phones/scenarios/<phone>/<scenario>/design",
+   "element": "Export to JSON — the scenario as a file"
   }
  ]
 }

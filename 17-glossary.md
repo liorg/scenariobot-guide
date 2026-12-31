@@ -51,6 +51,12 @@ unknown. Declared on the Agent transfer step, and separately per bot as its
 The EXPECT step that recognises the bot handing the conversation to an agent
 and catches the agent's name into `{{AgentName}}`.
 
+## AI assistant
+
+The chat behind the **AI** button. It answers from this guide, shows where things
+are, and builds a scenario by asking questions
+([Chapter 28](28-ai-assistant.md)).
+
 ## Balance
 
 What you have been charged minus what you have paid. Charges accrue as you go;

@@ -46,6 +46,7 @@ phone or bot (agent), the URL is a live link you can follow from here.
 | 25 | [Your plan and the bill](25-plans.md) | what a plan limits, the 24-hour bot wait, changing plan, the balance and paying |
 | 26 | [Rest policy](26-rest.md) | Shabbat, holidays and weekends — when the bot must not hand a conversation to a human agent |
 | 27 | [Working as a team](27-team.md) | inviting people, Read only and Read & write, choosing an application, taking access away |
+| 28 | [The AI assistant](28-ai-assistant.md) | asking a question in the product, building a scenario with AI, what a grey AI button means |
 
 ## Every screen has an address
 

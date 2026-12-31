@@ -219,6 +219,15 @@
     "screen-app-picker",
     "screen-members"
    ]
+  },
+  "28-ai-assistant": {
+   "title": "The AI assistant — ask, and build scenarios with it",
+   "label": "AI assistant",
+   "label_key": "guideChapter28AiAssistant",
+   "screens": [
+    "screen-assistant",
+    "screen-assistant-designer"
+   ]
   }
  },
  "no_clarify": [
@@ -379,6 +388,11 @@
     "owner",
     "read only",
     "read and write"
+   ],
+   "28-ai-assistant": [
+    "assistant",
+    "ai assistant",
+    "wizard"
    ]
   },
   "verbs": {
@@ -502,7 +516,8 @@
     "20-rented-phones",
     "23-unwanted",
     "25-plans",
-    "27-team"
+    "27-team",
+    "28-ai-assistant"
    ],
    "grey": [
     "03-phones",

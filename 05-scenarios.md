@@ -57,11 +57,11 @@ keywords:
   - generate a scenario json
   - json generator
   - create a scenario from json
-  - build a scenario with AI
 related:
   - 06-components
   - 07-playback
   - 08-templates
+  - 28-ai-assistant
 actions:
   - id: new-scenario
     description: Show where to create a scenario
@@ -178,6 +178,8 @@ choice is remembered between sessions.
 | **6** | draft or active — only an active one runs |
 | **7** | Design — opens the canvas |
 | **8** | Playback — replay it without sending |
+| **9** | **AI** on a row — opens the designer and continues the scenario with the assistant |
+| **10** | **AI Build** — a new scenario, built with the assistant |
 
 ## Creating a new scenario
 
@@ -190,6 +192,10 @@ choice is remembered between sessions.
    active one runs.
 
 You don't need a JSON file or the API for this.
+
+**Rather be asked?** The **AI** button marked **Build** makes the same draft and
+then builds the steps with you, one question at a time
+([Chapter 28](28-ai-assistant.md#building-a-new-scenario-with-ai)).
 
 ## Finding one
 
@@ -226,7 +232,7 @@ there. From code, the same thing is the API operation `scenario_delete`
 
 | # | Component | What it is |
 |---|---|---|
-| **1** | Ribbon | grouped tools — History, File, **View**, Scenario — and the scenario's name |
+| **1** | Ribbon | grouped tools — History, File, **View**, AI, Scenario — and the scenario's name |
 | **2** | EXPECT panel | the step types that **wait for a reply** — drag one onto the canvas |
 | **3** | 🧑‍💼 Agent transfer | the newest EXPECT step — it matches the moment a human takes over ([Chapter 06](06-components.md#agent-transfer-and-reply-to-agent)) |
 | **4** | SEND panel | the step types that **send something** |

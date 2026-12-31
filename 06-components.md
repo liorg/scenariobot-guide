@@ -190,9 +190,10 @@ actually says, use a **Text** step with a match mode, or a code card.
 
 ## Pattern mode writes the pattern for you
 
-Choosing **pattern** replaces the message box with an assistant. Describe the
+Choosing **pattern** replaces the message box with an AI field — the **AI** icon
+beside its title says so. Describe the
 condition in your own words — Hebrew, English, Russian or Arabic — and press
-**✨ Generate**:
+**Generate regex**:
 
 > *an answer that starts with yes or confirm, in any capitalisation*
 
@@ -210,7 +211,11 @@ runs. **Read what came back and test it** before you rely on it — the sample
 box below is there for exactly that.
 
 You get back a working pattern, which you can edit by hand afterwards if you
-want. **Ctrl/Cmd + Enter** generates without reaching for the button.
+want. **Ctrl/Cmd + Enter** generates without reaching for the button. Three small
+shapes move on the button while it works.
+
+**When the AI is off** the icon is grey and the description box is gone; the regex
+field and the sample test stay, so you can write the pattern by hand.
 
 **Test it before you rely on it.** Below the pattern there's a box for sample
 messages, one per line. Each gets a ✅ or ❌ as you type — no need to run the
