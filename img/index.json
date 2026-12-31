@@ -650,7 +650,7 @@
         "sc-0-design": "Design — opens the canvas",
         "sc-0-playback": "Playback — replay it without sending",
         "sc-0-ai": "AI — opens the designer and continues the scenario",
-        "sc-ai-new": "AI Build — a new scenario, built with the assistant"
+        "sc-ai-new": "AI plus — a new scenario, built with the assistant"
       },
       "callouts": {
         "1": "sc-tab-1",

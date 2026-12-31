@@ -82,6 +82,14 @@ class Dia:
                  f'<circle cx="24" cy="24" r="19.4" stroke="{c[1]}" stroke-width="2.2"/>'
                  f'<path d="M24 7.2 38.2 33H9.8Z" stroke="{c[2]}" stroke-width="2.2"/>'
                  f'<text x="24" y="30" text-anchor="middle" font-size="12.5" class="t b">AI</text></g>')
+    def ai_plus(self, id_, x, y, s=34):
+        """The same mark in a plus: a new scenario with AI (AiPlusMark in the same file)."""
+        k = s / 48
+        self.raw(f'<g id="{id_}" transform="translate({x} {y}) scale({k:.4f})" fill="none" stroke-linejoin="round">'
+                 '<path d="M12 1.5H36a2.5 2.5 0 0 1 2.5 2.5V9.5H44a2.5 2.5 0 0 1 2.5 2.5V36a2.5 2.5 0 0 1-2.5 2.5H38.5V44a2.5 2.5 0 0 1-2.5 2.5H12A2.5 2.5 0 0 1 9.5 44V38.5H4A2.5 2.5 0 0 1 1.5 36V12A2.5 2.5 0 0 1 4 9.5H9.5V4A2.5 2.5 0 0 1 12 1.5Z" stroke="#0EA5C6" stroke-width="2.4"/>'
+                 '<circle cx="24" cy="24" r="17.4" stroke="#4F7DF3" stroke-width="2"/>'
+                 '<path d="M24 9 36.6 32H11.4Z" stroke="#A855F7" stroke-width="2"/>'
+                 '<text x="24" y="29.5" text-anchor="middle" font-size="11.5" class="t b">AI</text></g>')
     # ── annotation ───────────────────────────────────────────────────────
     def key(self, target_id, desc):
         """Register an element actions may target, without drawing a callout."""
@@ -216,9 +224,7 @@ d.tabs("sc-tab", 24, 16, ["My phones", "Scenarios", "Templates"], 1)
 d.text("sc-title", 28, 76, "2 scenarios", 14, "t b")
 d.btn("sc-filter", 396, 58, 180, "📱 All phones  \u25be", "ghost", 30)
 d.btn("sc-new", 586, 58, 90, "+ New", "primary", 30)
-d.rect("sc-ai-new", 684, 56, 92, 34)
-d.ai("sc-ai-new-mark", 690, 59, 28)
-d.text("sc-ai-new-label", 746, 77, "Build", 11, "t b", "middle", f"fill:{C['pri']}")
+d.ai_plus("sc-ai-new", 684, 56, 34)
 for i, (nm, desc, st, col, bg, ph) in enumerate([
         ("welcome_flow", "greets a new lead", "active", C["ok"], C["okL"], "Sales · 972501234567"),
         ("survey", "three questions", "draft", "#868E96", "#F1F3F5", "Support · 972502222222")]):
@@ -242,7 +248,7 @@ d.note("sc-0-status", "draft or active — only an active one runs", 459, 318)
 d.note("sc-0-design", "Design — opens the canvas", 544, 318)
 d.note("sc-0-playback", "Playback — replay it without sending", 642, 318)
 d.note("sc-0-ai", "AI — opens the designer and continues the scenario", 712, 318)
-d.note("sc-ai-new", "AI Build — a new scenario, built with the assistant", 800, 73, (789, 73, 780, 73))
+d.note("sc-ai-new", "AI plus — a new scenario, built with the assistant", 800, 73, (789, 73, 721, 73))
 d.save()
 
 # ══════════════════════════════════════════════════ templates ══
