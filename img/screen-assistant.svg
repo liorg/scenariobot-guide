@@ -23,7 +23,7 @@
   <rect id="as-nav-0" x="40" y="35" width="66" height="18" rx="9" class="" style="fill:#EEF2FF"/>
   <text id="as-nav-0-text" x="73.0" y="48" font-size="10" class="t b" text-anchor="middle" style="fill:#3B5BDB">Phones</text>
   <text id="as-nav-1" x="122" y="48" font-size="10.5" class="t" text-anchor="start">Schedules</text>
-  <g id="ai-badge" transform="translate(420 28) scale(0.6667)" fill="none" stroke-linejoin="round"><rect x="1.5" y="1.5" width="45" height="45" rx="10" stroke="#0EA5C6" stroke-width="2.6"/><circle cx="24" cy="24" r="19.4" stroke="#4F7DF3" stroke-width="2.2"/><path d="M24 7.2 38.2 33H9.8Z" stroke="#A855F7" stroke-width="2.2"/><text x="24" y="30" text-anchor="middle" font-size="12.5" class="t b">AI</text></g>
+  <g id="ai-badge" transform="translate(420 28) scale(0.6667)" fill="none" stroke-linejoin="round" stroke-linecap="round"><rect x="1.5" y="1.5" width="45" height="45" rx="10" stroke="#0EA5C6" stroke-width="3"/><path d="M10.5 34 20 14.5 29.5 34Z" stroke="#A855F7" stroke-width="3.4"/><path d="M36.5 24V34" stroke="#4F7DF3" stroke-width="4"/><circle cx="36.5" cy="16.5" r="2.9" fill="#4F7DF3"/></g>
   <circle cx="451" cy="30" r="4.5" fill="#22C55E"/>
   <text id="as-theme" x="474" y="48" font-size="12" class="t-mut" text-anchor="start">☀</text>
   <text id="as-lang" x="498" y="48" font-size="10" class="t" text-anchor="start">🇺🇸 EN ▾</text>

@@ -73,23 +73,18 @@ class Dia:
         self.rect(f"{prefix}-head", x, y, w, h, cls="sub", rx=0)
         for key, cx, lbl in cols:
             self.text(f"{prefix}-th-{key}", cx, y + h/2 + 4, lbl.upper(), 9, "t-mut b")
-    def ai(self, id_, x, y, s=28, on=True):
-        """The AI mark: square, circle, triangle and AI inside (src/components/assistant/ThinkingShapes.jsx)."""
+    def ai(self, id_, x, y, s=28, on=True, frame='<rect x="1.5" y="1.5" width="45" height="45" rx="10"'):
+        """The AI mark: the logo's shapes spell "AI" (src/components/assistant/ThinkingShapes.jsx)."""
         c = ("#0EA5C6", "#4F7DF3", "#A855F7") if on else ("#94A3B8",) * 3
         k = s / 48
-        self.raw(f'<g id="{id_}" transform="translate({x} {y}) scale({k:.4f})" fill="none" stroke-linejoin="round">'
-                 f'<rect x="1.5" y="1.5" width="45" height="45" rx="10" stroke="{c[0]}" stroke-width="2.6"/>'
-                 f'<circle cx="24" cy="24" r="19.4" stroke="{c[1]}" stroke-width="2.2"/>'
-                 f'<path d="M24 7.2 38.2 33H9.8Z" stroke="{c[2]}" stroke-width="2.2"/>'
-                 f'<text x="24" y="30" text-anchor="middle" font-size="12.5" class="t b">AI</text></g>')
+        self.raw(f'<g id="{id_}" transform="translate({x} {y}) scale({k:.4f})" fill="none" stroke-linejoin="round" stroke-linecap="round">'
+                 f'{frame} stroke="{c[0]}" stroke-width="3"/>'
+                 f'<path d="M10.5 34 20 14.5 29.5 34Z" stroke="{c[2]}" stroke-width="3.4"/>'
+                 f'<path d="M36.5 24V34" stroke="{c[1]}" stroke-width="4"/>'
+                 f'<circle cx="36.5" cy="16.5" r="2.9" fill="{c[1]}"/></g>')
     def ai_plus(self, id_, x, y, s=34):
         """The same mark in a plus: a new scenario with AI (AiPlusMark in the same file)."""
-        k = s / 48
-        self.raw(f'<g id="{id_}" transform="translate({x} {y}) scale({k:.4f})" fill="none" stroke-linejoin="round">'
-                 '<path d="M12 1.5H36a2.5 2.5 0 0 1 2.5 2.5V9.5H44a2.5 2.5 0 0 1 2.5 2.5V36a2.5 2.5 0 0 1-2.5 2.5H38.5V44a2.5 2.5 0 0 1-2.5 2.5H12A2.5 2.5 0 0 1 9.5 44V38.5H4A2.5 2.5 0 0 1 1.5 36V12A2.5 2.5 0 0 1 4 9.5H9.5V4A2.5 2.5 0 0 1 12 1.5Z" stroke="#0EA5C6" stroke-width="2.4"/>'
-                 '<circle cx="24" cy="24" r="17.4" stroke="#4F7DF3" stroke-width="2"/>'
-                 '<path d="M24 9 36.6 32H11.4Z" stroke="#A855F7" stroke-width="2"/>'
-                 '<text x="24" y="29.5" text-anchor="middle" font-size="11.5" class="t b">AI</text></g>')
+        self.ai(id_, x, y, s, frame='<path d="M12 1.5H36a2.5 2.5 0 0 1 2.5 2.5V9.5H44a2.5 2.5 0 0 1 2.5 2.5V36a2.5 2.5 0 0 1-2.5 2.5H38.5V44a2.5 2.5 0 0 1-2.5 2.5H12A2.5 2.5 0 0 1 9.5 44V38.5H4A2.5 2.5 0 0 1 1.5 36V12A2.5 2.5 0 0 1 4 9.5H9.5V4A2.5 2.5 0 0 1 12 1.5Z"')
     # ── annotation ───────────────────────────────────────────────────────
     def key(self, target_id, desc):
         """Register an element actions may target, without drawing a callout."""

@@ -30,7 +30,7 @@
   <text id="ad-r-3-text" x="248.0" y="50" font-size="9.5" class="t b" text-anchor="middle" style="fill:#8896A7">Import</text>
   <rect id="ad-r-4" x="282" y="37" width="56" height="18" rx="9" class="" style="fill:#F1F5F9"/>
   <text id="ad-r-4-text" x="310.0" y="50" font-size="9.5" class="t b" text-anchor="middle" style="fill:#8896A7">Navigate</text>
-  <g id="rb-ai" transform="translate(352 30) scale(0.6667)" fill="none" stroke-linejoin="round"><rect x="1.5" y="1.5" width="45" height="45" rx="10" stroke="#0EA5C6" stroke-width="2.6"/><circle cx="24" cy="24" r="19.4" stroke="#4F7DF3" stroke-width="2.2"/><path d="M24 7.2 38.2 33H9.8Z" stroke="#A855F7" stroke-width="2.2"/><text x="24" y="30" text-anchor="middle" font-size="12.5" class="t b">AI</text></g>
+  <g id="rb-ai" transform="translate(352 30) scale(0.6667)" fill="none" stroke-linejoin="round" stroke-linecap="round"><rect x="1.5" y="1.5" width="45" height="45" rx="10" stroke="#0EA5C6" stroke-width="3"/><path d="M10.5 34 20 14.5 29.5 34Z" stroke="#A855F7" stroke-width="3.4"/><path d="M36.5 24V34" stroke="#4F7DF3" stroke-width="4"/><circle cx="36.5" cy="16.5" r="2.9" fill="#4F7DF3"/></g>
   <rect id="ad-save" x="398" y="37" width="56" height="18" rx="9" class="" style="fill:#EEF2FF"/>
   <text id="ad-save-text" x="426.0" y="50" font-size="9.5" class="t b" text-anchor="middle" style="fill:#3B5BDB">Save</text>
   <rect id="ad-publish" x="460" y="37" width="60" height="18" rx="9" class="" style="fill:#EBFBEE"/>
