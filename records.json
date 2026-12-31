@@ -1,6 +1,6 @@
 {
  "note": "One flat record per retrievable thing: a chapter, a section of a chapter, or an action. kind says which. An action's api block names the backend operation behind it; operations.json has them all.",
- "count": 484,
+ "count": 485,
  "records": [
   {
    "id": "01-what-it-does",
@@ -2778,6 +2778,14 @@
    "chapter": "19-api-reference",
    "url": null,
    "html": "19-api-reference.html#regex-ai"
+  },
+  {
+   "id": "19-api-reference#languages",
+   "kind": "section",
+   "text": "Languages",
+   "chapter": "19-api-reference",
+   "url": null,
+   "html": "19-api-reference.html#languages"
   },
   {
    "id": "19-api-reference#system",

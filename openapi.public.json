@@ -2,7 +2,7 @@
  "openapi": "3.1.0",
  "info": {
   "title": "ScenarioBot API",
-  "version": "2.0.0.59"
+  "version": "2.0.0.62"
  },
  "paths": {
   "/api/phones/": {
@@ -6822,7 +6822,7 @@
      "regex-ai"
     ],
     "summary": "Natural language → regex",
-    "description": "Qwen3 breaks the description into JSON conditions, and a deterministic compiler builds the regex. When samples are sent, each is tested against it.",
+    "description": "The model breaks the description into JSON conditions, and a deterministic compiler builds the regex. When samples are sent, each is tested against it. 503 AI_INACTIVE / AI_FEATURE_OFF when bot_config ai.status / ai.regex is off.",
     "operationId": "regex_ai_generate",
     "requestBody": {
      "content": {
@@ -6855,7 +6855,12 @@
        }
       }
      }
-    }
+    },
+    "security": [
+     {
+      "SupabaseJWT": []
+     }
+    ]
    }
   },
   "/api/ai/regex/test": {
@@ -6906,7 +6911,7 @@
      "regex-ai"
     ],
     "summary": "AI endpoint health",
-    "description": "Checks that the regex AI endpoint (vLLM) is reachable.",
+    "description": "Checks that the regex AI endpoint (rag-api) is reachable.",
     "operationId": "regex_ai_health",
     "responses": {
      "200": {
@@ -8928,7 +8933,7 @@
      "status": {
       "type": "string",
       "title": "Status",
-      "description": "new, blocked, override or unwanted (the number opted out — no PING)."
+      "description": "new, blocked, override, unwanted (the number opted out — no PING) or checker (the platform's checker phone — no PING)."
      },
      "contact_id": {
       "anyOf": [
@@ -8989,6 +8994,12 @@
       ],
       "title": "Ping Sender Id",
       "description": "Id of that PING record."
+     },
+     "custom_text": {
+      "type": "boolean",
+      "title": "Custom Text",
+      "description": "The user may send his own identification message instead of the opt-in notice.",
+      "default": false
      }
     },
     "type": "object",
@@ -8996,6 +9007,55 @@
      "status"
     ],
     "title": "CheckPhoneResponse"
+   },
+   "CheckerPhone": {
+    "properties": {
+     "id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Id",
+      "description": "Contact id, for reading its messages. Null before the first check."
+     },
+     "name": {
+      "type": "string",
+      "title": "Name",
+      "description": "Display name."
+     },
+     "number": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Number",
+      "description": "Number of the checker phone."
+     },
+     "last_message": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/MessageRow"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Latest message, if any."
+     }
+    },
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "title": "CheckerPhone"
    },
    "ClearResponse": {
     "properties": {
@@ -9532,6 +9592,17 @@
    },
    "ContactsListResponse": {
     "properties": {
+     "checker": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/CheckerPhone"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The platform's checker phone (bot_config canary.prober_numbers). Read-only, and not part of contacts."
+     },
      "contacts": {
       "items": {
        "$ref": "#/components/schemas/ContactWithLastMessage"
@@ -9778,6 +9849,25 @@
       ],
       "title": "Lang",
       "description": "PING language. If omitted: the existing contact's language, then the phone owner's language."
+     },
+     "custom_text": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 1000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Custom Text",
+      "description": "Own identification message instead of the platform's opt-in notice. Only for users listed in bot_config ping.custom_text_emails."
+     },
+     "bot_owner_approved": {
+      "type": "boolean",
+      "title": "Bot Owner Approved",
+      "description": "Required with custom_text: the owner of the bot knows about the test and approved it.",
+      "default": false
      }
     },
     "type": "object",

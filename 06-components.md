@@ -214,7 +214,7 @@ You get back a working pattern, which you can edit by hand afterwards if you
 want. **Ctrl/Cmd + Enter** generates without reaching for the button. Three small
 shapes move on the button while it works.
 
-**When the AI is off** the icon is grey and the description box is gone; the regex
+**When the AI is off** the icon and the description box are not shown; the regex
 field and the sample test stay, so you can write the pattern by hand.
 
 **Test it before you rely on it.** Below the pattern there's a box for sample

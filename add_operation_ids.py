@@ -53,6 +53,19 @@ MODE_ONLY: dict[str, str] = {
     "phone_docker_status_update": "internal",
     "phone_seed_template_test": "internal",
     "phone_check_contact_create": "internal",
+    "application_last_edits": "internal",
+    "application_list": "internal",
+    "application_retrieve": "internal",
+    "application_update": "internal",
+    "invitation_accept": "internal",
+    "invitation_lookup": "internal",
+    "invitation_register": "internal",
+    "member_invite": "internal",
+    "member_invite_cancel": "internal",
+    "member_list": "internal",
+    "member_update": "internal",
+    "ai_assistant_ask": "internal",
+    "ai_assistant_wizard": "internal",
 }
 
 OPERATION_IDS: dict[str, str] = {
@@ -245,6 +258,52 @@ OPERATION_IDS: dict[str, str] = {
     "routers/wa_override_ab.py:GET:/wa-test/where/{pnid}": "wa_test_where",
     "routers/wa_override_ab.py:GET:/wa-test/diag/{pnid}": "wa_test_diag",
     "routers/wa_override_ab.py:POST:/wa-test/switch/{pnid}/{slot}": "wa_test_switch",
+
+    # ── applications ────────────────────────────────────────
+    "routers/applications.py:POST:/applications/current/last-edits": "application_last_edits",
+    "routers/applications.py:GET:/applications": "application_list",
+    "routers/applications.py:GET:/applications/current": "application_retrieve",
+    "routers/applications.py:PATCH:/applications/current": "application_update",
+
+    # ── bot profile ────────────────────────────────────────
+    "routers/bot_profile.py:GET:/bot-profile/options": "bot_profile_options",
+    "routers/bot_profile.py:GET:/contacts/{contact_id}/agent-details": "contact_agent_details_retrieve",
+    "routers/bot_profile.py:PUT:/contacts/{contact_id}/agent-details": "contact_agent_details_update",
+    "routers/bot_profile.py:GET:/contacts/{contact_id}/profile": "contact_profile_retrieve",
+    "routers/bot_profile.py:PUT:/contacts/{contact_id}/profile": "contact_profile_update",
+
+    # ── members ────────────────────────────────────────
+    "routers/members.py:POST:/invitations/accept": "invitation_accept",
+    "routers/members.py:POST:/invitations/lookup": "invitation_lookup",
+    "routers/members.py:POST:/invitations/register": "invitation_register",
+    "routers/members.py:POST:/applications/current/invitations": "member_invite",
+    "routers/members.py:DELETE:/applications/current/invitations/{invitation_id}": "member_invite_cancel",
+    "routers/members.py:GET:/applications/current/members": "member_list",
+    "routers/members.py:PATCH:/applications/current/members/{user_id}": "member_update",
+
+    # ── rent meter ────────────────────────────────────────
+    "routers/rent_meter.py:POST:/rent/v2/budget/add": "rent_v2_budget_add",
+    "routers/rent_meter.py:GET:/rent/v2/budget": "rent_v2_budget_retrieve",
+    "routers/rent_meter.py:PUT:/rent/v2/budget": "rent_v2_budget_update",
+    "routers/rent_meter.py:GET:/rent/v2/phones": "rent_v2_list",
+    "routers/rent_meter.py:GET:/rent/v2/phones/{phone_id}/meter": "rent_v2_meter",
+    "routers/rent_meter.py:POST:/rent/v2/phones/{phone_id}": "rent_v2_start",
+    "routers/rent_meter.py:DELETE:/rent/v2/phones/{phone_id}": "rent_v2_stop",
+
+    # ── rest policy ────────────────────────────────────────
+    "routers/rest_policy.py:GET:/contacts/{contact_id}/agent-settings": "contact_agent_settings_retrieve",
+    "routers/rest_policy.py:PUT:/contacts/{contact_id}/agent-settings": "contact_agent_settings_update",
+    "routers/rest_policy.py:GET:/rest-policy/calendar": "rest_policy_calendar",
+    "routers/rest_policy.py:GET:/rest-policy/detect": "rest_policy_detect",
+    "routers/rest_policy.py:GET:/rest-policy/history": "rest_policy_history_list",
+    "routers/rest_policy.py:GET:/rest-policy/locations": "rest_policy_location_list",
+    "routers/rest_policy.py:GET:/rest-policy/me": "rest_policy_me_retrieve",
+    "routers/rest_policy.py:GET:/rest-policy/me/status": "rest_policy_me_status",
+    "routers/rest_policy.py:PUT:/rest-policy/me": "rest_policy_me_update",
+
+    # ── assistant ────────────────────────────────────────
+    "routers/ai_assistant.py:POST:/ai/ask/stream": "ai_assistant_ask",
+    "routers/ai_assistant.py:POST:/ai/wizard": "ai_assistant_wizard",
 }
 
 

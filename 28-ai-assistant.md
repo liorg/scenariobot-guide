@@ -82,9 +82,10 @@ actions:
 something in ScenarioBot, shows you where on the screen, and builds a scenario
 with you by asking one short question at a time.
 
-**How to get there:** the **AI** button in the top bar — a triangle in a circle
-in a square, with *AI* written inside. It is also on a phone's own screen, on
-every row of the **Scenarios** tab, and on the designer's ribbon.
+**How to get there:** the **AI** button in the top bar — a square frame with
+*AI* in it, where a triangle is the A, and a dot over a line is the i. It is also
+on a phone's own screen, on every row of the **Scenarios** tab, and on the
+designer's ribbon.
 
 **URL:** none of its own. It opens beside whatever screen you are on, and stays
 open as you move between screens.
@@ -275,8 +276,10 @@ Build and row buttons are not shown ([Chapter 27](27-team.md#three-permissions))
 on. Everything else in the product works as usual, and so do scenarios that were
 built with it: a running call does not use the assistant.
 
-The button checks by itself every minute, and clicking it while it is grey checks
-at once. While it is off, build in the designer by hand
+Every AI button is grey and cannot be pressed: in the top bar, on a phone's
+screen, on the **Scenarios** tab and on the designer's ribbon. An open chat
+closes, and the conversation is kept. The buttons check by themselves every
+minute and come back in colour. While the AI is off, build in the designer by hand
 ([Chapter 05](05-scenarios.md#creating-a-new-scenario)) and type a pattern into
 the regex field yourself.
 

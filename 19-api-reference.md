@@ -14,6 +14,7 @@ keywords:
   - integration
 related:
   - 18-api-explorer
+  - 28-ai-assistant
 actions:
   - id: try-endpoint-live
     description: Open the API console to try an endpoint
@@ -27,32 +28,41 @@ actions:
 ([Chapter 18](18-api-explorer.md)), or read the document at
 `https://api.grossman.bot/openapi.json`.
 
-Spec version **2.0.0.9**. Every summary, description and field note below comes
+Spec version **2.0.0.62**. Every summary, description and field note below comes
 from that document.
 
 ## Before anything else
 
-**Authentication.** Nearly every operation declares an `authorization` header.
-The spec marks it *optional* — an artefact of how it's generated — but in
-practice you need `Authorization: Bearer <token>`. The API Explorer fills it in
-from your login, which is why there's no field for it there.
+**Authentication.** Send `Authorization: Bearer <token>`, your Supabase access
+token. The document marks every operation that needs it (`SupabaseJWT`). The API
+Explorer fills it in from your login, which is why there's no field for it
+there. Open without a token: `/`, `/health`, the `i18n` texts, and the regex
+assistant's `test` and `health`.
 
-**The groups:** auth, phones, contacts, messages, notifications, scenarios,
-schedules, templates, plus a small `phone-contacts` group with one endpoint.
+**Always your own data.** `api.grossman.bot` works on what belongs to the
+signed-in user. Many operations list an `x-application-id` header; the product's
+own screens use it to work inside another
+[application](27-team.md). On `api.grossman.bot` it is ignored.
+
+**The groups:** phones, phone-contacts, contacts, bot-profile, messages,
+notifications, scenarios, schedules, templates, executions, rest-policy,
+regex-ai, ai and i18n.
 
 **422 means your input.** FastAPI returns a `detail` array naming the field, its
 location and what was wrong. Some endpoints also use 422 deliberately to report
 validation *issues* — publishing a scenario or a template does this.
 
-**Some endpoints are internal.** A few are wrapped in `internal_route` and are
-hidden from the published spec depending on the deployment mode. They are
-listed here where they are useful for diagnosis, marked *internal*.
+**Some endpoints are internal.** They serve the product's own screens and are
+not in the published document: signing in and account settings (`auth`), plans
+and billing, rentals and their SMS, members and invitations, scenario calls, and
+the AI assistant's chat. The ones useful for diagnosis are listed here, marked
+*internal*.
 
 ---
 
 ## Auth
 
-All under `/api/auth/`.
+All under `/api/auth/`, and all *internal*: they are not on `api.grossman.bot`.
 
 **The browser does not use these.** It signs in through supabase-js directly.
 These exist for service clients, for scripts and for Postman, and they return
@@ -235,7 +245,12 @@ an email address in that field, the token is not a Supabase token.
 | `POST /api/phones/{id}/logout` | log the phone out of WhatsApp |
 | `POST /api/phones/{id}/send/text` | send a message by hand |
 | `PATCH /api/phones/{id}` | `label`, `color`, `lang` — **nothing else can be changed** |
-| `DELETE /api/phones/{id}` | delete the phone |
+| `DELETE /api/phones/{id}` | start deleting the phone — see [below](#deleting-a-phone) |
+| `GET /api/phones/{id}/deletion` | the latest deletion: the countdown and each step, or `null` |
+| `POST /api/phones/{id}/deletion/cancel` | cancel it, before `delete_at` |
+| `GET /api/phones/{id}/mail/address` | the phone's inbox address; `provisioned: false` = not created yet |
+| `GET /api/phones/{id}/mail/threads?page=&search=` | its mail, one row per sender, newest first |
+| `GET /api/phones/{id}/mail/thread?sender=` | the mail from one sender, newest first; `before_at` + `before_id` for older |
 | `GET /api/phones/agents/health` | *internal* — health-checks every active agent host |
 | `POST /api/phones/{id}/templates/test` | *internal* — dry-run the seed templates, writing nothing |
 | `POST /api/phones/{id}/templates/check-contact` | *internal* — create `check_contact` if it is missing |
@@ -274,6 +289,18 @@ itself retries three times with a growing delay.
 inside its own try/except; a failure is logged and the phone is still returned.
 The other five templates are imported later — see
 [Chapter 08](08-templates.md#the-templates-you-start-with).
+
+### Deleting a phone
+
+`DELETE` does not delete at once. The status becomes `deleting`, and the phone
+is removed when the grace time is over (`grace_minutes`, `delete_at` in the
+answer) — with its container, its worker and every linked row except the
+mailbox. Export the scenarios meanwhile.
+
+Calling it again returns the deletion that is already open. A **rented phone
+answers 409**: end the rental instead. Canceling after the deletion started also
+answers 409, and so do most actions on a phone that is being deleted
+(`PHONE_DELETING`).
 
 ### Send text
 
@@ -319,10 +346,13 @@ phone. You will not call it from the Explorer in normal use.
 | `new` | no bot (agent) for this number |
 | `blocked` | the bot (agent) already has a real LID — it's linked, leave it alone |
 | `override` | a bot (agent) exists and can be reset and re-PINGed |
+| `unwanted` | the number opted out — no PING can be sent |
+| `checker` | the platform's own checker phone — no PING can be sent |
 
 It also returns `ping_step` — the state of the latest open PING, either
 `pending` or `waiting_reply` — plus `contact_id`, `contact_name`,
-`contact_number` and `ping_sender_id`.
+`contact_number`, `ping_sender_id` and `custom_text` (whether you may write your
+own first message).
 
 Note the wizard's three outcomes in [Chapter 04](04-contacts.md) map to these:
 **blocked** is the one that means "already linked, cancel."
@@ -335,9 +365,13 @@ Note the wizard's three outcomes in [Chapter 04](04-contacts.md) map to these:
   "target_number": "…",         // required, 7-15 digits, non-digits stripped
   "name": "Dana",               // new contacts default to the number
   "override_contact_id": "…",   // reset this contact and PING again
-  "lang": "he"                  // else the contact's, else the phone owner's
+  "lang": "he",                 // else the contact's, else the phone owner's
+  "custom_text": "…",           // your own first message, up to 1000 characters
+  "bot_owner_approved": true    // required with custom_text
 }
 ```
+
+`custom_text` works only for users the platform allowed it for.
 
 Creates, reuses or overrides the bot (agent), then **sends the PING in the bot (agent)'s
 language**. Any unlinked drafts that already carry a real LID are linked to this
@@ -371,22 +405,46 @@ bot (agent) but nothing works" case in [Chapter 16](16-troubleshooting.md).
 
 | Endpoint | Does |
 |---|---|
-| `GET /api/contacts?phone_id=…` | the phone's bots (agents), **most recently updated first** |
+| `GET /api/contacts?phone_id=…` | the phone's bots (agents), **latest conversation first**, each with its `last_message` |
 | `POST /api/contacts?phone_id=…` | create one directly |
 | `GET /api/contacts/{id}` | a **fresh** copy from the database |
 | `PATCH /api/contacts/{id}` | `name`, `email`, `tag`, `lid`, `lang` — only what you send |
-| `DELETE /api/contacts/{id}` | see below |
+| `DELETE /api/contacts/{id}` | deactivate it — see below |
+| `GET /api/contacts/{id}/conversation?limit=&before=` | the conversation, together with the drafts connected to it |
+| `POST /api/contacts/{id}/connect` | fill in the details of an unidentified one and make it active |
+| `POST /api/contacts/{id}/ignore` · `/unignore` | hide it, and bring it back |
 | `GET /api/contacts/{id}/messages` | raw stored rows, oldest first |
 | `GET /api/calls/{call_id}/messages` | every message of one scenario call, oldest first |
 
-**`DELETE` is a cascade.** It removes the bot (agent) **together with its messages
-and PING records**, unlinks drafts that pointed at it, and returns the number of
-deleted messages. Not a soft delete.
+**`DELETE` is a soft delete.** It sets `tag` to `inactive`. The messages, the
+PING records and the connected drafts are kept, and the bot (agent) leaves the
+list ([Chapter 04](04-contacts.md#deactivating-ignoring-restoring)).
+
+**`connect` may merge.** When no other bot (agent) on the phone has that number,
+it is updated in place (`mode: in_place`). When one does, that one becomes
+active and this one is connected to it as a draft (`mode: merged`);
+`move_messages` moves the messages too. If the two carry a different LID the
+answer is **409** `lid_conflict`, and `force: true` merges anyway.
+
+**The list also has `checker`** — the platform's checker phone, read-only and
+not one of `contacts`.
 
 `POST /api/contacts` takes `phone`, `name`, `email`, `tag` (default `new`),
 `lid`, `lang`. Without `lang` the phone owner's language is used. The body has
 no schema, so nothing is validated — prefer the handshake, which produces a
 verified bot (agent).
+
+### What the bot is, and its rules
+
+| Endpoint | Does |
+|---|---|
+| `GET /api/bot-profile/options` | the roles (`capabilities`) and `domains` you can choose from |
+| `GET` · `PUT /api/contacts/{id}/profile` | the bot's `capability_ids`, `domain_ids` and `bot_context` |
+| `GET` · `PUT /api/contacts/{id}/agent-details` | `agent_description` and the list of `business_rules` |
+
+Both `PUT`s **replace** what was there: send the whole list, and an empty list
+clears it. Limits: 50 roles, 50 domains, 2,000 characters of context, 4,000 of
+description and 50 rules.
 
 ### `GET /api/phones/{phone_id}/contacts/active`
 
@@ -465,7 +523,7 @@ Every write still goes through the phone, under
 | `GET /by-type/{event_type}` | **active** scenarios of type `trigger` or `scheduler` |
 | `GET /{scenario_id}` | one scenario, **config fields expanded** |
 | `PUT /{scenario_id}` | update — config is **merged**, only sent fields change |
-| `DELETE /{scenario_id}` | delete |
+| `DELETE /{scenario_id}` | delete — **409** while a schedule or a call still uses it |
 | `POST /{scenario_id}/publish` | validate, compile, activate |
 
 Page size comes from `bot_config` key `scenarios.paging` — it isn't a query
@@ -476,11 +534,23 @@ A row from `GET /api/scenarios/` carries one extra field the per-phone list
 doesn't: `phone` — `{ id, label, number, color }` — which is what lets a list
 spanning several phones say which one each scenario belongs to.
 
+### Export and import
+
+Also under `/api/phones/{phone_id}/scenarios/`:
+
+| Endpoint | Does |
+|---|---|
+| `POST /io/export-metadata` | `{ canvas }` → the templates it uses, to put in the exported file |
+| `POST /io/preview` | checks a file against this phone, **writing nothing**: a scenario with the same name, and what happens to each template |
+| `POST /io/commit` | imports it as a **draft**. `mode: new`, or `override` with `target_scenario_id` |
+
+`override` replaces the target scenario and unpublishes it.
+
 ### Publish
 
-> Validates components, scheduler templates and Deno code, compiles on the
-> Worker, then sets status to active. Returns **422 with issues** when a check
-> fails.
+> Validates components, scheduler templates, trusted domains in script URLs and
+> Deno code, compiles on the Worker, then sets status to active. Returns **422
+> with issues** when a check fails.
 
 That's the three-check sequence from [Chapter 05](05-scenarios.md), and note
 that a failed publish comes back as a 422 carrying the issue list, not a plain
@@ -502,6 +572,7 @@ required. Everything visual lives **inside `config`**:
 | `bot_contact` | `config.bot_contact` |
 | `event_type` | `trigger` or `scheduler` (default `scheduler`) |
 | `priority` | match priority when several scenarios match (default **15**) |
+| `end_message` | `config.end_message` — sent before the 🏁; missing = `the end`, empty = nothing |
 
 `event_type` is defined here precisely: **trigger** starts on an incoming
 message, **scheduler** is started by a schedule.
@@ -686,7 +757,7 @@ Duplicating one scenario onto several phones against a single bot (agent) —
 
 | Endpoint | Does |
 |---|---|
-| `GET /executions/` | the list, each row with a `pending` count |
+| `GET /executions/?page=` | the list, newest first, paged; each row with a `pending` count |
 | `GET /executions/sources` | your phones, with how many scenarios each has |
 | `GET /executions/contacts?q=&limit=` | search your active bots (agents) |
 | `GET /executions/seek/{number}` | which of your phones that bot (agent) is linked on |
@@ -751,15 +822,16 @@ non-zero, run is refused — poll the list rather than retrying.
 
 | Endpoint | Does |
 |---|---|
-| `GET /api/notifications/` | newest first; `limit` (50), `offset`, `unread_only` |
-| `GET /api/notifications/unread-count` | `{ count }` — what the bell shows |
+| `GET /api/notifications/` | newest first; `limit` (50), `offset`, `unread_only`, `level` |
+| `GET /api/notifications/unread-count` | `{ count, system }` — what the bell shows; `system` = the important ones |
 | `POST /api/notifications/` | create an unread notification |
 | `POST /api/notifications/mark-read` | mark ids read — **empty list marks everything** |
-| `DELETE /api/notifications/{id}` | delete — returns `{ ok: true }` even for an unknown id |
+| `DELETE /api/notifications/?read_only=` | delete all of yours, or only the read ones |
+| `DELETE /api/notifications/{id}` | delete one — returns `{ ok: true }` even for an unknown id |
 
 `NotificationCreate` requires `user_id`, `title` and `message`, and takes
-`phone_id`, `log_level` (`info`, `success`, `warning`, `error` — default
-`info`), `is_send`, `source` and a free-form `extra` object.
+`phone_id`, `log_level` (`info`, `success`, `warning`, `error`, `system` —
+default `info`; `system` is always emailed), `is_send`, `source` and a free-form `extra` object.
 
 **`source` is how notifications are told apart.** Every finished scenario
 writes one with `source: "call_summary"`, and its `extra` carries `call_id`,
@@ -784,6 +856,7 @@ side is [Chapter 26](26-rest.md).
 | `GET /api/rest-policy/detect` | zone from the caller's IP plus `tz`, with a suggested mode and the nearest location |
 | `GET /api/rest-policy/locations` | the cities that have a loaded calendar, with each one's candle-lighting minutes |
 | `GET /api/rest-policy/calendar` | windows for one `location_key`, `days` ahead |
+| `GET /api/rest-policy/history?contact_id=` | the changes of your default, or of one bot |
 | `GET /api/contacts/{id}/agent-settings` | one bot's type, its own policy, the effective one, and its status |
 | `PUT /api/contacts/{id}/agent-settings` | set the type; `reset_rest_policy` drops the bot's own copy |
 
@@ -804,9 +877,10 @@ this section is only the HTTP surface behind it.
 
 | Endpoint | Does |
 |---|---|
-| `POST /ai/regex/generate` | a description → a regular expression |
-| `POST /ai/regex/test` | try a regex against sample messages; no AI involved |
-| `GET /ai/regex/health` | whether the AI service is up and serving the right model |
+| `GET /api/ai/status` | is the AI on: `active`, and `features` — `regex` and `assistant` |
+| `POST /api/ai/regex/generate` | a description → a regular expression |
+| `POST /api/ai/regex/test` | try a regex against sample messages; no AI involved |
+| `GET /api/ai/regex/health` | whether the AI service answers |
 
 ```json
 { "request": "an answer starting with yes or confirm", "samples": ["yes", "no"] }
@@ -820,7 +894,24 @@ Limits: the description is capped at **500 characters** and **20 samples**.
 **Read the status code before the message.** `400` means your input, `422`
 means the model could not produce something usable — rewording usually fixes
 it — and `502`/`503` mean the AI service itself is unreachable, which no
-rewording will help.
+rewording will help. A `503` with `AI_INACTIVE` or `AI_FEATURE_OFF` means the AI
+was switched off; `GET /api/ai/status` says the same.
+
+**The assistant's chat is not in the public API.** `POST /api/ai/ask/stream` and
+`POST /api/ai/wizard` are *internal* and serve the assistant on the screen
+([Chapter 28](28-ai-assistant.md)).
+
+---
+
+## Languages
+
+| Endpoint | Does |
+|---|---|
+| `GET /api/i18n/meta` | the languages there are — no token needed |
+| `GET /api/i18n/bundle/{lang}` | all the texts of the interface in one language — no token needed |
+| `GET /api/i18n/geo` | the country of the caller, for a first language — no token needed |
+| `GET` · `PUT /api/i18n/prefs` | your interface language, your languages (up to four) and countries |
+| `POST /api/i18n/cache/clear` | reload the texts on the server |
 
 ---
 
@@ -848,7 +939,8 @@ These three are **not** under `/api`.
 | Why won't this template publish? | `POST /…/templates/{id}/validate` |
 | Did the schedule fire? | `GET /api/schedules/{id}/calls` |
 | Is my token what I think it is? | `GET /api/auth/me` |
-| Is the regex assistant down? | `GET /ai/regex/health` — `ok:false` means it is |
+| Is the AI switched on? | `GET /api/ai/status` |
+| Is the regex assistant down? | `GET /api/ai/regex/health` — `ok:false` means it is |
 | Why are a phone's starting templates missing? | `POST /api/phones/{id}/templates/test` *(internal)* |
 | What happened inside that call? | `GET /api/schedules/calls/{call_id}/events` |
 
