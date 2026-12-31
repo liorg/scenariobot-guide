@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" role="img" aria-label="The AI assistant beside the page">
+  <title>The AI assistant beside the page</title>
+
+  <style>
+    .bg{fill:#F7F9FC}.panel{fill:#FFFFFF;stroke:#E4EAF4;stroke-width:1.5}
+    .sub{fill:#F1F5F9;stroke:#E4EAF4;stroke-width:1}.line{stroke:#E4EAF4}
+    .t{font-family:'Segoe UI',Tahoma,sans-serif;fill:#1A2332}
+    .t-mut{font-family:'Segoe UI',Tahoma,sans-serif;fill:#8896A7}
+    .t-dis{font-family:'Segoe UI',Tahoma,sans-serif;fill:#BCC5D3}
+    .b{font-weight:700}.mono{font-family:Consolas,'JetBrains Mono',monospace}
+    .cal{fill:#7048E8}
+    .cal-t{font-family:'Segoe UI',Tahoma,sans-serif;fill:#FFF;font-weight:700;font-size:11px}
+    .dash{stroke:#7048E8;stroke-width:1.2;stroke-dasharray:3 3;fill:none}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#0F1420}.panel{fill:#171D2B;stroke:#2A3347}.sub{fill:#1F2738;stroke:#2A3347}
+      .line{stroke:#2A3347}.t{fill:#E6EAF2}.t-mut{fill:#7D8899}.t-dis{fill:#4F5A6B}
+      .cal{fill:#9775FA}.dash{stroke:#9775FA}
+    }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="980" height="560" rx="10"/>
+  <rect id="as-bar" x="20" y="20" width="560" height="48" rx="0" class="panel"/>
+  <rect id="as-nav-0" x="40" y="35" width="66" height="18" rx="9" class="" style="fill:#EEF2FF"/>
+  <text id="as-nav-0-text" x="73.0" y="48" font-size="10" class="t b" text-anchor="middle" style="fill:#3B5BDB">Phones</text>
+  <text id="as-nav-1" x="122" y="48" font-size="10.5" class="t" text-anchor="start">Schedules</text>
+  <g id="ai-badge" transform="translate(420 28) scale(0.6667)" fill="none" stroke-linejoin="round"><rect x="1.5" y="1.5" width="45" height="45" rx="10" stroke="#0EA5C6" stroke-width="2.6"/><circle cx="24" cy="24" r="19.4" stroke="#4F7DF3" stroke-width="2.2"/><path d="M24 7.2 38.2 33H9.8Z" stroke="#A855F7" stroke-width="2.2"/><text x="24" y="30" text-anchor="middle" font-size="12.5" class="t b">AI</text></g>
+  <circle cx="451" cy="30" r="4.5" fill="#22C55E"/>
+  <text id="as-theme" x="474" y="48" font-size="12" class="t-mut" text-anchor="start">☀</text>
+  <text id="as-lang" x="498" y="48" font-size="10" class="t" text-anchor="start">🇺🇸 EN ▾</text>
+  <rect id="as-page" x="20" y="68" width="560" height="472" rx="0" class="sub"/>
+  <text id="as-page-title" x="44" y="104" font-size="15" class="t b" text-anchor="start">My Phones</text>
+  <rect id="as-phone-0" x="44" y="126" width="248" height="116" rx="12" class="panel"/>
+  <text id="as-phone-0-name" x="62" y="154" font-size="12.5" class="t b" text-anchor="start">Sales</text>
+  <text id="as-phone-0-num" x="62" y="172" font-size="10.5" class="t-mut" text-anchor="start">972501234567</text>
+  <rect id="as-phone-0-manage" x="62" y="194" width="96" height="28" rx="8" class="panel"/>
+  <text id="as-phone-0-manage-label" x="110.0" y="212.0" font-size="11" class="t b" text-anchor="middle">Manage</text>
+  <rect id="as-phone-1" x="306" y="126" width="248" height="116" rx="12" class="panel"/>
+  <text id="as-phone-1-name" x="324" y="154" font-size="12.5" class="t b" text-anchor="start">Support</text>
+  <text id="as-phone-1-num" x="324" y="172" font-size="10.5" class="t-mut" text-anchor="start">972501234568</text>
+  <rect id="as-phone-1-manage" x="324" y="194" width="96" height="28" rx="8" class="panel"/>
+  <text id="as-phone-1-manage-label" x="372.0" y="212.0" font-size="11" class="t b" text-anchor="middle">Manage</text>
+  <rect id="ast-panel" x="588" y="20" width="340" height="520" rx="0" class="panel"/>
+  <rect id="ast-edge" x="584" y="250" width="5" height="48" rx="3" class="" style="fill:#3B5BDB"/>
+  <text id="ast-title" x="606" y="49" font-size="14" class="t b" text-anchor="start">AI assistant</text>
+  <rect id="ast-dark" x="842" y="30" width="32" height="30" rx="8" class="panel"/>
+  <text id="ast-dark-label" x="858.0" y="49.0" font-size="11" class="t b" text-anchor="middle">🌙</text>
+  <rect id="ast-close" x="882" y="30" width="32" height="30" rx="8" class="panel"/>
+  <text id="ast-close-label" x="898.0" y="49.0" font-size="11" class="t b" text-anchor="middle">✕</text>
+  <line x1="588" y1="70" x2="928" y2="70" class="line"/>
+  <rect id="ast-question" x="606" y="88" width="216" height="32" rx="10" class="" style="fill:#EEF2FF"/>
+  <text id="ast-question-t" x="620" y="108" font-size="11.5" class="t" text-anchor="start" style="fill:#1A2332">How do I create a scenario?</text>
+  <rect id="ast-answer" x="600" y="130" width="316" height="108" rx="8" class="" style="fill:none"/>
+  <text id="ast-answer-0" x="606" y="150" font-size="11.5" class="t" text-anchor="start">Go to Phones and open the Scenarios tab.</text>
+  <text id="ast-answer-1" x="606" y="173" font-size="11.5" class="t" text-anchor="start">1. Press + New and pick the phone.</text>
+  <text id="ast-answer-2" x="606" y="196" font-size="11.5" class="t" text-anchor="start">2. Give it a name and choose the bot (agent).</text>
+  <text id="ast-answer-3" x="606" y="219" font-size="11.5" class="t" text-anchor="start">3. Press Design and build the steps.</text>
+  <rect id="ast-action" x="606" y="248" width="210" height="32" rx="8" class="" style="fill:none;stroke:#3B5BDB;stroke-width:1.5"/>
+  <text id="ast-action-t" x="711" y="268" font-size="10.5" class="t b" text-anchor="middle" style="fill:#3B5BDB">Show where to create a scenario</text>
+  <rect id="ast-question-2" x="606" y="306" width="206" height="32" rx="10" class="" style="fill:#EEF2FF"/>
+  <text id="ast-question-2-t" x="620" y="326" font-size="11.5" class="t" text-anchor="start" style="fill:#1A2332">Can I copy one to a phone?</text>
+  <g id="ast-thinking" transform="translate(606 354)" fill="none" stroke="#8593A5" stroke-width="1.8" stroke-linejoin="round"><path d="M8 2 15 14H1Z"/><circle cx="28" cy="8" r="6.3"/><rect x="42" y="2" width="12" height="12" rx="1.5"/></g>
+  <line x1="588" y1="446" x2="928" y2="446" class="line"/>
+  <rect id="ast-page-only" x="606" y="460" width="13" height="13" rx="3" class="panel"/>
+  <text id="ast-page-only-t" x="626" y="471" font-size="10.5" class="t-mut" text-anchor="start">Search this page only</text>
+  <text id="ast-new" x="910" y="471" font-size="10.5" class="t-mut" text-anchor="end" style="text-decoration:underline">New chat</text>
+  <rect id="ast-input" x="606" y="486" width="234" height="36" rx="9" class="sub"/>
+  <text id="ast-input-ph" x="620" y="508" font-size="11" class="t-mut" text-anchor="start">Ask about the system…</text>
+  <rect id="ast-send" x="850" y="486" width="62" height="36" rx="8" class="" style="fill:#3B5BDB"/>
+  <text id="ast-send-label" x="881.0" y="508.0" font-size="11" class="t b" text-anchor="middle" style="fill:#FFFFFF">Send</text>
+  <g id="callout-1">
+    <circle cx="436" cy="92" r="11" class="cal"/>
+    <text x="436" y="96" class="cal-t" text-anchor="middle">1</text>
+  </g>
+  <path class="dash" d="M 436 81 L 436 62"/>
+  <g id="callout-2">
+    <circle cx="556" cy="274" r="11" class="cal"/>
+    <text x="556" y="278" class="cal-t" text-anchor="middle">2</text>
+  </g>
+  <path class="dash" d="M 567 274 L 582 274"/>
+  <g id="callout-3">
+    <circle cx="858" cy="86" r="11" class="cal"/>
+    <text x="858" y="90" class="cal-t" text-anchor="middle">3</text>
+  </g>
+  <path class="dash" d="M 858 75 L 858 62"/>
+  <g id="callout-4">
+    <circle cx="954" cy="45" r="11" class="cal"/>
+    <text x="954" y="49" class="cal-t" text-anchor="middle">4</text>
+  </g>
+  <path class="dash" d="M 943 45 L 916 45"/>
+  <g id="callout-5">
+    <circle cx="954" cy="180" r="11" class="cal"/>
+    <text x="954" y="184" class="cal-t" text-anchor="middle">5</text>
+  </g>
+  <path class="dash" d="M 943 180 L 880 180"/>
+  <g id="callout-6">
+    <circle cx="954" cy="264" r="11" class="cal"/>
+    <text x="954" y="268" class="cal-t" text-anchor="middle">6</text>
+  </g>
+  <path class="dash" d="M 943 264 L 820 264"/>
+  <g id="callout-7">
+    <circle cx="760" cy="467" r="11" class="cal"/>
+    <text x="760" y="471" class="cal-t" text-anchor="middle">7</text>
+  </g>
+  <path class="dash" d="M 749 467 L 734 467"/>
+  <g id="callout-8">
+    <circle cx="954" cy="467" r="11" class="cal"/>
+    <text x="954" y="471" class="cal-t" text-anchor="middle">8</text>
+  </g>
+  <path class="dash" d="M 943 467 L 914 467"/>
+</svg>

@@ -73,6 +73,15 @@ class Dia:
         self.rect(f"{prefix}-head", x, y, w, h, cls="sub", rx=0)
         for key, cx, lbl in cols:
             self.text(f"{prefix}-th-{key}", cx, y + h/2 + 4, lbl.upper(), 9, "t-mut b")
+    def ai(self, id_, x, y, s=28, on=True):
+        """The AI mark: square, circle, triangle and AI inside (src/components/assistant/ThinkingShapes.jsx)."""
+        c = ("#0EA5C6", "#4F7DF3", "#A855F7") if on else ("#94A3B8",) * 3
+        k = s / 48
+        self.raw(f'<g id="{id_}" transform="translate({x} {y}) scale({k:.4f})" fill="none" stroke-linejoin="round">'
+                 f'<rect x="1.5" y="1.5" width="45" height="45" rx="10" stroke="{c[0]}" stroke-width="2.6"/>'
+                 f'<circle cx="24" cy="24" r="19.4" stroke="{c[1]}" stroke-width="2.2"/>'
+                 f'<path d="M24 7.2 38.2 33H9.8Z" stroke="{c[2]}" stroke-width="2.2"/>'
+                 f'<text x="24" y="30" text-anchor="middle" font-size="12.5" class="t b">AI</text></g>')
     # ── annotation ───────────────────────────────────────────────────────
     def key(self, target_id, desc):
         """Register an element actions may target, without drawing a callout."""
@@ -202,16 +211,19 @@ d.note("ct-0-edit", "Edit \u2014 name, language, rest, domain & role, agent", 96
 d.save()
 
 # ══════════════════════════════════════════════════ scenarios ══
-d = Dia("screen-scenarios", 790, 336, "The scenarios tab", "05-scenarios", "/phones/scenarios")
+d = Dia("screen-scenarios", 830, 336, "The scenarios tab", "05-scenarios", "/phones/scenarios")
 d.tabs("sc-tab", 24, 16, ["My phones", "Scenarios", "Templates"], 1)
 d.text("sc-title", 28, 76, "2 scenarios", 14, "t b")
-d.btn("sc-filter", 430, 58, 190, "📱 All phones  \u25be", "ghost", 30)
-d.btn("sc-new", 630, 58, 106, "+ New", "primary", 30)
+d.btn("sc-filter", 396, 58, 180, "📱 All phones  \u25be", "ghost", 30)
+d.btn("sc-new", 586, 58, 90, "+ New", "primary", 30)
+d.rect("sc-ai-new", 684, 56, 92, 34)
+d.ai("sc-ai-new-mark", 690, 59, 28)
+d.text("sc-ai-new-label", 746, 77, "Build", 11, "t b", "middle", f"fill:{C['pri']}")
 for i, (nm, desc, st, col, bg, ph) in enumerate([
         ("welcome_flow", "greets a new lead", "active", C["ok"], C["okL"], "Sales · 972501234567"),
         ("survey", "three questions", "draft", "#868E96", "#F1F3F5", "Support · 972502222222")]):
     ry = 108 + i * 104
-    d.rect(f"sc-{i}", 24, ry, 712, 92, rx=12)
+    d.rect(f"sc-{i}", 24, ry, 752, 92, rx=12)
     d.text(f"sc-{i}-name", 44, ry + 24, nm, 14, "t b")
     d.text(f"sc-{i}-desc", 44, ry + 42, desc, 11, "t-mut")
     d.chip(f"sc-{i}-phone", 44, ry + 54, 184, f"📱 {ph}", C["pri"], C["priL"], 9)
@@ -219,15 +231,18 @@ for i, (nm, desc, st, col, bg, ph) in enumerate([
     d.chip(f"sc-{i}-status", 430, ry + 32, 58, st, col, bg)
     d.btn(f"sc-{i}-design", 500, ry + 28, 88, "🧩 Design", "ghost", 26)
     d.btn(f"sc-{i}-playback", 596, ry + 28, 92, "▶ Playback", "ghost", 26)
-    d.text(f"sc-{i}-delete", 712, ry + 46, "🗑", 13, "t-mut", "middle")
+    d.ai(f"sc-{i}-ai", 698, ry + 27, 28)
+    d.text(f"sc-{i}-delete", 750, ry + 46, "🗑", 13, "t-mut", "middle")
 d.note("sc-tab-1", "Scenarios sits next to My phones — not inside a phone", 282, 31, (271, 31, 262, 31))
-d.note("sc-filter", "Every phone, or just one — the filter is in the address", 410, 73, (421, 73, 427, 73))
-d.note("sc-new", "New scenario — on \u201cAll phones\u201d you pick the phone first", 760, 73, (749, 73, 740, 73))
+d.note("sc-filter", "Every phone, or just one — the filter is in the address", 376, 73, (387, 73, 393, 73))
+d.note("sc-new", "New scenario — on \u201cAll phones\u201d you pick the phone first", 631, 36, (631, 47, 631, 56))
 d.note("sc-0-phone", "Which phone it belongs to — shown only on \u201cAll phones\u201d", 134, 318)
 d.note("sc-0-contact", "The bot (agent) this scenario talks to", 326, 318)
 d.note("sc-0-status", "draft or active — only an active one runs", 459, 318)
 d.note("sc-0-design", "Design — opens the canvas", 544, 318)
 d.note("sc-0-playback", "Playback — replay it without sending", 642, 318)
+d.note("sc-0-ai", "AI — opens the designer and continues the scenario", 712, 318)
+d.note("sc-ai-new", "AI Build — a new scenario, built with the assistant", 800, 73, (789, 73, 780, 73))
 d.save()
 
 # ══════════════════════════════════════════════════ templates ══
@@ -587,16 +602,18 @@ d = Dia("screen-designer", 1000, 620, "The scenario designer", "05-scenarios",
 d.rect("designer-ribbon", 20, 16, 960, 48, rx=10)
 d.text("dr-back", 36, 45, "\u2303 Back", 11, "t b")
 _grp = [("HISTORY", ["Undo", "Redo"]), ("FILE", ["Export", "Import"]),
-        ("VIEW", ["Navigate", "Components"]), ("SCENARIO", ["Save", "Publish", "Settings", "Help"])]
+        ("VIEW", ["Navigate", "Components"]), ("AI", ["AI"]), ("SCENARIO", ["Save", "Publish", "Settings", "Help"])]
 _x = 104
 for gname, items in _grp:
     _x0 = _x
     for it in items:
+        if it == "AI":
+            d.ai("rb-ai", _x + 1, 21, 28); _x += 40; continue
         on = it == "Save"
         d.chip(f"dr-{it.lower()}", _x, 26, 56, it, C["pri"] if on else "#8896A7",
                C["priL"] if on else "#F1F5F9", 9.5)
         _x += 62
-    d.text(f"dr-grp-{gname.lower()}", (_x0 + _x - 62) / 2 + 28, 58, gname, 7.5, "t-mut b", "middle")
+    if gname != "AI": d.text(f"dr-grp-{gname.lower()}", (_x0 + _x - 62) / 2 + 28, 58, gname, 7.5, "t-mut b", "middle")
     d.line(_x - 2, 24, _x - 2, 56); _x += 10
 d.text("dr-unsaved", 962, 45, "\u25CF Unsaved", 9.5, "t-mut", "end")
 
@@ -646,7 +663,8 @@ d.chip("sb-interval", 104, 592, 46, "3m", "#8896A7", "#F1F5F9", 9)
 d.chip("sb-draft", 892, 592, 42, "draft", "#8896A7", "#F1F5F9", 9)
 d.text("sb-unsaved", 980, 602, "\u25CF Unsaved", 9, "t-mut", "end")
 
-d.note("designer-ribbon", "Grouped tools \u2014 History, File, View, Scenario", 500, 8, (500, 14, 500, 22))
+d.key("rb-ai", "AI \u2014 opens the assistant beside the canvas")
+d.note("designer-ribbon", "Grouped tools \u2014 History, File, View, AI, Scenario", 500, 8, (500, 14, 500, 22))
 d.note("panel-expect", "EXPECT \u2014 what the bot sends, then waits on", 250, 133, (239, 133, 212, 133))
 d.note("pe-6", "Agent transfer, the newest EXPECT step", 250, 478, (239, 478, 212, 478))
 d.note("panel-send", "SEND \u2014 what the reply side supplies", 750, 133, (761, 133, 788, 133))
@@ -1179,7 +1197,8 @@ for i2, lab in enumerate(["Schedules", "Parallel Executions", "Rented phones"]):
     x = 158 + sum(len(l) * 6.4 + 26 for l in ["Schedules", "Parallel Executions"][:i2])
     d.text(f"tb-nav-{i2+1}", x, 46, lab, 10.5, "t")
 d.text("tb-advanced", 646, 46, "\U0001F48E Advanced", 10, "t b", style=f"fill:{C['pri']}")
-d.chip("tb-ai", 736, 32, 40, "\u25CF AI", "#8896A7", "#F1F5F9", 9)
+d.ai("tb-ai", 744, 27, 30)
+d.raw(f'<circle cx="773" cy="29" r="4" fill="#22C55E"/>')
 d.chip("tb-rest-badge", 782, 32, 34, "\U0001F4A4", "#8896A7", "#F1F5F9", 10)
 d.text("tb-theme", 834, 46, "\u2600", 12, "t-mut")
 d.text("tb-api", 862, 46, "</> API", 10, "t")
@@ -1189,7 +1208,7 @@ d.raw(f'<circle id="tb-avatar" cx="984" cy="42" r="13" fill="{C["pri"]}" fill-op
 
 d.note("tb-nav-0", "The four main screens", 120, 96, (120, 86, 120, 70))
 d.note("tb-advanced", "Advanced \u2014 the plan badge and what it unlocks", 560, 96, (571, 96, 646, 74))
-d.note("tb-ai", "AI and rest status, side by side", 760, 112, (760, 102, 760, 74))
+d.note("tb-ai", "The AI assistant and your rest status, side by side", 760, 112, (760, 102, 760, 74))
 d.note("tb-api", "API console \u2014 hidden until two-step is done", 880, 112, (880, 102, 876, 74))
 d.note("tb-avatar", "Your avatar \u2014 Settings, Privacy Policy, Help, Logout", 940, 96, (951, 96, 980, 72))
 d.save()
@@ -1843,6 +1862,113 @@ d.note("ap-me", "The account itself, not an application", 22, 104, (33, 104, 63,
 d.note("ap-app-0", "Your own \u2014 you are always its Owner", 488, 186, (477, 186, 440, 186))
 d.note("ap-app-1", "Somebody else's \u2014 the badge is what you may do in it", 488, 262, (477, 262, 440, 262))
 d.note("ap-tab", "Per browser tab, so two tabs can be two applications", 488, 318, (477, 318, 410, 318))
+d.save()
+
+# ══════════════════════════════════════════════════ the assistant ══
+d = Dia("screen-assistant", 980, 560, "The AI assistant beside the page", "28-ai-assistant", "/")
+d.rect("as-bar", 20, 20, 560, 48, rx=0)
+d.chip("as-nav-0", 40, 35, 66, "Phones", C["pri"], C["priL"], 10)
+d.text("as-nav-1", 122, 48, "Schedules", 10.5, "t")
+d.ai("ai-badge", 420, 28, 32)
+d.raw('<circle cx="451" cy="30" r="4.5" fill="#22C55E"/>')
+d.text("as-theme", 474, 48, "\u2600", 12, "t-mut")
+d.text("as-lang", 498, 48, "\U0001F1FA\U0001F1F8 EN \u25BE", 10, "t")
+d.rect("as-page", 20, 68, 560, 472, rx=0, cls="sub")
+d.text("as-page-title", 44, 104, "My Phones", 15, "t b")
+for i, nm in enumerate(["Sales", "Support"]):
+    d.rect(f"as-phone-{i}", 44 + i * 262, 126, 248, 116, rx=12)
+    d.text(f"as-phone-{i}-name", 62 + i * 262, 154, nm, 12.5, "t b")
+    d.text(f"as-phone-{i}-num", 62 + i * 262, 172, "97250123456" + str(7 + i), 10.5, "t-mut")
+    d.btn(f"as-phone-{i}-manage", 62 + i * 262, 194, 96, "Manage", "ghost", 28)
+d.rect("ast-panel", 588, 20, 340, 520, rx=0)
+d.rect("ast-edge", 584, 250, 5, 48, cls="", rx=3, style=f"fill:{C['pri']}")
+d.text("ast-title", 606, 49, "AI assistant", 14, "t b")
+d.btn("ast-dark", 842, 30, 32, "\U0001F319", "ghost", 30)
+d.btn("ast-close", 882, 30, 32, "\u2715", "ghost", 30)
+d.line(588, 70, 928, 70)
+d.rect("ast-question", 606, 88, 216, 32, cls="", rx=10, style=f"fill:{C['priL']}")
+d.text("ast-question-t", 620, 108, "How do I create a scenario?", 11.5, "t", style="fill:#1A2332")
+d.rect("ast-answer", 600, 130, 316, 108, cls="", rx=8, style="fill:none")
+for i, t in enumerate(["Go to Phones and open the Scenarios tab.", "1. Press + New and pick the phone.",
+                       "2. Give it a name and choose the bot (agent).", "3. Press Design and build the steps."]):
+    d.text(f"ast-answer-{i}", 606, 150 + i * 23, t, 11.5, "t")
+d.rect("ast-action", 606, 248, 210, 32, cls="", rx=8, style=f"fill:none;stroke:{C['pri']};stroke-width:1.5")
+d.text("ast-action-t", 711, 268, "Show where to create a scenario", 10.5, "t b", "middle", f"fill:{C['pri']}")
+d.rect("ast-question-2", 606, 306, 206, 32, cls="", rx=10, style=f"fill:{C['priL']}")
+d.text("ast-question-2-t", 620, 326, "Can I copy one to a phone?", 11.5, "t", style="fill:#1A2332")
+d.raw('<g id="ast-thinking" transform="translate(606 354)" fill="none" stroke="#8593A5" stroke-width="1.8" stroke-linejoin="round">'
+      '<path d="M8 2 15 14H1Z"/><circle cx="28" cy="8" r="6.3"/><rect x="42" y="2" width="12" height="12" rx="1.5"/></g>')
+d.line(588, 446, 928, 446)
+d.rect("ast-page-only", 606, 460, 13, 13, rx=3)
+d.text("ast-page-only-t", 626, 471, "Search this page only", 10.5, "t-mut")
+d.text("ast-new", 910, 471, "New chat", 10.5, "t-mut", "end", "text-decoration:underline")
+d.rect("ast-input", 606, 486, 234, 36, cls="sub", rx=9)
+d.text("ast-input-ph", 620, 508, "Ask about the system\u2026", 11, "t-mut")
+d.btn("ast-send", 850, 486, 62, "Send", "primary", 36)
+d.note("ai-badge", "The AI button \u2014 opens and closes the assistant", 436, 92, (436, 81, 436, 62))
+d.note("ast-edge", "Drag it to make the assistant wider or narrower", 556, 274, (567, 274, 582, 274))
+d.note("ast-dark", "Light or dark, for the assistant only", 858, 86, (858, 75, 858, 62))
+d.note("ast-close", "Close \u2014 the conversation is kept", 954, 45, (943, 45, 916, 45))
+d.note("ast-answer", "The answer, written as it is generated", 954, 180, (943, 180, 880, 180))
+d.note("ast-action", "Show where \u2014 opens the screen and marks the button", 954, 264, (943, 264, 820, 264))
+d.note("ast-page-only", "Search this page only", 760, 467, (749, 467, 734, 467))
+d.note("ast-new", "New chat \u2014 clears the conversation", 954, 467, (943, 467, 914, 467))
+d.save()
+
+# ══════════════════════════════════════════════════ the assistant in the designer ══
+d = Dia("screen-assistant-designer", 1000, 600, "The assistant beside the designer", "28-ai-assistant",
+        "/phones/scenarios/<phone>/<scenario>/design")
+d.rect("ad-ribbon", 20, 20, 580, 52, rx=0)
+for i, lab in enumerate(["Undo", "Redo", "Export", "Import", "Navigate"]):
+    d.chip(f"ad-r-{i}", 34 + i * 62, 37, 56, lab, "#8896A7", "#F1F5F9", 9.5)
+d.ai("rb-ai", 352, 30, 32)
+d.chip("ad-save", 398, 37, 56, "Save", C["pri"], C["priL"], 9.5)
+d.chip("ad-publish", 460, 37, 60, "Publish", C["ok"], C["okL"], 9.5)
+d.rect("ad-canvas", 20, 72, 580, 508, rx=0, cls="sub")
+d.chip("ad-start", 262, 92, 96, "\u25CF Start", "#2B8A3E", "#EBFBEE", 11)
+for i, (side, txt, col, new) in enumerate([("EXPECT \u00B7 Text", "Hello, how can I help?", C["pri"], 0), ("SEND \u00B7 Text", "I want to book a table", C["warn"], 0)]):
+    y = 134 + i * 104
+    d.text(f"ad-arrow-{i}", 310, y - 6, "\u2193", 13, "t-mut", "middle")
+    d.rect(f"ad-step-{i}", 150, y, 320, 76, rx=10, style=f"stroke:{C['pri']};stroke-width:2.5" if new else None)
+    d.text(f"ad-step-{i}-side", 168, y + 26, side, 10, "t b", style=f"fill:{col}")
+    d.text(f"ad-step-{i}-t", 168, y + 50, txt, 12.5, "t b")
+d.rect("ast-panel", 608, 20, 340, 560, rx=0)
+d.text("ast-title", 626, 44, "AI assistant", 14, "t b")
+d.text("ast-scenario", 626, 62, "\U0001F9E9 Book a table", 10.5, "t b", style=f"fill:{C['pri']}")
+d.line(608, 74, 948, 74)
+d.rect("ast-editor-card", 608, 74, 340, 96, cls="sub", rx=0)
+d.text("ast-editor-title", 626, 98, "In the editor now: 2 steps", 11.5, "t b")
+d.chip("ast-steps", 826, 85, 48, "Steps", C["pri"], C["priL"], 9.5)
+d.text("ast-json", 902, 98, "JSON", 10, "t-mut b", "middle")
+for i, (a_, b_, col) in enumerate([("Text", "Hello, how can I help?", C["pri"]), ("Input", "I want to book a table", C["warn"])]):
+    d.text(f"ast-st-{i}-n", 626, 124 + i * 22, str(i + 1), 10, "t-mut")
+    d.text(f"ast-st-{i}-a", 642, 124 + i * 22, a_, 10.5, "t b", style=f"fill:{col}")
+    d.text(f"ast-st-{i}-b", 716, 124 + i * 22, b_, 10.5, "t-mut")
+d.rect("ast-ans-1", 626, 190, 124, 28, cls="", rx=10, style=f"fill:{C['priL']}")
+d.text("ast-ans-1-t", 638, 208, "Which branch?", 11, "t", style="fill:#1A2332")
+d.rect("ast-ans-2", 758, 190, 62, 28, cls="", rx=10, style=f"fill:{C['priL']}")
+d.text("ast-ans-2-t", 770, 208, "Haifa", 11, "t", style="fill:#1A2332")
+d.text("ast-q", 626, 250, "What does the bot send now?", 12, "t")
+d.rect("ast-options", 620, 260, 316, 116, cls="", rx=8, style="fill:none")
+ox, oy = 626, 266
+for i, (lab, w) in enumerate([("Text", 54), ("Menu", 58), ("Buttons", 70), ("A code by SMS", 106), ("A code by mail", 106), ("A transfer to an agent", 148), ("Done", 56)]):
+    if ox + w > 934: ox, oy = 626, oy + 36
+    d.rect(f"ast-opt-{i}", ox, oy, w, 28, cls="", rx=8, style=f"fill:none;stroke:{C['pri']};stroke-width:1.4")
+    d.text(f"ast-opt-{i}-t", ox + w / 2, oy + 18, lab, 10.5, "t b", "middle", f"fill:{C['pri']}")
+    ox += w + 8
+d.line(608, 450, 948, 450)
+d.rect("ast-update", 626, 464, 148, 34, cls="", rx=8, style=f"fill:{C['ok']}")
+d.text("ast-update-t", 700, 485, "Update scenario +2", 11, "t b", "middle", "fill:#FFFFFF")
+d.btn("ast-export", 784, 464, 146, "Export to JSON", "ghost", 34)
+d.text("ast-leave", 626, 518, "Leave the scenario wizard", 10, "t-mut", "start", "text-decoration:underline")
+d.rect("ast-input", 626, 530, 234, 34, cls="sub", rx=9)
+d.text("ast-input-ph", 640, 551, "Pick one of the buttons above", 10.5, "t-mut")
+d.btn("ast-send", 868, 530, 62, "Send", "off", 34)
+d.note("rb-ai", "AI \u2014 opens and closes the assistant", 368, 92, (368, 81, 368, 64))
+d.note("ast-editor-card", "The scenario as it is on the canvas now, saved or not", 974, 122, (963, 122, 950, 122))
+d.note("ast-options", "The question, with its possible answers as buttons", 974, 316, (963, 316, 938, 316))
+d.note("ast-update", "Update scenario \u2014 puts the finished steps on the canvas", 700, 430, (700, 441, 700, 462))
+d.note("ast-export", "Export to JSON \u2014 the scenario as a file", 974, 481, (963, 481, 932, 481))
 d.save()
 
 # Hand-drawn screens: the .svg in this folder is the artifact and is never

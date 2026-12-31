@@ -39,16 +39,18 @@
   <text id="dr-components-text" x="462.0" y="39" font-size="9.5" class="t b" text-anchor="middle" style="fill:#8896A7">Components</text>
   <text id="dr-grp-view" x="431.0" y="58" font-size="7.5" class="t-mut b" text-anchor="middle">VIEW</text>
   <line x1="494" y1="24" x2="494" y2="56" class="line"/>
-  <rect id="dr-save" x="506" y="26" width="56" height="18" rx="9" class="" style="fill:#EEF2FF"/>
-  <text id="dr-save-text" x="534.0" y="39" font-size="9.5" class="t b" text-anchor="middle" style="fill:#3B5BDB">Save</text>
-  <rect id="dr-publish" x="568" y="26" width="56" height="18" rx="9" class="" style="fill:#F1F5F9"/>
-  <text id="dr-publish-text" x="596.0" y="39" font-size="9.5" class="t b" text-anchor="middle" style="fill:#8896A7">Publish</text>
-  <rect id="dr-settings" x="630" y="26" width="56" height="18" rx="9" class="" style="fill:#F1F5F9"/>
-  <text id="dr-settings-text" x="658.0" y="39" font-size="9.5" class="t b" text-anchor="middle" style="fill:#8896A7">Settings</text>
-  <rect id="dr-help" x="692" y="26" width="56" height="18" rx="9" class="" style="fill:#F1F5F9"/>
-  <text id="dr-help-text" x="720.0" y="39" font-size="9.5" class="t b" text-anchor="middle" style="fill:#8896A7">Help</text>
-  <text id="dr-grp-scenario" x="627.0" y="58" font-size="7.5" class="t-mut b" text-anchor="middle">SCENARIO</text>
-  <line x1="752" y1="24" x2="752" y2="56" class="line"/>
+  <g id="rb-ai" transform="translate(507 21) scale(0.5833)" fill="none" stroke-linejoin="round"><rect x="1.5" y="1.5" width="45" height="45" rx="10" stroke="#0EA5C6" stroke-width="2.6"/><circle cx="24" cy="24" r="19.4" stroke="#4F7DF3" stroke-width="2.2"/><path d="M24 7.2 38.2 33H9.8Z" stroke="#A855F7" stroke-width="2.2"/><text x="24" y="30" text-anchor="middle" font-size="12.5" class="t b">AI</text></g>
+  <line x1="544" y1="24" x2="544" y2="56" class="line"/>
+  <rect id="dr-save" x="556" y="26" width="56" height="18" rx="9" class="" style="fill:#EEF2FF"/>
+  <text id="dr-save-text" x="584.0" y="39" font-size="9.5" class="t b" text-anchor="middle" style="fill:#3B5BDB">Save</text>
+  <rect id="dr-publish" x="618" y="26" width="56" height="18" rx="9" class="" style="fill:#F1F5F9"/>
+  <text id="dr-publish-text" x="646.0" y="39" font-size="9.5" class="t b" text-anchor="middle" style="fill:#8896A7">Publish</text>
+  <rect id="dr-settings" x="680" y="26" width="56" height="18" rx="9" class="" style="fill:#F1F5F9"/>
+  <text id="dr-settings-text" x="708.0" y="39" font-size="9.5" class="t b" text-anchor="middle" style="fill:#8896A7">Settings</text>
+  <rect id="dr-help" x="742" y="26" width="56" height="18" rx="9" class="" style="fill:#F1F5F9"/>
+  <text id="dr-help-text" x="770.0" y="39" font-size="9.5" class="t b" text-anchor="middle" style="fill:#8896A7">Help</text>
+  <text id="dr-grp-scenario" x="677.0" y="58" font-size="7.5" class="t-mut b" text-anchor="middle">SCENARIO</text>
+  <line x1="802" y1="24" x2="802" y2="56" class="line"/>
   <text id="dr-unsaved" x="962" y="45" font-size="9.5" class="t-mut" text-anchor="end">● Unsaved</text>
   <rect id="panel-expect" x="20" y="74" width="196" height="446" rx="10" class="panel"/>
   <text id="pe-title" x="36" y="98" font-size="8.5" class="t b" text-anchor="start" style="fill:#3B5BDB">EXPECT — WHAT THE BOT SENDS</text>

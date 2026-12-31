@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" role="img" aria-label="The assistant beside the designer">
+  <title>The assistant beside the designer</title>
+
+  <style>
+    .bg{fill:#F7F9FC}.panel{fill:#FFFFFF;stroke:#E4EAF4;stroke-width:1.5}
+    .sub{fill:#F1F5F9;stroke:#E4EAF4;stroke-width:1}.line{stroke:#E4EAF4}
+    .t{font-family:'Segoe UI',Tahoma,sans-serif;fill:#1A2332}
+    .t-mut{font-family:'Segoe UI',Tahoma,sans-serif;fill:#8896A7}
+    .t-dis{font-family:'Segoe UI',Tahoma,sans-serif;fill:#BCC5D3}
+    .b{font-weight:700}.mono{font-family:Consolas,'JetBrains Mono',monospace}
+    .cal{fill:#7048E8}
+    .cal-t{font-family:'Segoe UI',Tahoma,sans-serif;fill:#FFF;font-weight:700;font-size:11px}
+    .dash{stroke:#7048E8;stroke-width:1.2;stroke-dasharray:3 3;fill:none}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#0F1420}.panel{fill:#171D2B;stroke:#2A3347}.sub{fill:#1F2738;stroke:#2A3347}
+      .line{stroke:#2A3347}.t{fill:#E6EAF2}.t-mut{fill:#7D8899}.t-dis{fill:#4F5A6B}
+      .cal{fill:#9775FA}.dash{stroke:#9775FA}
+    }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="1000" height="600" rx="10"/>
+  <rect id="ad-ribbon" x="20" y="20" width="580" height="52" rx="0" class="panel"/>
+  <rect id="ad-r-0" x="34" y="37" width="56" height="18" rx="9" class="" style="fill:#F1F5F9"/>
+  <text id="ad-r-0-text" x="62.0" y="50" font-size="9.5" class="t b" text-anchor="middle" style="fill:#8896A7">Undo</text>
+  <rect id="ad-r-1" x="96" y="37" width="56" height="18" rx="9" class="" style="fill:#F1F5F9"/>
+  <text id="ad-r-1-text" x="124.0" y="50" font-size="9.5" class="t b" text-anchor="middle" style="fill:#8896A7">Redo</text>
+  <rect id="ad-r-2" x="158" y="37" width="56" height="18" rx="9" class="" style="fill:#F1F5F9"/>
+  <text id="ad-r-2-text" x="186.0" y="50" font-size="9.5" class="t b" text-anchor="middle" style="fill:#8896A7">Export</text>
+  <rect id="ad-r-3" x="220" y="37" width="56" height="18" rx="9" class="" style="fill:#F1F5F9"/>
+  <text id="ad-r-3-text" x="248.0" y="50" font-size="9.5" class="t b" text-anchor="middle" style="fill:#8896A7">Import</text>
+  <rect id="ad-r-4" x="282" y="37" width="56" height="18" rx="9" class="" style="fill:#F1F5F9"/>
+  <text id="ad-r-4-text" x="310.0" y="50" font-size="9.5" class="t b" text-anchor="middle" style="fill:#8896A7">Navigate</text>
+  <g id="rb-ai" transform="translate(352 30) scale(0.6667)" fill="none" stroke-linejoin="round"><rect x="1.5" y="1.5" width="45" height="45" rx="10" stroke="#0EA5C6" stroke-width="2.6"/><circle cx="24" cy="24" r="19.4" stroke="#4F7DF3" stroke-width="2.2"/><path d="M24 7.2 38.2 33H9.8Z" stroke="#A855F7" stroke-width="2.2"/><text x="24" y="30" text-anchor="middle" font-size="12.5" class="t b">AI</text></g>
+  <rect id="ad-save" x="398" y="37" width="56" height="18" rx="9" class="" style="fill:#EEF2FF"/>
+  <text id="ad-save-text" x="426.0" y="50" font-size="9.5" class="t b" text-anchor="middle" style="fill:#3B5BDB">Save</text>
+  <rect id="ad-publish" x="460" y="37" width="60" height="18" rx="9" class="" style="fill:#EBFBEE"/>
+  <text id="ad-publish-text" x="490.0" y="50" font-size="9.5" class="t b" text-anchor="middle" style="fill:#2F9E44">Publish</text>
+  <rect id="ad-canvas" x="20" y="72" width="580" height="508" rx="0" class="sub"/>
+  <rect id="ad-start" x="262" y="92" width="96" height="18" rx="9" class="" style="fill:#EBFBEE"/>
+  <text id="ad-start-text" x="310.0" y="105" font-size="11" class="t b" text-anchor="middle" style="fill:#2B8A3E">● Start</text>
+  <text id="ad-arrow-0" x="310" y="128" font-size="13" class="t-mut" text-anchor="middle">↓</text>
+  <rect id="ad-step-0" x="150" y="134" width="320" height="76" rx="10" class="panel"/>
+  <text id="ad-step-0-side" x="168" y="160" font-size="10" class="t b" text-anchor="start" style="fill:#3B5BDB">EXPECT · Text</text>
+  <text id="ad-step-0-t" x="168" y="184" font-size="12.5" class="t b" text-anchor="start">Hello, how can I help?</text>
+  <text id="ad-arrow-1" x="310" y="232" font-size="13" class="t-mut" text-anchor="middle">↓</text>
+  <rect id="ad-step-1" x="150" y="238" width="320" height="76" rx="10" class="panel"/>
+  <text id="ad-step-1-side" x="168" y="264" font-size="10" class="t b" text-anchor="start" style="fill:#E67700">SEND · Text</text>
+  <text id="ad-step-1-t" x="168" y="288" font-size="12.5" class="t b" text-anchor="start">I want to book a table</text>
+  <rect id="ast-panel" x="608" y="20" width="340" height="560" rx="0" class="panel"/>
+  <text id="ast-title" x="626" y="44" font-size="14" class="t b" text-anchor="start">AI assistant</text>
+  <text id="ast-scenario" x="626" y="62" font-size="10.5" class="t b" text-anchor="start" style="fill:#3B5BDB">🧩 Book a table</text>
+  <line x1="608" y1="74" x2="948" y2="74" class="line"/>
+  <rect id="ast-editor-card" x="608" y="74" width="340" height="96" rx="0" class="sub"/>
+  <text id="ast-editor-title" x="626" y="98" font-size="11.5" class="t b" text-anchor="start">In the editor now: 2 steps</text>
+  <rect id="ast-steps" x="826" y="85" width="48" height="18" rx="9" class="" style="fill:#EEF2FF"/>
+  <text id="ast-steps-text" x="850.0" y="98" font-size="9.5" class="t b" text-anchor="middle" style="fill:#3B5BDB">Steps</text>
+  <text id="ast-json" x="902" y="98" font-size="10" class="t-mut b" text-anchor="middle">JSON</text>
+  <text id="ast-st-0-n" x="626" y="124" font-size="10" class="t-mut" text-anchor="start">1</text>
+  <text id="ast-st-0-a" x="642" y="124" font-size="10.5" class="t b" text-anchor="start" style="fill:#3B5BDB">Text</text>
+  <text id="ast-st-0-b" x="716" y="124" font-size="10.5" class="t-mut" text-anchor="start">Hello, how can I help?</text>
+  <text id="ast-st-1-n" x="626" y="146" font-size="10" class="t-mut" text-anchor="start">2</text>
+  <text id="ast-st-1-a" x="642" y="146" font-size="10.5" class="t b" text-anchor="start" style="fill:#E67700">Input</text>
+  <text id="ast-st-1-b" x="716" y="146" font-size="10.5" class="t-mut" text-anchor="start">I want to book a table</text>
+  <rect id="ast-ans-1" x="626" y="190" width="124" height="28" rx="10" class="" style="fill:#EEF2FF"/>
+  <text id="ast-ans-1-t" x="638" y="208" font-size="11" class="t" text-anchor="start" style="fill:#1A2332">Which branch?</text>
+  <rect id="ast-ans-2" x="758" y="190" width="62" height="28" rx="10" class="" style="fill:#EEF2FF"/>
+  <text id="ast-ans-2-t" x="770" y="208" font-size="11" class="t" text-anchor="start" style="fill:#1A2332">Haifa</text>
+  <text id="ast-q" x="626" y="250" font-size="12" class="t" text-anchor="start">What does the bot send now?</text>
+  <rect id="ast-options" x="620" y="260" width="316" height="116" rx="8" class="" style="fill:none"/>
+  <rect id="ast-opt-0" x="626" y="266" width="54" height="28" rx="8" class="" style="fill:none;stroke:#3B5BDB;stroke-width:1.4"/>
+  <text id="ast-opt-0-t" x="653.0" y="284" font-size="10.5" class="t b" text-anchor="middle" style="fill:#3B5BDB">Text</text>
+  <rect id="ast-opt-1" x="688" y="266" width="58" height="28" rx="8" class="" style="fill:none;stroke:#3B5BDB;stroke-width:1.4"/>
+  <text id="ast-opt-1-t" x="717.0" y="284" font-size="10.5" class="t b" text-anchor="middle" style="fill:#3B5BDB">Menu</text>
+  <rect id="ast-opt-2" x="754" y="266" width="70" height="28" rx="8" class="" style="fill:none;stroke:#3B5BDB;stroke-width:1.4"/>
+  <text id="ast-opt-2-t" x="789.0" y="284" font-size="10.5" class="t b" text-anchor="middle" style="fill:#3B5BDB">Buttons</text>
+  <rect id="ast-opt-3" x="626" y="302" width="106" height="28" rx="8" class="" style="fill:none;stroke:#3B5BDB;stroke-width:1.4"/>
+  <text id="ast-opt-3-t" x="679.0" y="320" font-size="10.5" class="t b" text-anchor="middle" style="fill:#3B5BDB">A code by SMS</text>
+  <rect id="ast-opt-4" x="740" y="302" width="106" height="28" rx="8" class="" style="fill:none;stroke:#3B5BDB;stroke-width:1.4"/>
+  <text id="ast-opt-4-t" x="793.0" y="320" font-size="10.5" class="t b" text-anchor="middle" style="fill:#3B5BDB">A code by mail</text>
+  <rect id="ast-opt-5" x="626" y="338" width="148" height="28" rx="8" class="" style="fill:none;stroke:#3B5BDB;stroke-width:1.4"/>
+  <text id="ast-opt-5-t" x="700.0" y="356" font-size="10.5" class="t b" text-anchor="middle" style="fill:#3B5BDB">A transfer to an agent</text>
+  <rect id="ast-opt-6" x="782" y="338" width="56" height="28" rx="8" class="" style="fill:none;stroke:#3B5BDB;stroke-width:1.4"/>
+  <text id="ast-opt-6-t" x="810.0" y="356" font-size="10.5" class="t b" text-anchor="middle" style="fill:#3B5BDB">Done</text>
+  <line x1="608" y1="450" x2="948" y2="450" class="line"/>
+  <rect id="ast-update" x="626" y="464" width="148" height="34" rx="8" class="" style="fill:#2F9E44"/>
+  <text id="ast-update-t" x="700" y="485" font-size="11" class="t b" text-anchor="middle" style="fill:#FFFFFF">Update scenario +2</text>
+  <rect id="ast-export" x="784" y="464" width="146" height="34" rx="8" class="panel"/>
+  <text id="ast-export-label" x="857.0" y="485.0" font-size="11" class="t b" text-anchor="middle">Export to JSON</text>
+  <text id="ast-leave" x="626" y="518" font-size="10" class="t-mut" text-anchor="start" style="text-decoration:underline">Leave the scenario wizard</text>
+  <rect id="ast-input" x="626" y="530" width="234" height="34" rx="9" class="sub"/>
+  <text id="ast-input-ph" x="640" y="551" font-size="10.5" class="t-mut" text-anchor="start">Pick one of the buttons above</text>
+  <rect id="ast-send" x="868" y="530" width="62" height="34" rx="8" class="" style="fill:#E4EAF4"/>
+  <text id="ast-send-label" x="899.0" y="551.0" font-size="11" class="t b" text-anchor="middle" style="fill:#8896A7">Send</text>
+  <g id="callout-1">
+    <circle cx="368" cy="92" r="11" class="cal"/>
+    <text x="368" y="96" class="cal-t" text-anchor="middle">1</text>
+  </g>
+  <path class="dash" d="M 368 81 L 368 64"/>
+  <g id="callout-2">
+    <circle cx="974" cy="122" r="11" class="cal"/>
+    <text x="974" y="126" class="cal-t" text-anchor="middle">2</text>
+  </g>
+  <path class="dash" d="M 963 122 L 950 122"/>
+  <g id="callout-3">
+    <circle cx="974" cy="316" r="11" class="cal"/>
+    <text x="974" y="320" class="cal-t" text-anchor="middle">3</text>
+  </g>
+  <path class="dash" d="M 963 316 L 938 316"/>
+  <g id="callout-4">
+    <circle cx="700" cy="430" r="11" class="cal"/>
+    <text x="700" y="434" class="cal-t" text-anchor="middle">4</text>
+  </g>
+  <path class="dash" d="M 700 441 L 700 462"/>
+  <g id="callout-5">
+    <circle cx="974" cy="481" r="11" class="cal"/>
+    <text x="974" y="485" class="cal-t" text-anchor="middle">5</text>
+  </g>
+  <path class="dash" d="M 963 481 L 932 481"/>
+</svg>

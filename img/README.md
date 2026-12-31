@@ -29,6 +29,8 @@ assistant reading one chapter.
 
 | File | Chapter | URL |
 |---|---|---|
+| `screen-assistant.svg` | [28-ai-assistant](../28-ai-assistant.md) | `/` |
+| `screen-assistant-designer.svg` | [28-ai-assistant](../28-ai-assistant.md) | `/phones/scenarios/<phone>/<scenario>/design` |
 | `screen-app-picker.svg` | [27-team](../27-team.md) | `/` |
 | `screen-members.svg` | [27-team](../27-team.md) | `/phones/members` |
 | `screen-api.svg` | [18-api-explorer](../18-api-explorer.md) | `/api` |

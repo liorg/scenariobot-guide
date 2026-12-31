@@ -40,6 +40,50 @@
         "5": "ap-tab"
       }
     },
+    "screen-assistant": {
+      "title": "The AI assistant beside the page",
+      "chapter": "28-ai-assistant",
+      "url": "/",
+      "elements": {
+        "ai-badge": "The AI button — opens and closes the assistant",
+        "ast-edge": "Drag it to make the assistant wider or narrower",
+        "ast-dark": "Light or dark, for the assistant only",
+        "ast-close": "Close — the conversation is kept",
+        "ast-answer": "The answer, written as it is generated",
+        "ast-action": "Show where — opens the screen and marks the button",
+        "ast-page-only": "Search this page only",
+        "ast-new": "New chat — clears the conversation"
+      },
+      "callouts": {
+        "1": "ai-badge",
+        "2": "ast-edge",
+        "3": "ast-dark",
+        "4": "ast-close",
+        "5": "ast-answer",
+        "6": "ast-action",
+        "7": "ast-page-only",
+        "8": "ast-new"
+      }
+    },
+    "screen-assistant-designer": {
+      "title": "The assistant beside the designer",
+      "chapter": "28-ai-assistant",
+      "url": "/phones/scenarios/<phone>/<scenario>/design",
+      "elements": {
+        "rb-ai": "AI — opens and closes the assistant",
+        "ast-editor-card": "The scenario as it is on the canvas now, saved or not",
+        "ast-options": "The question, with its possible answers as buttons",
+        "ast-update": "Update scenario — puts the finished steps on the canvas",
+        "ast-export": "Export to JSON — the scenario as a file"
+      },
+      "callouts": {
+        "1": "rb-ai",
+        "2": "ast-editor-card",
+        "3": "ast-options",
+        "4": "ast-update",
+        "5": "ast-export"
+      }
+    },
     "screen-billing": {
       "title": "The billing tab",
       "chapter": "25-plans",
@@ -225,14 +269,15 @@
       "chapter": "05-scenarios",
       "url": "/phones/scenarios/<phone>/<scenario>/design",
       "elements": {
-        "designer-ribbon": "Grouped tools — History, File, View, Scenario",
+        "designer-ribbon": "Grouped tools — History, File, View, AI, Scenario",
         "panel-expect": "EXPECT — what the bot sends, then waits on",
         "pe-6": "Agent transfer, the newest EXPECT step",
         "panel-send": "SEND — what the reply side supplies",
         "ps-6": "Reply to agent goes with it",
         "panel-canvas": "The conversation, top to bottom",
         "errors-panel": "What would block publishing",
-        "status-bar": "Event type, interval, draft or active, saved or not"
+        "status-bar": "Event type, interval, draft or active, saved or not",
+        "rb-ai": "AI — opens the assistant beside the canvas"
       },
       "callouts": {
         "1": "designer-ribbon",
@@ -603,7 +648,9 @@
         "sc-0-contact": "The bot (agent) this scenario talks to",
         "sc-0-status": "draft or active — only an active one runs",
         "sc-0-design": "Design — opens the canvas",
-        "sc-0-playback": "Playback — replay it without sending"
+        "sc-0-playback": "Playback — replay it without sending",
+        "sc-0-ai": "AI — opens the designer and continues the scenario",
+        "sc-ai-new": "AI Build — a new scenario, built with the assistant"
       },
       "callouts": {
         "1": "sc-tab-1",
@@ -613,7 +660,9 @@
         "5": "sc-0-contact",
         "6": "sc-0-status",
         "7": "sc-0-design",
-        "8": "sc-0-playback"
+        "8": "sc-0-playback",
+        "9": "sc-0-ai",
+        "10": "sc-ai-new"
       }
     },
     "screen-schedule-edit": {
@@ -761,7 +810,7 @@
       "elements": {
         "tb-nav-0": "The four main screens",
         "tb-advanced": "Advanced — the plan badge and what it unlocks",
-        "tb-ai": "AI and rest status, side by side",
+        "tb-ai": "The AI assistant and your rest status, side by side",
         "tb-api": "API console — hidden until two-step is done",
         "tb-avatar": "Your avatar — Settings, Privacy Policy, Help, Logout"
       },
